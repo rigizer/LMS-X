@@ -63,4 +63,10 @@ public class ManagerQuestionService {
 	public int updateManagerQuestionCountUp(int questionNo) {
 		return managerQuestionMapper.updateManagerQuestionCount(questionNo);
 	}
+	
+	// 질문 첨부파일 다운로드 횟수 증가
+	public int updateQuestionFileCount(String uuid, int lectureNo) {
+		Access.changed(managerQuestionFileMapper.updateQuestionFileCount(uuid, lectureNo));
+		return managerQuestionFileMapper.selectQuestionFileCount(uuid);
+	}
 }

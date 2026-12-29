@@ -25,4 +25,10 @@ public interface TeacherQuestionMapper {
 	// 질문 게시판 조회수 증가
 	// 강좌 질문 번호(questionNo) 사용
 	int updateTeacherQuestionCountUp(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
+	
+	// 질문 첨부파일 다운로드 횟수 증가
+	int updateQuestionFileCount(@Param("uuid") String uuid, @Param("lectureNo") int lectureNo);
+	
+	// 질문 첨부파일 다운로드 횟수 가져오기
+	int selectQuestionFileCount(String uuid);
 }

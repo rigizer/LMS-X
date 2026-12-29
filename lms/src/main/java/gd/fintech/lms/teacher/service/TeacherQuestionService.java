@@ -50,4 +50,10 @@ public class TeacherQuestionService {
 	public void updateQuestionCountUp(int questionNo, int lectureNo) {
 		Access.changed(teacherQuestionMapper.updateTeacherQuestionCountUp(questionNo, lectureNo));
 	}
+	
+	// 질문 첨부파일 다운로드 횟수 증가
+	public int updateQuestionFileCount(String uuid, int lectureNo) {
+		Access.changed(teacherQuestionMapper.updateQuestionFileCount(uuid, lectureNo));
+		return teacherQuestionMapper.selectQuestionFileCount(uuid);
+	}
 }

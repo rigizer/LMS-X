@@ -19,4 +19,25 @@
 		WHERE 
 			question_No = #{questionNo}
 	</delete>
+	
+	<!-- 질문 첨부파일 다운로드 횟수 증가 (해당 강좌의 질문만) -->
+	<update id="updateQuestionFileCount">
+		UPDATE
+			question_file
+		SET
+			question_file_count = question_file_count + 1
+		WHERE
+			question_file_uuid = #{uuid} AND
+			question_no IN (SELECT question_no FROM question WHERE lecture_no = #{lectureNo})
+	</update>
+	
+	<!-- 질문 첨부파일 다운로드 횟수 가져오기 -->
+	<select id="selectQuestionFileCount" parameterType="String" resultType="int">
+		SELECT
+			question_file_count
+		FROM
+			question_file
+		WHERE
+			question_file_uuid = #{uuid}
+	</select>
 </mapper>
