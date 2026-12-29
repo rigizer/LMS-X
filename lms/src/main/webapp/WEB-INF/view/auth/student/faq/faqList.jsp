@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -74,10 +75,10 @@
 							<c:forEach items="${faqList}" var="f">
 								<tr>
 									<td>${f.faqNo}</td>
-									<td>${f.faqCategory}</td>
-									<td><a href="${pageContext.request.contextPath}/auth/student/faq/faqOne/${f.faqNo}">${f.faqTitle}</a></td>
-									<td>${f.faqWriter}</td>
-									<td>${f.faqCreatedate}</td>
+									<td><c:out value="${f.faqCategory}"/></td>
+									<td><a href="${pageContext.request.contextPath}/auth/student/faq/faqOne/${f.faqNo}"><c:out value="${f.faqTitle}"/></a></td>
+									<td><c:out value="${f.faqWriter}"/></td>
+									<td><c:out value="${f.faqCreatedate}"/></td>
 									<td>${f.faqCount}</td>
 								</tr>	
 							</c:forEach>
@@ -91,7 +92,7 @@
 							<c:choose>
 								<c:when test="${currentPage > 1}">
 									<li class="page-item">
-										<a class="page-link" href="${pageContext.request.contextPath}/auth/student/faq/faqList/1/${f.faqNo}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+										<a class="page-link" href="<c:url value='/auth/student/faq/faqList/1/${f.faqNo}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 											<i class='fas fa-angle-double-left'></i>
 										</a>
 									</li>
@@ -109,7 +110,7 @@
 							<c:choose>
 								<c:when test="${currentPage > 1}">
 									<li class="page-item">
-										<a class="page-link" href="${pageContext.request.contextPath}/auth/student/faq/faqList/${prePage}/${f.faqNo}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+										<a class="page-link" href="<c:url value='/auth/student/faq/faqList/${prePage}/${f.faqNo}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 											<i class='fas fa-angle-left'></i>
 										</a>
 									</li>
@@ -136,7 +137,7 @@
 										<%-- 현재 페이지가 아닌 선택 가능한 페이지 --%>
 										<c:otherwise>
 											<li class="page-item">
-												<a class="page-link" href="${pageContext.request.contextPath}/auth/student/faq/faqList/${i}/${f.faqNo}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">${i}</a>
+												<a class="page-link" href="<c:url value='/auth/student/faq/faqList/${i}/${f.faqNo}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">${i}</a>
 											</li>
 										</c:otherwise>
 									</c:choose>
@@ -147,7 +148,7 @@
 							<c:choose>
 								<c:when test="${currentPage < lastPage}">
 									<li class="page-item">
-										<a class="page-link" href="${pageContext.request.contextPath}/auth/student/faq/faqList/${nextPage}/${f.faqNo}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+										<a class="page-link" href="<c:url value='/auth/student/faq/faqList/${nextPage}/${f.faqNo}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 											<i class='fas fa-angle-right'></i>
 										</a>
 									</li>
@@ -165,7 +166,7 @@
 							<c:choose>
 								<c:when test="${currentPage < lastPage}">
 									<li class="page-item">
-										<a class="page-link" href="${pageContext.request.contextPath}/auth/student/faq/faqList/${lastPage}/${f.faqNo}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+										<a class="page-link" href="<c:url value='/auth/student/faq/faqList/${lastPage}/${f.faqNo}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 											<i class='fas fa-angle-double-right'></i>
 										</a>
 									</li>
@@ -246,7 +247,7 @@
 									</c:if>
 								</select>
 								
-								<input type="text" class="form-control" name="searchText" value="${searchText}">
+								<input type="text" class="form-control" name="searchText" value="${fn:escapeXml(searchText)}">
 							
 								<div class="input-group-append">
 									<button type="submit" class="btn btn-primary">검색</button>

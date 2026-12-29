@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -96,23 +97,23 @@
 										<th width="10%">번호</th>
 										<td width="40%">${faq.faqNo}</td>
 										<th width="10%">카테고리</th>
-										<td width="40%">${faq.faqCategory}</td>
+										<td width="40%"><c:out value="${faq.faqCategory}"/></td>
 									</tr>
 									<tr>
 										<th>작성자</th>
-										<td>${faq.faqWriter}</td>
+										<td><c:out value="${faq.faqWriter}"/></td>
 										<th>조회수</th>
 										<td>${faq.faqCount}</td>
 									<tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${faq.faqCreatedate}</td>
+										<td><c:out value="${faq.faqCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${faq.faqUpdatedate}</td>
+										<td><c:out value="${faq.faqUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${faq.faqTitle}</td>
+										<td colspan="3"><c:out value="${faq.faqTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>

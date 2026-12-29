@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -52,15 +53,15 @@
 							<table class="table">
 					    		<tr>
 					    			<th width="20%">제목</th>
-					    			<td>${faq.faqTitle}</td>
+					    			<td><c:out value="${faq.faqTitle}"/></td>
 					    			<th width="20%">조회수</th>
 					    			<td>${faq.faqCount}</td>
 					    		</tr>
 					    		<tr>
 					    			<th>작성자</th>
-					    			<td>${faq.faqWriter}</td>
+					    			<td><c:out value="${faq.faqWriter}"/></td>
 					    			<th>작성일</th>
-					    			<td>${faq.faqCreatedate}</td>
+					    			<td><c:out value="${faq.faqCreatedate}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>내용</th>

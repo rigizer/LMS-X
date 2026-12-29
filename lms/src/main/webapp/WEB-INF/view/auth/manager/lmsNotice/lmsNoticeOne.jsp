@@ -122,20 +122,20 @@
 									
 									<tr>
 										<th width="10%">작성자</th>
-										<td width="40%">${lmsNotice.lmsNoticeWriter}</td>
+										<td width="40%"><c:out value="${lmsNotice.lmsNoticeWriter}"/></td>
 										<th width="10%">조회수</th>
 										<td width="40%">${lmsNotice.lmsNoticeCount}</td>
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lmsNotice.lmsNoticeCreatedate}</td>
+										<td><c:out value="${lmsNotice.lmsNoticeCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lmsNotice.lmsNoticeUpdatedate}</td>
+										<td><c:out value="${lmsNotice.lmsNoticeUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
 										<td colspan="3">
-											${lmsNotice.lmsNoticeTitle}
+											<c:out value="${lmsNotice.lmsNoticeTitle}"/>
 										</td>
 									</tr>
 									<tr>
