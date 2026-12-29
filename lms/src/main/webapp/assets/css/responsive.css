@@ -1,0 +1,164 @@
+/*
+ * 좁은 화면 보완 CSS
+ * argon-dashboard.css 다음에 불러온다. 1400px 이상 화면의 배치는 바꾸지 않는다.
+ */
+
+/* 상단 메뉴 : 항목 글자가 세로로 꺾이지 않게 한다 */
+.main-content #navbar-main .nav-link,
+.main-content #navbar-main .media-body {
+	white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1399.98px) {
+	/* 항목이 한 줄에 다 들어가지 않으면 다음 줄로 넘긴다 */
+	.main-content #navbar-main .navbar-nav:not(.d-none) {
+		flex-wrap: wrap;
+	}
+
+	.main-content #navbar-main .navbar-nav:not(.d-none) .nav-link {
+		padding-left: 0.65rem;
+		padding-right: 0.65rem;
+	}
+
+	/* 사용자 메뉴는 오른쪽 끝에 둔다 */
+	.main-content #navbar-main .navbar-nav.d-none {
+		margin-left: auto;
+	}
+}
+
+@media (max-width: 767.98px) {
+	/* 강좌, 쪽지 메뉴 : 상단 여백에 한 줄로 두고 가로로 스크롤한다 */
+	.main-content #navbar-main {
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+
+	.main-content #navbar-main .navbar-nav:not(.d-none) {
+		flex-direction: row;
+		flex-wrap: nowrap;
+		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.main-content #navbar-main .navbar-nav:not(.d-none) .nav-link {
+		padding: 0.75rem;
+		color: #fff !important;
+	}
+}
+
+/* 표 : 열이 글자보다 좁아지지 않게 하고, 넘치면 .table-responsive 안에서 스크롤한다 */
+@media (max-width: 1199.98px) {
+	.main-content .table {
+		table-layout: auto;
+	}
+
+	.main-content .card .table th,
+	.main-content .card .table td {
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+	}
+
+	.main-content .table th {
+		white-space: nowrap;
+	}
+
+	.main-content .table td {
+		word-break: keep-all;
+	}
+
+	/* 목록 표 : 날짜와 전화번호가 중간에서 꺾이지 않게 내용만큼 넓힌다 */
+	.main-content .table-responsive > .table:has(> thead) {
+		width: max-content;
+		min-width: 100%;
+		max-width: 1100px;
+	}
+
+	.main-content .table-responsive > .table:not(.attendanceTable):has(> thead th:nth-child(4)) {
+		min-width: max(100%, 640px);
+	}
+
+	/* 카드 안쪽 여백 없이 놓인 row 는 카드보다 넓으므로 스크롤 영역을 카드 폭에 맞춘다 */
+	.main-content .card .row > .col-12.table-responsive {
+		flex: 0 0 calc(100% - 30px);
+		max-width: calc(100% - 30px);
+		margin: 0 15px;
+		padding: 0;
+	}
+
+	/* 보기 번호가 선택 단추와 떨어지지 않게 한다 */
+	.main-content .table td:has(> input[type="radio"]) {
+		white-space: nowrap !important;
+	}
+
+	.main-content .table td select.form-control,
+	.main-content .table td input.form-control {
+		min-width: 6rem;
+	}
+
+	/* SmartEditor 도구 모음이 잘리지 않는 최소 폭 */
+	.main-content .table td > iframe {
+		min-width: 600px;
+	}
+
+	/* 목록 아래 검색 : 폭이 비율로 정해져 있어 입력 칸이 사라지지 않게 한다 */
+	.main-content .card-footer .input-group {
+		min-width: min(100%, 20rem);
+	}
+}
+
+@media (max-width: 767.98px) {
+	/* 조건이 여러 개인 검색 : 칸이 너무 좁아지면 다음 줄로 넘긴다 */
+	.main-content .card-footer .input-group > .form-control {
+		min-width: 5.5rem;
+	}
+
+	/* 통계 차트 : 제목과 선택 칸을 위아래로 둔다 */
+	.main-content .card .card .card-header .row > [class*="col-"] {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+
+	/* 통계 목록 : 긴 단추 이름이 단추 밖으로 나가지 않게 한다 */
+	.main-content .card-footer .btn-block {
+		white-space: normal;
+		word-break: keep-all;
+	}
+
+	/* 마이페이지, 상세보기 : 프로필 이미지가 이름과 이메일을 가리지 않게 한다 */
+	.card-profile .card-body {
+		padding-top: 5rem !important;
+	}
+}
+
+/* 채팅 : 고정 폭 490px 영역을 카드 폭에 맞춘다 */
+@media (max-width: 1199.98px) {
+	.main-content main,
+	.main-content aside {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 991.98px) {
+	#chat .me .triangle {
+		margin-left: auto !important;
+		margin-right: 15px;
+	}
+
+	.main-content aside header .btn {
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+		white-space: nowrap;
+	}
+}
+
+/* 회원가입 : 두 줄로 나뉜 이름과 성별 칸을 다른 입력 칸과 같은 폭으로 맞춘다 */
+@media (max-width: 991.98px) {
+	.signup-half {
+		width: 100%;
+	}
+
+	.signup-half .input-group-text {
+		width: 100% !important;
+	}
+}
