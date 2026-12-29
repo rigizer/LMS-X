@@ -4,9 +4,12 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.NoticeException;
 import gd.fintech.lms.manager.mapper.ManagerSubjectMapper;
 import gd.fintech.lms.vo.Subject;
 
@@ -31,8 +34,13 @@ public class ManagerSubjectService {
 		return managerSubjectMapper.insertSubject(subject);
 	}
 	
+	// 강좌에서 사용 중이면 삭제할 수 없음
 	public int deleteSubject(int subjectNo) {
-		return managerSubjectMapper.deleteSubject(subjectNo);
+		try {
+			return managerSubjectMapper.deleteSubject(subjectNo);
+		} catch (DataIntegrityViolationException e) {
+			throw new NoticeException(HttpStatus.CONFLICT, "강좌에서 사용 중인 과목은 삭제할 수 없습니다.");
+		}
 	}
 	
 	public int updateSubject(Subject subject) {

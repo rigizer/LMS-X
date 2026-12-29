@@ -651,6 +651,8 @@ def write_flow(clients, admin_id, password, state):
     manager.post("/auth/manager/subject/deleteSubject/%d" % manager.newest("/auth/manager/subject/subjectList/1", r"subjectOne/(\d+)"))
     manager.post("/auth/manager/textbook/insertTextbook", {**book, "textbookIsbn": isbn + "9"})
     manager.post(f"/auth/manager/textbook/deleteTextbook/{isbn}9")
+    for name, path in (("강의실", "classroom/deleteClassroom/1"), ("과목", "subject/deleteSubject/1"), ("교재", "textbook/deleteTextbook/9790000000011")):
+        rejected(manager, f"사용 중인 {name} 삭제", "POST", f"/auth/manager/{path}", 409, {})
     manager.post(f"/auth/manager/faq/deleteFaq/{faq}")
     manager.post(f"/auth/manager/lmsNotice/deleteLmsNoticeOne/{notice}")
     for client, path in ((manager, "manager/lmsNotice/lmsNoticeOne"), (manager, "manager/lmsNotice/updateLmsNoticeOne"),
