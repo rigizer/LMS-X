@@ -128,7 +128,7 @@
 										<th>카테고리</th>
 										<td><select name="faqCategory" class="form-control">
 												<c:forEach var="f" items="${faqCategoryList}">
-													<option value="${fn:escapeXml(f.faqCategory)}"><c:out value="${f.faqCategory}"/></option>
+													<option value="${fn:escapeXml(f.faqCategory)}" ${f.faqCategory == faq.faqCategory ? 'selected="selected"' : ''}><c:out value="${f.faqCategory}"/></option>
 												</c:forEach>
 										</select></td>
 									</tr>
