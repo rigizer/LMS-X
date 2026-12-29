@@ -30,7 +30,7 @@
 	</select>
 	
 	<!-- 과제 상세보기 -->
-	<select id="selectReportOne" parameterType="int" resultType="gd.fintech.lms.vo.Report">
+	<select id="selectReportOne" resultType="gd.fintech.lms.vo.Report">
 		SELECT 
 			report_no reportNo, 
 			lecture_no lectureNo, 
@@ -41,7 +41,8 @@
 		FROM 
 			report
 		WHERE 
-			report_no = #{reportNo}
+			report_no = #{reportNo} AND
+			lecture_no = #{lectureNo}
 	</select>
 	
 	<!-- 해당 과제에서 학생 본인이 제출한 과제를 가져옴 -->
@@ -94,6 +95,18 @@
 			rs.account_id = #{accountId}	
 	</select>
 	
+	<!-- 과제 제출 기간인지 확인 (한국 시간 기준) -->
+	<select id="isSubmitPeriod" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM report
+			WHERE
+				report_no = #{reportNo} AND
+				lecture_no = #{lectureNo} AND
+				CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+09:00') BETWEEN report_startdate AND report_enddate
+		)
+	</select>
+	
 	<!-- 과제 제출 입력 -->
 	<insert id="insertReportSubmit">
 		<selectKey resultType="int" keyProperty="reportSubmitNo" order="AFTER">
@@ -128,14 +141,17 @@
 			report_submit_content = #{reportSubmitContent},
 			report_submit_updatedate = NOW()
 		WHERE
-			report_submit_no = #{reportSubmitNo}	
+			report_submit_no = #{reportSubmitNo} AND
+			report_no = #{reportNo} AND
+			account_id = #{accountId}
 	</update>
 	
 	<!-- 과제 제출 삭제 -->
-	<delete id="deleteReportSubmit" parameterType="int">
+	<delete id="deleteReportSubmit">
 		DELETE FROM
 			report_submit
 		WHERE 
-			report_submit_no = #{reportSubmitNo}
+			report_submit_no = #{reportSubmitNo} AND
+			account_id = #{accountId}
 	</delete>
 </mapper>

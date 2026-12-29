@@ -1,6 +1,6 @@
 package gd.fintech.lms.student.restcontroller;
 
-import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,15 +16,15 @@ public class StudentReportRestController {
 	
 	// 과제 제출 첨부파일 다운로드 횟수 증가
 	@PostMapping("auth/student/lecture/report/reportSubmitFileCount/{uuid}")
-	public int reportSubmitFileCount(@PathVariable(name = "uuid") String uuid) {
-		return studentReportRestService.updateReportSubmitFileCount(uuid);
+	public int reportSubmitFileCount(HttpSession session, @PathVariable(name = "uuid") String uuid) {
+		return studentReportRestService.updateReportSubmitFileCount(uuid, (String)session.getAttribute("loginId"));
 	}
 	
 	// 과제 제출 첨부파일 한개 삭제
 	@GetMapping("auth/student/lecture/report/deleteReportSubmitFileOne/{uuid}")
-	public void deleteReportSubmitFileOne(HttpServletRequest request,
+	public void deleteReportSubmitFileOne(HttpSession session,
 			@PathVariable(name = "uuid") String uuid) {
-		studentReportRestService.deleteReportSubmitFileOne(uuid, request);
+		studentReportRestService.deleteReportSubmitFileOne(uuid, (String)session.getAttribute("loginId"));
 	}
 	
 	// 해당 과제가 제출 기간 인지

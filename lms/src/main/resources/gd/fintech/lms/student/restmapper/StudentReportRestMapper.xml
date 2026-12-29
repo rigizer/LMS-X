@@ -2,13 +2,14 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.student.restmapper.StudentReportRestMapper">	
 	<!-- 과제 제출 첨부파일 다운로드 횟수 증가 -->
-	<update id="updateReportSubmitFileCount" parameterType="String">
+	<update id="updateReportSubmitFileCount">
 		UPDATE 
 			report_submit_file
 		SET
 			report_submit_file_count = report_submit_file_count + 1
 		WHERE
-			report_submit_file_uuid = #{uuid}
+			report_submit_file_uuid = #{uuid} AND
+			report_submit_no IN (SELECT report_submit_no FROM report_submit WHERE account_id = #{accountId})
 	</update>
 	
 	<!-- 과제 제출 첨부파일 다운로드 횟수 가져오기 -->
@@ -22,11 +23,20 @@
 	</select>
 	
 	<!-- 과제 제출 첨부파일 한개 삭제 -->
-	<delete id="deleteReportSubmitFileOne" parameterType="String"> 
+	<delete id="deleteReportSubmitFileOne"> 
 		DELETE FROM
 			report_submit_file
 		WHERE
-			report_submit_file_uuid = #{uuid}
+			report_submit_file_uuid = #{uuid} AND
+			report_submit_no IN (
+				SELECT rs.report_submit_no
+				FROM report_submit rs
+				JOIN report r ON
+					r.report_no = rs.report_no
+				WHERE
+					rs.account_id = #{accountId} AND
+					CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+09:00') BETWEEN r.report_startdate AND r.report_enddate
+			)
 	</delete>
 	
 	<!-- 해당 과제가 제출기간이 맞는지 -->
@@ -36,8 +46,7 @@
 		FROM 
 			report 
 		WHERE 
-			NOW() >= report_startdate AND 
-			report_enddate >= NOW() AND 
+			CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+09:00') BETWEEN report_startdate AND report_enddate AND 
 			report_no = #{reportNo}
 	</select>
 </mapper>
