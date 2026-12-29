@@ -1,0 +1,42 @@
+package gd.fintech.lms.common;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class MemberRulesTest {
+	
+	@ParameterizedTest
+	@ValueSource(strings = { "abcd", "student01", "ABCdef123456" })
+	void 아이디_허용(String accountId) {
+		assertThatCode(() -> MemberRules.checkAccountId(accountId)).doesNotThrowAnyException();
+	}
+	
+	@ParameterizedTest
+	@NullAndEmptySource
+	@ValueSource(strings = { "abc", "abcdefghijklm", "ab cd", "abcd\n", "ab/cd", "ab'cd", "<b>ab", "한글아이디" })
+	void 아이디_거부(String accountId) {
+		assertThatThrownBy(() -> MemberRules.checkAccountId(accountId)).isInstanceOf(NoticeException.class);
+	}
+	
+	@ParameterizedTest
+	@ValueSource(strings = { "김샘플", "John Smith Jr.", "O'Neil", "마리-클레르", "김샘플(A)" })
+	void 이름_허용(String name) {
+		assertThatCode(() -> MemberRules.checkName(name)).doesNotThrowAnyException();
+	}
+	
+	@ParameterizedTest
+	@NullAndEmptySource
+	@ValueSource(strings = { " ", "..", "a..b", "a/b", "a\\b", "a,b", "a?b", "a#b", "<b>", "a\"b", "a;b", "a%2fb" })
+	void 이름_거부(String name) {
+		assertThatThrownBy(() -> MemberRules.checkName(name)).isInstanceOf(NoticeException.class);
+	}
+	
+	@Test
+	void 긴_이름은_거부() {
+		assertThatThrownBy(() -> MemberRules.checkName("가".repeat(51))).isInstanceOf(NoticeException.class);
+	}
+}

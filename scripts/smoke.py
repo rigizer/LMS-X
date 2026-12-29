@@ -38,7 +38,7 @@ AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/87.
 # 값을 바꾸는 GET 링크는 훑지 않는다
 SKIP = re.compile(
     r"delete|logout|negative|dormant|pwUpdate|/access(Manager|Student|Teacher)/|updateLectureStat"
-    r"|updateStudentClassState|/reportSubmitOne/0$|One/smoke|/(insert|update)Attendance/|/room/new/|FileCount", re.I)
+    r"|updateStudentClassState|/reportSubmitOne/0$|One/s\d{8}|/(insert|update)Attendance/|/room/new/|FileCount", re.I)
 LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"'#]+)["']|location(?:\.href)?\s*=\s*["']([^"']+)["']""")
 PATTERN_LIMIT = 6
 # 업그레이드 전부터 있던 문제. 실패로 세지 않고 따로 표시한다
@@ -311,7 +311,8 @@ def read_only(clients, admin_id):
 def write_flow(clients, admin_id, password, state):
     student, teacher, manager, admin = (clients[k] for k in ("학생", "강사", "운영자", "관리자"))
     tag = "점검" + time.strftime("%m%d%H%M%S")
-    acc = "smoke" + time.strftime("%m%d%H%M%S")
+    # 가입 화면의 아이디 규칙(영문, 숫자 4~12자)에 맞춘다
+    acc = "s" + time.strftime("%d%H%M%S")
     today = datetime.date.today()
     later = lambda days: (today + datetime.timedelta(days=days)).isoformat()
     sample = ("업로드 확인 " + tag + "\n").encode() * 200

@@ -7,6 +7,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.MemberRules;
 import gd.fintech.lms.manager.mapper.ManagerMypageMapper;
 import gd.fintech.lms.vo.Career;
 import gd.fintech.lms.vo.License;
@@ -34,6 +35,7 @@ public class ManagerMypageService {
 	
 	// 운영자 마이페이지 정보 수정
 	public void updateManagerMypage(ManagerForm managerForm) {
+		MemberRules.checkName(managerForm.getManagerName());
 		Manager manager = new Manager();
 		manager.setManagerId(managerForm.getManagerId());
 		manager.setManagerEmail(managerForm.getManagerEmail());

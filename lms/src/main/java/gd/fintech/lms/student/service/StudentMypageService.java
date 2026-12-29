@@ -7,6 +7,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.MemberRules;
 import gd.fintech.lms.student.mapper.StudentMypageMapper;
 import gd.fintech.lms.vo.License;
 import gd.fintech.lms.vo.MypageImage;
@@ -36,6 +37,7 @@ public class StudentMypageService {
 		// 학생 마이페이지 정보 수정
 		public void updatestudentMypage(StudentForm studentForm) {
 			
+			MemberRules.checkName(studentForm.getStudentName());
 			Student student = new Student();
 			student.setStudentId(studentForm.getStudentId());
 			student.setStudentEmail(studentForm.getStudentEmail());
