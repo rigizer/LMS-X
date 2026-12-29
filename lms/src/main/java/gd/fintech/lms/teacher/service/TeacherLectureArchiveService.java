@@ -75,8 +75,8 @@ public class TeacherLectureArchiveService {
 		lectureArchive.setLectureNo(lectureArchiveForm.getLectureNo());
 		lectureArchive.setAccountId(lectureArchiveForm.getAccountId());
 		lectureArchive.setLectureArchiveWriter(lectureArchiveForm.getLectureArchiveWriter());
-		lectureArchive.setLectureArchiveTitle(lectureArchiveForm.getLectureArchiveTitle().replaceAll("(?i)<script", "&lt;script"));
-		lectureArchive.setLectureArchiveContent(lectureArchiveForm.getLectureArchiveContent().replaceAll("(?i)<script", "&lt;script"));
+		lectureArchive.setLectureArchiveTitle(lectureArchiveForm.getLectureArchiveTitle());
+		lectureArchive.setLectureArchiveContent(lectureArchiveForm.getLectureArchiveContent());
 		
 
 		// Mapper를 통해 lectureArchive의 내용을 입력
@@ -100,8 +100,8 @@ public class TeacherLectureArchiveService {
 		lectureArchive.setLectureNo(lectureArchiveForm.getLectureNo());
 		lectureArchive.setAccountId(lectureArchiveForm.getAccountId());
 		lectureArchive.setLectureArchiveWriter(lectureArchiveForm.getLectureArchiveWriter());
-		lectureArchive.setLectureArchiveTitle(lectureArchiveForm.getLectureArchiveTitle().replaceAll("(?i)<script", "&lt;script"));
-		lectureArchive.setLectureArchiveContent(lectureArchiveForm.getLectureArchiveContent().replaceAll("(?i)<script", "&lt;script"));
+		lectureArchive.setLectureArchiveTitle(lectureArchiveForm.getLectureArchiveTitle());
+		lectureArchive.setLectureArchiveContent(lectureArchiveForm.getLectureArchiveContent());
 		
 
 		// Mapper를 통해 lectureArchive의 내용을 수정
