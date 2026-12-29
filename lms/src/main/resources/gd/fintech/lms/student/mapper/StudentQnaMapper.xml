@@ -86,7 +86,7 @@
 		)
 	</insert>
 	<!--질문 게시판 상세보기-->
-	<select id="selectStudentQnaOne" parameterType="int" resultMap="selectStudentQnaOneResult">
+	<select id="selectStudentQnaOne" resultMap="selectStudentQnaOneResult">
 		SELECT
 			q.lecture_no,
 			q.question_no,
@@ -110,7 +110,8 @@
 			question_file qf ON 
 			q.question_no = qf.question_no
 		WHERE 
-			q.question_no = #{questionNo}
+			q.question_no = #{questionNo} AND
+			q.lecture_no = #{lectureNo}
 	</select>
 	
 	<!--질문 게시판 내용 수정-->
@@ -123,15 +124,19 @@
 			question_updatedate = NOW(),
 			question_password = #{questionPassword}
 		WHERE
-			question_no = #{questionNo}	
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo} AND
+			account_id = #{accountId}
 	</update>
 	
 	<!-- 질문 게시판 게시글 삭제 -->
-	<delete id="deleteStudentQna" parameterType="int">
+	<delete id="deleteStudentQna">
 		DELETE FROM 
 			question
 		WHERE 
-			question_no = #{questionNo}
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo} AND
+			account_id = #{accountId}
 	</delete>
 	
 	<!--질문 게시판 조회수 증가-->

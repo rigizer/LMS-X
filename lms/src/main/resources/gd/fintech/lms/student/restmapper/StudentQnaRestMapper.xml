@@ -2,13 +2,22 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.student.restmapper.StudentQnaRestMapper">
 	<!-- 질문 게시판 첨부파일 다운로드 횟수 증가 -->
-	<update id="updateQnaFileCount" parameterType="String">
+	<update id="updateQnaFileCount">
 		UPDATE 
 			question_file
 		SET
 			question_file_count = question_file_count + 1
 		WHERE
-			question_file_uuid = #{questionFileUuid}
+			question_file_uuid = #{questionFileUuid} AND
+			question_no IN (
+				SELECT q.question_no
+				FROM question q
+				JOIN class_registration cr ON
+					cr.lecture_no = q.lecture_no
+				WHERE
+					cr.account_id = #{accountId} AND
+					cr.class_registration_state IN ('수강중', '수료', '과락')
+			)
 	</update>
 	
 	<!-- 질문 게시판 첨부파일 다운로드 횟수 가져오기 -->
@@ -22,20 +31,29 @@
 	</select>
 	
 	<!-- 질문 게시판 첨부파일 한개 삭제 -->
-	<delete id="deleteQnaFileOne" parameterType="String"> 
+	<delete id="deleteQnaFileOne"> 
 		DELETE FROM
 			question_file
 		WHERE
-			question_file_uuid = #{questionFileUuid}
+			question_file_uuid = #{questionFileUuid} AND
+			question_no IN (SELECT question_no FROM question WHERE account_id = #{accountId})
 	</delete>
 	
 	<!-- 비밀글 비밀번호 확인 -->
-	<select id="selectQnaPassword" parameterType="int" resultType="String">
+	<select id="selectQnaPassword" resultType="gd.fintech.lms.vo.Question">
 		SELECT 
-			question_password
+			question_no questionNo,
+			question_password questionPassword
 		FROM
 			question
 		WHERE
-			question_no = #{questionNo}	
+			question_no = #{questionNo} AND
+			lecture_no IN (
+				SELECT cr.lecture_no
+				FROM class_registration cr
+				WHERE
+					cr.account_id = #{accountId} AND
+					cr.class_registration_state IN ('수강중', '수료', '과락')
+			)
 	</select>
 </mapper>

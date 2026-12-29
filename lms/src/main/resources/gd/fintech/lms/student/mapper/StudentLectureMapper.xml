@@ -153,8 +153,7 @@
 			class_registration_updatedate = NOW()
 		WHERE 
 			class_registration_no = #{classRegistrationNo} AND
-			account_id = #{accountId} AND
-			class_registration_state IN ('수강중', '수료', '과락')
+			account_id = #{accountId}
 	</update>
 	
 	<!-- 학생이 신청할 수 있는 강좌 목록 -->

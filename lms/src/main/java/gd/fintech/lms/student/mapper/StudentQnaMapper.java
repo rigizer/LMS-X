@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.Question;
 
@@ -14,7 +15,7 @@ public interface StudentQnaMapper {
 	List<Question> selectStudentQnaListByPage(Map<String, Object> map);
 	
 	// 학생 : 강의별 질문 게시판 상세보기
-	Question selectStudentQnaOne(int questionNo);
+	Question selectStudentQnaOne(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
 	
 	// 페이징을 위한 질문 게시글 수
 	int selectQnaCount(int lectureNo);
@@ -23,7 +24,7 @@ public interface StudentQnaMapper {
 	int insertStudentQna(Question question);
 	
 	// 학생 : 질문 게시판 게시글 삭제
-	int deleteStudentQna(int questionNo);
+	int deleteStudentQna(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo, @Param("accountId") String accountId);
 	
 	// 학생 : 질문 게시판 게시글 수정
 	int updateStudentQna(Question question);

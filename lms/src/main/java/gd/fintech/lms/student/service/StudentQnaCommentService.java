@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.student.mapper.StudentQnaCommentMapper;
 import gd.fintech.lms.vo.QuestionComment;
 
@@ -34,18 +35,16 @@ public class StudentQnaCommentService {
 	
 	// 질문 게시판 댓글 수정
 	public void updateQnaComment(QuestionComment questionComment) {
-		studentQnaCommentMapper.updateStudentQuestionComment(questionComment);
-		return;
+		Access.changed(studentQnaCommentMapper.updateStudentQuestionComment(questionComment));
 	}
 	
 	// 질문 게시판 댓글 삭제
-	public void deleteQnaComment(int questionCommentNo) {
-		studentQnaCommentMapper.deleteStudentQuestionComment(questionCommentNo);
-		return;
+	public void deleteQnaComment(int questionCommentNo, int questionNo, String accountId) {
+		Access.changed(studentQnaCommentMapper.deleteStudentQuestionComment(questionCommentNo, questionNo, accountId));
 	}
 	
 	// 질문 게시판 댓글 상세보기-수정
-	public QuestionComment QnaCommentOne(int questionCommentNo) {
-		return studentQnaCommentMapper.selectStudentQuestionCommmentOne(questionCommentNo);
+	public QuestionComment QnaCommentOne(int questionCommentNo, int questionNo, String accountId) {
+		return Access.found(studentQnaCommentMapper.selectStudentQuestionCommmentOne(questionCommentNo, questionNo, accountId));
 	}
 }

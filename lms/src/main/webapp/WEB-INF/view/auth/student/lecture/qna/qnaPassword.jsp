@@ -28,10 +28,10 @@
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/student/lecture/qna/checkQnaPassword/' +  ${questionNo},
 						type:'post',
+						data: { questionPassword: $('#questionPassword').val() },
 						success: function(data){
-							console.log(data);
-							// 제출기간이 아닐경우
-							if(data != $('#questionPassword').val()){
+							// 비밀번호가 다를 경우
+							if(!data){
 								alert('비밀번호가 다릅니다.');
 								document.getElementById('questionPassword').value = '';
 								return;

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.QuestionComment;
 
@@ -17,13 +18,13 @@ public interface StudentQnaCommentMapper {
 	int insertStudentQuestionComment(QuestionComment questionComment);
 	
 	// 질문 댓글 삭제
-	int deleteStudentQuestionComment(int questionCommentNo);
+	int deleteStudentQuestionComment(@Param("questionCommentNo") int questionCommentNo, @Param("questionNo") int questionNo, @Param("accountId") String accountId);
 	
 	// 질문 댓글 수정
 	int updateStudentQuestionComment(QuestionComment questionComment);
 	
 	// 질문 댓글 하나만 보기(수정)
-	QuestionComment selectStudentQuestionCommmentOne(int questionCommentNo); 
+	QuestionComment selectStudentQuestionCommmentOne(@Param("questionCommentNo") int questionCommentNo, @Param("questionNo") int questionNo, @Param("accountId") String accountId); 
 	
 	// 질문 댓글 수
 	int selectQnaCommentCount(int questionNo);

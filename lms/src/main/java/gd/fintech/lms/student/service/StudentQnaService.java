@@ -1,22 +1,16 @@
 package gd.fintech.lms.student.service;
 
-import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
-import jakarta.servlet.http.HttpServletRequest;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import gd.fintech.lms.common.PathUtil;
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.student.mapper.StudentQnaFileMapper;
 import gd.fintech.lms.student.mapper.StudentQnaMapper;
 import gd.fintech.lms.vo.Question;
@@ -26,10 +20,7 @@ import gd.fintech.lms.vo.QuestionForm;
 @Service
 @Transactional(isolation = Isolation.READ_COMMITTED)
 public class StudentQnaService {
-	@Autowired private PathUtil pathUtil;
-	// Logger
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-	//	private final String PATH = "/////"
+	@Autowired private FileStore fileStore;
 	@Autowired StudentQnaMapper studentQnaMapper;
 	@Autowired StudentQnaFileMapper studentQnaFileMapper;
 	
@@ -38,9 +29,22 @@ public class StudentQnaService {
 		return studentQnaMapper.updateQuestionCount(questionNo);
 	}
 	
-	// 학생 : 질문 게시판 상세보기
-	public Question getStudentQnaOne(int questionNo) {
-		return studentQnaMapper.selectStudentQnaOne(questionNo);
+	// 학생 : 질문 게시판 상세보기 (해당 강좌의 질문이 아니면 중단)
+	public Question getStudentQnaOne(int questionNo, int lectureNo) {
+		return Access.found(studentQnaMapper.selectStudentQnaOne(questionNo, lectureNo));
+	}
+	
+	// 학생 : 본인이 작성한 질문 (수정 화면)
+	public Question getMyQnaOne(int questionNo, int lectureNo, String accountId) {
+		Question question = getStudentQnaOne(questionNo, lectureNo);
+		Access.check(question.getAccountId().equals(accountId));
+		return question;
+	}
+	
+	// 비밀글은 작성자이거나 비밀번호가 맞아야 볼 수 있음
+	public boolean canRead(Question question, String accountId, String questionPassword) {
+		String password = question.getQuestionPassword();
+		return password == null || password.isEmpty() || password.equals(questionPassword) || question.getAccountId().equals(accountId);
 	}
 	
 	// 학생 : 질문 게시판 리스트 페이지별 보기 (페이징)
@@ -54,7 +58,7 @@ public class StudentQnaService {
 	}
 	
 	// 질문 게시판 게시글 작성
-	public void insertQuestion(QuestionForm questionForm, HttpServletRequest request) {
+	public void insertQuestion(QuestionForm questionForm) {
 		//question 변수 생성
 		Question question = new Question();
 		
@@ -69,137 +73,63 @@ public class StudentQnaService {
 		question.setQuestionPassword(questionForm.getQuestionPassword());
 		studentQnaMapper.insertStudentQna(question);
 		
-		// List questionFile = null로 설정
-		List<QuestionFile> questionFile = null;
-		
-		if (questionForm.getQuestionFile() != null) {
-			// ArrayList 생성
-			questionFile = new ArrayList<QuestionFile>();
-			// for문 생성
-			for (MultipartFile mf : questionForm.getQuestionFile()) {
-				QuestionFile qf = new QuestionFile();
-				
-				// 오리지널 파일 네임 뒤에.
-				int p = mf.getOriginalFilename().lastIndexOf(".");
-				logger.debug("p :" + p);
-				
-				// 확장자
-				String ext = mf.getOriginalFilename().substring(p).toLowerCase();  
-				
-				// UUID로 생성
-				String fileName = UUID.randomUUID().toString().replace("-", "");
-				
-				// 파일 정보 저장
-				qf.setQuestionNo(question.getQuestionNo());
-				qf.setQuestionFileUuid(fileName + ext);
-				qf.setQuestionFileOriginal(mf.getOriginalFilename());
-				qf.setQuestionFileSize(mf.getSize());
-				qf.setQuestionFileType(mf.getContentType());
-				qf.setQuestionFileCreatedate(qf.getQuestionFileCreatedate());
-				qf.setQuestionFileCount(qf.getQuestionFileCount());
-				
-				
-				questionFile.add(qf);
-
-				// try ~ catch 문 생성 (예외처리)
-				try {
-					mf.transferTo(new File(pathUtil.PATH("questionFile", request) + fileName + ext));
-					logger.debug("debug :" + pathUtil.PATH("questionFile", request) + fileName + ext);
-
-				} catch (Exception e) {
-					e.printStackTrace();
-					throw new RuntimeException();
-				}
-			}
-		}
-		if (questionFile != null) {
-			for (QuestionFile qf : questionFile) {
-				studentQnaFileMapper.insertStudentQnaFile(qf);
-			}
-		}
-		return;
+		// 첨부파일 저장
+		insertQuestionFile(question.getQuestionNo(), questionForm.getQuestionFile());
 	}
+	
 	// questionNo에 따라 질문 삭제
-	public void deleteStudentQnaByQnaNo(int questionNo, HttpServletRequest request) {
+	public void deleteStudentQnaByQnaNo(int questionNo, int lectureNo, String accountId) {
+		// 본인이 작성한 질문이 아니면 중단
+		getMyQnaOne(questionNo, lectureNo, accountId);
 		
 		List<String> qnaFileList = studentQnaFileMapper.selectStudentQnaFileNameList(questionNo);
+		studentQnaFileMapper.deleteStudentQnaFile(questionNo);
+		Access.changed(studentQnaMapper.deleteStudentQna(questionNo, lectureNo, accountId));
 		
 		// 실제 파일 삭제
 		for(String fn : qnaFileList) {
-			File f = new File(pathUtil.PATH("questionFile", request) + fn);
-			f.delete();
+			fileStore.delete("questionFile", fn);
 		}
-		
-		studentQnaFileMapper.deleteStudentQnaFile(questionNo);
-		
-		studentQnaMapper.deleteStudentQna(questionNo);
-		
-		return;
 	}
 
 	// 질문 게시판 게시글 수정
-	public void updateStudentQna(QuestionForm questionForm, HttpServletRequest request) {
+	public void updateStudentQna(QuestionForm questionForm) {
 		//question 변수 생성
 		Question question = new Question();
 		
 		//set -> questionForm.get 질문 내용 추가
 		question.setQuestionNo(questionForm.getQuestionNo());
+		question.setLectureNo(questionForm.getLectureNo());
+		question.setAccountId(questionForm.getAccountId());
 		question.setQuestionTitle(questionForm.getQuestionTitle());
 		question.setQuestionContent(questionForm.getQuestionContent());
 		question.setQuestionUpdatedate(questionForm.getQuestionUpdatedate());
 		question.setQuestionPassword(questionForm.getQuestionPassword());
-		studentQnaMapper.updateStudentQna(question);
+		Access.changed(studentQnaMapper.updateStudentQna(question));
 		
-		// List questionFile = null로 설정
-		List<QuestionFile> questionFile = null;
-		
-		if (questionForm.getQuestionFile() != null) {
-			// ArrayList 생성
-			questionFile = new ArrayList<QuestionFile>();
-			// for문 생성
-			// 파일을 각각 저장하고 파일의 갯수만큼 반복
-			for (MultipartFile mf : questionForm.getQuestionFile()) {
-				QuestionFile qf = new QuestionFile();
-				
-				// 오리지널 파일 네임 뒤에.
-				int p = mf.getOriginalFilename().lastIndexOf(".");
-				logger.debug("p :" + p);
-				
-				// 확장자
-				String ext = mf.getOriginalFilename().substring(p).toLowerCase();  
-				
-				// UUID로 생성
-				String fileName = UUID.randomUUID().toString().replace("-", "");
-				
-				// 파일 정보 저장
-				qf.setQuestionNo(question.getQuestionNo());
-				qf.setQuestionFileUuid(fileName + ext);
-				qf.setQuestionFileOriginal(mf.getOriginalFilename());
-				qf.setQuestionFileSize(mf.getSize());
-				qf.setQuestionFileType(mf.getContentType());
-				qf.setQuestionFileCreatedate(qf.getQuestionFileCreatedate());
-				qf.setQuestionFileCount(qf.getQuestionFileCount());
-				
-				//파일에 추가
-				questionFile.add(qf);
-
-				// try ~ catch 문 생성 (예외처리)
-				try {
-					mf.transferTo(new File(pathUtil.PATH("questionFile", request) + fileName + ext));
-					logger.debug("debug :" + pathUtil.PATH("questionFile" ,request) + fileName + ext);
-
-				} catch (Exception e) {
-					e.printStackTrace();
-					throw new RuntimeException();
-				}
-			}
+		// 첨부파일 저장
+		insertQuestionFile(question.getQuestionNo(), questionForm.getQuestionFile());
+	}
+	
+	// 첨부파일 저장과 정보 추가
+	private void insertQuestionFile(int questionNo, List<MultipartFile> questionFile) {
+		if (questionFile == null) {
+			return;
 		}
-		if (questionFile != null) {
-			for (QuestionFile qf : questionFile) {
-				studentQnaFileMapper.insertStudentQnaFile(qf);
+		for (MultipartFile mf : questionFile) {
+			if (FileStore.isEmpty(mf)) {
+				continue;
 			}
+			FileStore.StoredFile storedFile = fileStore.save("questionFile", mf);
+			
+			QuestionFile qf = new QuestionFile();
+			qf.setQuestionNo(questionNo);
+			qf.setQuestionFileUuid(storedFile.uuid());
+			qf.setQuestionFileOriginal(storedFile.original());
+			qf.setQuestionFileSize(storedFile.size());
+			qf.setQuestionFileType(storedFile.type());
+			studentQnaFileMapper.insertStudentQnaFile(qf);
 		}
-		return;
 	}
 	
 }

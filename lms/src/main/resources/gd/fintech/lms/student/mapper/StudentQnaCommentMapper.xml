@@ -51,7 +51,7 @@
 	</insert>
 	
 	<!-- 질문 게시판 댓글 하나만 가져오기 -->
-	<select id="selectStudentQuestionCommmentOne" resultType="gd.fintech.lms.vo.QuestionComment" parameterType="int">
+	<select id="selectStudentQuestionCommmentOne" resultType="gd.fintech.lms.vo.QuestionComment">
 		SELECT
 			question_comment_no questionCommentNo,
 			question_comment_writer questionCommentWriter,
@@ -59,7 +59,9 @@
 		FROM
 			question_comment
 		WHERE
-			question_comment_no = #{questionCommentNo}
+			question_comment_no = #{questionCommentNo} AND
+			question_no = #{questionNo} AND
+			account_id = #{accountId}
 	</select>
 	
 	<!-- 질문 게시판 댓글 수정  -->
@@ -70,14 +72,18 @@
 			question_comment_content = #{questionCommentContent},
 			question_comment_updatedate = NOW()
 		WHERE
-			question_comment_no = #{questionCommentNo}
+			question_comment_no = #{questionCommentNo} AND
+			question_no = #{questionNo} AND
+			account_id = #{accountId}
 	</update>
 	
 	<!-- 질문 게시판 댓글 삭제  -->
-	<delete id="deleteStudentQuestionComment" parameterType="int">
+	<delete id="deleteStudentQuestionComment">
 		DELETE FROM
 			question_comment
 		WHERE
-			question_comment_no = #{questionCommentNo}
+			question_comment_no = #{questionCommentNo} AND
+			question_no = #{questionNo} AND
+			account_id = #{accountId}
 	</delete>
 </mapper>
