@@ -73,7 +73,7 @@
 							
 											<div class="modal-footer">
 												<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-												<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/textbook/deleteTextbook/${fn:escapeXml(textbook.textbookIsbn)}" onclick="location.href=this.dataset.href">삭제</button>
+												<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/textbook/deleteTextbook/${fn:escapeXml(textbook.textbookIsbn)}">삭제</button>
 											</div>
 										</div>
 									</div>

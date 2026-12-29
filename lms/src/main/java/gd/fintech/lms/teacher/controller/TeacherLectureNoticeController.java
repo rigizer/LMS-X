@@ -10,7 +10,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import gd.fintech.lms.teacher.service.TeacherLectureNoticeService;
 import gd.fintech.lms.vo.LectureNotice;
@@ -95,7 +94,7 @@ public class TeacherLectureNoticeController {
 	}
 	
 	// 강좌 공지사항 조회
-	@RequestMapping(value ="/auth/teacher/lecture/{lectureNo}/notice/noticeOne/{lectureNoticeNo}")
+	@GetMapping(value ="/auth/teacher/lecture/{lectureNo}/notice/noticeOne/{lectureNoticeNo}")
 	public String noticeOne(Model model,
 			@PathVariable(value="lectureNo") int lectureNo,					// 강좌 고유번호
 			@PathVariable(value="lectureNoticeNo") int lectureNoticeNo) {	// 강좌 공지사항 고유번호
@@ -165,7 +164,7 @@ public class TeacherLectureNoticeController {
 	}
 	
 	// 강좌 공지사항 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/notice/deleteNotice/{lectureNoticeNo}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/notice/deleteNotice/{lectureNoticeNo}")
 	public String deleteNotice(@PathVariable(value="lectureNo") int lectureNo,
 			@PathVariable(value="lectureNoticeNo") int lectureNoticeNo) {
 		teacherLectureNoticeService.deleteTeacherLectureNotice(lectureNoticeNo, lectureNo);

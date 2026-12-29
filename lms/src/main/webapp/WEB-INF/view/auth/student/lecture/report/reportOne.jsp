@@ -133,7 +133,7 @@
 									<div class="col-4 text-right">
 										<div id="navDiv">
 											<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/report/updateReport/${reportSubmit.reportNo}'">수정</button>
-											<button type="button" class="btn btn-sm btn-danger" onclick="location.href='${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/report/${reportSubmit.reportNo}/deleteReport/${reportSubmit.reportSubmitNo}'">삭제</button>
+											<button type="button" class="btn btn-sm btn-danger" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/report/${reportSubmit.reportNo}/deleteReport/${reportSubmit.reportSubmitNo}">삭제</button>
 										</div>
 									</div>
 								</div>

@@ -35,7 +35,7 @@
 						<span>마이페이지</span>
 					</a>
 					<div class="dropdown-divider"></div>
-					<a href="${pageContext.request.contextPath}/auth/logout" class="dropdown-item">
+					<a href="#" data-post="${pageContext.request.contextPath}/auth/logout" class="dropdown-item">
 						<i class="ni ni-user-run"></i>
 						<span>로그아웃</span>
 					</a>

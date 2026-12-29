@@ -277,7 +277,7 @@ public class StudentQnaController {
 	}
 	
 	// Qna 삭제
-	@GetMapping("/auth/student/lecture/{lectureNo}/qna/deleteQuestion/{questionNo}")
+	@PostMapping("/auth/student/lecture/{lectureNo}/qna/deleteQuestion/{questionNo}")
 	public String deleteQuestion(HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo) {
@@ -350,7 +350,7 @@ public class StudentQnaController {
 	}
 	
 	// 댓글 삭제
-	@GetMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/deleteQuestionComment/{questionCommentNo}/{questionPassword}")
+	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/deleteQuestionComment/{questionCommentNo}/{questionPassword}")
 	public String deleteQuestionComment(HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo,

@@ -3,7 +3,6 @@ package gd.fintech.lms.student.restcontroller;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -22,7 +21,7 @@ public class StudentQnaRestController {
 	}
 	
 	// 질문 게시판 첨부파일 한개 삭제
-	@GetMapping("/auth/student/lecture/qna/deleteQnaFileOne/{questionFileUuid}")
+	@PostMapping("/auth/student/lecture/qna/deleteQnaFileOne/{questionFileUuid}")
 	public void deleteQnaFileOne(HttpSession session,
 			@PathVariable(name = "questionFileUuid") String questionFileUuid) {
 		studentQnaRestService.deleteStudentQnaFileOne(questionFileUuid, (String)session.getAttribute("loginId"));

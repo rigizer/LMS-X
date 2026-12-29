@@ -128,7 +128,7 @@ public class ManagerLmsNoticeController {
 	}
 	
 	// 공지사항 삭제
-	@GetMapping("/auth/manager/lmsNotice/deleteLmsNoticeOne/{lmsNoticeNo}")
+	@PostMapping("/auth/manager/lmsNotice/deleteLmsNoticeOne/{lmsNoticeNo}")
 	public String deleteLmsNoticeOne(@PathVariable(name="lmsNoticeNo") int lmsNoticeNo) {
 		
 		managerLmsNoticeService.deleteLmsNoticeOne(lmsNoticeNo);

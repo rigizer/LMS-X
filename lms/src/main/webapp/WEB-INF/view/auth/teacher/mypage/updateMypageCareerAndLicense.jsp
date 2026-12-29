@@ -340,7 +340,7 @@
 													<div class="col-lg-1">
 														<div class="form-group ">
 															<span style="font-size: 25px;" >
-																<a class="text-danger" href="${pageContext.request.contextPath}/auth/teacher/mypage/deleteMypageCareer/${c.careerNo}">x</a>
+																<a class="text-danger" href="#" data-post="${pageContext.request.contextPath}/auth/teacher/mypage/deleteMypageCareer/${c.careerNo}">x</a>
 															</span>
 														</div>
 													</div>
@@ -421,7 +421,7 @@
 														
 																		<div class="modal-footer">
 																			<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																			<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/mypage/deleteMypageLicense/${l.licenseNo}'">삭제</button>
+																			<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/teacher/mypage/deleteMypageLicense/${l.licenseNo}">삭제</button>
 																		</div>
 																	</div>
 																</div>

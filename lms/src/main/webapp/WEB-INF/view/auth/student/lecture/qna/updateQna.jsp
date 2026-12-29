@@ -79,7 +79,7 @@
 					let fileId = uuid.split('.')[0];
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/student/lecture/qna/deleteQnaFileOne/' + uuid,
-						type:'get',
+						type:'post',
 						success: function(){
 							$('#' + fileId).remove();
 						}

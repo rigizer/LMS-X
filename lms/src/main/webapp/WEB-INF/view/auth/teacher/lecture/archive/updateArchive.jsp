@@ -110,7 +110,7 @@
 					let fileId = uuid.split('.')[0];
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/archive/deleteArchiveFileOne/' + uuid,
-						type:'get',
+						type:'post',
 						success: function(){
 							$('#' + fileId).remove();
 						}

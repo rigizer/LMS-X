@@ -282,7 +282,7 @@ public class TeacherTestController {
 	}
 	
 	// 객관식 문제 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/test/deleteMultiplechoice/{multiplechoiceNo}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/test/deleteMultiplechoice/{multiplechoiceNo}")
 	public String deleteMultiplechoice(
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "multiplechoiceNo") int multiplechoiceNo) {

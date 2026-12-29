@@ -106,7 +106,7 @@
 								
 												<div class="modal-footer">
 													<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/syllabus/deleteSyllabus'">삭제</button>
+													<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/syllabus/deleteSyllabus">삭제</button>
 												</div>
 											</div>
 										</div>

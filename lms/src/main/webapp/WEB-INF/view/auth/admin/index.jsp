@@ -137,7 +137,7 @@
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-link text-white ml-auto" data-href="<c:url value='/auth/admin/deleteManager/${currentPage}/${fn:escapeXml(m.managerId)}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>" onclick="location.href=this.dataset.href">탈퇴</button>
+																	<button type="button" class="btn btn-link text-white ml-auto" data-post="<c:url value='/auth/admin/deleteManager/${currentPage}/${fn:escapeXml(m.managerId)}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>">탈퇴</button>
 																</div>
 															</div>
 														</div>

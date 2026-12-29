@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import gd.fintech.lms.manager.service.ManagerLectureArchiveService;
 import gd.fintech.lms.vo.LectureArchive;
@@ -108,7 +109,7 @@ public class ManagerLectureArchiveController {
 	}
 	
 	// 자료 삭제
-	@GetMapping("/auth/manager/lecture/{lectureNo}/archive/archiveOne/deleteArchive/{lectureArchiveNo}")
+	@PostMapping("/auth/manager/lecture/{lectureNo}/archive/archiveOne/deleteArchive/{lectureArchiveNo}")
 	public String deleteArchive(Model model,
 			@PathVariable(value = "lectureNo") int lectureNo, 						// 강의 번호
 			@PathVariable(value = "lectureArchiveNo") int lectureArchiveNo) {		// 자료 번호

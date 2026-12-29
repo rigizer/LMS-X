@@ -67,8 +67,9 @@
 					console.log('attendanceState: ' + attendanceState);
 					
 					$.ajax({
-						url: '${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/attendance/insertAttendance/${currentYear}/${currentMonth}/${currentDay}/' + accountId + '?attendanceState=' + attendanceState, 
-						type: 'get', 
+						url: '${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/attendance/insertAttendance/${currentYear}/${currentMonth}/${currentDay}/' + accountId, 
+						type: 'post', 
+						data: { attendanceState: attendanceState }, 
 						success: function() {
 							$("#modal-default-" + accountId).modal("show");
 							
@@ -131,11 +132,10 @@
 					let attendanceRemark = $('#' + accountId + 'AttendanceRemark').val();
 					console.log('attendanceRemark: ' + attendanceRemark);
 					
-					console.log('${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/attendance/updateAttendance/${currentYear}/${currentMonth}/${currentDay}/' + accountId + '?attendanceState=' + attendanceState + '&attendanceRemark=' + attendanceRemark);
-					
 					$.ajax({
-						url: '${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/attendance/updateAttendance/${currentYear}/${currentMonth}/${currentDay}/' + accountId + '?attendanceState=' + attendanceState + '&attendanceRemark=' + attendanceRemark, 
-						type: 'get', 
+						url: '${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/attendance/updateAttendance/${currentYear}/${currentMonth}/${currentDay}/' + accountId, 
+						type: 'post', 
+						data: { attendanceState: attendanceState, attendanceRemark: attendanceRemark }, 
 						success: function() {
 							$("#modal-default-" + accountId).modal("show");
 						}, 

@@ -57,7 +57,7 @@ public class TeacherSyllabusController {
 	}
 	
 	// 자료 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/syllabus/deleteSyllabus")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/syllabus/deleteSyllabus")
 	public String deleteSyllabus(@PathVariable(value = "lectureNo") int lectureNo) {
 		teacherSyllabusService.deleteTeacherSyllabus(lectureNo);
 		// [Redirect] 강의 계획서 첨부파일을 삭제 후 강의 계획서 조회 페이지로 이동

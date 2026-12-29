@@ -88,7 +88,7 @@ public class ManagerClassroomController {
 		return "redirect:/auth/manager/classroom/classroomList/1";
 	}
 	
-	@GetMapping("/auth/manager/classroom/deleteClassroom/{classroomNo}")
+	@PostMapping("/auth/manager/classroom/deleteClassroom/{classroomNo}")
 	public String deleteClassroom(
 			@PathVariable(name = "classroomNo") int classroomNo) {
 		managerClassroomService.deleteClassroom(classroomNo);

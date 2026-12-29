@@ -6,8 +6,8 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,7 +18,7 @@ public class TeacherAttendanceRestController {
 	@Autowired TeacherAttendanceRestService teacherAttendanceRestService;
 	
 	// 학생 출석 상태 입력
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/attendance/insertAttendance/{currentYear}/{currentMonth}/{currentDay}/{accountId}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/attendance/insertAttendance/{currentYear}/{currentMonth}/{currentDay}/{accountId}")
 	public void insertAttendance(@PathVariable(name = "lectureNo") int lectureNo, 						// 강좌 고유번호
 			@PathVariable(name = "currentYear") int currentYear, 										// 년
 			@PathVariable(name = "currentMonth") int currentMonth, 										// 월
@@ -43,7 +43,7 @@ public class TeacherAttendanceRestController {
 	}
 	
 	// 학생 출석 상태 변경
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/attendance/updateAttendance/{currentYear}/{currentMonth}/{currentDay}/{accountId}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/attendance/updateAttendance/{currentYear}/{currentMonth}/{currentDay}/{accountId}")
 	public void updateAttendance(
 			@PathVariable(name = "lectureNo") int lectureNo, 											// 강좌 고유번호
 			@PathVariable(name = "currentYear") int currentYear, 										// 년

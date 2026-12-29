@@ -111,7 +111,7 @@
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-primary ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/teacher/dormantTeacher/${currentPage}/${fn:escapeXml(t.teacherId)}" onclick="location.href=this.dataset.href">확인</button>
+																	<button type="button" class="btn btn-primary ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/teacher/dormantTeacher/${currentPage}/${fn:escapeXml(t.teacherId)}">확인</button>
 																</div>
 															</div>
 														</div>
@@ -149,7 +149,7 @@
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/teacher/deleteTeacher/${currentPage}/${fn:escapeXml(t.teacherId)}" onclick="location.href=this.dataset.href">탈퇴</button>
+																	<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/teacher/deleteTeacher/${currentPage}/${fn:escapeXml(t.teacherId)}">탈퇴</button>
 																</div>
 															</div>
 														</div>

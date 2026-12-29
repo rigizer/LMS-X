@@ -76,7 +76,7 @@ public class StudentMypageController {
 	}
 	
 	// 학생 마이페이지 자격증 삭제
-	@GetMapping("/auth/student/mypage/deleteMypageLicense/{licenseNo}")
+	@PostMapping("/auth/student/mypage/deleteMypageLicense/{licenseNo}")
 	public String deleteMypageLicense(HttpSession session, @PathVariable(name="licenseNo") int licenseNo) { 
 		
 		String accountId = (String)session.getAttribute("loginId");

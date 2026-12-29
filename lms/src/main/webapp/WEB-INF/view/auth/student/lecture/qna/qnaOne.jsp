@@ -108,7 +108,7 @@
 										<a class="btn btn-sm btn-dark" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaList/1">목록</a>
 										<c:if test="${sessionScope.loginId == question.accountId}">
 											<a class="btn btn-sm btn-primary" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/updateQna/${question.questionNo}/${fn:escapeXml(questionPassword)}">수정</a>
-											<a class="btn btn-sm btn-danger" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/deleteQuestion/${question.questionNo}">삭제</a>
+											<a class="btn btn-sm btn-danger" href="#" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/deleteQuestion/${question.questionNo}">삭제</a>
 										</c:if>
 									</div>
 								</div>
@@ -250,7 +250,7 @@
 																
 																				<div class="modal-footer">
 																					<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																					<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/deleteQuestionComment/${qc.questionCommentNo}/${fn:escapeXml(questionPassword)}" onclick="location.href=this.dataset.href">삭제</button>
+																					<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/deleteQuestionComment/${qc.questionCommentNo}/${fn:escapeXml(questionPassword)}">삭제</button>
 																				</div>
 																			</div>
 																		</div>

@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import gd.fintech.lms.manager.service.ManagerTeacherService;
@@ -196,7 +197,7 @@ public class ManagerTeacherController {
 	}
 	
 	// 강사 승인 거절
-	@GetMapping("/auth/manager/teacher/negativeTeacher/{accountId}")
+	@PostMapping("/auth/manager/teacher/negativeTeacher/{accountId}")
 	public String negativeTeacher(
 			@PathVariable(name="accountId") String accountId) {
 		managerTeacherService.negativeTeacher(accountId);
@@ -204,7 +205,7 @@ public class ManagerTeacherController {
 	}
 	
 	// 운영자 승인
-	@GetMapping("/auth/manager/teacher/accessTeacher/{currentPage}/{accountId}")
+	@PostMapping("/auth/manager/teacher/accessTeacher/{currentPage}/{accountId}")
 	public String accessTeacher(HttpSession session,
 			@PathVariable(name="currentPage") String currentPage, 
 			@PathVariable(name="accountId") String accountId) {
@@ -216,7 +217,7 @@ public class ManagerTeacherController {
 	}
 	
 	// 강사 휴면 해제
-	@GetMapping("/auth/manager/teacher/dormantTeacher/{currentPage}/{teacherId}")
+	@PostMapping("/auth/manager/teacher/dormantTeacher/{currentPage}/{teacherId}")
 	public String dormantTeacher(
 			@PathVariable(name="currentPage") String currentPage,
 			@PathVariable(name="teacherId") String teacherId) {
@@ -225,7 +226,7 @@ public class ManagerTeacherController {
 	}
 	
 	// 강사 탈퇴
-	@GetMapping("/auth/manager/teacher/deleteTeacher/{currentPage}/{accountId}")
+	@PostMapping("/auth/manager/teacher/deleteTeacher/{currentPage}/{accountId}")
 	public String deleteTeacherAll(
 			@PathVariable(name="currentPage") int currentPage,
 			@PathVariable(name="accountId") String accountId) {

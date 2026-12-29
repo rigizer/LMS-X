@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import gd.fintech.lms.manager.service.ManagerStudentService;
@@ -199,7 +200,7 @@ public class ManagerStudentController {
 	}
 	
 	// 학생 승인 거절
-	@GetMapping("/auth/manager/student/negativeStudent/{accountId}")
+	@PostMapping("/auth/manager/student/negativeStudent/{accountId}")
 	public String negativeStudent(
 			@PathVariable(name="accountId") String accountId) {
 		managerStudentService.negativeStudent(accountId);
@@ -207,7 +208,7 @@ public class ManagerStudentController {
 	}
 	
 	// 학생 승인
-	@GetMapping("/auth/manager/student/accessStudent/{currentPage}/{accountId}")
+	@PostMapping("/auth/manager/student/accessStudent/{currentPage}/{accountId}")
 	public String accessStudent(HttpSession session,
 			@PathVariable(name="currentPage") String currentPage, 
 			@PathVariable(name="accountId") String accountId) {
@@ -219,7 +220,7 @@ public class ManagerStudentController {
 	}
 	
 	// 학생 휴면 해제
-	@GetMapping("/auth/manager/student/dormantStudent/{currentPage}/{studentId}")
+	@PostMapping("/auth/manager/student/dormantStudent/{currentPage}/{studentId}")
 	public String dormantStudent(
 			@PathVariable(name="currentPage") String currentPage,
 			@PathVariable(name="studentId") String studentId) {
@@ -228,7 +229,7 @@ public class ManagerStudentController {
 	}
 	
 	// 학생 탈퇴
-	@GetMapping("/auth/manager/student/deleteStudent/{currentPage}/{studentId}")
+	@PostMapping("/auth/manager/student/deleteStudent/{currentPage}/{studentId}")
 	public String deleteManager(
 			@PathVariable(name="currentPage") String currentPage,
 			@PathVariable(name="studentId") String studentId) {

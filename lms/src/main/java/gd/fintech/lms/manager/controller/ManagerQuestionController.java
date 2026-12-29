@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import gd.fintech.lms.manager.service.ManagerQuestionCommentService;
 import gd.fintech.lms.manager.service.ManagerQuestionService;
@@ -93,7 +94,7 @@ public class ManagerQuestionController {
 	}
 	
 	// 질문 삭제
-	@GetMapping("/auth/manager/lecture/{lectureNo}/question/deleteQuestion/{questionNo}")
+	@PostMapping("/auth/manager/lecture/{lectureNo}/question/deleteQuestion/{questionNo}")
 	public String deleteQuestion(
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo) {

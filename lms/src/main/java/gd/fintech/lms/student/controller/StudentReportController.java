@@ -204,7 +204,7 @@ public class StudentReportController {
 	}
 	
 	// 제출한 과제 삭제하기
-	@GetMapping("auth/student/lecture/{lectureNo}/report/{reportNo}/deleteReport/{reportSubmitNo}")
+	@PostMapping("auth/student/lecture/{lectureNo}/report/{reportNo}/deleteReport/{reportSubmitNo}")
 	public String deleteReport(HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "reportNo") int reportNo,

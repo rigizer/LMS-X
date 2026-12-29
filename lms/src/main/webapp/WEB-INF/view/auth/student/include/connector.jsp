@@ -48,7 +48,7 @@
 													<a href="${pageContext.request.contextPath}/auth/student/note/insertNote/${fn:escapeXml(con.value.accountId)}/${fn:escapeXml(con.value.accountName)}" class="dropdown-item">
 													 	<i	class="far fa-envelope"></i> <span>쪽지 보내기</span>
 													</a>
-													<a href="${pageContext.request.contextPath}/auth/room/new/${fn:escapeXml(loginId)}/${fn:escapeXml(loginName)}/${fn:escapeXml(con.value.accountId)}/${fn:escapeXml(con.value.accountName)}" class="dropdown-item">
+													<a href="#" data-post="${pageContext.request.contextPath}/auth/room/new/${fn:escapeXml(loginId)}/${fn:escapeXml(loginName)}/${fn:escapeXml(con.value.accountId)}/${fn:escapeXml(con.value.accountName)}" class="dropdown-item">
 													 	<i	class="fa fa-comments"></i> <span>실시간 채팅</span>
 													</a>
 												</div>

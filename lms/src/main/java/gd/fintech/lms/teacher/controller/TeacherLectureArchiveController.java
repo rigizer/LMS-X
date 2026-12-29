@@ -184,7 +184,7 @@ public class TeacherLectureArchiveController {
 	}
 	
 	// 자료 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/archive/deleteArchive/{archiveNo}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/archive/deleteArchive/{archiveNo}")
 	public String deleteArchive(
 			@PathVariable(value = "lectureNo") int lectureNo, 		// 강좌 고유번호
 			@PathVariable(value = "archiveNo") int archiveNo) {		// 자료 고유번호

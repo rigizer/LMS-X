@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import gd.fintech.lms.restservice.LoginRestService;
@@ -22,7 +23,7 @@ public class LoginRestController {
 	}
 
 	//로그아웃
-	@GetMapping("/auth/Restlogout")
+	@PostMapping("/auth/Restlogout")
 	public void logout(HttpSession session) {
 		// session데이터 삭제
 		session.invalidate(); 

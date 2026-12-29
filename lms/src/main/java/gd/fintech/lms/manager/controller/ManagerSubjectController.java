@@ -87,7 +87,7 @@ public class ManagerSubjectController {
 		return "redirect:/auth/manager/subject/subjectList/1";
 	}
 	
-	@GetMapping("/auth/manager/subject/deleteSubject/{subjectNo}")
+	@PostMapping("/auth/manager/subject/deleteSubject/{subjectNo}")
 	public String deleteSubject(
 			@PathVariable(name = "subjectNo") int subjectNo) {
 		managerSubjectService.deleteSubject(subjectNo);

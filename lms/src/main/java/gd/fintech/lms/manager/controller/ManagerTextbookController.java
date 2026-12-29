@@ -87,7 +87,7 @@ public class ManagerTextbookController {
 		return "redirect:/auth/manager/textbook/textbookList/1";
 	}
 	
-	@GetMapping("/auth/manager/textbook/deleteTextbook/{textbookIsbn}")
+	@PostMapping("/auth/manager/textbook/deleteTextbook/{textbookIsbn}")
 	public String deleteTextbook(
 			@PathVariable(name = "textbookIsbn") String textbookIsbn) {
 		managerTextbookService.deleteTextbook(textbookIsbn);

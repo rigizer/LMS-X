@@ -243,7 +243,7 @@ public class ManagerNoteController {
 	}
 	
 	// 쪽지 삭제하기
-	@GetMapping("auth/manager/note/deleteNote/{noteNo}/{noteDelete}")
+	@PostMapping("auth/manager/note/deleteNote/{noteNo}/{noteDelete}")
 	public String deleteNote(HttpSession session,
 			@PathVariable(name="noteNo") int noteNo,
 			@PathVariable(name="noteDelete") String noteDelete) {

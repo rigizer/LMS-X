@@ -90,7 +90,7 @@
 								return;
 							}
 							else {
-								$(location).attr('href', '${pageContext.request.contextPath}/auth/manager/lecture/' + ${lectureNo} + '/updateStudentClassState/' + paramId + '/수강중');
+								submitPost('${pageContext.request.contextPath}/auth/manager/lecture/' + ${lectureNo} + '/updateStudentClassState/' + paramId + '/수강중');
 							}
 						}
 					});
@@ -257,7 +257,7 @@
 													
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																		<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/updateStudentClassState/${fn:escapeXml(sls.accountId)}/취소" onclick="location.href=this.dataset.href">거절</button>
+																		<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/updateStudentClassState/${fn:escapeXml(sls.accountId)}/취소">거절</button>
 																	</div>
 																</div>
 															</div>

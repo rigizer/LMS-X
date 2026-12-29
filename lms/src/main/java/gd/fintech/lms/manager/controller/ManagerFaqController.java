@@ -102,7 +102,7 @@ public class ManagerFaqController {
 		return "redirect:/auth/manager/faq/faqList/1";
 	}
 	
-	@GetMapping("/auth/manager/faq/deleteFaq/{faqNo}")
+	@PostMapping("/auth/manager/faq/deleteFaq/{faqNo}")
 	public String deleteFaq(
 			@PathVariable(name="faqNo") int faqNo) {
 		managerFaqService.deleteFaq(faqNo);

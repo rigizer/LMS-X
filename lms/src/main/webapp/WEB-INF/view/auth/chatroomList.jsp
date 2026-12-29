@@ -40,7 +40,7 @@
 						success: function(data){									
 							$(data).each(function(key, value) {
 								let href = '${pageContext.request.contextPath}/auth/room/new/' + [value.accountId, value.accountName, $('#selectAccount').attr('data-login-id'), $('#selectAccount').attr('data-login-name')].map(encodeURIComponent).join('/');
-								$('#selectAccount').append($('<div>').append($('<a class="btn btn-secondry form-control">').attr('href', href).text(value.accountName + '(' + value.accountId + ')')));
+								$('#selectAccount').append($('<div>').append($('<a class="btn btn-secondry form-control">').attr({ href : '#', 'data-post' : href }).text(value.accountName + '(' + value.accountId + ')')));
 							});
 
 							// 계정 한개 선택시

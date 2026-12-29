@@ -40,7 +40,7 @@ public class TeacherQuestionCommentController {
 	}
 	
 	// 댓글 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/question/questionOne/{questionNo}/deleteQuestionComment/{questionCommentNo}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/question/questionOne/{questionNo}/deleteQuestionComment/{questionCommentNo}")
 	public String deleteQuestionComment(HttpSession session, @PathVariable(value = "lectureNo") int lectureNo,
 			@PathVariable(value = "questionNo") int questionNo,
 			@PathVariable(value = "questionCommentNo") int questionCommentNo) {

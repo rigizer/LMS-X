@@ -67,7 +67,7 @@ public class ManagerMyageController {
 	}
 	
 	// 운영자 마이페이지 경력 삭제
-	@GetMapping("/auth/manager/mypage/deleteMypageCareer/{careerNo}")
+	@PostMapping("/auth/manager/mypage/deleteMypageCareer/{careerNo}")
 	public String deleteMypageCareer(HttpSession session, @PathVariable(name="careerNo") int careerNo) {
 		String accountId = (String)session.getAttribute("loginId");
 		
@@ -95,7 +95,7 @@ public class ManagerMyageController {
 		
 	}
 	// 운영자 마이페이지 자격증 삭제
-	@GetMapping("/auth/manager/mypage/deleteMypageLicense/{licenseNo}")
+	@PostMapping("/auth/manager/mypage/deleteMypageLicense/{licenseNo}")
 	public String deleteMypageLicense(HttpSession session, @PathVariable(name="licenseNo") int licenseNo) { 
 		
 		String accountId = (String)session.getAttribute("loginId");
