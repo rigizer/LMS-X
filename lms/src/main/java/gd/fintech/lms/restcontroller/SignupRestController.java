@@ -2,7 +2,6 @@ package gd.fintech.lms.restcontroller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,12 +22,14 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "회원가입", description = "주소 검색과 중복 확인")
 @RestController
+@RequiredArgsConstructor
 public class SignupRestController {
-	@Autowired SignupRestService signupRestService;
-	@Autowired private RequestLimiter requestLimiter;
+	private final SignupRestService signupRestService;
+	private final RequestLimiter requestLimiter;
 
 	// 도로명으로 주소찾기
 	@Operation(summary = "도로명으로 주소 검색", description = "건물번호를 지정하지 않으려면 null을 문자 그대로 입력합니다.")

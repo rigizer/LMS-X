@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -18,13 +19,14 @@ import gd.fintech.lms.vo.StudentQueue;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerStudentService {
-	@Autowired ManagerStudentMapper managerStudentMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerStudentMapper managerStudentMapper;
+	private final FileStore fileStore;
 	
 	// 학생 목록 페이징
 	public List<Student> getStudentListByPage(int beginRow, int rowPerPage, String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);			// 시작 데이터
 		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
 		map.put("searchText", searchText);		// 문자열 검색
@@ -33,7 +35,7 @@ public class ManagerStudentService {
 	
 	// 학생 목록 페이징 카운트
 	public int getCountStudent(String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("searchText", searchText);	// 문자열 검색
 		return managerStudentMapper.selectStudentCount(map);
 	}
@@ -74,7 +76,6 @@ public class ManagerStudentService {
 		// 계정 정보 찾기
 		Student student = Access.found(managerStudentMapper.selectStudentQueueOne(accountId));
 		student.setManagerIdAccess(loginId);
-		// student.setStudentImage("default.jpg");
 		// 계정 상태 업데이트
 		Access.changed(managerStudentMapper.updateAccountState(account));
 		// 학생 테이블 추가

@@ -5,9 +5,6 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,11 +23,13 @@ import io.swagger.v3.oas.annotations.media.SchemaProperty;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "강사 출석", description = "담당 강좌의 학생 출석")
 @RestController
+@RequiredArgsConstructor
 public class TeacherAttendanceRestController {
-	@Autowired TeacherAttendanceRestService teacherAttendanceRestService;
+	private final TeacherAttendanceRestService teacherAttendanceRestService;
 	
 	// 학생 출석 상태 입력
 	@Operation(summary = "출석 상태 입력", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"attendanceState"}), schemaProperties = {
@@ -56,16 +55,12 @@ public class TeacherAttendanceRestController {
 			throw new NoticeException(HttpStatus.BAD_REQUEST, "날짜가 올바르지 않습니다.");
 		}
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);					// 강좌 고유번호
 		map.put("attendanceDay", attendanceDay);			// 년
 		map.put("accountId", accountId);					// 학생 계정
 		map.put("attendanceState", attendanceState);		// 출석 상태
-		if (attendanceRemark.equals("")) {
-			map.put("attendanceRemark", null);				// 출석 사유 (X)
-		} else {
-			map.put("attendanceRemark", attendanceRemark);	// 출석 사유 (O)
-		}
+		map.put("attendanceRemark", attendanceRemark.isEmpty() ? null : attendanceRemark);	// 출석 사유 (없으면 null)
 		
 		teacherAttendanceRestService.insertAttendance(map);
 	}
@@ -87,18 +82,14 @@ public class TeacherAttendanceRestController {
 			@Parameter(description = "학생 아이디", example = "student01") @PathVariable(name = "accountId") String accountId, 										// 학생 계정
 			@Parameter(hidden = true) @RequestParam(value = "attendanceState") String attendanceState, 							// 출석 상태
 			@Parameter(hidden = true) @RequestParam(value = "attendanceRemark", defaultValue = "") String attendanceRemark) {		// 출석 사유
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);					// 강좌 고유번호
 		map.put("currentYear", currentYear);				// 년
 		map.put("currentMonth", currentMonth);				// 월
 		map.put("currentDay", currentDay);					// 일
 		map.put("accountId", accountId);					// 학생 계정
 		map.put("attendanceState", attendanceState);		// 출석 상태
-		if (attendanceRemark.equals("")) {
-			map.put("attendanceRemark", null);				// 출석 사유 (X)
-		} else {
-			map.put("attendanceRemark", attendanceRemark);	// 출석 사유 (O)
-		}
+		map.put("attendanceRemark", attendanceRemark.isEmpty() ? null : attendanceRemark);	// 출석 사유 (없으면 null)
 		
 		teacherAttendanceRestService.updateAttendance(map);
 	}

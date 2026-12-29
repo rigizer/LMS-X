@@ -4,12 +4,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.manager.service.ManagerClassroomService;
@@ -26,16 +27,17 @@ import gd.fintech.lms.vo.Teacher;
 import gd.fintech.lms.vo.Textbook;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerLectureController {
-	@Autowired private ManagerLectureService managerLectureService;
+	private final ManagerLectureService managerLectureService;
 	// 강사 계정 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerTeacherService managerTeacherService;
+	private final ManagerTeacherService managerTeacherService;
 	// 과목 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerSubjectService managerSubjectService;
+	private final ManagerSubjectService managerSubjectService;
 	// 교재 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerTextbookService managertextbookService;
+	private final ManagerTextbookService managertextbookService;
 	// 강의실 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerClassroomService managerClassroomService;
+	private final ManagerClassroomService managerClassroomService;
 	//운영자가 추가한 강의 목록 리스트
 	@GetMapping("/auth/manager/lecture/lectureList/{currentPage}")
 	public String lectureList(Model model,
@@ -51,9 +53,7 @@ public class ManagerLectureController {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
 		// 강의 목록 출력
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		// 강의 목록
 		List<Lecture> lectureList = managerLectureService.getLectureListByPage(map);
 		
@@ -202,7 +202,7 @@ public class ManagerLectureController {
 		// 대기중인 신청의 승인, 거절만 가능
 		Access.check("수강중".equals(state) || "취소".equals(state));
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
 		map.put("state", state);

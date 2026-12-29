@@ -1,12 +1,12 @@
 package gd.fintech.lms.admin.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.admin.mapper.AdminManagerMapper;
 import gd.fintech.lms.common.Access;
@@ -18,16 +18,15 @@ import gd.fintech.lms.vo.MypageImage;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class AdminManagerService {
-	@Autowired private AdminManagerMapper adminManagerMapper;
-	@Autowired private FileStore fileStore;
+	private final AdminManagerMapper adminManagerMapper;
+	private final FileStore fileStore;
 	
 	// 운영자 승인 대기 목록
 	public List<ManagerQueue> getManagerQueueList(int beginRow, int rowPerPage){
 		
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		
 		return adminManagerMapper.selectManagerQueueList(map);
 	}

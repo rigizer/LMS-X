@@ -1,12 +1,10 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,14 +12,17 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerTeacherService;
 import gd.fintech.lms.vo.MypageImage;
 import gd.fintech.lms.vo.Teacher;
 import gd.fintech.lms.vo.TeacherQueue;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerTeacherController {
-	@Autowired private ManagerTeacherService managerTeacherService;
+	private final ManagerTeacherService managerTeacherService;
 	
 	// 강사 목록
 	@GetMapping("/auth/manager/teacher/teacherList/{currentPage}")
@@ -146,9 +147,7 @@ public class ManagerTeacherController {
 		}
 		
 		// 교재 목록 출력
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		List<TeacherQueue> teacherQueueList = managerTeacherService.getTeacherQueueListByPage(map); // 학생 목록
 		
 		// 내비게이션에 표시할 페이지 수

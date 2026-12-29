@@ -1,27 +1,25 @@
 package gd.fintech.lms.manager.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.mapper.ManagerQuestionCommentMapper;
 import gd.fintech.lms.vo.QuestionComment;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerQuestionCommentService {
-	@Autowired private ManagerQuestionCommentMapper managerQuestionCommentMapper;
+	private final ManagerQuestionCommentMapper managerQuestionCommentMapper;
 	
 	// 댓글 리스트 출력
 	public List<QuestionComment> getManagerQuestionCommentListByPage(int questionNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("questionNo", questionNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Integer> map = Map.of("questionNo", questionNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 		
 		List<QuestionComment> managerQuestionCommentList = managerQuestionCommentMapper.selectManagerQuestionCommentListByPage(map);
 		

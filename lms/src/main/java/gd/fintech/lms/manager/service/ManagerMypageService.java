@@ -1,9 +1,10 @@
 package gd.fintech.lms.manager.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -17,9 +18,10 @@ import gd.fintech.lms.vo.MypageImage;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerMypageService {
-	@Autowired private ManagerMypageMapper managerMypageMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerMypageMapper managerMypageMapper;
+	private final FileStore fileStore;
 	
 	
 	// 운영자 마이페이지 정보

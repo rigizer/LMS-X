@@ -6,9 +6,10 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherReportMapper;
@@ -17,8 +18,9 @@ import gd.fintech.lms.vo.ReportSubmit;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherReportService {
-	@Autowired private TeacherReportMapper teacherReportMapper;
+	private final TeacherReportMapper teacherReportMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -26,10 +28,10 @@ public class TeacherReportService {
 	// 강사가 출제한 과제 목록
 	// 강좌 고유번호(lectureNo)
 	public List<Report> getTeacherReportListByPage(int lectureNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);		// 강의실 고유번호
-		map.put("beginRow", beginRow);			// 시작 데이터
-		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	// 강의실 고유번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지당 표시할 데이터 수
 		
 		List<Report> teacherReportList = teacherReportMapper.selectTeacherReportListByPage(map);
 		
@@ -69,9 +71,9 @@ public class TeacherReportService {
 	// 학생들이 제출한 과제에 대한 목록
 	// 과제 고유번호(reportNo)
 	public List<ReportSubmit> getTeacherReportSubmitList(int lectureNo, int reportNo) {
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("lectureNo", lectureNo);			// 강좌 고유번호
-		map.put("reportNo", reportNo);				// 학생 과제 제출 고유번호
+		Map<String, Object> map = Map.of(
+				"lectureNo", lectureNo,	// 강좌 고유번호
+				"reportNo", reportNo);	// 학생 과제 제출 고유번호
 		
 		List<ReportSubmit> reportSubmitList = teacherReportMapper.selectTeacherReportSubmitList(map);
 		return reportSubmitList;
@@ -88,7 +90,7 @@ public class TeacherReportService {
 	// 학생 과제 평가 입력
 	// 과제 제출 고유번호(reportSubmitNo)
 	public void insertTeacherReportSubmit(ReportSubmit reportSubmit, int reportSubmitNo, int lectureNo) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("reportSubmitPoint", reportSubmit.getReportSubmitPoint());
 		map.put("reportSubmitFeedback", reportSubmit.getReportSubmitFeedback());
 		map.put("reportSubmitNo", reportSubmitNo);
@@ -100,7 +102,7 @@ public class TeacherReportService {
 	// 학생 과제 평가 수정
 	// 과제 제출 고유번호(reportSubmitNo)
 	public void updateTeacherReportSubmit(ReportSubmit reportSubmit, int reportSubmitNo, int lectureNo) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("reportSubmitPoint", reportSubmit.getReportSubmitPoint());
 		map.put("reportSubmitFeedback", reportSubmit.getReportSubmitFeedback());
 		map.put("reportSubmitNo", reportSubmitNo);

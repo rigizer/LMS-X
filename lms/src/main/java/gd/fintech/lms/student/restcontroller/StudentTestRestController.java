@@ -3,7 +3,6 @@ package gd.fintech.lms.student.restcontroller;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,11 +22,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "학생 평가", description = "객관식 평가 답안 제출")
 @RestController
+@RequiredArgsConstructor
 public class StudentTestRestController {
-	@Autowired StudentTestRestService studentTestRestService;
+	private final StudentTestRestService studentTestRestService;
 	
 	// 이미 해당 문제의 답안을 제출 했는지
 	@Operation(summary = "답안 제출 여부 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"multiplechoiceNo"}), schemaProperties = {
@@ -103,7 +104,7 @@ public class StudentTestRestController {
 		HttpSession session = ((HttpServletRequest)request).getSession();	
 		String accountId = (String)session.getAttribute("loginId");
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
 		

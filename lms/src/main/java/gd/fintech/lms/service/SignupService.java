@@ -1,8 +1,9 @@
 package gd.fintech.lms.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.MemberRules;
 import gd.fintech.lms.common.PasswordHasher;
@@ -14,9 +15,10 @@ import gd.fintech.lms.vo.TeacherQueue;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class SignupService {
-	@Autowired private SignupMapper signupMapper;
-	@Autowired private PasswordHasher passwordHasher;
+	private final SignupMapper signupMapper;
+	private final PasswordHasher passwordHasher;
 	
 	// 학생 회원가입
 	public void insertStudentAccount(Account account, StudentQueue studentQueue) {

@@ -8,18 +8,20 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpSessionAttributeListener;
 import jakarta.servlet.http.HttpSessionBindingEvent;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.service.ConnectorService;
 import gd.fintech.lms.vo.Account;
 
 // 접속자 현황 관리 (로그인, 로그아웃 감지)
 @Component
+@RequiredArgsConstructor
 public class UserListener implements HttpSessionAttributeListener {
 	private static final String LOGIN_ID = "loginId";
 	
-	@Autowired ConnectorService connectorService;
+	private final ConnectorService connectorService;
 
 	// 접속자 정보 (화면에서 connector 이름으로 사용)
 	private final Map<String, Account> connector = new ConcurrentHashMap<>();

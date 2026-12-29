@@ -1,6 +1,5 @@
 package gd.fintech.lms.student.restcontroller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,11 +11,13 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "학생 강의계획서", description = "수강 중인 강좌의 강의계획서")
 @RestController
+@RequiredArgsConstructor
 public class StudentSyllabusRestController {
-	@Autowired StudentSyllabusRestService studentSyllabusRestService;
+	private final StudentSyllabusRestService studentSyllabusRestService;
 	
 	// 강의 계획서 첨부파일 다운로드 횟수 증가
 	@Operation(summary = "강의계획서 다운로드 횟수 증가")

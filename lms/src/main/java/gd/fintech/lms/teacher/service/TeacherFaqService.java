@@ -6,24 +6,26 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.teacher.mapper.TeacherFaqMapper;
 import gd.fintech.lms.vo.Faq;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherFaqService {
-	@Autowired private TeacherFaqMapper teacherFaqMapper;
+	private final TeacherFaqMapper teacherFaqMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
 	// FAQ 목록
 	public List<Faq> selectTeacherFaqListByPage(int beginRow, int rowPerPage, String searchCategory, String searchOption, String searchText) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);					// 시작 데이터
 		map.put("rowPerPage", rowPerPage);				// 한 페이지당 표시할 데이터 수
 		map.put("searchCategory", searchCategory);		// FAQ 카테고리
@@ -40,7 +42,7 @@ public class TeacherFaqService {
 	
 	// FAQ 총 데이터 수
 	public int selectTeacherFaqCount(String searchCategory, String searchOption, String searchText) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("searchCategory", searchCategory);		// FAQ 카테고리
 		map.put("searchOption", searchOption);			// 제목 + 내용, 제목, 내용
 		map.put("searchText", searchText);				// 문자열 검색

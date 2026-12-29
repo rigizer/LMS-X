@@ -5,10 +5,11 @@ import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.CsrfToken;
 import gd.fintech.lms.common.LoginLogUtil;
@@ -21,31 +22,17 @@ import gd.fintech.lms.vo.Student;
 import gd.fintech.lms.vo.Teacher;
 
 @Controller
+@RequiredArgsConstructor
 public class LoginController {
-	@Autowired private LoginService loginService;
+	private final LoginService loginService;
 	
 	private static final Logger log = LoggerFactory.getLogger(LoginController.class);
 
 	// 로그인 페이지 이동
 	@GetMapping({"/","/login"})
 	public String login(HttpSession session) {
-		
-		// 로그인이 되어 있으면
-		if ( session.getAttribute("loginId") != null ) {
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "login";
+		// 로그인이 되어 있으면 첫 화면으로 이동
+		return IndexPage.redirectOr(session, "login");
 	}
 	
 	//로그인 시 확인
@@ -117,7 +104,6 @@ public class LoginController {
 	//로그아웃
 	@PostMapping("/auth/logout")
 	public String logout(HttpSession session) {
-		// System.out.println("로그아웃");
 		log.debug("로그아웃");
 		
 		// session데이터 삭제

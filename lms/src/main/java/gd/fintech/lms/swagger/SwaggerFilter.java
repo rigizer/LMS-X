@@ -2,7 +2,6 @@ package gd.fintech.lms.swagger;
 
 import java.io.IOException;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 
@@ -18,11 +17,13 @@ import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 // API 문서 화면과 문서 파일의 접근 제한 (라이브러리에 포함된 화면 파일 주소도 함께 확인)
 @WebFilter(urlPatterns = {"/swagger-ui.html", "/swagger-ui/*", "/v3/*", "/webjars/*"})
+@RequiredArgsConstructor
 public class SwaggerFilter implements Filter {
-	@Autowired private AccessMapper accessMapper;
+	private final AccessMapper accessMapper;
 	
 	@Value("${springdoc.api-docs.enabled}")
 	private boolean enabled;

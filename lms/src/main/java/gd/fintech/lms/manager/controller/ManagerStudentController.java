@@ -1,12 +1,10 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,14 +12,17 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerStudentService;
 import gd.fintech.lms.vo.MypageImage;
 import gd.fintech.lms.vo.Student;
 import gd.fintech.lms.vo.StudentQueue;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerStudentController {
-	@Autowired private ManagerStudentService managerStudentService;
+	private final ManagerStudentService managerStudentService;
 	
 	// 학생 리스트 출력
 	@GetMapping("/auth/manager/student/studentList/{currentPage}")
@@ -149,9 +150,7 @@ public class ManagerStudentController {
 		}
 		
 		// 교재 목록 출력
-		Map<String, Object> map = new HashMap<>();	
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		List<StudentQueue> studentQueueList = managerStudentService.getStudentQueueListByPage(map); // 학생 목록
 		
 		// 내비게이션에 표시할 페이지 수

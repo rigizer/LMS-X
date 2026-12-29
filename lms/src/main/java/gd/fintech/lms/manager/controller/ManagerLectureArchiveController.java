@@ -1,22 +1,23 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerLectureArchiveService;
 import gd.fintech.lms.vo.LectureArchive;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerLectureArchiveController {
-	@Autowired ManagerLectureArchiveService managerLectureArchiveService;
+	private final ManagerLectureArchiveService managerLectureArchiveService;
 	
 	// 강좌 자료식 목록
 	@GetMapping("auth/manager/lecture/{lectureNo}/archive/archiveList/{currentPage}")
@@ -46,11 +47,7 @@ public class ManagerLectureArchiveController {
 		}
 		
 		// 자료실 목록 가져오기
-		Map<String, Object> map = new HashMap<>(); 
-		
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
-		map.put("lectureNo", lectureNo);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage, "lectureNo", lectureNo);
 		List<LectureArchive> archiveList = managerLectureArchiveService.getLectureArchiveListByPage(map);
 	
 		// 네비에 출력될 페이지 개수

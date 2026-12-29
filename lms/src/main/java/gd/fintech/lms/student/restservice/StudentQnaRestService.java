@@ -4,9 +4,10 @@ import java.time.Duration;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -17,13 +18,14 @@ import gd.fintech.lms.student.restmapper.StudentQnaRestMapper;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentQnaRestService {
 	private static final Duration WINDOW = Duration.ofMinutes(10);
 	
-	@Autowired StudentQnaRestMapper studentQnaRestMapper;
-	@Autowired private FileStore fileStore;
-	@Autowired private QuestionPassword questionPassword;
-	@Autowired private RequestLimiter requestLimiter;
+	private final StudentQnaRestMapper studentQnaRestMapper;
+	private final FileStore fileStore;
+	private final QuestionPassword questionPassword;
+	private final RequestLimiter requestLimiter;
 	
 	// 본인 질문의 첨부파일 한개만 삭제
 	public int deleteStudentQnaFileOne(String questionFileUuid, String accountId) {

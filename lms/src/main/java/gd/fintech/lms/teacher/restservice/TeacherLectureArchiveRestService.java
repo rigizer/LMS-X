@@ -1,8 +1,9 @@
 package gd.fintech.lms.teacher.restservice;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -10,9 +11,10 @@ import gd.fintech.lms.teacher.restmapper.TeacherLectureArchiveRestMapper;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureArchiveRestService {
-	@Autowired TeacherLectureArchiveRestMapper teacherLectureArchiveRestMapper;
-	@Autowired private FileStore fileStore;
+	private final TeacherLectureArchiveRestMapper teacherLectureArchiveRestMapper;
+	private final FileStore fileStore;
 	
 	
 	// 강좌 자료실 첨부파일 다운로드 횟수 증가

@@ -1,12 +1,12 @@
 package gd.fintech.lms.manager.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -16,17 +16,18 @@ import gd.fintech.lms.vo.Question;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerQuestionService {
-	@Autowired private ManagerQuestionMapper managerQuestionMapper;
-	@Autowired private ManagerQuestionFileMapper managerQuestionFileMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerQuestionMapper managerQuestionMapper;
+	private final ManagerQuestionFileMapper managerQuestionFileMapper;
+	private final FileStore fileStore;
 	
 	// 강의에 대한 질문 게시판 목록
 	public List<Question> getManagerQuestionListByPage(int lectureNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);	//강의실 고유 번호
-		map.put("beginRow", beginRow);		//시작 데이터
-		map.put("rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	//강의실 고유 번호
+				"beginRow", beginRow,	//시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
 		
 		List<Question> managerQuestionList = managerQuestionMapper.selectManagerQuestionListByPage(map);
 		

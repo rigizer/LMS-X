@@ -1,14 +1,14 @@
 package gd.fintech.lms.teacher.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherLectureNoticeMapper;
@@ -16,8 +16,9 @@ import gd.fintech.lms.vo.LectureNotice;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureNoticeService {
-	@Autowired private TeacherLectureNoticeMapper teacherLectureNoticeMapper;
+	private final TeacherLectureNoticeMapper teacherLectureNoticeMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -36,10 +37,10 @@ public class TeacherLectureNoticeService {
 	// 강좌 공지사항 목록 출력
 	// 강좌 공지사항 번호(lectureNoticeNo)
 	public List<LectureNotice> getTeacherNoticeListByPage(int lectureNo, int beginRow, int rowPerPage){
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);	// 강의실 고유 번호
-		map.put("beginRow", beginRow);		// 시작 데이터
-		map.put("rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	// 강의실 고유 번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
 		
 		List<LectureNotice> teacherLectureNoticeList = teacherLectureNoticeMapper.selectTeacherLectuceNoticeListByPage(map);
 		

@@ -8,19 +8,21 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.student.service.StudentLectureService;
 import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubject;
 
 // 학생 강좌 컨트롤러
 @Controller
+@RequiredArgsConstructor
 public class StudentIndexController {
-	@Autowired StudentLectureService studentLectureService;
+	private final StudentLectureService studentLectureService;
 	
 	// 학생 인덱스
 	@GetMapping("/auth/student/index/{currentPage}")

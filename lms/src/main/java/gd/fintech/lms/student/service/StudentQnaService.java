@@ -5,11 +5,12 @@ import java.util.Map;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -23,11 +24,12 @@ import gd.fintech.lms.vo.QuestionForm;
 
 @Service
 @Transactional(isolation = Isolation.READ_COMMITTED)
+@RequiredArgsConstructor
 public class StudentQnaService {
-	@Autowired private FileStore fileStore;
-	@Autowired private QuestionPassword questionPassword;
-	@Autowired StudentQnaMapper studentQnaMapper;
-	@Autowired StudentQnaFileMapper studentQnaFileMapper;
+	private final FileStore fileStore;
+	private final QuestionPassword questionPassword;
+	private final StudentQnaMapper studentQnaMapper;
+	private final StudentQnaFileMapper studentQnaFileMapper;
 	
 	// 질문 게시판 상세보기 조회수 증가
 	public int updateStudentQnaCountUp(int questionNo) {

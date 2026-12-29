@@ -24,7 +24,6 @@ public class FirstLoginFilter implements Filter {
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {
 
-		// System.out.println("Debug:FirstLoginFilter 실행");
 		log.debug("FirstLoginFilter 실행");
 		HttpSession session = ((HttpServletRequest) request).getSession();
 		// 로그인 실패

@@ -6,8 +6,6 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,12 +13,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.teacher.service.TeacherNoteService;
 import gd.fintech.lms.vo.Note;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherNoteController {
-	@Autowired TeacherNoteService teacherNoteService;
+	private final TeacherNoteService teacherNoteService;
 	
 	// 쪽지 수신함
 	@GetMapping("/auth/teacher/note/noteReceiveList/{currentPage}")

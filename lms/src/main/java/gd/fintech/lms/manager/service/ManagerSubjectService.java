@@ -3,11 +3,12 @@ package gd.fintech.lms.manager.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.NoticeException;
 import gd.fintech.lms.manager.mapper.ManagerSubjectMapper;
@@ -15,8 +16,9 @@ import gd.fintech.lms.vo.Subject;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerSubjectService {
-	@Autowired ManagerSubjectMapper managerSubjectMapper;
+	private final ManagerSubjectMapper managerSubjectMapper;
 	
 	public List<Subject> getSubjectList() {
 		return managerSubjectMapper.selectSubjectList();

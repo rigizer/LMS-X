@@ -3,10 +3,11 @@ package gd.fintech.lms.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.RequestLimiter;
 import gd.fintech.lms.service.SignupService;
@@ -16,29 +17,15 @@ import gd.fintech.lms.vo.StudentQueue;
 import gd.fintech.lms.vo.TeacherQueue;
 
 @Controller
+@RequiredArgsConstructor
 public class SignupController {
-	@Autowired private SignupService signupService;
-	@Autowired private RequestLimiter requestLimiter;
+	private final SignupService signupService;
+	private final RequestLimiter requestLimiter;
 	// 학생 회원가입
 	@GetMapping("/student/signup")
 	public String studentSignup(HttpSession session) {
 		// 로그인일 때  접속 차단
-		if ( session.getAttribute("loginId") != null ) {
-			// session에 들어 있는 loginLevel에 따라 index페이지 이동
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "studentSignup";
+		return IndexPage.redirectOr(session, "studentSignup");
 	}
 	@PostMapping("/student/signup")
 	public String studentSignup(Account account, StudentQueue studentQueue, HttpServletRequest request) {
@@ -56,22 +43,7 @@ public class SignupController {
 	@GetMapping("/teacher/signup")
 	public String teacherSignup(HttpSession session) {
 		// 로그인일 때  접속 차단
-		if ( session.getAttribute("loginId") != null ) {
-			// session에 들어 있는 loginLevel에 따라 index페이지 이동
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "teacherSignup";
+		return IndexPage.redirectOr(session, "teacherSignup");
 	}
 	@PostMapping("/teacher/signup")
 	public String teacherSignUp(Account account, TeacherQueue teacherQueue, HttpServletRequest request) {
@@ -89,22 +61,7 @@ public class SignupController {
 	@GetMapping("/manager/signup")
 	public String managerSignup(HttpSession session) {
 		// 로그인일 때  접속 차단
-		if ( session.getAttribute("loginId") != null ) {
-			// session에 들어 있는 loginLevel에 따라 index페이지 이동
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "managerSignup";
+		return IndexPage.redirectOr(session, "managerSignup");
 	}
 	@PostMapping("/manager/signup")
 	public String managerSignup(Account account, ManagerQueue managerQueue, HttpServletRequest request) {

@@ -170,6 +170,23 @@ class Client:
         return max(found) if found else None
 
 
+def cells(page, row=""):
+    """표의 칸을 글자만 남겨 돌려준다. row를 주면 그 글자가 있는 행만 본다."""
+    rows = [r for r in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I) if row in r]
+    return [" ".join(re.sub(r"<[^>]+>", " ", c).split()) for r in rows for c in re.findall(r"<td\b[^>]*>(.*?)</td>", r, re.S | re.I)]
+
+
+def score(page):
+    """학생 평가 화면의 점수 칸. 등록 시각의 초(30.0)를 점수로 읽지 않도록 칸을 지정해 읽는다."""
+    found = re.search(r'<td id="totalScore"[^>]*>(.*?)</td>', page, re.S)
+    return found and " ".join(re.sub(r"<[^>]+>", " ", found[1]).split())
+
+
+def score_hidden(page, point):
+    """점수 칸은 안내 문구이고, 다른 칸에도 점수만 적힌 곳이 없어야 한다."""
+    return score(page) == "평가 종료 후 공개" and not any(re.fullmatch(rf"{point}(\.0+)?\s*점?", c) for c in cells(page))
+
+
 def normalize(path):
     path = re.sub(r"[0-9a-f]{32}(\.\w+)?", "{uuid}", path.split("?")[0])
     path = re.sub(r"(student|teacher|manager)\d+\b", r"{\1}", path)
@@ -359,6 +376,10 @@ def write_flow(clients, admin_id, password, state):
     def shown(client, name, path, text):
         return check(client.role, name, text in client.text(path), "등록한 내용이 화면에 없음")
 
+    def listed(client, name, path, text, row=""):
+        """버튼이나 안내 문구에도 있는 글자는 표의 칸이 정확히 같은지 확인한다."""
+        return check(client.role, name, text in cells(client.text(path), row), "등록한 내용이 화면에 없음")
+
     def rejected(client, name, method, path, status, fields=None):
         """잘못된 요청에 서버 오류(500)가 아니라 맞는 상태 코드로 응답하는지 확인한다."""
         body = None if fields is None else urllib.parse.urlencode({**fields, "_csrf": client.token()})
@@ -395,7 +416,7 @@ def write_flow(clients, admin_id, password, state):
     manager.post("/auth/manager/classroom/insertClassroom", {"classroomNumber": 999, "classroomSize": 50, "classroomTotal": 20})
     room = manager.newest("/auth/manager/classroom/classroomList/1", r"updateClassroom/(\d+)")
     manager.post("/auth/manager/classroom/updateClassroom", {"classroomNo": room, "classroomNumber": 998, "classroomSize": 50, "classroomTotal": 20})
-    shown(manager, "강의실 등록과 수정", "/auth/manager/classroom/classroomList/1", "998")
+    listed(manager, "강의실 등록과 수정", "/auth/manager/classroom/classroomList/1", "998", f"updateClassroom/{room}'")
     manager.post("/auth/manager/subject/insertSubject", {"subjectName": tag, "subjectTotalday": 10, "subjectInfo": "점검"})
     subject = manager.newest("/auth/manager/subject/subjectList/1", r"subjectOne/(\d+)")
     manager.post("/auth/manager/subject/updateSubject", {"subjectNo": subject, "subjectName": tag, "subjectTotalday": 12, "subjectInfo": "수정"})
@@ -427,10 +448,10 @@ def write_flow(clients, admin_id, password, state):
     reg = re.search(r'name="classRegistrationNo"[^>]*value="(\d+)"', student.text(f"/auth/student/lecture/classOne/{lec}"))
     if check("학생", "수강 신청", bool(reg)):
         student.post("/auth/student/lecture/cancelClass", {"classRegistrationNo": reg[1], "lectureNo": lec, "cancelContent": "점검"})
-        shown(student, "수강 취소", f"/auth/student/lecture/classOne/{lec}", "취소")
+        listed(student, "수강 취소", f"/auth/student/lecture/classOne/{lec}", "취소")
     joined["s"].post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
     manager.post(f"/auth/manager/lecture/{lec}/updateStudentClassState/{acc}sa/수강중")
-    shown(joined["s"], "수강 승인", f"/auth/student/lecture/classOne/{lec}", "수강중")
+    listed(joined["s"], "수강 승인", f"/auth/student/lecture/classOne/{lec}", "수강중")
     review = re.search(r'name="classRegistrationNo"[^>]*value="(\d+)"', student.text("/auth/student/lecture/classOne/4"))
     if check("학생", "수강 후기 화면", bool(review)):
         student.post("/auth/student/lecture/updateClassReview", {"classRegistrationNo": review[1], "lectureNo": 4, "classRegistrationPoint": 5, "classRegistrationReview": tag})
@@ -543,20 +564,18 @@ def write_flow(clients, admin_id, password, state):
         rejected(taker, "중복 답안", "POST", f"{x}/insertAnswersheet", 409, {"multiplechoiceNo": nums[0], "answerSelect": 2})
         rejected(taker, "없는 보기 제출", "POST", f"{x}/insertAnswersheet", 400, {"multiplechoiceNo": nums[0], "answerSelect": 9})
         rejected(taker, "없는 보기 수정", "POST", f"{x}/updateAnswersheet", 400, {"multiplechoiceNo": nums[0]})
-        plain = lambda client, path: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", client.text(path)))
         # 평가 중에는 학생에게 점수를 보여주지 않으므로 채점 결과는 강사 화면에서 확인하고, 학생 화면은 평가를 끝낸 뒤 확인한다
-        has = lambda text, point: re.search(rf"\b{point}\b(?!\s*[-:0-9])", text) is not None
-        check("강사", "채점 결과 20점", has(plain(teacher, f"{e}/answersheetList"), 20), "점수 표시 없음")
+        graded = lambda: cells(teacher.text(f"{e}/answersheetList"), f"{acc}sa")
+        check("강사", "채점 결과 20점", "20" in graded(), "점수 표시 없음")
         taker.post(f"{x}/updateAnswersheet", {"multiplechoiceNo": nums[1], "lectureNo": lec, "answerSelect": 3})
-        check("강사", "답안 수정 후 30점", has(plain(teacher, f"{e}/answersheetList"), 30), "점수 표시 없음")
-        during = plain(taker, f"/auth/student/lecture/{lec}/test/testList")
-        check("학생", "평가 중 점수 비공개", "평가 종료 후 공개" in during and not has(during, 30), "점수가 표시됨")
+        check("강사", "답안 수정 후 30점", "30" in graded(), "점수 표시 없음")
+        check("학생", "평가 중 점수 비공개", score_hidden(taker.text(f"/auth/student/lecture/{lec}/test/testList"), 30), "점수가 표시됨")
         _, done = taker.post(f"{x}/selectCheckTestFinish/{lec}")
         check("학생", "응시 완료", done == b"true", done.decode("utf-8", "replace")[:50])
         teacher.get(f"{e}/answersheetList")
         teacher.get(f"{e}/answersheetOne/{acc}sa")
         teacher.post(f"{e}/updateTest", {**period, "testEnddate": later(0) + "T00:00"})
-        check("학생", "평가 종료 후 30점", has(plain(taker, f"/auth/student/lecture/{lec}/test/testList"), 30), "점수 표시 없음")
+        check("학생", "평가 종료 후 30점", score(taker.text(f"/auth/student/lecture/{lec}/test/testList")) == "30", "점수 표시 없음")
 
     print("마이페이지")
     for key, role, client in (("s", "student", joined["s"]), ("t", "teacher", joined["t"]), ("m", "manager", joined["m"])):

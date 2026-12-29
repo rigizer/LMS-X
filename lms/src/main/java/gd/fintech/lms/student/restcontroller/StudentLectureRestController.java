@@ -1,9 +1,6 @@
 package gd.fintech.lms.student.restcontroller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,11 +17,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "학생 수강신청", description = "수강신청 확인")
 @RestController
+@RequiredArgsConstructor
 public class StudentLectureRestController {
-	@Autowired StudentLectureRestService studentLectureRestService;
+	private final StudentLectureRestService studentLectureRestService;
 	
 	// 해당 강좌가 이미 수강신청이 되어있는지 체크
 	@Operation(summary = "수강신청 가능 여부 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"lectureNo"}), schemaProperties = {

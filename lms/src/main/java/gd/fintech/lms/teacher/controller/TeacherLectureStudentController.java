@@ -1,15 +1,16 @@
 package gd.fintech.lms.teacher.controller;
 
-import java.util.Calendar;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.teacher.service.TeacherLectureStudentService;
 import gd.fintech.lms.vo.Attendance;
@@ -17,8 +18,9 @@ import gd.fintech.lms.vo.LectureAndStudentAndClassRegistration;
 import gd.fintech.lms.vo.License;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherLectureStudentController {
-	@Autowired TeacherLectureStudentService teacherLectureStudentService;
+	private final TeacherLectureStudentService teacherLectureStudentService;
 	
 	// 강의를 듣는 학생 리스트
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/student/studentList/{currentPage}")
@@ -26,8 +28,7 @@ public class TeacherLectureStudentController {
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "currentPage") int currentPage) {
 		
-		Map<String, Object> map2 = new HashMap<>();
-		map2.put("lectureNo", lectureNo);
+		Map<String, Object> map2 = Map.of("lectureNo", lectureNo);
 		
 		int rowPerPage = 10; // 한페이지에 출력할 개수
 		int totalCount = teacherLectureStudentService.getTeacherLectureStudentCount(map2);
@@ -47,10 +48,7 @@ public class TeacherLectureStudentController {
 		}
 		
 		
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
-		map.put("lectureNo", lectureNo);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage, "lectureNo", lectureNo);
 		
 		List<LectureAndStudentAndClassRegistration> LASACR = teacherLectureStudentService.selectTeacherLecutreStudentListByPage(map);
 		
@@ -105,31 +103,17 @@ public class TeacherLectureStudentController {
 		map.put("lectureNo",lectureNo);
 		map.put("accountId", accountId);
 		
-		// 오늘 날짜
-		Calendar currentDay = Calendar.getInstance();
-		
-		// currentYear와 currentMonth의 값이 모두 넘어왔을 경우
+		// 이번 달 (currentYear와 currentMonth의 값이 모두 넘어왔을 경우 해당 월)
+		YearMonth month = YearMonth.now();
 		if (currentYear != -1 && currentMonth != -1) {
-			if (currentMonth == 0) {
-				currentMonth = 12;
-				currentYear -= 1;
-			}
-			
-			if (currentMonth == 13) {
-				currentYear += 1;
-				currentMonth = 1;
-			}
-			currentDay.set(Calendar.YEAR, currentYear);
-			
-			// Calendar 함수의 값 보정 위해 1만큼 감안하여 설정
-			currentDay.set(Calendar.MONTH, currentMonth -1);
+			// 이전, 다음 달 이동으로 0월이나 13월이 넘어오면 전년도 12월, 다음 연도 1월로 처리
+			month = YearMonth.of(currentYear, 1).plusMonths(currentMonth - 1L);
 		}
 		
-		currentDay.set(Calendar.DATE, 1);								// 오늘 날짜 기준 일을 1로 바꾸어 이번 달 1일의 요일을 구한다.
-		currentYear = currentDay.get(Calendar.YEAR);					// 올해 연도
-		currentMonth = currentDay.get(Calendar.MONTH) + 1;				// Calendar.MONTH에 1을 더해야 실제 월이 나온다.
-		int lastDay = currentDay.getActualMaximum(Calendar.DATE); 		// 월 마지막 날짜
-		int firstDayOfWeek = currentDay.get(Calendar.DAY_OF_WEEK);		// 이번 달 1일의 요일
+		currentYear = month.getYear();
+		currentMonth = month.getMonthValue();
+		int lastDay = month.lengthOfMonth();						// 월 마지막 날짜
+		int firstDayOfWeek = month.atDay(1).getDayOfWeek().getValue() % 7 + 1;	// 1일의 요일 (1: 일요일 ~ 7: 토요일)
 		
 		// 해당 강좌의 수강생이 아니면 중단
 		LectureAndStudentAndClassRegistration LASACR = teacherLectureStudentService.getStudentOne(map);

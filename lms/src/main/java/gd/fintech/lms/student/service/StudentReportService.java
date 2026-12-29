@@ -3,11 +3,12 @@ package gd.fintech.lms.student.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -21,10 +22,11 @@ import gd.fintech.lms.vo.ReportSubmitForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentReportService {
-	@Autowired StudentReportMapper studentReportMapper;
-	@Autowired StudentReportFileMapper studentReportFileMapper;
-	@Autowired private FileStore fileStore;
+	private final StudentReportMapper studentReportMapper;
+	private final StudentReportFileMapper studentReportFileMapper;
+	private final FileStore fileStore;
 	
 	// 과제 제출 (입력)
 	public void insertReportSubmit(ReportSubmitForm reportSubmitForm, int lectureNo) {

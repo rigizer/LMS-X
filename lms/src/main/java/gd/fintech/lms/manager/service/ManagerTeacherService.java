@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -18,9 +19,10 @@ import gd.fintech.lms.vo.TeacherQueue;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerTeacherService {
-	@Autowired ManagerTeacherMapper managerTeacherMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerTeacherMapper managerTeacherMapper;
+	private final FileStore fileStore;
 	
 	
 	// 강좌 페이지 강사 리스트
@@ -30,7 +32,7 @@ public class ManagerTeacherService {
 	
 	// 강사 목록 페이징
 	public List<Teacher> getTeacherListByPage(int beginRow, int rowPerPage, String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);			// 시작 데이터
 		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
 		map.put("searchText", searchText);		// 문자열 검색
@@ -39,7 +41,7 @@ public class ManagerTeacherService {
 	
 	// 강사 목록 페이징 카운트
 	public int getCountTeacher(String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("searchText", searchText);	// 문자열 검색
 		return managerTeacherMapper.selectTeacherCount(map);
 	}
