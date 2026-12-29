@@ -1,7 +1,5 @@
 package gd.fintech.lms.teacher.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +19,6 @@ import gd.fintech.lms.vo.TeacherForm;
 public class TeacherMypageService {
 	@Autowired private TeacherMypageMapper teacherMypageMapper;
 	@Autowired private FileStore fileStore;
-	private static final Logger log = LoggerFactory.getLogger(TeacherMypageService.class);
 	
 	
 	// 강사 마이페이지 정보
@@ -50,7 +47,6 @@ public class TeacherMypageService {
 		teacher.setTeacherAddressSub(teacherForm.getTeacherAddressSub());
 		teacher.setTeacherInfo(teacherForm.getTeacherInfo());
 		
-		log.debug(teacher.toString());
 		teacherMypageMapper.updateTeacherMypage(teacher);
 		
 		MultipartFile mf = teacherForm.getTeacherImage();

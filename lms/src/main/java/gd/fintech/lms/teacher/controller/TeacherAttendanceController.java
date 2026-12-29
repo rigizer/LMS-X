@@ -2,7 +2,6 @@ package gd.fintech.lms.teacher.controller;
 
 import java.util.Calendar;
 import java.util.List;
-import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -90,9 +89,7 @@ public class TeacherAttendanceController {
 				targetDay.get(Calendar.MONTH) + 1, 
 				targetDay.get(Calendar.DATE));
 		
-		// [Logger] 학생 출석 목록(attendanceList)
-		logger.trace("attendanceList[" + attendanceList + "]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("attendanceList", attendanceList);
 		

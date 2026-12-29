@@ -95,7 +95,6 @@ public class ManagerFaqController {
 	
 	@PostMapping("/auth/manager/faq/insertFaq")
 	public String insertFaq(Faq faq, HttpSession session) {
-		System.out.println(faq);
 		faq.setFaqWriter((String)session.getAttribute("loginName"));
 		faq.setAccountId((String)session.getAttribute("loginId"));
 		

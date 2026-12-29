@@ -117,7 +117,6 @@ public class AdminManagerController {
 		
 		Manager manager = adminManagerService.getManagerOne(managerId);
 		MypageImage mypageImage = adminManagerService.getManagerImage(managerId);
-		System.out.println(mypageImage);
 		String managerImage = null;
 		if (mypageImage == null) {
 			managerImage = "default.png";

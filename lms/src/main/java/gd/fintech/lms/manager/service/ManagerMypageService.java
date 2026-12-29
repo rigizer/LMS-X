@@ -1,7 +1,5 @@
 package gd.fintech.lms.manager.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +20,6 @@ public class ManagerMypageService {
 	@Autowired private ManagerMypageMapper managerMypageMapper;
 	@Autowired private FileStore fileStore;
 	
-	private static final Logger log = LoggerFactory.getLogger(ManagerMypageService.class);
 	
 	// 운영자 마이페이지 정보
 	public Manager selectManagerMypage(String accountId) {
@@ -47,7 +44,6 @@ public class ManagerMypageService {
 		manager.setManagerAddressMain(managerForm.getManagerAddressMain());
 		manager.setManagerAddressSub(managerForm.getManagerAddressSub());
 		
-		log.debug(manager.toString());
 		managerMypageMapper.updateManagerMypage(manager);
 		
 		MultipartFile mf = managerForm.getManagerImage();

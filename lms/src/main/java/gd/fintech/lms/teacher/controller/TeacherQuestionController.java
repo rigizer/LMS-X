@@ -2,8 +2,6 @@ package gd.fintech.lms.teacher.controller;
 
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,9 +17,6 @@ import gd.fintech.lms.vo.QuestionComment;
 public class TeacherQuestionController {
 	@Autowired TeacherQuestionService teacherQuestionService;
 	@Autowired TeacherQuestionCommentService teacherQuestionCommentService;
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
-	
 	// 강좌 질문 게시판 목록
 	@GetMapping(value = "/auth/teacher/lecture/{lectureNo}/question/questionList/{currentPage}")
 	public String qnaList(Model model,
@@ -159,12 +154,8 @@ public class TeacherQuestionController {
 			nextPage = lastPage;
 		}
 		
-		// [Logger] 질문(question) 확인
-		logger.trace("question[" + question + "]");
-		
-		// [Logger] 댓글(qeustionComment) 확인
-		logger.trace("questionComment[" + questionComment + "]");
-		
+
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다.
 		model.addAttribute("question", question);
 		model.addAttribute("questionComment",questionComment);

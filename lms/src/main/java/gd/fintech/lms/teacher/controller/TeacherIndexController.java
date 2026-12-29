@@ -34,9 +34,7 @@ public class TeacherIndexController {
 		// 세션에 있는 아이디를 가져온다 (강사)
 		String teacherId = (String)session.getAttribute("loginId");
 		
-		// [Logger] 세션에 있는 teacherId 확인
-		logger.trace("nowSessionId[" + teacherId + "]");
-		
+
 		// 한 페이지에 표시할 데이터 수
 		int rowPerPage = 10;
 		

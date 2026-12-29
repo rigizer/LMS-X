@@ -98,7 +98,6 @@ public class ManagerTextbookController {
 	public String updateTextbook(Model model,
 			@PathVariable(name="textbookIsbn") String textbookIsbn) {
 		Textbook textbook = managerTextbookService.getTextbookOne(textbookIsbn);
-		System.out.println(textbook);
 		model.addAttribute("textbook", textbook);
 		return "auth/manager/textbook/updateTextbook";
 	}
@@ -106,7 +105,6 @@ public class ManagerTextbookController {
 	@PostMapping("/auth/manager/textbook/updateTextbook")
 	public String updateTextbook(Textbook textbook) {
 		managerTextbookService.updateTextbook(textbook);
-		System.out.println(textbook);
 		return "redirect:/auth/manager/textbook/textbookOne/"+ textbook.getTextbookIsbn();
 	}
 	

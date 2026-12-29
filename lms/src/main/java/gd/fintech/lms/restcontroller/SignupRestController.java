@@ -23,9 +23,7 @@ public class SignupRestController {
 	public List<Address> selectAddress(@PathVariable(name="street") String street,
 									   @PathVariable(name="building1") String building1,
 									   @PathVariable(name="building2") String building2){
-		log.debug("address 도로명찾기 접속 성공");
 		log.debug(street);
-		log.debug(building1);
 		log.debug(building2);
 		
 		Address address = new Address();
@@ -33,8 +31,7 @@ public class SignupRestController {
 		address.setBuilding1(building1);
 		address.setBuilding2(building2);
 		
-		log.debug(address.toString());
-		
+
 		return signupRestService.getAddress(address);
 		
 	}

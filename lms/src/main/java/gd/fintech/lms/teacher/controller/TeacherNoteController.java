@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,9 +22,6 @@ import gd.fintech.lms.vo.Note;
 public class TeacherNoteController {
 	@Autowired TeacherNoteService teacherNoteService;
 	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
-	
 	// 쪽지 수신함
 	@GetMapping("/auth/teacher/note/noteReceiveList/{currentPage}")
 	public String noteReceiveList(ServletRequest request, Model model,
@@ -37,9 +33,7 @@ public class TeacherNoteController {
 		// 세션에 있는 아이디를 가져온다 (강사)
 		String teacherId = (String)session.getAttribute("loginId");
 		
-		// [Logger] 세션에 있는 teacherId 확인
-		logger.trace("nowSessionId[" + teacherId + "]");
-		
+
 		// 한 페이지에 표시할 데이터 수
 		int rowPerPage = 10;
 		
@@ -48,8 +42,7 @@ public class TeacherNoteController {
 		
 		// [Logger] 데이터베이스로부터 강사 ID에 해당하는 수신 쪽지 목록을 가져온다
 		List<Note> noteReceiveList = teacherNoteService.selectNoteReceiveListByPage(teacherId, beginRow, rowPerPage, searchText);
-		logger.trace("noteReceiveList[" + noteReceiveList + "]");
-		
+
 		// 페이징 코드
 		// 전체 데이터 수
 		int totalCount = teacherNoteService.selectTeacherNoteReceiveCount(teacherId, searchText);
@@ -124,9 +117,7 @@ public class TeacherNoteController {
 		// 세션에 있는 아이디를 가져온다 (강사)
 		String teacherId = (String)session.getAttribute("loginId");
 		
-		// [Logger] 세션에 있는 teacherId 확인
-		logger.trace("nowSessionId[" + teacherId + "]");
-		
+
 		// 한 페이지에 표시할 데이터 수
 		int rowPerPage = 10;
 		
@@ -135,8 +126,7 @@ public class TeacherNoteController {
 		
 		// [Logger] 데이터베이스로부터 강사 ID에 해당하는 발신 쪽지 목록을 가져온다
 		List<Note> noteDispatchList = teacherNoteService.selectNoteDispatchListByPage(teacherId, beginRow, rowPerPage, searchText);
-		logger.trace("noteDispatchList[" + noteDispatchList + "]");
-		
+
 		// 페이징 코드
 		// 전체 데이터 수
 		int totalCount = teacherNoteService.selectTeacherNoteDispatchCount(teacherId, searchText);

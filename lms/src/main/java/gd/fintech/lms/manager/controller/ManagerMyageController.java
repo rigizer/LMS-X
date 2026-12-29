@@ -2,8 +2,6 @@ package gd.fintech.lms.manager.controller;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,7 +20,6 @@ import gd.fintech.lms.vo.MypageImage;
 public class ManagerMyageController {
 	@Autowired private ManagerMypageService managerMypageService;
 	
-	private static final Logger log = LoggerFactory.getLogger(ManagerMyageController.class);
 	
 	// 운영자 마이페이지
 	@GetMapping("/auth/manager/mypage/mypageOne")
@@ -31,8 +28,7 @@ public class ManagerMyageController {
 		String accountId = (String)session.getAttribute("loginId");
 		Manager manager = managerMypageService.selectManagerMypage(accountId);
 		
-		log.debug(manager.toString());
-		
+
 		//운영자 이미지 찾기
 		MypageImage mypageImage = managerMypageService.selectManagerImage(accountId);
 		if (mypageImage != null) {

@@ -113,9 +113,7 @@ public class TeacherLectureArchiveController {
 		// 자료 조회
 		List<LectureArchive> lectureArchive = teacherLectureArchiveService.selectTeacherLectureArchiveOne(archiveNo, lectureNo);
 		
-		// [Logger] 세션에 있는 teacherId, teacherName 확인
-		logger.trace("lectureArchive[ " + lectureArchive + " ]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("lectureArchive", lectureArchive);
 		
@@ -131,9 +129,7 @@ public class TeacherLectureArchiveController {
 		String teacherId = (String)session.getAttribute("loginId");
 		String teacherName = (String)session.getAttribute("loginName");
 		
-		// [Logger] 세션에 있는 teacherId, teacherName 확인
-		logger.trace("nowSession[ " + teacherId + ", " + teacherName + " ]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("teacherId", teacherId);
 		model.addAttribute("teacherName", teacherName);
@@ -180,9 +176,7 @@ public class TeacherLectureArchiveController {
 		lectureArchiveForm.setAccountId((String)session.getAttribute("loginId"));
 		lectureArchiveForm.setLectureArchiveWriter((String)session.getAttribute("loginName"));
 		
-		// [Logger] 자료 Form(lectureArchiveForm)
-		logger.trace("lectureArchiveForm[ " + lectureArchiveForm + "]");
-		
+
 		teacherLectureArchiveService.updateTeacherLectureArchive(lectureArchiveForm);
 		
 		// [Redirect] 강좌 고유번호(lectureNo)에 해당하는 게시글로 이동

@@ -3,6 +3,7 @@ package gd.fintech.lms.vo;
 import java.util.List;
 
 import lombok.Data;
+import lombok.ToString;
 
 // 질문 Vo
 // 강좌별 질문게시판에 작성될 제목과 내용을 기록한다.
@@ -18,6 +19,7 @@ public class Question {
 	private String	questionCreatedate;				// 질문 생성 일시
 	private String	questionUpdatedate;				// 질문 업데이트 일시
 	private int		questionCount;					// 질문 조회수
+	@ToString.Exclude
 	private String	questionPassword;				// 질문 비밀번호 (비밀글 설정시 필요)
 	private List<QuestionFile> questionFileList;	// 질문게시판 파일 리스트
 }

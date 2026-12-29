@@ -49,9 +49,7 @@ public class TeacherSyllabusController {
 	public String insertSyllabus(SyllabusForm syllabusForm, @PathVariable(value = "lectureNo") int lectureNo) {
 		syllabusForm.setLectureNo(lectureNo);
 		
-		// [Logger] 강의계획서 Form(syllabusForm)
-		logger.trace("syllabusForm[" + syllabusForm + "]");
-		
+
 		teacherSyllabusService.insertTeacherSyllabus(syllabusForm);
 		
 		// [Redirect] 강의계획서 첨부파일을 업로드 후 강의계획서 조회 페이지로 이동

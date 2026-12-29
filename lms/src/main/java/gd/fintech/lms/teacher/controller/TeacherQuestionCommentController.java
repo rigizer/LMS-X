@@ -4,8 +4,6 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,9 +17,6 @@ import gd.fintech.lms.vo.QuestionComment;
 @Controller
 public class TeacherQuestionCommentController {
 	@Autowired TeacherQuestionCommentService teacherQuestionCommentService;
-	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
 	// 댓글 추가
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/question/questionOne/{questionNo}/insertTeacherQuestionComment")
@@ -70,9 +65,7 @@ public class TeacherQuestionCommentController {
 		questionComment.setAccountId((String)session.getAttribute("loginId"));
 		questionComment = teacherQuestionCommentService.getTeacherQuestionCommentOne(questionComment, lectureNo);
 		
-		// [Logger] 댓글 상세보기(questionComment)
-		logger.trace("questionComment [" + questionComment + "]");
-		
+
 		// model을 통해 View에 다음과 같은 정보를 보내준다.
 		model.addAttribute("questionComment", questionComment);
 		

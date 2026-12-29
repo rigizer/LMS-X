@@ -2,8 +2,6 @@ package gd.fintech.lms.student.controller;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,7 +19,6 @@ import gd.fintech.lms.vo.StudentForm;
 public class StudentMypageController {
 	@Autowired private StudentMypageService studentMypageService;
 		
-	private static final Logger log = LoggerFactory.getLogger(StudentMypageController.class);
 
 	// 학생 마이페이지
 	@GetMapping("/auth/student/mypage/mypageOne")
@@ -30,8 +27,7 @@ public class StudentMypageController {
 		String accountId = (String)session.getAttribute("loginId");
 		Student student = studentMypageService.selectstudentMypage(accountId);
 		
-		log.debug(student.toString());
-		
+
 		MypageImage mypageImage = studentMypageService.selectManagerImage(accountId);
 		if (mypageImage != null) {
 			session.setAttribute("loginImage", mypageImage.getMypageImageUuid());
@@ -54,8 +50,7 @@ public class StudentMypageController {
 		// 수정 대상은 요청 값이 아니라 로그인한 계정
 		studentForm.setStudentId((String)session.getAttribute("loginId"));
 		
-		log.debug(studentForm.toString());
-		
+
 		studentMypageService.updatestudentMypage(studentForm);
 		return "redirect:/auth/student/mypage/mypageOne";
 	}

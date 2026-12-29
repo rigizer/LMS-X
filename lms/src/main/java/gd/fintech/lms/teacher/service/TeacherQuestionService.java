@@ -4,8 +4,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,9 +17,6 @@ import gd.fintech.lms.vo.Question;
 public class TeacherQuestionService {
 	@Autowired private TeacherQuestionMapper teacherQuestionMapper;
 
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-	
 	// 강좌 질문 게시판 목록 출력
 	// 강좌 번호(lecureNo)
 	public List<Question> getTeacherQuestionListByPage(int lectureNo, int beginRow, int rowPerPage){
@@ -32,9 +27,7 @@ public class TeacherQuestionService {
 		
 		List<Question> teacherQuestionList = teacherQuestionMapper.selectTeacherQuestionListByPage(map);
 		
-		// [Logger] 강좌 질문 목록(teacherQuestionList)
-		logger.trace("teacherQuestionList [" + teacherQuestionList +"]");
-		
+
 		return teacherQuestionList;
 	}
 	

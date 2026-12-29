@@ -8,8 +8,6 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,9 +21,6 @@ import gd.fintech.lms.vo.Note;
 @Controller
 public class ManagerNoteController {
 	@Autowired ManagerNoteService managerNoteService;
-	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
 	// 쪽지 수신 목록
 	@GetMapping("auth/manager/note/noteReceiveList/{currentPage}")
@@ -196,9 +191,7 @@ public class ManagerNoteController {
 		Note note = managerNoteService.selectNoteReceiveOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("receiver");
 		
-		// [Logger] 수신된 쪽지
-		logger.trace("note[" + note + "]");
-		
+
 		// model을 통해 view에 다음과 같은 정보들을 보내준다.
 		model.addAttribute("note",note);
 		// [View] /auth/manager/note/noteReceiveOne.jsp
@@ -213,9 +206,7 @@ public class ManagerNoteController {
 		Note note = managerNoteService.selectNoteDispatchOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("dispatcher");
 		
-		// [Logger] 수신된 쪽지
-		logger.trace("note[" + note + "]");
-		
+
 		// model을 통해 view에 다음과 같은 정보들을 보내준다.
 		model.addAttribute("note",note);
 		return "/auth/manager/note/noteOne";

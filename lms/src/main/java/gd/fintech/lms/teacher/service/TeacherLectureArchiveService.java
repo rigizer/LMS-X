@@ -78,9 +78,7 @@ public class TeacherLectureArchiveService {
 		lectureArchive.setLectureArchiveTitle(lectureArchiveForm.getLectureArchiveTitle().replaceAll("(?i)<script", "&lt;script"));
 		lectureArchive.setLectureArchiveContent(lectureArchiveForm.getLectureArchiveContent().replaceAll("(?i)<script", "&lt;script"));
 		
-		// [Logger] 강좌 자료 입력 확인
-		logger.trace("lectureArchive - " + lectureArchive);
-		
+
 		// Mapper를 통해 lectureArchive의 내용을 입력
 		teacherLectureArchiveMapper.insertTeacherLectureArchive(lectureArchive);
 		
@@ -105,9 +103,7 @@ public class TeacherLectureArchiveService {
 		lectureArchive.setLectureArchiveTitle(lectureArchiveForm.getLectureArchiveTitle().replaceAll("(?i)<script", "&lt;script"));
 		lectureArchive.setLectureArchiveContent(lectureArchiveForm.getLectureArchiveContent().replaceAll("(?i)<script", "&lt;script"));
 		
-		// [Logger] 강좌 자료 입력 확인
-		logger.trace("lectureArchive - " + lectureArchive);
-		
+
 		// Mapper를 통해 lectureArchive의 내용을 수정
 		Access.changed(teacherLectureArchiveMapper.updateTeacherLectureArchive(lectureArchive));
 		

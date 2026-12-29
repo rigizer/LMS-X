@@ -1,16 +1,14 @@
 package gd.fintech.lms.teacher.service;
 
-import gd.fintech.lms.common.Access;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherNoteMapper;
 import gd.fintech.lms.vo.Note;
 
@@ -18,9 +16,6 @@ import gd.fintech.lms.vo.Note;
 @Transactional
 public class TeacherNoteService {
 	@Autowired private TeacherNoteMapper teacherNoteMapper;
-	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
 	// 쪽지 수신함
 	public List<Note> selectNoteReceiveListByPage(String teacherId, int beginRow, int rowPerPage, String searchText) {
@@ -32,9 +27,7 @@ public class TeacherNoteService {
 		
 		List<Note> noteReceiveList = teacherNoteMapper.selectNoteReceiveListByPage(map);
 		
-		// [Logger] 쪽지 수신 목록(noteReceiveList)
-		logger.trace("noteReceiveList[" + noteReceiveList + "]");
-		
+
 		return noteReceiveList;
 	}
 	
@@ -56,9 +49,7 @@ public class TeacherNoteService {
 		
 		List<Note> noteDispatchList = teacherNoteMapper.selectNoteDispatchListByPage(map);
 		
-		// [Logger] 쪽지 발신 목록(noteDispatchList)
-		logger.trace("noteDispatchList[" + noteDispatchList + "]");
-		
+
 		return noteDispatchList;
 	}
 	

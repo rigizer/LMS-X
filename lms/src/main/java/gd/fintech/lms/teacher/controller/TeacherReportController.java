@@ -115,9 +115,7 @@ public class TeacherReportController {
 		// 과제 고유번호(reportNo)에 해당하는 학생 과제 제출 목록을 데이터베이스에서 가져온다
 		List<ReportSubmit> reportSubmitList = teacherReportService.getTeacherReportSubmitList(lectureNo, reportNo);
 		
-		// [Logger] 학생 과제 제출 목록(List<ReportSubmit>) 확인
-		logger.trace("reportSubmitList[" + reportSubmitList + "]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("report", report);
 		model.addAttribute("reportSubmitList", reportSubmitList);
@@ -195,9 +193,7 @@ public class TeacherReportController {
 		// 과제 제출 고유번호(reportSubmitNo)에 해당하는 과제의 정보를 데이터베이스에서 가져온다
 		List<ReportSubmit> reportSubmit = teacherReportService.selectTeacherReportSubmitOne(reportSubmitNo, lectureNo);
 		
-		// [Logger] 과제 제출(reportSubmit) 확인
-		logger.trace("reportSubmit[" + reportSubmit + "]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("reportSubmit", reportSubmit);
 		
@@ -222,9 +218,7 @@ public class TeacherReportController {
 			@PathVariable(value = "lectureNo") int lectureNo, 
 			@PathVariable(value = "reportNo") int reportNo, 
 			@PathVariable(value = "reportSubmitNo") int reportSubmitNo) {
-		// [Logger] 과제 제출(reportSubmit) 확인
-		logger.trace("reportSubmit[" + reportSubmit + "]");
-		
+
 		teacherReportService.insertTeacherReportSubmit(reportSubmit, reportSubmitNo, lectureNo);
 		
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/report/reportOne/" + reportNo + "/reportSubmitOne/" + reportSubmitNo;
@@ -239,9 +233,7 @@ public class TeacherReportController {
 		// 과제 제출 고유번호(reportSubmitNo)에 해당하는 과제의 정보를 데이터베이스에서 가져온다
 		List<ReportSubmit> reportSubmit = teacherReportService.selectTeacherReportSubmitOne(reportSubmitNo, lectureNo);
 		
-		// [Logger] 과제 제출(reportSubmit) 확인
-		logger.trace("reportSubmit[" + reportSubmit + "]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("reportSubmit", reportSubmit);
 		
@@ -255,9 +247,7 @@ public class TeacherReportController {
 			@PathVariable(value = "lectureNo") int lectureNo, 
 			@PathVariable(value = "reportNo") int reportNo, 
 			@PathVariable(value = "reportSubmitNo") int reportSubmitNo) {
-		// [Logger] 과제 제출(reportSubmit) 확인
-		logger.trace("reportSubmit[" + reportSubmit + "]");
-		
+
 		teacherReportService.updateTeacherReportSubmit(reportSubmit, reportSubmitNo, lectureNo);
 		
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/report/reportOne/" + reportNo + "/reportSubmitOne/" + reportSubmitNo;

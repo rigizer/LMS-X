@@ -31,7 +31,6 @@ public class StudentIndexController {
 		String accountId = (String)session.getAttribute("loginId");
 		String accountName = (String)session.getAttribute("loginName");
 		String accountImage = (String)session.getAttribute("loginImage");
-		System.out.println(accountImage);
 		int rowPerPage = 10; // 한페이지에 출력할 개수
 		int totalCount = studentLectureService.selectStudentClassListEndPage(accountId); // 게시글 총 개수
 		int beginRow = (currentPage - 1) * rowPerPage; // 시작 페이지

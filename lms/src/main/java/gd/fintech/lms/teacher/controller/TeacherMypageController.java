@@ -2,8 +2,6 @@ package gd.fintech.lms.teacher.controller;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,7 +21,6 @@ public class TeacherMypageController {
 @Autowired private TeacherMypageService teacherMypageService;
 	
 	
-	private static final Logger log = LoggerFactory.getLogger(TeacherMypageController.class);
 
 	// 강사 마이페이지
 	@GetMapping("/auth/teacher/mypage/mypageOne")
@@ -32,8 +29,7 @@ public class TeacherMypageController {
 		String accountId = (String)session.getAttribute("loginId");
 		Teacher teacher = teacherMypageService.selectTeacherMypage(accountId);
 		
-		log.debug(teacher.toString());
-		
+
 		MypageImage mypageImage = teacherMypageService.selectManagerImage(accountId);
 		if (mypageImage != null) {
 			session.setAttribute("loginImage", mypageImage.getMypageImageUuid());
@@ -56,8 +52,7 @@ public class TeacherMypageController {
 		// 수정 대상은 요청 값이 아니라 로그인한 계정
 		teacherForm.setTeacherId((String)session.getAttribute("loginId"));
 		
-		log.debug(teacherForm.toString());
-		
+
 		teacherMypageService.updateTeacherMypage(teacherForm);
 		return "redirect:/auth/teacher/mypage/mypageOne";
 	}
