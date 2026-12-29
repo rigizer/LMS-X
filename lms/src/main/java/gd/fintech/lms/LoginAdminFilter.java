@@ -30,7 +30,7 @@ public class LoginAdminFilter implements Filter {
 		HttpSession session = ((HttpServletRequest) request).getSession();
 
 		// 권한실패
-		if (!session.getAttribute("loginLevel").equals(4)) {
+		if (!Integer.valueOf(4).equals(session.getAttribute("loginLevel"))) {
 			((HttpServletResponse) response).sendRedirect(((HttpServletRequest) request).getContextPath() + "/");
 
 			return;

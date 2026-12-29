@@ -29,7 +29,7 @@ public class LoginStudentFilter implements Filter {
 		HttpSession session = ((HttpServletRequest) request).getSession();
 
 		//권한실패
-		if (!session.getAttribute("loginLevel").equals(1)) {
+		if (!Integer.valueOf(1).equals(session.getAttribute("loginLevel"))) {
 			
 			((HttpServletResponse) response).sendRedirect(((HttpServletRequest) request).getContextPath() + "/");
 

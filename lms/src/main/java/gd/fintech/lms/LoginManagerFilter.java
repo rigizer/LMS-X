@@ -29,7 +29,7 @@ public class LoginManagerFilter implements Filter {
 		HttpSession session = ((HttpServletRequest) request).getSession();
 
 		//권한실패
-		if (!session.getAttribute("loginLevel").equals(3)) {
+		if (!Integer.valueOf(3).equals(session.getAttribute("loginLevel"))) {
 			
 			((HttpServletResponse) response).sendRedirect(((HttpServletRequest) request).getContextPath() + "/");
 
