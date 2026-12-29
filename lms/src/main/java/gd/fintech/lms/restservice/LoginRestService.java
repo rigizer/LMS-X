@@ -22,26 +22,15 @@ public class LoginRestService {
 		
 		// 로그인 정보가 없으면 none
 		Account loginAccount = loginService.getLoginCheck(account, ip);
-		String accountStateCheck = loginAccount == null ? "none" : loginAccount.getAccountState();
-		
-		// 상태가 대기인 경우
-		if (accountStateCheck.equals("대기")) {
-			accountStateCheck = "wait";
-			 
+		if (loginAccount == null) {
+			return "none";
 		}
-		// 상태가 탈퇴인 경우
-		if (accountStateCheck.equals("탈퇴")) {
-			accountStateCheck = "secession";
-			
-		}
-		// 상태가 활성화인 경우
-		if (accountStateCheck.equals("활성화")) { 
-			accountStateCheck = "active";
-		}
-		// 상태가 휴면인 경우
-		if (accountStateCheck.equals("휴면")) {
-			accountStateCheck = "dormant";
-		}
-		return accountStateCheck;
+		return switch (loginAccount.getAccountState()) {
+			case "대기" -> "wait";
+			case "탈퇴" -> "secession";
+			case "활성화" -> "active";
+			case "휴면" -> "dormant";
+			case String state -> state;
+		};
 	}
 }

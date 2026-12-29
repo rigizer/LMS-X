@@ -54,64 +54,19 @@ public class ForgotController {
 	@GetMapping("/student/forgotIdAndPassword")
 	public String studentAccountMailSend(HttpSession session) {
 		// 로그인일 때  접속 차단
-		if ( session.getAttribute("loginId") != null ) {
-			// session에 들어 있는 loginLevel에 따라 index페이지 이동
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "studentForgotIdAndPassword";
+		return IndexPage.redirectOr(session, "studentForgotIdAndPassword");
 	}
 	// 강사 아이디 및 비밀번호 찾기
 	@GetMapping("/teacher/forgotIdAndPassword")
 	public String teacherAccountMailSend(HttpSession session) {
 		// 로그인일 때  접속 차단
-		if ( session.getAttribute("loginId") != null ) {
-			// session에 들어 있는 loginLevel에 따라 index페이지 이동
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "teacherForgotIdAndPassword";
+		return IndexPage.redirectOr(session, "teacherForgotIdAndPassword");
 	}
 	// 운영자 아이디 및 비밀번호 찾기
 	@GetMapping("/manager/forgotIdAndPassword")
 	public String managerAccountMailSend(HttpSession session) {
 		// 로그인일 때  접속 차단
-		if ( session.getAttribute("loginId") != null ) {
-			// session에 들어 있는 loginLevel에 따라 index페이지 이동
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "managerForgotIdAndPassword";
+		return IndexPage.redirectOr(session, "managerForgotIdAndPassword");
 	}
 	
 	@PostMapping("/forgotIdAndPassword")

@@ -31,23 +31,8 @@ public class LoginController {
 	// 로그인 페이지 이동
 	@GetMapping({"/","/login"})
 	public String login(HttpSession session) {
-		
-		// 로그인이 되어 있으면
-		if ( session.getAttribute("loginId") != null ) {
-			if ( session.getAttribute("loginLevel").equals(1) ) {
-				return "redirect:/auth/student/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(2) ) {
-				return "redirect:/auth/teacher/index/1";
-			}
-			if ( session.getAttribute("loginLevel").equals(3) ) {
-				return "redirect:/auth/manager/index";
-			}
-			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index/1";
-			}
-		}
-		return "login";
+		// 로그인이 되어 있으면 첫 화면으로 이동
+		return IndexPage.redirectOr(session, "login");
 	}
 	
 	//로그인 시 확인
