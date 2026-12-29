@@ -2,8 +2,6 @@ package gd.fintech.lms.common;
 
 import java.io.File;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -23,7 +21,7 @@ public class PathUtil {
 	}
 	
 	// 업로드 종류별 폴더 경로 (폴더가 없으면 생성)
-	public String PATH(String dirName, HttpServletRequest request) {
+	public String PATH(String dirName) {
 		File dir = new File(uploadDir, dirName);
 		dir.mkdirs();
 		return dir.getPath() + File.separator;

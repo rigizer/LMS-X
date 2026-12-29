@@ -88,7 +88,7 @@ public class FileStore {
 		if (!isFileName(fileName)) {
 			return;
 		}
-		File file = new File(pathUtil.PATH(dirName, null), fileName);
+		File file = new File(pathUtil.PATH(dirName), fileName);
 		if (!TransactionSynchronizationManager.isSynchronizationActive()) {
 			deleteFile(file);
 			return;
@@ -103,7 +103,7 @@ public class FileStore {
 	
 	private StoredFile store(String dirName, MultipartFile file, String ext) {
 		String fileName = UUID.randomUUID().toString().replace("-", "") + "." + ext;
-		File target = new File(pathUtil.PATH(dirName, null), fileName);
+		File target = new File(pathUtil.PATH(dirName), fileName);
 		
 		if (TransactionSynchronizationManager.isSynchronizationActive()) {
 			TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {

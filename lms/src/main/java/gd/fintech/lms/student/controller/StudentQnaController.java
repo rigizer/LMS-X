@@ -25,7 +25,6 @@ import gd.fintech.lms.vo.QuestionForm;
 @Controller
 @RequiredArgsConstructor
 public class StudentQnaController {
-	// Autowired annotation 사용
 	private final StudentQnaService studentQnaService;
 	private final StudentQnaCommentService studentQnaCommentService;
 	// Qna 리스트 페이징

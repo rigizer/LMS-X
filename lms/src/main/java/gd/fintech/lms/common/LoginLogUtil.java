@@ -10,22 +10,22 @@ public class LoginLogUtil {
 		String browserInfo = req.getHeader("User-Agent"); // 사용자 User-Agent 값 얻기 
 		// 익스플로러
 		if (browserInfo != null) { 
-			if (browserInfo.indexOf("Trident") != -1) {
+			if (browserInfo.contains("Trident")) {
 				browser = "Internet Explorer";
 			// 엣지
-			} else if (browserInfo.indexOf("Edg") != -1) {
+			} else if (browserInfo.contains("Edg")) {
 				browser = "Edge";
 			// 크롬
-			} else if (browserInfo.indexOf("Chrome") != -1) {
+			} else if (browserInfo.contains("Chrome")) {
 				browser = "Chrome";
 			// 파이어 폭스
-			} else if (browserInfo.indexOf("Firefox") != -1) {
+			} else if (browserInfo.contains("Firefox")) {
 				browser = "Firefox";
 			// 사파리
-			} else if (browserInfo.indexOf("Safari") != -1) {
+			} else if (browserInfo.contains("Safari")) {
 				browser = "Safari";
 			// 오페라
-			} else if (browserInfo.indexOf("Opera") != -1) {
+			} else if (browserInfo.contains("Opera")) {
 				browser = "Opera";
 			} else {
 				browser = "알 수 없는 브라우저";
@@ -48,37 +48,37 @@ public class LoginLogUtil {
 		if (clientOs == null) {
 			return "알 수 없는 운영체제";
 		}
-		if (clientOs.indexOf("iPhone") != -1 && clientOs.indexOf("Mobile") != -1) {  // 모바일 - 아이폰
+		if (clientOs.contains("iPhone") && clientOs.contains("Mobile")) {  // 모바일 - 아이폰
 			os = "iPhone"; 
-		} else if (clientOs.indexOf("Android") != -1 && clientOs.indexOf("Mobile") != -1) {  // 모바일 - 안드로이드
+		} else if (clientOs.contains("Android") && clientOs.contains("Mobile")) {  // 모바일 - 안드로이드
 			os = "Android"; 
-		} else if (clientOs.indexOf("NT 10.0") != -1) {
+		} else if (clientOs.contains("NT 10.0")) {
 			os = "Windows 10";
-		} else if (clientOs.indexOf("NT 7.0") != -1) {
+		} else if (clientOs.contains("NT 7.0")) {
 			os = "Windows 7";
-		} else if (clientOs.indexOf("NT 6.0") != -1) {
+		} else if (clientOs.contains("NT 6.0")) {
 			os = "Windows Vista/Server 2008";
-		} else if (clientOs.indexOf("NT 5.2") != -1) {
+		} else if (clientOs.contains("NT 5.2")) {
 			os = "Windows Server 2003";
-		} else if (clientOs.indexOf("NT 5.1") != -1) {
+		} else if (clientOs.contains("NT 5.1")) {
 			os = "Windows XP";
-		} else if (clientOs.indexOf("NT 5.0") != -1) {
+		} else if (clientOs.contains("NT 5.0")) {
 			os = "Windows 2000";
-		} else if (clientOs.indexOf("NT") != -1) {
+		} else if (clientOs.contains("NT")) {
 			os = "Windows NT";
-		} else if (clientOs.indexOf("NT 9x 4.90") != -1) {
+		} else if (clientOs.contains("NT 9x 4.90")) {
 			os = "Windows Me";
-		} else if (clientOs.indexOf("98") != -1) {
+		} else if (clientOs.contains("98")) {
 			os = "Windows 98";
-		} else if (clientOs.indexOf("95") != -1) {
+		} else if (clientOs.contains("95")) {
 			os = "Windows 95";
-		} else if (clientOs.indexOf("Win16") != -1) {
+		} else if (clientOs.contains("Win16")) {
 			os = "Windows 3.x";
-		} else if (clientOs.indexOf("Windows") != -1) {
+		} else if (clientOs.contains("Windows")) {
 			os = "Windows";
-		} else if (clientOs.indexOf("Linux") != -1) {
+		} else if (clientOs.contains("Linux")) {
 			os = "Linux";
-		} else if (clientOs.indexOf("Macintosh") != -1) {
+		} else if (clientOs.contains("Macintosh")) {
 			os = "Macintosh";
 		} else {
 			os = "알 수 없는 운영체제";

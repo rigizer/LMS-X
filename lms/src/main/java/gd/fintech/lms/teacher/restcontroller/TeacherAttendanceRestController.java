@@ -60,11 +60,7 @@ public class TeacherAttendanceRestController {
 		map.put("attendanceDay", attendanceDay);			// 년
 		map.put("accountId", accountId);					// 학생 계정
 		map.put("attendanceState", attendanceState);		// 출석 상태
-		if (attendanceRemark.equals("")) {
-			map.put("attendanceRemark", null);				// 출석 사유 (X)
-		} else {
-			map.put("attendanceRemark", attendanceRemark);	// 출석 사유 (O)
-		}
+		map.put("attendanceRemark", attendanceRemark.isEmpty() ? null : attendanceRemark);	// 출석 사유 (없으면 null)
 		
 		teacherAttendanceRestService.insertAttendance(map);
 	}
@@ -93,11 +89,7 @@ public class TeacherAttendanceRestController {
 		map.put("currentDay", currentDay);					// 일
 		map.put("accountId", accountId);					// 학생 계정
 		map.put("attendanceState", attendanceState);		// 출석 상태
-		if (attendanceRemark.equals("")) {
-			map.put("attendanceRemark", null);				// 출석 사유 (X)
-		} else {
-			map.put("attendanceRemark", attendanceRemark);	// 출석 사유 (O)
-		}
+		map.put("attendanceRemark", attendanceRemark.isEmpty() ? null : attendanceRemark);	// 출석 사유 (없으면 null)
 		
 		teacherAttendanceRestService.updateAttendance(map);
 	}

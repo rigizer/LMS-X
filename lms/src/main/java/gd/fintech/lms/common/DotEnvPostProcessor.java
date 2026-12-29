@@ -5,7 +5,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.List;
 import java.util.Properties;
 
 import org.springframework.boot.EnvironmentPostProcessor;
@@ -18,8 +18,8 @@ public class DotEnvPostProcessor implements EnvironmentPostProcessor {
 
 	@Override
 	public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
-		for (String name : new String[] { ".env", "../.env" }) {
-			Path path = Paths.get(name);
+		for (String name : List.of(".env", "../.env")) {
+			Path path = Path.of(name);
 			if (!Files.isRegularFile(path)) {
 				continue;
 			}

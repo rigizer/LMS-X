@@ -23,13 +23,7 @@ public class ForgotRestService {
 		student.setStudentName(name);
 		student.setStudentPhone(phone);
 		
-		Student selectStudent = forgotRestMapper.selectStudent(student);
-		String returnString = "false";
-		if(selectStudent != null) {
-			returnString = "true";
-		}
-		
-		return returnString;
+		return String.valueOf(forgotRestMapper.selectStudent(student) != null);
 	}
 	
 	// 강사 정보 찾기 있으면 true , 없으면 false
@@ -39,13 +33,7 @@ public class ForgotRestService {
 		teacher.setTeacherName(name);
 		teacher.setTeacherPhone(phone);
 		
-		Teacher selectTeacher = forgotRestMapper.selectTeacher(teacher);
-		String returnString = "false";
-		if(selectTeacher != null) {
-			returnString = "true";
-		}
-		
-		return returnString;
+		return String.valueOf(forgotRestMapper.selectTeacher(teacher) != null);
 	}
 		
 	// 운영자 정보 찾기 있으면 true , 없으면 false
@@ -55,12 +43,6 @@ public class ForgotRestService {
 		manager.setManagerName(name);
 		manager.setManagerPhone(phone);
 		
-		Manager selectManager = forgotRestMapper.selectManager(manager);
-		String returnString = "false";
-		if(selectManager != null) {
-			returnString = "true";
-		}
-		
-		return returnString;
+		return String.valueOf(forgotRestMapper.selectManager(manager) != null);
 	}	
 }
