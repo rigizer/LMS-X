@@ -634,6 +634,9 @@ def write_flow(clients, admin_id, password, state):
     manager.post(f"/auth/manager/textbook/deleteTextbook/{isbn}9")
     manager.post(f"/auth/manager/faq/deleteFaq/{faq}")
     manager.post(f"/auth/manager/lmsNotice/deleteLmsNoticeOne/{notice}")
+    for client, path in ((manager, "manager/lmsNotice/lmsNoticeOne"), (manager, "manager/lmsNotice/updateLmsNoticeOne"),
+                         (teacher, "teacher/lmsNotice/lmsNoticeOne"), (student, "student/lmsNotice/lmsNoticeOne")):
+        gone(client, "공지사항", f"/auth/{path}/{notice}")
     manager.post(f"/auth/manager/lecture/updateLectureStat/{lec}")
     manager.get("/auth/manager/lecture/lectureList/1")
     student.get("/auth/student/index/1")

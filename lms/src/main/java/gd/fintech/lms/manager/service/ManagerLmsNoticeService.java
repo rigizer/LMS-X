@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.manager.mapper.ManagerLmsNoticeMapper;
 import gd.fintech.lms.vo.LmsNotice;
 
@@ -32,10 +33,10 @@ public class ManagerLmsNoticeService {
 		return managerLmsNoticeMapper.selectLmsNoticeListCount();
 	}
 	
-	// 공지사항 조회수 증가
+	// 공지사항 조회수 증가 (삭제된 공지이면 404)
 	public int updateLmsNoticeOneCount(int lmsNoticeNo) {
 		
-		LmsNotice lmsNotice = managerLmsNoticeMapper.selectLmsNoticeOne(lmsNoticeNo);
+		LmsNotice lmsNotice = getLmsNoitceOne(lmsNoticeNo);
 		
 		return managerLmsNoticeMapper.updateLmsNoticeOneCount(lmsNotice);
 	}
@@ -43,19 +44,19 @@ public class ManagerLmsNoticeService {
 	// 공지사항 상세보기
 	public LmsNotice getLmsNoitceOne(int lmsNoticeNo) {
 		
-		return managerLmsNoticeMapper.selectLmsNoticeOne(lmsNoticeNo);
+		return Access.found(managerLmsNoticeMapper.selectLmsNoticeOne(lmsNoticeNo));
 	}
 	
 	// 공지사항 수정
-	public int updateLmsNoticeOne(LmsNotice lmsNotice) {
+	public void updateLmsNoticeOne(LmsNotice lmsNotice) {
 		
-		return managerLmsNoticeMapper.updateLmsNoticeOne(lmsNotice);
+		Access.changed(managerLmsNoticeMapper.updateLmsNoticeOne(lmsNotice));
 	}
 	
 	// 공지사항 삭제
-	public int deleteLmsNoticeOne(int lmsNoticeNo) {
+	public void deleteLmsNoticeOne(int lmsNoticeNo) {
 		
-		return managerLmsNoticeMapper.deleteLmsNoticeOne(lmsNoticeNo);
+		Access.changed(managerLmsNoticeMapper.deleteLmsNoticeOne(lmsNoticeNo));
 	}
 	
 	// 공지사항 추가
