@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherLectureNoticeMapper;
 import gd.fintech.lms.vo.LectureNotice;
 
@@ -56,14 +57,14 @@ public class TeacherLectureNoticeService {
 	
 	// 강좌 공지사항 상세보기
 	// 강좌 공지사항 번호(lectureNoticeNo)
-	public LectureNotice getTeacherNoticeOne(int lectureNoticeNo) {
-		return teacherLectureNoticeMapper.selectTeacherLectureNoticeOne(lectureNoticeNo);
+	public LectureNotice getTeacherNoticeOne(int lectureNoticeNo, int lectureNo) {
+		return Access.found(teacherLectureNoticeMapper.selectTeacherLectureNoticeOne(lectureNoticeNo, lectureNo));
 	}
 	
 	// 강좌 공지사항 상세보기 조회수 증가
 	// 강좌 공지사항 번호(lectureNoticeNo)
-	public int updateTeacherLectureNoticeCountUp(int lectureNoticeNo) {
-		return teacherLectureNoticeMapper.updateTeacherLectureNoticeCountUp(lectureNoticeNo);
+	public void updateTeacherLectureNoticeCountUp(int lectureNoticeNo, int lectureNo) {
+		Access.changed(teacherLectureNoticeMapper.updateTeacherLectureNoticeCountUp(lectureNoticeNo, lectureNo));
 	}
 	
 	// 강좌 공지사항 작성
@@ -73,13 +74,13 @@ public class TeacherLectureNoticeService {
 	
 	// 강좌 공지사항 삭제
 	// 강좌 공지사항 번호(lectureNoticeNo)
-	public void deleteTeacherLectureNotice(int lectureNoticeNo) {
-		teacherLectureNoticeMapper.deleteTeacherLectureNotice(lectureNoticeNo);
+	public void deleteTeacherLectureNotice(int lectureNoticeNo, int lectureNo) {
+		Access.changed(teacherLectureNoticeMapper.deleteTeacherLectureNotice(lectureNoticeNo, lectureNo));
 	}
 	
 	// 강좌 공지사항 수정
 	// lectureNotice에 객체에 담긴 데이터 수정
 	public void updateTeacherLectureNotice(LectureNotice lectureNotice) {
-		teacherLectureNoticeMapper.updateTeacherLectureNotice(lectureNotice);
+		Access.changed(teacherLectureNoticeMapper.updateTeacherLectureNotice(lectureNotice));
 	}
 }

@@ -48,7 +48,7 @@
 	</select>
 	
 	<!-- 강의 고유번호에 해당하는 공지사항 상세보기 데이터를 가져온다. -->
-	<select id="selectTeacherLectureNoticeOne" parameterType="int" resultType="gd.fintech.lms.vo.LectureNotice">
+	<select id="selectTeacherLectureNoticeOne" resultType="gd.fintech.lms.vo.LectureNotice">
 		SELECT
 			lecture_no lectureNo,
 			lecture_notice_no lectureNoticeNo, 
@@ -60,17 +60,19 @@
 		FROM
 			lecture_notice
 		WHERE
-			lecture_notice_no = #{lectureNoticeNo}
+			lecture_notice_no = #{lectureNoticeNo} AND
+			lecture_no = #{lectureNo}
 	</select>
 	
 	<!-- 강의 고유번호에 해당하는 공지사항의 조회수를 1 증가시킨다. -->
-	<update id="updateTeacherLectureNoticeCountUp" parameterType="gd.fintech.lms.vo.LectureNotice">
+	<update id="updateTeacherLectureNoticeCountUp">
 		UPDATE 
 			lecture_notice
 		SET 
 			lecture_notice_count = lecture_notice_count + 1
 		WHERE 
-			lecture_notice_no = #{lectureNoticeNo}
+			lecture_notice_no = #{lectureNoticeNo} AND
+			lecture_no = #{lectureNo}
 	</update>
 	
 	<!-- 강사가 공지사항(LectureNotice) 테이블에 공지사항(LectureNotice)에 해당하는 데이터를 입력한다 -->
@@ -101,14 +103,16 @@
 			lecture_notice_content = #{lectureNoticeContent},
 			lecture_notice_updatedate = NOW()
 		WHERE
-			lecture_notice_no = #{lectureNoticeNo}
+			lecture_notice_no = #{lectureNoticeNo} AND
+			lecture_no = #{lectureNo}
 	</update>
 	
 	<!-- 강사가 공지사항번호(lectureNoticeNo)에 해당하는 데이터를 삭제한다 -->
-	<delete id="deleteTeacherLectureNotice" parameterType="int">
+	<delete id="deleteTeacherLectureNotice">
 		DELETE FROM
 			lecture_notice
 		WHERE 
-			lecture_notice_no = #{lectureNoticeNo}
+			lecture_notice_no = #{lectureNoticeNo} AND
+			lecture_no = #{lectureNo}
 	</delete>
 </mapper>

@@ -2,13 +2,14 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.teacher.restmapper.TeacherLectureArchiveRestMapper">
 	<!-- 강좌 첨부파일 다운 횟수 증가 -->
-	<update id="updateLectureArchiveFileCount" parameterType="String">
+	<update id="updateLectureArchiveFileCount">
 		UPDATE 
 			lecture_archive_file
 		SET
 			lecture_archive_file_count = lecture_archive_file_count + 1
 		WHERE 
-			lecture_archive_file_uuid = #{uuid}
+			lecture_archive_file_uuid = #{uuid} AND
+			lecture_archive_no IN (SELECT lecture_archive_no FROM lecture_archive WHERE lecture_no = #{lectureNo})
 	</update>
 	
 	<!-- 과제 제출 첨부파일 다운로드 횟수 가져오기 -->
@@ -22,10 +23,11 @@
 	</select>
 	
 	<!-- 강좌 자료실 첨부파일 단일 삭제 -->
-	<delete id="deleteArchiveFileOne" parameterType="String">
+	<delete id="deleteArchiveFileOne">
 		DELETE FROM
 			lecture_archive_file
 		WHERE
-			lecture_archive_file_uuid = #{uuid}
+			lecture_archive_file_uuid = #{uuid} AND
+			lecture_archive_no IN (SELECT lecture_archive_no FROM lecture_archive WHERE lecture_no = #{lectureNo})
 	</delete>
 </mapper>

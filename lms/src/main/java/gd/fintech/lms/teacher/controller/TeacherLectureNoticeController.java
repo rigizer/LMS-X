@@ -100,10 +100,10 @@ public class TeacherLectureNoticeController {
 			@PathVariable(value="lectureNo") int lectureNo,					// 강좌 고유번호
 			@PathVariable(value="lectureNoticeNo") int lectureNoticeNo) {	// 강좌 공지사항 고유번호
 		// 강좌 공지사항 조회수 +1
-		teacherLectureNoticeService.updateTeacherLectureNoticeCountUp(lectureNoticeNo);
+		teacherLectureNoticeService.updateTeacherLectureNoticeCountUp(lectureNoticeNo, lectureNo);
 		
 		// 강좌 공지사항 내용
-		LectureNotice lectureNotice = teacherLectureNoticeService.getTeacherNoticeOne(lectureNoticeNo);
+		LectureNotice lectureNotice = teacherLectureNoticeService.getTeacherNoticeOne(lectureNoticeNo, lectureNo);
 		
 		// [Logger] 강좌 공지사항(lectureNotice)
 		logger.trace("lectureNotice[" + lectureNotice + "]");
@@ -124,7 +124,8 @@ public class TeacherLectureNoticeController {
 	
 	// 강좌 공지사항 작성 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/notice/insertNotice")
-	public String insertNotice(LectureNotice lectureNotice) {
+	public String insertNotice(LectureNotice lectureNotice, @PathVariable(value = "lectureNo") int lectureNo) {
+		lectureNotice.setLectureNo(lectureNo);
 		teacherLectureNoticeService.insertTeacherLectureNotice(lectureNotice);
 		
 		// [Redirect] 강좌 공지사항 입력 후 강좌 공지사항 목록 1페이지로 이동
@@ -135,7 +136,7 @@ public class TeacherLectureNoticeController {
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/notice/updateNotice/{lectureNoticeNo}")
 	public String updateNotice(Model model, @PathVariable(value = "lectureNo")int lectureNo,
 			@PathVariable(value = "lectureNoticeNo") int lectureNoticeNo) {
-		LectureNotice lectureNotice = teacherLectureNoticeService.getTeacherNoticeOne(lectureNoticeNo);
+		LectureNotice lectureNotice = teacherLectureNoticeService.getTeacherNoticeOne(lectureNoticeNo, lectureNo);
 		
 		// [Logger] 강좌 공지사항(lectureNotice)
 		logger.trace("lectureNotice :" + lectureNotice);
@@ -149,7 +150,11 @@ public class TeacherLectureNoticeController {
 	
 	// 강좌 공지사항 수정 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/notice/updateNotice/{lectureNoticeNo}")
-	public String updateNotice(LectureNotice lectureNotice) {
+	public String updateNotice(LectureNotice lectureNotice, @PathVariable(value = "lectureNo") int lectureNo,
+			@PathVariable(value = "lectureNoticeNo") int lectureNoticeNo) {
+		lectureNotice.setLectureNo(lectureNo);
+		lectureNotice.setLectureNoticeNo(lectureNoticeNo);
+		
 		// [Logger] 강좌 공지사항(lectureNotice)
 		logger.trace("lectureNotice[" + lectureNotice + "]");
 		
@@ -163,7 +168,7 @@ public class TeacherLectureNoticeController {
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/notice/deleteNotice/{lectureNoticeNo}")
 	public String deleteNotice(@PathVariable(value="lectureNo") int lectureNo,
 			@PathVariable(value="lectureNoticeNo") int lectureNoticeNo) {
-		teacherLectureNoticeService.deleteTeacherLectureNotice(lectureNoticeNo);
+		teacherLectureNoticeService.deleteTeacherLectureNotice(lectureNoticeNo, lectureNo);
 		
 		// [Redirect] 강좌 공지사항 목록 1페이지로 이동
 		return "redirect:/auth/teacher/lecture/{lectureNo}/notice/noticeList/1";

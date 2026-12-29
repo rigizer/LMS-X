@@ -1,9 +1,5 @@
 package gd.fintech.lms.teacher.controller;
 
-import java.util.List;
-
-import jakarta.servlet.http.HttpServletRequest;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +8,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import gd.fintech.lms.teacher.service.TeacherSyllabusService;
 import gd.fintech.lms.vo.Syllabus;
@@ -51,11 +46,13 @@ public class TeacherSyllabusController {
 	
 	// 강의계획서 첨부 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/syllabus/insertSyllabus")
-	public String insertSyllabus(SyllabusForm syllabusForm, HttpServletRequest request) {
+	public String insertSyllabus(SyllabusForm syllabusForm, @PathVariable(value = "lectureNo") int lectureNo) {
+		syllabusForm.setLectureNo(lectureNo);
+		
 		// [Logger] 강의계획서 Form(syllabusForm)
 		logger.trace("syllabusForm[" + syllabusForm + "]");
 		
-		teacherSyllabusService.insertTeacherSyllabus(syllabusForm, request);
+		teacherSyllabusService.insertTeacherSyllabus(syllabusForm);
 		
 		// [Redirect] 강의계획서 첨부파일을 업로드 후 강의계획서 조회 페이지로 이동
 		return "redirect:/auth/teacher/lecture/" + syllabusForm.getLectureNo() + "/syllabus/syllabusOne";
@@ -63,8 +60,8 @@ public class TeacherSyllabusController {
 	
 	// 자료 삭제
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/syllabus/deleteSyllabus")
-	public String deleteSyllabus(@PathVariable(value = "lectureNo") int lectureNo, HttpServletRequest request) {
-		teacherSyllabusService.deleteTeacherSyllabus(lectureNo, request);
+	public String deleteSyllabus(@PathVariable(value = "lectureNo") int lectureNo) {
+		teacherSyllabusService.deleteTeacherSyllabus(lectureNo);
 		// [Redirect] 강의 계획서 첨부파일을 삭제 후 강의 계획서 조회 페이지로 이동
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/syllabus/syllabusOne";
 	}

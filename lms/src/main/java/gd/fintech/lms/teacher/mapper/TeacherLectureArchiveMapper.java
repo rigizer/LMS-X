@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.LectureArchive;
 
@@ -19,11 +20,11 @@ public interface TeacherLectureArchiveMapper {
 	
 	// 자료 조회
 	// 자료 고유번호(archiveNo)
-	List<LectureArchive> selectTeacherLectureArchiveOne(int archiveNo);
+	List<LectureArchive> selectTeacherLectureArchiveOne(@Param("archiveNo") int archiveNo, @Param("lectureNo") int lectureNo);
 	
 	// 자료 조회 조회수 증가
 	// 자료 고유번호(archiveNo)
-	int updateTeacherLectureArchiveCountUp(int archiveNo);
+	int updateTeacherLectureArchiveCountUp(@Param("archiveNo") int archiveNo, @Param("lectureNo") int lectureNo);
 	
 	// 자료 입력
 	// 자료 객체(lectureArchive)
@@ -35,5 +36,5 @@ public interface TeacherLectureArchiveMapper {
 	
 	// 자료 삭제
 	// 자료 고유번호(archiveNo)
-	int deleteTeacherLectureArchive(int archiveNo);
+	int deleteTeacherLectureArchive(@Param("archiveNo") int archiveNo, @Param("lectureNo") int lectureNo);
 }

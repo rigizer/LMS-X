@@ -15,6 +15,6 @@ public class TeacherSyllabusRestController {
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/syllabus/syllabusSubmitFileCount/{uuid}")
 	public int syllabusCount(@PathVariable(value = "lectureNo") int lectureNo,	// 강좌 고유번호
 			@PathVariable(value = "uuid") String uuid) {						// 첨부파일 UUID
-		return teacherSyllabusRestService.updateTeacherSyllabusCountUp(uuid);
+		return teacherSyllabusRestService.updateTeacherSyllabusCountUp(uuid, lectureNo);
 	}
 }
