@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -72,17 +73,17 @@
 							<c:if test="${!empty studentQueueList}">
 								<c:forEach var="sql" items="${studentQueueList}">
 									<tr>
-										<td style="font-size: 13px;">${sql.studentId}</td>
-										<td style="font-size: 13px;">${sql.studentEmail}</td>
-										<td style="font-size: 13px;">${sql.studentPhone}</td>
-										<td style="font-size: 13px;">${sql.studentName}</td>
-										<td style="font-size: 13px;">${sql.studentGender}</td>
-										<td style="font-size: 13px;">${sql.studentBirth}</td>
-										<td style="font-size: 10px;">${sql.studentAddressMain} <br> ${sql.studentAddressSub}</td>
+										<td style="font-size: 13px;"><c:out value="${sql.studentId}"/></td>
+										<td style="font-size: 13px;"><c:out value="${sql.studentEmail}"/></td>
+										<td style="font-size: 13px;"><c:out value="${sql.studentPhone}"/></td>
+										<td style="font-size: 13px;"><c:out value="${sql.studentName}"/></td>
+										<td style="font-size: 13px;"><c:out value="${sql.studentGender}"/></td>
+										<td style="font-size: 13px;"><c:out value="${sql.studentBirth}"/></td>
+										<td style="font-size: 10px;"><c:out value="${sql.studentAddressMain}"/> <br> <c:out value="${sql.studentAddressSub}"/></td>
 										<td style="font-size: 13px;">
-											<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${sql.studentId}">승인</button>
+											<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${fn:escapeXml(sql.studentId)}">승인</button>
 											
-											<div class="modal fade" id="modal-default-${sql.studentId}" tabindex="-1"
+											<div class="modal fade" id="modal-default-${fn:escapeXml(sql.studentId)}" tabindex="-1"
 												role="dialog" aria-labelledby="modal-default" aria-hidden="true">
 												<div class="modal-dialog modal- modal-dialog-centered modal-"
 													role="document">
@@ -101,23 +102,23 @@
 															<div class="py-3 text-center">
 																<i class="ni ni-bell-55 ni-3x"></i>
 																<h4 class="heading mt-4">승인 확인</h4>
-																<p>${sql.studentId} 학생의 회원가입을 승인하시겠습니까?</p>
+																<p><c:out value="${sql.studentId}"/> 학생의 회원가입을 승인하시겠습니까?</p>
 															</div>
 										
 														</div>
 										
 														<div class="modal-footer">
 															<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-															<button type="button" class="btn btn-primary ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/student/accessStudent/${currentPage}/${sql.studentId}'">승인</button>
+															<button type="button" class="btn btn-primary ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/student/accessStudent/${currentPage}/${fn:escapeXml(sql.studentId)}" onclick="location.href=this.dataset.href">승인</button>
 														</div>
 													</div>
 												</div>
 											</div>
 										</td>
 										<td style="font-size: 13px;">
-											<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${sql.studentId}">거절</button>
+											<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${fn:escapeXml(sql.studentId)}">거절</button>
 											
-											<div class="modal fade" id="modal-notification-${sql.studentId}" tabindex="-1"
+											<div class="modal fade" id="modal-notification-${fn:escapeXml(sql.studentId)}" tabindex="-1"
 												role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
 												<div class="modal-dialog modal-danger modal-dialog-centered modal-"
 													role="document">
@@ -136,14 +137,14 @@
 															<div class="py-3 text-center">
 																<i class="ni ni-bell-55 ni-3x"></i>
 																<h4 class="heading mt-4">거절 확인</h4>
-																<p>${sql.studentId} 학생의 회원가입을 거절하시겠습니까?</p>
+																<p><c:out value="${sql.studentId}"/> 학생의 회원가입을 거절하시겠습니까?</p>
 															</div>
 										
 														</div>
 										
 														<div class="modal-footer">
 															<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-															<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/student/negativeStudent/${sql.studentId}'">거절</button>
+															<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/student/negativeStudent/${fn:escapeXml(sql.studentId)}" onclick="location.href=this.dataset.href">거절</button>
 														</div>
 													</div>
 												</div>
