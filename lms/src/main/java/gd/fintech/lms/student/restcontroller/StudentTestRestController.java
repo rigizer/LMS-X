@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import gd.fintech.lms.student.restservice.StudentTestRestService;
 import gd.fintech.lms.vo.Answersheet;
+import gd.fintech.lms.swagger.ResponseSchema.ErrorItem;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -55,7 +56,8 @@ public class StudentTestRestController {
 			@SchemaProperty(name = "multiplechoiceNo", schema = @Schema(type = "integer", description = "객관식 문제 고유번호", example = "1")),
 			@SchemaProperty(name = "answerSelect", schema = @Schema(type = "string", description = "선택한 보기 번호", allowableValues = {"1", "2", "3", "4", "5"}, example = "1"))})))
 	@ApiResponse(responseCode = "200", description = "제출 완료 (본문 없음)", useReturnTypeSchema = true)
-	@ApiResponse(responseCode = "400", description = "문제 고유번호가 숫자가 아니거나 보기 번호가 올바르지 않음", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "보기 번호가 올바르지 않습니다.")))
+	@ApiResponse(responseCode = "400", description = "문제 고유번호가 숫자가 아니거나 보기 번호가 올바르지 않음", content = {@Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "보기 번호가 올바르지 않습니다.")),
+			@Content(mediaType = "application/json", schema = @Schema(implementation = ErrorItem.class))})
 	@ApiResponse(responseCode = "403", description = "평가 기간이 아니거나 수강 중인 강좌의 문제가 아님", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "평가 기간이 아닙니다.")))
 	@ApiResponse(responseCode = "409", description = "이미 답안을 제출한 문제", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "이미 답안을 제출한 문제입니다. 답을 다시 선택해 주세요.")))
 	@PostMapping("auth/student/lecture/test/insertAnswersheet")
@@ -75,7 +77,8 @@ public class StudentTestRestController {
 			@SchemaProperty(name = "multiplechoiceNo", schema = @Schema(type = "integer", description = "객관식 문제 고유번호", example = "1")),
 			@SchemaProperty(name = "answerSelect", schema = @Schema(type = "string", description = "선택한 보기 번호", allowableValues = {"1", "2", "3", "4", "5"}, example = "1"))})))
 	@ApiResponse(responseCode = "200", description = "수정 완료 (본문 없음)", useReturnTypeSchema = true)
-	@ApiResponse(responseCode = "400", description = "문제 고유번호가 숫자가 아니거나 보기 번호가 올바르지 않음", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "보기 번호가 올바르지 않습니다.")))
+	@ApiResponse(responseCode = "400", description = "문제 고유번호가 숫자가 아니거나 보기 번호가 올바르지 않음", content = {@Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "보기 번호가 올바르지 않습니다.")),
+			@Content(mediaType = "application/json", schema = @Schema(implementation = ErrorItem.class))})
 	@ApiResponse(responseCode = "403", description = "평가 기간이 아니거나 수강 중인 강좌의 문제가 아님", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "평가 기간이 아닙니다.")))
 	@ApiResponse(responseCode = "404", description = "제출한 답안이 없음", content = @Content)
 	@PostMapping("auth/student/lecture/test/updateAnswersheet")

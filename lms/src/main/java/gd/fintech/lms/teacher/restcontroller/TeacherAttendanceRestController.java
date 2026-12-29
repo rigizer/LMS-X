@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import gd.fintech.lms.common.NoticeException;
+import gd.fintech.lms.swagger.ResponseSchema.ErrorItem;
 import gd.fintech.lms.teacher.restservice.TeacherAttendanceRestService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -36,7 +37,8 @@ public class TeacherAttendanceRestController {
 			@SchemaProperty(name = "attendanceState", schema = @Schema(type = "string", description = "출석 상태", allowableValues = {"출석", "결석", "외출", "조퇴", "지각"}, example = "출석")),
 			@SchemaProperty(name = "attendanceRemark", schema = @Schema(type = "string", description = "사유 (비우면 사유 없음)", example = "병원 진료"))})))
 	@ApiResponse(responseCode = "200", description = "입력 완료 (본문 없음)", useReturnTypeSchema = true)
-	@ApiResponse(responseCode = "400", description = "날짜 또는 출석 상태가 올바르지 않음", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "날짜가 올바르지 않습니다.")))
+	@ApiResponse(responseCode = "400", description = "날짜 또는 출석 상태가 올바르지 않음", content = {@Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "날짜가 올바르지 않습니다.")),
+			@Content(mediaType = "application/json", schema = @Schema(implementation = ErrorItem.class))})
 	@ApiResponse(responseCode = "403", description = "해당 강좌를 수강하는 학생이 아님", content = @Content)
 	@ApiResponse(responseCode = "409", description = "이미 입력한 날짜", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "이미 출석 상태를 입력한 날짜입니다. 화면을 새로고침해 주세요.")))
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/attendance/insertAttendance/{currentYear}/{currentMonth}/{currentDay}/{accountId}")
@@ -73,7 +75,8 @@ public class TeacherAttendanceRestController {
 			@SchemaProperty(name = "attendanceState", schema = @Schema(type = "string", description = "출석 상태", allowableValues = {"출석", "결석", "외출", "조퇴", "지각"}, example = "출석")),
 			@SchemaProperty(name = "attendanceRemark", schema = @Schema(type = "string", description = "사유 (비우면 사유 없음)", example = "병원 진료"))})))
 	@ApiResponse(responseCode = "200", description = "변경 완료 (본문 없음)", useReturnTypeSchema = true)
-	@ApiResponse(responseCode = "400", description = "날짜가 숫자가 아니거나 출석 상태가 올바르지 않음", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "출석 상태가 올바르지 않습니다.")))
+	@ApiResponse(responseCode = "400", description = "날짜가 숫자가 아니거나 출석 상태가 올바르지 않음", content = {@Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "출석 상태가 올바르지 않습니다.")),
+			@Content(mediaType = "application/json", schema = @Schema(implementation = ErrorItem.class))})
 	@ApiResponse(responseCode = "404", description = "해당 날짜에 입력한 출석 상태가 없음", content = @Content)
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/attendance/updateAttendance/{currentYear}/{currentMonth}/{currentDay}/{accountId}")
 	public void updateAttendance(
