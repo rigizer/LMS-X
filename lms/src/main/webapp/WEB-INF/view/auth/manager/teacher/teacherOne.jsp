@@ -40,7 +40,7 @@
 							<div class="row justify-content-center">
 								<div class="col-lg-3 order-lg-2">
 									<div class="card-profile-image">
-										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(teacherImage)}">
+										<img id="img" style="width: 180px; height: 180px; object-fit: cover;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(teacherImage)}">
 									</div>
 								</div>
 							</div>
