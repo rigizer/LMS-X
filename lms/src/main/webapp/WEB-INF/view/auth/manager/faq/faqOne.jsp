@@ -100,7 +100,7 @@
 										<td><c:out value="${faq.faqWriter}"/></td>
 										<th>조회수</th>
 										<td>${faq.faqCount}</td>
-									<tr>
+									</tr>
 									<tr>
 										<th>작성일시</th>
 										<td><c:out value="${faq.faqCreatedate}"/></td>

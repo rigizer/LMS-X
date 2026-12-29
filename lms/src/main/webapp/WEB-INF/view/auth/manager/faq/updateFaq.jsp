@@ -110,7 +110,7 @@
 										<th width="20%">번호</th>
 										<td width="80%"><input type="text" class="form-control" name="faqNo" value="${faq.faqNo}"
 											readonly="readonly"></td>
-									<tr>
+									</tr>
 									<tr>
 										<th>제목</th>
 										<td><input type="text" class="form-control" name="faqTitle" id="faqTitle"

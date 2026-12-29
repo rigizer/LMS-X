@@ -193,7 +193,7 @@
 											<th width="15%">수정일시</th>
 											<th width="8%">수정</th>
 											<th width="8%">삭제</th>
-										<tr>
+										</tr>
 									</thead>
 									<tbody>
 										<c:if test="${!empty questionComment[0].questionCommentNo}">

@@ -104,7 +104,6 @@
 									<th>내용</th>
 									<td colspan="3" style="white-space: pre-wrap !important;"><c:out value="${note.noteContent}"/></td>
 								</tr>
-								</tbody>
 							</table>
 						</div>
 					</div>	
