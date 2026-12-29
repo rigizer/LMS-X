@@ -5,7 +5,7 @@
 
 환경변수
   SMOKE_BASE_URL   기본값 http://localhost:8080/lms
-  DEMO_PASSWORD    데모 계정 공통 비밀번호
+  DEMO_PASSWORD    데모 계정 공통 비밀번호 (가입 규칙에 맞는 영문, 숫자 8~18자)
   ADMIN_ID         관리자 아이디
   ADMIN_PASSWORD   관리자 비밀번호
 
@@ -35,10 +35,8 @@ CTX = BASE.path.rstrip("/")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/87.0 Safari/537.36"
 
-# 값을 바꾸는 GET 링크는 훑지 않는다
-SKIP = re.compile(
-    r"delete|logout|negative|dormant|pwUpdate|/access(Manager|Student|Teacher)/|updateLectureStat"
-    r"|updateStudentClassState|/reportSubmitOne/0$|One/s\d{8}|/(insert|update)Attendance/|/room/new/|FileCount", re.I)
+# 화면이 아니라 스크립트로만 쓰는 주소는 훑지 않는다 (값을 바꾸는 요청은 POST이므로 링크에 있으면 405로 실패한다)
+SKIP = re.compile(r"/reportSubmitOne/0$|One/s\d{8}|FileCount", re.I)
 LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"'#]+)["']|location(?:\.href)?\s*=\s*["']([^"']+)["']""")
 PATTERN_LIMIT = 6
 # 데모 데이터에서 권한이 없는 강좌. 링크를 따라가면 403이어야 하고, 열리면 실패로 센다
@@ -134,14 +132,26 @@ class Client:
     def text(self, path):
         return html.unescape(self.get(path)[1].decode("utf-8", "replace"))
 
-    def post(self, path, fields=None, files=None):
-        """files : [(필드명, 파일명, 내용, 타입)]"""
+    def token(self):
+        """세션의 CSRF 토큰. 로그인하면 바뀌므로 필요할 때마다 가져온다."""
+        visited.add(("GET", "/csrfToken"))
+        return json.loads(self.raw("GET", CTX + "/csrfToken")[1])["token"]
+
+    def check_forms(self, path, data):
+        """화면의 모든 POST 폼에 이 세션의 토큰이 있는지 확인한다."""
+        for attrs, body in re.findall(r"<form\b([^>]*)>(.*?)</form>", data.decode("utf-8", "replace"), re.S | re.I):
+            if re.search(r"method\s*=\s*[\"']?post", attrs, re.I) and f'name="_csrf" value="{self.token()}"' not in body:
+                record(self.role, "GET", path, "-", "토큰이 없는 폼")
+
+    def post(self, path, fields=None, files=None, token=None):
+        """files : [(필드명, 파일명, 내용, 타입)], token : 기본값은 이 세션의 토큰"""
+        fields = {"_csrf": self.token() if token is None else token, **(fields or {})}
         if files is None:
-            return self.request("POST", path, urllib.parse.urlencode(fields or {}, doseq=True),
+            return self.request("POST", path, urllib.parse.urlencode(fields, doseq=True),
                                 {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
         mark = "----smoke" + hashlib.md5(path.encode()).hexdigest()
         out = b""
-        for k, v in (fields or {}).items():
+        for k, v in fields.items():
             out += f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
         for k, name, content, ctype in files:
             out += (f'--{mark}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\n'
@@ -177,6 +187,7 @@ def crawl(client, starts, scopes):
         seen.add(path)
         count[key] = count.get(key, 0) + 1
         final, data = client.get(path)
+        client.check_forms(final, data)
         for a, b in LINK.findall(html.unescape(data.decode("utf-8", "replace"))):
             link = urllib.parse.urlsplit(urllib.parse.urljoin(CTX + final, a or b))
             if (link.netloc and link.netloc != BASE.netloc) or not link.path.startswith(CTX + "/"):
@@ -192,7 +203,7 @@ def crawl(client, starts, scopes):
 # ---------------------------------------------------------------- WebSocket
 
 class WebSocket:
-    def __init__(self, client, path="/chat"):
+    def __init__(self, client, path="/chat", origin=None):
         port = BASE.port or (443 if BASE.scheme == "https" else 80)
         self.sock = socket.create_connection((BASE.hostname, port), timeout=10)
         if BASE.scheme == "https":
@@ -202,7 +213,7 @@ class WebSocket:
         cookie = "; ".join(f"{k}={v}" for k, v in client.cookies.items())
         self.sock.sendall((
             f"GET {CTX}{path} HTTP/1.1\r\nHost: {BASE.netloc}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
-            f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\nOrigin: {BASE.scheme}://{BASE.netloc}\r\n"
+            f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\nOrigin: {origin or f'{BASE.scheme}://{BASE.netloc}'}\r\n"
             f"Cookie: {cookie}\r\n\r\n").encode())
         self.buf = b""
         while b"\r\n\r\n" not in self.buf:
@@ -244,14 +255,21 @@ def read_only(clients, admin_id):
     print("비로그인 화면")
     for path in ["/", "/login", "/student/signup", "/teacher/signup", "/manager/signup",
                  "/student/forgotIdAndPassword", "/teacher/forgotIdAndPassword", "/manager/forgotIdAndPassword",
-                 "/signup/accountIdCheck/student01", "/signup/emailCheck/student01@example.com",
                  "/signup/address/데모로/1/1", "/signup/address/데모로/1/0", "/signup/address/데모로/0/0",
-                 "/login/stateCheck/student01/wrong/1",
-                 "/student/forgotCheck/student01@example.com/김샘플/010-0000-1001",
-                 "/teacher/forgotCheck/teacher01@example.com/강예시/010-0000-2001",
-                 "/manager/forgotCheck/manager01@example.com/한가상/010-0000-3001",
-                 "/assets/css/argon-dashboard.css"]:
-        guest.get(path)
+                 "/assets/css/argon-dashboard.css", "/assets/js/lms/request.js"]:
+        guest.check_forms(path, guest.get(path)[1])
+    for path, fields, answer in [
+            ("/signup/accountIdCheck", {"accountId": "student01"}, b"false"), ("/signup/accountIdCheck", {"accountId": "newaccount"}, b"true"),
+            ("/signup/emailCheck", {"email": "student01@example.com"}, b"false"),
+            ("/login/stateCheck", {"accountId": "student01", "accountPw": "wrong", "accountLevel": 1}, b"none"),
+            ("/student/forgotCheck", {"email": "student01@example.com", "name": "김샘플", "phone": "010-0000-1001"}, b"ture"),
+            ("/teacher/forgotCheck", {"email": "teacher01@example.com", "name": "강예시", "phone": "010-0000-2001"}, b"ture"),
+            ("/manager/forgotCheck", {"email": "manager01@example.com", "name": "한가상", "phone": "010-0000-3001"}, b"ture"),
+            ("/student/forgotCheck", {"email": "student01@example.com", "name": "없는사람", "phone": "010-0000-1001"}, b"false")]:
+        _, data = guest.post(path, fields)
+        check("비로그인", f"{path} 응답", data == answer, data.decode("utf-8", "replace")[:50])
+    # 일치하는 회원이 없으면 메일을 보내지 않고 처음 화면으로 이동
+    guest.post("/forgotIdAndPassword", {"email": "none@example.com", "name": "없는사람", "phone": "010-0000-0000", "level": 1})
     # 업로드 파일은 로그인한 사용자만 볼 수 있다
     for path in ["/auth/student/index/1", "/auth/admin/index/1", "/resource/mypageImage/default.png"]:
         final, _ = guest.get(path, denied_ok=True)
@@ -263,7 +281,7 @@ def read_only(clients, admin_id):
     crawl(clients["학생"], [
         "/auth/student/index/1", "/auth/chatroomList", "/auth/rooms/demo-chatroom-01",
         "/auth/student/lecture/lectureList/1", "/auth/student/lecture/classOne/3", "/auth/student/lecture/classOne/4",
-        "/auth/student/lecture/1/qna/qnaPassword/2", "/auth/student/lecture/1/qna/updateQna/1/0",
+        "/auth/student/lecture/1/qna/qnaPassword/2", "/auth/student/lecture/1/qna/updateQna/1",
         "/auth/student/lecture/1/test/testOne/1", "/auth/student/lecture/1/test/testOne/2",
         "/auth/student/lecture/1/report/insertReport/2",
         f"/auth/student/lecture/1/attendance/attendanceByMonth/{now.year}/{now.month}",
@@ -349,20 +367,20 @@ def write_flow(clients, admin_id, password, state):
                 f"{role}Email": aid + "@example.com", f"{role}Name": tag, f"{role}Phone": "010-0000-9999",
                 f"{role}Gender": "남", f"{role}Birth": "2000-01-01", f"{role}AddressMain": "가상시", f"{role}AddressSub": "1호"})
     shown(manager, "학생 승인 대기 목록", "/auth/manager/student/studentQueueList/1", acc + "sa")
-    manager.get(f"/auth/manager/student/accessStudent/1/{acc}sa")
-    manager.get(f"/auth/manager/student/negativeStudent/{acc}sb")
-    manager.get(f"/auth/manager/teacher/accessTeacher/1/{acc}ta")
-    manager.get(f"/auth/manager/teacher/negativeTeacher/{acc}tb")
-    admin.get(f"/auth/admin/accessManager/1/{acc}ma")
-    admin.get(f"/auth/admin/negativeManager/1/{acc}mb")
+    manager.post(f"/auth/manager/student/accessStudent/1/{acc}sa")
+    manager.post(f"/auth/manager/student/negativeStudent/{acc}sb")
+    manager.post(f"/auth/manager/teacher/accessTeacher/1/{acc}ta")
+    manager.post(f"/auth/manager/teacher/negativeTeacher/{acc}tb")
+    admin.post(f"/auth/admin/accessManager/1/{acc}ma")
+    admin.post(f"/auth/admin/negativeManager/1/{acc}mb")
     admin.post(f"/auth/admin/updatePosition/{acc}ma", {"managerPosition": "대리"})
     joined = {}
     for level, role in ((1, "s"), (2, "t"), (3, "m")):
         joined[role] = Client("가입 계정")
         joined[role].login(f"{acc}{role}a", password, level)
-    joined["s"].get(f"/auth/pwUpdate/selectPw/{password}")
-    joined["s"].get(f"/auth/pwUpdate/updatePw/{password}")
-    joined["s"].get("/auth/logout")
+    _, done = joined["s"].post("/auth/pwUpdate/updatePw", {"nowPw": password, "nextPw": password})
+    check("가입 계정", "비밀번호 변경", done == b"true", done.decode("utf-8", "replace")[:50])
+    joined["s"].post("/auth/logout")
     joined["s"].login(f"{acc}sa", password, 1)
 
     print("운영자 기초 정보")
@@ -403,7 +421,7 @@ def write_flow(clients, admin_id, password, state):
         student.post("/auth/student/lecture/cancelClass", {"classRegistrationNo": reg[1], "lectureNo": lec, "cancelContent": "점검"})
         shown(student, "수강 취소", f"/auth/student/lecture/classOne/{lec}", "취소")
     joined["s"].post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
-    manager.get(f"/auth/manager/lecture/{lec}/updateStudentClassState/{acc}sa/수강중")
+    manager.post(f"/auth/manager/lecture/{lec}/updateStudentClassState/{acc}sa/수강중")
     shown(joined["s"], "수강 승인", f"/auth/student/lecture/classOne/{lec}", "수강중")
     review = re.search(r'name="classRegistrationNo"[^>]*value="(\d+)"', student.text("/auth/student/lecture/classOne/4"))
     if check("학생", "수강 후기 화면", bool(review)):
@@ -416,14 +434,14 @@ def write_flow(clients, admin_id, password, state):
     no = teacher.newest(f"{t}/notice/noticeList/1", r"noticeOne/(\d+)")
     teacher.post(f"{t}/notice/updateNotice/{no}", {"lectureNo": lec, "lectureNoticeNo": no, "lectureNoticeTitle": tag + "수정", "lectureNoticeContent": "점검"})
     shown(teacher, "강좌 공지 등록과 수정", f"{t}/notice/noticeOne/{no}", tag + "수정")
-    teacher.get(f"{t}/notice/deleteNotice/{no}")
+    teacher.post(f"{t}/notice/deleteNotice/{no}")
     word = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "자료.docx", sample, word)])
     ar = teacher.newest(f"{t}/archive/archiveList/1", r"archiveOne/(\d+)")
     file1 = download(teacher, "강좌 자료", f"{t}/archive/archiveOne/{ar}", "archiveFile", sample)
     teacher.post(f"{t}/archive/archiveSubmitFileCount/{file1}")
-    manager.get(f"/auth/manager/lecture/{lec}/archive/archiveFileCount/{file1}")
+    manager.post(f"/auth/manager/lecture/{lec}/archive/archiveFileCount/{file1}")
     joined["s"].post(f"/auth/student/lecture/archive/archiveFileCount/{file1}")
     download(joined["s"], "강좌 자료(학생)", f"/auth/student/lecture/{lec}/archive/archiveOne/{ar}", "archiveFile", sample)
     teacher.post(f"{t}/archive/updateArchive", {"lectureNo": lec, "lectureArchiveNo": ar, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag + "수정", "lectureArchiveContent": "점검"},
@@ -435,8 +453,8 @@ def write_flow(clients, admin_id, password, state):
     joined["s"].post(f"/auth/student/lecture/syllabus/studentSyllabusFileCount/{file2}")
     joined["s"].get(f"/auth/student/lecture/syllabus/syllabus/{lec}")
     day = f"{today.year}/{today.month}/{today.day}/{acc}sa"
-    teacher.get(f"{t}/attendance/insertAttendance/{day}?attendanceState=출석")
-    teacher.get(f"{t}/attendance/updateAttendance/{day}?attendanceState=지각&attendanceRemark=비고{tag}")
+    teacher.post(f"{t}/attendance/insertAttendance/{day}", {"attendanceState": "출석"})
+    teacher.post(f"{t}/attendance/updateAttendance/{day}", {"attendanceState": "지각", "attendanceRemark": "비고" + tag})
     shown(teacher, "출석 등록과 수정", f"{t}/attendance/attendanceCalendarByDay/today/{today.year}/{today.month}/{today.day}", "비고" + tag)
 
     print("질문")
@@ -444,23 +462,25 @@ def write_flow(clients, admin_id, password, state):
     student.post(f"{q}/insertQna", {"lectureNo": 1, "questionTitle": tag, "questionContent": "점검", "questionPassword": ""},
                  [("questionFile", "질문.txt", sample, "text/plain")])
     qn = student.newest(f"{q}/qnaList/1", r"qnaOne/(\d+)")
-    file3 = download(student, "질문 첨부", f"{q}/qnaOne/{qn}/1/0", "questionFile", sample)
+    file3 = download(student, "질문 첨부", f"{q}/qnaOne/{qn}/1", "questionFile", sample)
     student.post(f"/auth/student/lecture/qna/studentQnaFileCount/{file3}")
+    teacher.post(f"/auth/teacher/lecture/1/question/questionSubmitFileCount/{file3}")
+    manager.post(f"/auth/manager/lecture/1/question/questionSubmitFileCount/{file3}")
     student.post(f"/auth/student/lecture/qna/checkQnaPassword/{qn}", {"questionPassword": ""})
     student.post(f"{q}/updateQna/{qn}", {"questionNo": qn, "questionTitle": tag + "수정", "questionContent": "점검", "questionPassword": ""}, [("questionFile", "추가.txt", b"extra", "text/plain")])
-    shown(student, "질문 수정", f"{q}/qnaOne/{qn}/1/0", tag + "수정")
-    student.post(f"{q}/qnaOne/{qn}/insertStduentQuestionComment/0", {"questionNo": qn, "questionCommentContent": tag + "댓글"})
+    shown(student, "질문 수정", f"{q}/qnaOne/{qn}/1", tag + "수정")
+    student.post(f"{q}/qnaOne/{qn}/insertStduentQuestionComment", {"questionNo": qn, "questionCommentContent": tag + "댓글"})
     tq = f"/auth/teacher/lecture/1/question/questionOne/{qn}"
     teacher.post(f"{tq}/insertTeacherQuestionComment", {"questionNo": qn, "questionCommentContent": tag + "답변"})
-    shown(student, "질문 답변", f"{q}/qnaOne/{qn}/1/0", tag + "답변")
-    body = student.text(f"{q}/qnaOne/{qn}/1/0")
+    shown(student, "질문 답변", f"{q}/qnaOne/{qn}/1", tag + "답변")
+    body = student.text(f"{q}/qnaOne/{qn}/1")
     for cno in sorted(set(re.findall(r"updateQuestionComment/(\d+)", body)))[:1]:
-        student.get(f"{q}/qnaOne/{qn}/updateQuestionComment/{cno}/0")
-        student.post(f"{q}/qnaOne/{qn}/updateStduentQuestionComment/0", {"questionCommentNo": cno, "questionNo": qn, "questionCommentContent": tag})
-        student.get(f"{q}/qnaOne/{qn}/deleteQuestionComment/{cno}/0")
+        student.get(f"{q}/qnaOne/{qn}/updateQuestionComment/{cno}")
+        student.post(f"{q}/qnaOne/{qn}/updateStduentQuestionComment", {"questionCommentNo": cno, "questionNo": qn, "questionCommentContent": tag})
+        student.post(f"{q}/qnaOne/{qn}/deleteQuestionComment/{cno}")
     for cno in sorted(set(re.findall(r"updateQuestionComment/(\d+)", teacher.text(f"{tq}/1"))))[:1]:
         teacher.post(f"{tq}/updateQuestionComment/{cno}", {"questionCommentNo": cno, "questionNo": qn, "questionCommentContent": tag})
-        teacher.get(f"{tq}/deleteQuestionComment/{cno}")
+        teacher.post(f"{tq}/deleteQuestionComment/{cno}")
 
     print("과제")
     r = "/auth/teacher/lecture/1/report"
@@ -496,7 +516,7 @@ def write_flow(clients, admin_id, password, state):
         teacher.get(f"{e}/updateMultiplechoice/{nums[0]}")
         teacher.post(f"{e}/updateMultiplechoice/{nums[0]}", {"multiplechoiceNo": nums[0], "multiplechoiceQuestion": tag, "multiplechoiceAnswer": 2, "multiplechoiceScore": 20,
                                                              "multiplechoiceExampleId": [1, 2, 3, 4, 5], "multiplechoiceExampleContent": ["가", "나", "다", "라", "마"]})
-        teacher.get(f"{e}/deleteMultiplechoice/{nums[2]}")
+        teacher.post(f"{e}/deleteMultiplechoice/{nums[2]}")
         x = "/auth/student/lecture/test"
         taker = joined["s"]
         taker.get(f"/auth/student/lecture/{lec}/test/testOne/1")
@@ -528,7 +548,7 @@ def write_flow(clients, admin_id, password, state):
         if role == "teacher":
             fields["teacherInfo"] = "점검"
         client.post(f"{base}/updateMypage", fields, [(f"{role}Image", "사진.png", png, "image/png")])
-        client.get("/auth/logout")
+        client.post("/auth/logout")
         client.login(f"{acc}{key}a", password, {"s": 1, "t": 2, "m": 3}[key])
         download(client, "프로필 사진", f"{base}/mypageOne", "mypageImage", png)
         client.post(f"{base}/insertMypageLicense", {"accountId": f"{acc}{key}a", "licenseNumber": "DEMO", "licenseName": tag, "licenseAgency": "가상", "licenseGetdate": "2020-01-01"})
@@ -538,7 +558,7 @@ def write_flow(clients, admin_id, password, state):
         check(client.role, f"{role} 자격증 등록", tag in body)
         for kind in ("License", "Career"):
             for n in set(re.findall(rf"deleteMypage{kind}/(\d+)", body)):
-                client.get(f"{base}/deleteMypage{kind}/{n}")
+                client.post(f"{base}/deleteMypage{kind}/{n}")
 
     print("쪽지와 채팅")
     student.post("/auth/student/note/insertNote", {"noteReceiverId": "teacher01", "noteReceiverName": "강예시", "noteTitle": tag, "noteContent": "점검"})
@@ -551,8 +571,8 @@ def write_flow(clients, admin_id, password, state):
         if check(client.role, "쪽지 주고받기", bool(got and sent)):
             shown(client, "받은 쪽지", f"{base}/noteReceiveOne/{got}", tag)
             client.get(f"{base}/noteDispatchOne/{sent}")
-            client.get(f"{base}/deleteNote/{sent}/dispatcher")
-    student.get("/auth/room/new/student01/김샘플/teacher02/윤예시")
+            client.post(f"{base}/deleteNote/{sent}/dispatcher")
+    student.post("/auth/room/new/student01/김샘플/teacher02/윤예시")
     student.get("/auth/chat/insertChatList/강")
     try:
         a, b = WebSocket(student), WebSocket(teacher)
@@ -580,77 +600,83 @@ def write_flow(clients, admin_id, password, state):
         res, _ = client.raw("GET", CTX + path)
         check(client.role, f"{name} 삭제", res.status == 404, str(res.status))
         state["files"].pop(path, None)
-    teacher.get(f"{t}/archive/deleteArchiveFileOne/{file1}")
+    teacher.post(f"{t}/archive/deleteArchiveFileOne/{file1}")
     gone(teacher, "강좌 자료 파일", f"/resource/archiveFile/{file1}")
-    teacher.get(f"{t}/archive/deleteArchive/{ar}")
-    teacher.get(f"{t}/syllabus/deleteSyllabus")
+    teacher.post(f"{t}/archive/deleteArchive/{ar}")
+    teacher.post(f"{t}/syllabus/deleteSyllabus")
     gone(teacher, "강의계획서 파일", f"/resource/syllabusFile/{file2}")
-    student.get(f"/auth/student/lecture/qna/deleteQnaFileOne/{file3}")
+    student.post(f"/auth/student/lecture/qna/deleteQnaFileOne/{file3}")
     gone(student, "질문 첨부 파일", f"/resource/questionFile/{file3}")
-    student.get(f"{q}/deleteQuestion/{qn}")
+    student.post(f"{q}/deleteQuestion/{qn}")
     student.post(f"{s}/insertReport", {"lectureNo": 1, "reportNo": 2, "reportSubmitTitle": tag, "reportSubmitContent": "점검"}, [("reportSubmitFileList", "삭제.txt", b"extra", "text/plain")])
     extra = re.findall(r"/resource/reportSubmitFile/([0-9a-f]{32}\.\w+)", student.text(f"{s}/reportOne/2"))
     mine = re.search(r'name="reportSubmitNo"[^>]*value="(\d+)"', student.text(f"{s}/updateReport/2"))
     if check("학생", "삭제할 과제 제출", bool(extra and mine)):
-        student.get(f"/auth/student/lecture/report/deleteReportSubmitFileOne/{extra[0]}")
+        student.post(f"/auth/student/lecture/report/deleteReportSubmitFileOne/{extra[0]}")
         gone(student, "과제 첨부 파일", f"/resource/reportSubmitFile/{extra[0]}")
-        student.get(f"{s}/2/deleteReport/{mine[1]}")
+        student.post(f"{s}/2/deleteReport/{mine[1]}")
     student.post(f"{q}/insertQna", {"lectureNo": 1, "questionTitle": tag, "questionContent": "점검", "questionPassword": ""}, [("questionFile", "삭제.txt", b"extra", "text/plain")])
     qn = student.newest(f"{q}/qnaList/1", r"qnaOne/(\d+)")
-    student.post(f"{q}/qnaOne/{qn}/insertStduentQuestionComment/0", {"questionNo": qn, "questionCommentContent": tag})
+    student.post(f"{q}/qnaOne/{qn}/insertStduentQuestionComment", {"questionNo": qn, "questionCommentContent": tag})
     mq = "/auth/manager/lecture/1/question"
     for cno in set(re.findall(r"deleteQuestionComment/(\d+)", manager.text(f"{mq}/questionOne/{qn}/1"))):
-        manager.get(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
-    manager.get(f"{mq}/deleteQuestion/{qn}")
+        manager.post(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
+    manager.post(f"{mq}/deleteQuestion/{qn}")
     teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "삭제.txt", b"extra", "text/plain")])
     ar = teacher.newest(f"{t}/archive/archiveList/1", r"archiveOne/(\d+)")
-    manager.get(f"/auth/manager/lecture/{lec}/archive/archiveOne/deleteArchive/{ar}")
+    manager.post(f"/auth/manager/lecture/{lec}/archive/archiveOne/deleteArchive/{ar}")
     manager.post("/auth/manager/classroom/insertClassroom", {"classroomNumber": 997, "classroomSize": 50, "classroomTotal": 20})
-    manager.get("/auth/manager/classroom/deleteClassroom/%d" % manager.newest("/auth/manager/classroom/classroomList/1", r"updateClassroom/(\d+)"))
+    manager.post("/auth/manager/classroom/deleteClassroom/%d" % manager.newest("/auth/manager/classroom/classroomList/1", r"updateClassroom/(\d+)"))
     manager.post("/auth/manager/subject/insertSubject", {"subjectName": tag, "subjectTotalday": 10, "subjectInfo": "점검"})
-    manager.get("/auth/manager/subject/deleteSubject/%d" % manager.newest("/auth/manager/subject/subjectList/1", r"subjectOne/(\d+)"))
+    manager.post("/auth/manager/subject/deleteSubject/%d" % manager.newest("/auth/manager/subject/subjectList/1", r"subjectOne/(\d+)"))
     manager.post("/auth/manager/textbook/insertTextbook", {**book, "textbookIsbn": isbn + "9"})
-    manager.get(f"/auth/manager/textbook/deleteTextbook/{isbn}9")
-    manager.get(f"/auth/manager/faq/deleteFaq/{faq}")
-    manager.get(f"/auth/manager/lmsNotice/deleteLmsNoticeOne/{notice}")
-    manager.get(f"/auth/manager/lecture/updateLectureStat/{lec}")
+    manager.post(f"/auth/manager/textbook/deleteTextbook/{isbn}9")
+    manager.post(f"/auth/manager/faq/deleteFaq/{faq}")
+    manager.post(f"/auth/manager/lmsNotice/deleteLmsNoticeOne/{notice}")
+    manager.post(f"/auth/manager/lecture/updateLectureStat/{lec}")
     manager.get("/auth/manager/lecture/lectureList/1")
     student.get("/auth/student/index/1")
-    manager.get("/auth/manager/student/dormantStudent/1/student12")
+    manager.post("/auth/manager/student/dormantStudent/1/student12")
     # 휴면이 아닌 계정은 휴면 해제 대상이 아니므로 처리되지 않아야 한다
-    visited.add(("GET", "/auth/manager/teacher/dormantTeacher/1/teacher03"))
-    res, _ = manager.raw("GET", CTX + "/auth/manager/teacher/dormantTeacher/1/teacher03")
+    dormant = "/auth/manager/teacher/dormantTeacher/1/teacher03"
+    visited.add(("POST", dormant))
+    res, _ = manager.raw("POST", CTX + dormant, urllib.parse.urlencode({"_csrf": manager.token()}), {"Content-Type": "application/x-www-form-urlencoded"})
     check("운영자", "활성화 계정 휴면 해제 거부", res.status == 404, str(res.status))
     # 탈퇴한 계정이 접속자 목록에 남지 않도록 먼저 로그아웃한다
-    joined["t"].get("/auth/Restlogout")
-    joined["s"].get("/auth/logout")
-    joined["m"].get("/auth/logout")
-    manager.get(f"/auth/manager/teacher/deleteTeacher/1/{acc}ta")
-    manager.get(f"/auth/manager/student/deleteStudent/1/{acc}sa")
-    admin.get(f"/auth/admin/deleteManager/1/{acc}ma")
+    joined["t"].post("/auth/Restlogout")
+    joined["s"].post("/auth/logout")
+    joined["m"].post("/auth/logout")
+    manager.post(f"/auth/manager/teacher/deleteTeacher/1/{acc}ta")
+    manager.post(f"/auth/manager/student/deleteStudent/1/{acc}sa")
+    admin.post(f"/auth/admin/deleteManager/1/{acc}ma")
     state["files"] = {k: v for k, v in state["files"].items() if "/mypageImage/" not in k}
     print(f"  점검용 강좌 {lec}번과 가입 계정 {acc}*는 남는다")
 
 
-def coverage():
-    """컨트롤러의 매핑 중 이번 실행에서 요청하지 않은 것을 찾는다."""
-    src = os.path.join(ROOT, "lms/src/main/java")
-    missing, total = [], 0
-    for folder, _, names in os.walk(src):
-        for name in names:
+def mappings():
+    """컨트롤러의 (메소드, 주소) 목록"""
+    found = []
+    for folder, _, names in os.walk(os.path.join(ROOT, "lms/src/main/java")):
+        for name in sorted(names):
             if not name.endswith("Controller.java"):
                 continue
             with open(os.path.join(folder, name), encoding="utf-8") as f:
                 code = re.sub(r"/\*.*?\*/|^\s*//.*?$", "", f.read(), flags=re.S | re.M)
             for kind, args in re.findall(r"@(Get|Post|Request)Mapping\((.*?)\)\s*public", code, re.S):
-                for url in re.findall(r'"([^"]*)"', args):
-                    total += 1
-                    rx = re.compile("/" + "[^/]+".join(re.escape(p) for p in re.split(r"\{\w+\}", url.lstrip("/"))) + "$")
-                    methods = ("GET", "POST") if kind == "Request" else (kind.upper(),)
-                    if not any(m in methods and rx.match(p) for m, p in visited):
-                        missing.append(f"{kind.upper()} {url}")
-    return total, missing
+                found += [(kind.upper(), "/" + url.lstrip("/")) for url in re.findall(r'"([^"]*)"', args)]
+    return found
+
+
+def coverage():
+    """컨트롤러의 매핑 중 이번 실행에서 요청하지 않은 것을 찾는다."""
+    missing, urls = [], mappings()
+    for kind, url in urls:
+        rx = re.compile("[^/]+".join(re.escape(p) for p in re.split(r"\{\w+\}", url)) + "$")
+        methods = ("GET", "POST") if kind == "REQUEST" else (kind,)
+        if not any(m in methods and rx.match(p) for m, p in visited):
+            missing.append(f"{kind} {url}")
+    return len(urls), missing
 
 
 def main():
