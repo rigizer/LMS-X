@@ -206,7 +206,7 @@ sh mvnw spring-boot:run
 ```bash
 cd lms
 sh mvnw package
-java -jar target/lms.war
+java -jar target/lms.jar
 ```
 
 앱은 작업 폴더의 `.env`를 먼저 찾고, 없으면 상위 폴더의 `.env`를 읽습니다. 같은 이름의 시스템 환경변수가 있으면 그 값을 우선합니다.
