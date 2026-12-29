@@ -29,7 +29,7 @@ public class ForgotRestController {
 			@SchemaProperty(name = "email", schema = @Schema(type = "string", description = "이메일", example = "student01@example.com")),
 			@SchemaProperty(name = "name", schema = @Schema(type = "string", description = "이름", example = "홍길동")),
 			@SchemaProperty(name = "phone", schema = @Schema(type = "string", description = "연락처", example = "010-0000-0000"))})))
-	@ApiResponse(responseCode = "200", description = "일치하는 회원이 있으면 문자열 ture (true가 아님), 없으면 false", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "ture")))
+	@ApiResponse(responseCode = "200", description = "일치하는 회원이 있으면 문자열 true, 없으면 false", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "true")))
 	@ApiResponse(responseCode = "429", description = "같은 IP에서 10분 동안 20번을 넘게 요청함 (학생, 강사, 운영자 합산)", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")))
 	@PostMapping("/student/forgotCheck")
 	public String selectStudent(@Parameter(hidden = true) @RequestParam(name="email") String email,
@@ -45,7 +45,7 @@ public class ForgotRestController {
 			@SchemaProperty(name = "email", schema = @Schema(type = "string", description = "이메일", example = "teacher01@example.com")),
 			@SchemaProperty(name = "name", schema = @Schema(type = "string", description = "이름", example = "홍길동")),
 			@SchemaProperty(name = "phone", schema = @Schema(type = "string", description = "연락처", example = "010-0000-0000"))})))
-	@ApiResponse(responseCode = "200", description = "일치하는 회원이 있으면 문자열 ture (true가 아님), 없으면 false", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "ture")))
+	@ApiResponse(responseCode = "200", description = "일치하는 회원이 있으면 문자열 true, 없으면 false", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "true")))
 	@ApiResponse(responseCode = "429", description = "같은 IP에서 10분 동안 20번을 넘게 요청함 (학생, 강사, 운영자 합산)", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")))
 	@PostMapping("/teacher/forgotCheck")
 	public String selectTeacher(@Parameter(hidden = true) @RequestParam(name="email") String email,
@@ -61,7 +61,7 @@ public class ForgotRestController {
 			@SchemaProperty(name = "email", schema = @Schema(type = "string", description = "이메일", example = "manager01@example.com")),
 			@SchemaProperty(name = "name", schema = @Schema(type = "string", description = "이름", example = "홍길동")),
 			@SchemaProperty(name = "phone", schema = @Schema(type = "string", description = "연락처", example = "010-0000-0000"))})))
-	@ApiResponse(responseCode = "200", description = "일치하는 회원이 있으면 문자열 ture (true가 아님), 없으면 false", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "ture")))
+	@ApiResponse(responseCode = "200", description = "일치하는 회원이 있으면 문자열 true, 없으면 false", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "true")))
 	@ApiResponse(responseCode = "429", description = "같은 IP에서 10분 동안 20번을 넘게 요청함 (학생, 강사, 운영자 합산)", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")))
 	@PostMapping("/manager/forgotCheck")
 	public String selectManager(@Parameter(hidden = true) @RequestParam(name="email") String email,

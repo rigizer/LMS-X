@@ -262,9 +262,9 @@ def read_only(clients, admin_id):
             ("/signup/accountIdCheck", {"accountId": "student01"}, b"false"), ("/signup/accountIdCheck", {"accountId": "newaccount"}, b"true"),
             ("/signup/emailCheck", {"email": "student01@example.com"}, b"false"),
             ("/login/stateCheck", {"accountId": "student01", "accountPw": "wrong", "accountLevel": 1}, b"none"),
-            ("/student/forgotCheck", {"email": "student01@example.com", "name": "김샘플", "phone": "010-0000-1001"}, b"ture"),
-            ("/teacher/forgotCheck", {"email": "teacher01@example.com", "name": "강예시", "phone": "010-0000-2001"}, b"ture"),
-            ("/manager/forgotCheck", {"email": "manager01@example.com", "name": "한가상", "phone": "010-0000-3001"}, b"ture"),
+            ("/student/forgotCheck", {"email": "student01@example.com", "name": "김샘플", "phone": "010-0000-1001"}, b"true"),
+            ("/teacher/forgotCheck", {"email": "teacher01@example.com", "name": "강예시", "phone": "010-0000-2001"}, b"true"),
+            ("/manager/forgotCheck", {"email": "manager01@example.com", "name": "한가상", "phone": "010-0000-3001"}, b"true"),
             ("/student/forgotCheck", {"email": "student01@example.com", "name": "없는사람", "phone": "010-0000-1001"}, b"false")]:
         _, data = guest.post(path, fields)
         check("비로그인", f"{path} 응답", data == answer, data.decode("utf-8", "replace")[:50])

@@ -47,7 +47,7 @@
 										$('#teacherEmailCheck').html('');
 										if ( data == "true" ) {
 											$('#teacherEmailCheck').html('<span class="text-success">사용 가능한 이메일입니다.</span>');
-											 emailCheck = "ture";
+											 emailCheck = "true";
 											return;
 											
 										} else {
@@ -60,7 +60,7 @@
 								});
 							} else {
 								$('#teacherEmailCheck').html('<span class="text-success">동일한 이메일 입니다. 사용 가능 이메일입니다.</span>');
-								emailCheck = "ture";
+								emailCheck = "true";
 							}
 						}
 					}

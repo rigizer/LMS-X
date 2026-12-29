@@ -24,7 +24,7 @@ public class ForgotRestService {
 		Student selectStudent = forgotRestMapper.selectStudent(student);
 		String returnString = "false";
 		if(selectStudent != null) {
-			returnString = "ture";
+			returnString = "true";
 		}
 		
 		return returnString;
@@ -40,7 +40,7 @@ public class ForgotRestService {
 		Teacher selectTeacher = forgotRestMapper.selectTeacher(teacher);
 		String returnString = "false";
 		if(selectTeacher != null) {
-			returnString = "ture";
+			returnString = "true";
 		}
 		
 		return returnString;
@@ -56,7 +56,7 @@ public class ForgotRestService {
 		Manager selectManager = forgotRestMapper.selectManager(manager);
 		String returnString = "false";
 		if(selectManager != null) {
-			returnString = "ture";
+			returnString = "true";
 		}
 		
 		return returnString;
