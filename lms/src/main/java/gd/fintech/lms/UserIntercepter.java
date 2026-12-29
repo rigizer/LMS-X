@@ -27,7 +27,11 @@ public class UserIntercepter implements HandlerInterceptor {
 	public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
 			@Nullable ModelAndView modelAndView) throws Exception {
 		// 해당 계정의 안읽은 수신 쪽지 개수
-		HttpSession session = request.getSession();
+		// 세션이 없으면 (로그인 전의 404 등) 응답이 끝난 뒤에 새로 만들지 않음
+		HttpSession session = request.getSession(false);
+		if (session == null) {
+			return;
+		}
 		String accountId = (String) session.getAttribute("loginId");		
 		int noteNotReadReceiveCount = loginService.selectNoteReceiveCount(accountId);
 		session.setAttribute("noteNotReadReceiveCount", noteNotReadReceiveCount);
