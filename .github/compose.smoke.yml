@@ -1,0 +1,6 @@
+# 이미지에서 새로 빌드한 파일 대신 배포할 파일을 그대로 실행해 점검
+# 경로는 docker-compose.yml이 있는 저장소 최상위 폴더 기준
+services:
+  app:
+    volumes:
+      - ./dist/${APP_FILE:?APP_FILE 값이 필요합니다}:/app/${APP_FILE}:ro
