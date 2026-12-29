@@ -149,9 +149,9 @@
 						</div>
 					</div>
 				</div>
+				<!-- Footer -->
+				<jsp:include page="/WEB-INF/view/auth/include/footer.jsp"></jsp:include> 		
 			</div>
-			<!-- Footer -->
-			<jsp:include page="/WEB-INF/view/auth/include/footer.jsp"></jsp:include> 		
 		</div>
 		<!--   Core   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
