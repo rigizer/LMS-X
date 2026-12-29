@@ -14,6 +14,20 @@
 			account_id = #{accountId}
 	</select>
 	
+	<!-- 로그인 계정을 잠그고 조회 (비밀번호 변경) -->
+	<select id="selectLoginAccountForUpdate" parameterType="String" resultType="gd.fintech.lms.vo.Account">
+		SELECT
+		 	account_id accountId,
+		 	account_pw accountPw,
+		 	account_state accountState,
+		 	account_level accountLevel
+		FROM 
+			account
+		WHERE 
+			account_id = #{accountId}
+		FOR UPDATE
+	</select>
+	
 	<!-- 기존 방식으로 저장된 비밀번호를 새 방식으로 변경 -->
 	<update id="updateAccountPwHash">
 		UPDATE

@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import gd.fintech.lms.common.LoginAttemptLimiter;
 import gd.fintech.lms.common.PasswordHasher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import gd.fintech.lms.mapper.LoginMapper;
@@ -25,6 +26,8 @@ public class LoginService {
 	
 	// 로그인 체크 (아이디, 비밀번호, 권한이 모두 맞으면 상태를 포함한 계정 정보, 아니면 null)
 	// 같은 계정이나 IP에서 실패가 반복되면 일정 시간 동안 비밀번호를 확인하지 않고 실패로 처리
+	// 비밀번호 저장 방식 변경은 조회한 값과 같을 때만 갱신하므로 READ_COMMITTED로 실행
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public Account getLoginCheck(Account account, String ip) {
 		if ( loginAttemptLimiter.isBlocked(account.getAccountId(), ip) ) {
 			return null;
@@ -54,12 +57,12 @@ public class LoginService {
 		return loginAccount;
 	}
 	
-	// 로그인한 사용자의 현재 비밀번호 확인
+	// 로그인한 사용자의 현재 비밀번호 확인 (변경이 끝날 때까지 계정을 잠가 동시 변경 방지)
 	public boolean checkPassword(String accountId, String accountPw, String ip) {
 		if ( loginAttemptLimiter.isBlocked(accountId, ip) ) {
 			return false;
 		}
-		Account account = loginMapper.selectLoginAccount(accountId);
+		Account account = loginMapper.selectLoginAccountForUpdate(accountId);
 		boolean matched = passwordHasher.matches(accountPw, account == null ? null : account.getAccountPw());
 		if ( matched ) {
 			loginAttemptLimiter.success(accountId, ip);

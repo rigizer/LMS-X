@@ -15,6 +15,9 @@ public interface LoginMapper {
 	// 로그인 계정 조회
 	public Account selectLoginAccount(String accountId);
 	
+	// 로그인 계정을 잠그고 조회
+	public Account selectLoginAccountForUpdate(String accountId);
+	
 	// 기존 방식으로 저장된 비밀번호를 새 방식으로 변경
 	public int updateAccountPwHash(@Param("accountId") String accountId, @Param("oldHash") String oldHash, @Param("newHash") String newHash);
 	

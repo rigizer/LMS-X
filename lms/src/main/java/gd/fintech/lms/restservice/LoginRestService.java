@@ -1,6 +1,7 @@
 package gd.fintech.lms.restservice;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -9,7 +10,7 @@ import gd.fintech.lms.service.LoginService;
 import gd.fintech.lms.vo.Account;
 
 @Service
-@Transactional
+@Transactional(isolation = Isolation.READ_COMMITTED)
 @RequiredArgsConstructor
 public class LoginRestService {
 	private final LoginService loginService;
