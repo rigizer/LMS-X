@@ -123,7 +123,7 @@
 					</div>
 				</div>
 				<div class="row mt-4">
-					<div class="col-5">
+					<div class="col-12 col-xl-5">
 						<div class="card shadow">
 							<div class="card-header bg-white border-0">
 								<h3 class="mb-0">수강 승인된 학생&nbsp;&nbsp;<span class="badge badge-primary">${studentListCount}</span></h3>
@@ -158,7 +158,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-7">
+					<div class="col-12 col-xl-7 mt-4 mt-xl-0">
 						<div class="card shadow">
 							<div class="card-header bg-white border-0">
 								<h3 class="mb-0">수강 대기중인 학생&nbsp;&nbsp;<span class="badge badge-primary">${studentListByStateCount}</span></h3>
