@@ -102,11 +102,7 @@
 		</script>
 	</head>
 	<body>
-		<nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light bg-white" id="sidenav-main">
-			<div class="container-fluid">
-				<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
-		    </div>	
-		</nav>   		
+		<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
 		<div class="main-content">
 			<!-- 상단 Navbar -->
 			<div class="container-fluid">
