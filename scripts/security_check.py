@@ -84,7 +84,7 @@ def accounts(s1, manager, admin):
     form = {
         "accountId": aid, "accountPw": PASSWORD, "accountState": "활성화", "accountLevel": 4, "studentEmail": aid + "@example.com",
         "studentName": TAG, "studentPhone": "010-0000-9999", "studentGender": "남", "studentBirth": "2000-01-01",
-        "studentAddressMain": "가상시", "studentAddressSub": "1호"}
+        "studentAddressMain": "한빛시", "studentAddressSub": "1호"}
     for bad in ("abc", "a/b/c/d", "id'<b>", "가나다라"):
         refused(guest, f"아이디 {bad} 가입", "/student/signup", {**form, "accountId": bad}, status=(400,))
     for bad in ("..", "가/나", "<b>이름"):
@@ -122,7 +122,7 @@ def accounts(s1, manager, admin):
 def students(s1, s2, s9, teacher, manager):
     print("학생 마이페이지와 쪽지")
     fields = {"studentId": "student01", "studentEmail": "student02@example.com", "studentName": TAG, "studentPhone": "010-0000-1002",
-              "studentGender": "여", "studentBirth": "1998-07-14", "studentAddressMain": "가상시", "studentAddressSub": "2호"}
+              "studentGender": "여", "studentBirth": "1998-07-14", "studentAddressMain": "한빛시", "studentAddressSub": "2호"}
     s2.post("/auth/student/mypage/updateMypage", fields, [("studentImage", "", b"", "application/octet-stream")])
     check("학생", "다른 학생 정보는 그대로", TAG not in manager.text("/auth/manager/student/studentOne/student01"))
     check("학생", "본인 정보만 수정", TAG in manager.text("/auth/manager/student/studentOne/student02"))
@@ -232,14 +232,14 @@ def teachers(teacher, other, s1, s9):
     refused(teacher, "수강생이 아닌 학생 출석 입력", f"{t}/attendance/insertAttendance/2024/1/2/student09", {"attendanceState": "출석"})
     # 이름이 같은 강사가 있어도 담당 강좌의 학생 정보가 한 번만 조회되어야 한다
     mypage = {"teacherEmail": "teacher02@example.com", "teacherPhone": "010-0000-2002", "teacherGender": "남", "teacherBirth": "1979-09-09",
-              "teacherAddressMain": "가상시 견본구 연습로 12", "teacherAddressSub": "102호", "teacherInfo": "실습 중심의 데이터베이스 수업입니다."}
+              "teacherAddressMain": "한빛시 늘봄구 느티나무로 12", "teacherAddressSub": "102호", "teacherInfo": "실습 중심의 데이터베이스 수업입니다."}
     empty = [("teacherImage", "", b"", "application/octet-stream")]
-    allowed(other, "이름 변경", "/auth/teacher/mypage/updateMypage", {**mypage, "teacherName": "강예시"}, empty)
+    allowed(other, "이름 변경", "/auth/teacher/mypage/updateMypage", {**mypage, "teacherName": "강은정"}, empty)
     allowed(teacher, "이름이 같은 강사가 있을 때 학생 조회", f"{t}/student/studentOne/student01/-1/-1")
     _, data = allowed(teacher, "이름이 같은 강사가 있을 때 학생 목록", f"{t}/student/studentList/1")
     check("강사", "학생 수가 중복되지 않음", "studentList/2" not in data.decode("utf-8", "replace"))
     refused(other, "이름이 같은 다른 강사의 강좌", f"{t}/student/studentOne/student01/-1/-1")
-    allowed(other, "이름 되돌리기", "/auth/teacher/mypage/updateMypage", {**mypage, "teacherName": "윤예시"}, empty)
+    allowed(other, "이름 되돌리기", "/auth/teacher/mypage/updateMypage", {**mypage, "teacherName": "윤성훈"}, empty)
     refused(other, "다른 강좌 문제 조회", "/auth/teacher/lecture/2/test/multiplechoiceOne/1")
     refused(other, "다른 강좌 문제 삭제", "/auth/teacher/lecture/2/test/deleteMultiplechoice/1", {})
     allowed(teacher, "담당 강좌 문제 조회", f"{t}/test/multiplechoiceOne/1")
@@ -282,7 +282,7 @@ def secrets(s1, s2):
     hidden = lambda client: secret not in Probe(client).get(f"{q}/qnaOne/2/1")[1].decode("utf-8", "replace")
     form = {"questionNo": 2, "questionTitle": secret, "questionContent": secret}
     empty = [("questionFile", "", b"", "application/octet-stream")]
-    refused(s1, "주소에 비밀번호를 넣는 예전 방식", f"{q}/qnaOne/2/1/demo")
+    refused(s1, "주소에 비밀번호를 넣은 요청", f"{q}/qnaOne/2/1/demo")
     refused(s1, "비밀번호를 확인하지 않은 비밀글 댓글", f"{q}/qnaOne/2/insertStduentQuestionComment", {"questionNo": 2, "questionCommentContent": TAG})
     check("학생", "빈 비밀번호와 0 거부", all(answer(s1, pw)[1] == b"false" for pw in ("", "0")) and hidden(s1))
     check("학생", "비밀번호 확인 뒤 열람", answer(s1, "demo")[1] == b"true" and not hidden(s1))
@@ -306,17 +306,17 @@ def secrets(s1, s2):
     check("학생", "다른 학생은 계속 확인 가능", answer(s1b, "demo")[1] == b"true")
 
 
-# 예전 GET 주소와 토큰 확인에 쓰는 실제 데모 데이터 번호
+# GET 요청과 토큰 확인에 쓰는 실제 데모 데이터 번호
 VALUES = {
     "lectureNo": 1, "questionNo": 1, "questionCommentNo": 2, "reportNo": 1, "reportSubmitNo": 1, "faqNo": 1, "lmsNoticeNo": 1,
     "lectureNoticeNo": 1, "noteNo": 1, "noteDelete": "receiver", "classroomNo": 1, "subjectNo": 1, "textbookIsbn": "9790000000011",
     "multiplechoiceNo": 1, "licenseNo": 1, "careerNo": 1, "currentPage": 1, "studentId": "student12", "managerId": "manager02",
-    "teacherId": "teacher02", "state": "수강중", "chatroomPerson1Id": "student01", "chatroomPerson1Name": "김샘플",
-    "chatroomPerson2Id": "teacher03", "chatroomPerson2Name": "임예시"}
-# GET으로 받던 예전 주소 중 주소 모양까지 바뀐 것
+    "teacherId": "teacher02", "state": "수강중", "chatroomPerson1Id": "student01", "chatroomPerson1Name": "김태겸",
+    "chatroomPerson2Id": "teacher03", "chatroomPerson2Name": "임소영"}
+# 값을 주소에 넣어 GET으로 보내는 요청. 모두 거부해야 한다
 OLD_GET = [
     "/auth/pwUpdate/selectPw/changed1234", "/auth/pwUpdate/updatePw/changed1234", "/login/stateCheck/student01/wrong/1",
-    "/student/forgotCheck/student01@example.com/김샘플/010-0000-1001", "/signup/accountIdCheck/student01", "/signup/emailCheck/student01@example.com",
+    "/student/forgotCheck/student01@example.com/김태겸/010-0000-1001", "/signup/accountIdCheck/student01", "/signup/emailCheck/student01@example.com",
     "/auth/student/lecture/1/qna/qnaOne/1/deleteQuestionComment/1/0", "/auth/student/lecture/1/qna/updateQna/1/0"]
 
 
@@ -385,7 +385,7 @@ def csrf(s1, s2, teacher, manager, admin):
         res, _ = Probe(owner(path)).get(path)
         if res.status not in ((400, 404, 405) if path in OLD_GET or any(rx.match(path) for rx in gets) else (405,)):
             bad.append(f"{path} -> {res.status}")
-    check("공통", f"값을 바꾸는 예전 GET 주소 {len(old)}개 거부", len(old) > 70 and not bad, "; ".join(bad))
+    check("공통", f"값을 바꾸는 주소 {len(old)}개의 GET 요청 거부", len(old) > 70 and not bad, "; ".join(bad))
     after = state()
     check("공통", "거부된 요청 이후 데이터 유지", before == after, str([k for k in before if before[k] != after[k]]))
     login("학생", "student01", 1)
@@ -450,8 +450,8 @@ def chat(s1, s2, teacher, other):
     print("채팅")
     room = "demo-chatroom-01"
     refused(s2, "참여하지 않은 채팅방 조회", f"/auth/rooms/{room}")
-    refused(s2, "다른 사람끼리의 채팅방 생성", "/auth/room/new/student01/김샘플/teacher03/임예시", {})
-    refused(s2, "참여하지 않은 채팅방 저장", "/auth/chat/insertChatList", {"chatroomUuid": room, "chatSendId": "teacher01", "chatSendName": "강예시", "chatReceiveId": "student01", "chatReceiveName": "김샘플", "chatText": TAG})
+    refused(s2, "다른 사람끼리의 채팅방 생성", "/auth/room/new/student01/김태겸/teacher03/임소영", {})
+    refused(s2, "참여하지 않은 채팅방 저장", "/auth/chat/insertChatList", {"chatroomUuid": room, "chatSendId": "teacher01", "chatSendName": "강은정", "chatReceiveId": "student01", "chatReceiveName": "김태겸", "chatText": TAG})
     check("채팅", "비로그인 연결 거부", WebSocket(Client("비로그인")).status == 403)
     talk = lambda kind, who="student01", **kw: {"chatRoomId": room, "type": kind, "writerId": who, "writerName": "이름", **kw}
 
@@ -474,7 +474,7 @@ def chat(s1, s2, teacher, other):
     time.sleep(0.5)
     a.send(talk("CHAT", "teacher01", message=TAG + "작성자"))
     text = b.receive()
-    check("채팅", "작성자는 로그인한 사용자로 표시", text.startswith('"student01,김샘플,') and TAG in text, text)
+    check("채팅", "작성자는 로그인한 사용자로 표시", text.startswith('"student01,김태겸,') and TAG in text, text)
     # 정상 종료 메세지 없이 끊겨도 나머지 사용자는 계속 사용
     a.close()
     time.sleep(0.5)
@@ -489,7 +489,7 @@ def too_large(client):
     probe = Probe(client)
     for name, res, data in (
             ("첨부파일", *probe.post("/auth/student/mypage/updateMypage", {"studentId": "student01"}, [("studentImage", "사진.png", b"0" * (11 << 20), "image/png")])),
-            ("긴 내용", *probe.post("/auth/student/note/insertNote", {"noteReceiverId": "teacher01", "noteReceiverName": "강예시", "noteTitle": TAG, "noteContent": "0" * (3 << 20)}))):
+            ("긴 내용", *probe.post("/auth/student/note/insertNote", {"noteReceiverId": "teacher01", "noteReceiverName": "강은정", "noteTitle": TAG, "noteContent": "0" * (3 << 20)}))):
         text = data.decode("utf-8", "replace")
         check(client.role, f"{name} 용량 초과 안내", res.status == 413 and bool(res.getheader("X-Notice")) and "history.back()" in text, f"{res.status} {text[:80]}")
 

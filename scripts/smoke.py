@@ -45,7 +45,7 @@ DENIED = {
     "학생": re.compile(r"/auth/student/lecture/(3/|syllabus/syllabus/3$)"),
     "강사": re.compile(r"/auth/teacher/lecture/3(/|$)"),
 }
-# 업그레이드 전부터 있던 문제. 실패로 세지 않고 따로 표시한다
+# 알려진 문제. 실패로 세지 않고 따로 표시한다
 KNOWN = []
 
 results = []   # (구분, 메소드, URL, 상태, 문제)
@@ -274,16 +274,16 @@ def read_only(clients, admin_id):
     print("비로그인 화면")
     for path in ["/", "/login", "/student/signup", "/teacher/signup", "/manager/signup",
                  "/student/forgotIdAndPassword", "/teacher/forgotIdAndPassword", "/manager/forgotIdAndPassword",
-                 "/signup/address/데모로/1/1", "/signup/address/데모로/1/0", "/signup/address/데모로/0/0",
+                 "/signup/address/단풍나무로/1/1", "/signup/address/단풍나무로/1/0", "/signup/address/단풍나무로/0/0",
                  "/assets/css/argon-dashboard.css", "/assets/js/lms/request.js"]:
         guest.check_forms(path, guest.get(path)[1])
     for path, fields, answer in [
             ("/signup/accountIdCheck", {"accountId": "student01"}, b"false"), ("/signup/accountIdCheck", {"accountId": "newaccount"}, b"true"),
             ("/signup/emailCheck", {"email": "student01@example.com"}, b"false"),
             ("/login/stateCheck", {"accountId": "student01", "accountPw": "wrong", "accountLevel": 1}, b"none"),
-            ("/student/forgotCheck", {"email": "student01@example.com", "name": "김샘플", "phone": "010-0000-1001"}, b"true"),
-            ("/teacher/forgotCheck", {"email": "teacher01@example.com", "name": "강예시", "phone": "010-0000-2001"}, b"true"),
-            ("/manager/forgotCheck", {"email": "manager01@example.com", "name": "한가상", "phone": "010-0000-3001"}, b"true"),
+            ("/student/forgotCheck", {"email": "student01@example.com", "name": "김태겸", "phone": "010-0000-1001"}, b"true"),
+            ("/teacher/forgotCheck", {"email": "teacher01@example.com", "name": "강은정", "phone": "010-0000-2001"}, b"true"),
+            ("/manager/forgotCheck", {"email": "manager01@example.com", "name": "남기훈", "phone": "010-0000-3001"}, b"true"),
             ("/student/forgotCheck", {"email": "student01@example.com", "name": "없는사람", "phone": "010-0000-1001"}, b"false")]:
         _, data = guest.post(path, fields)
         check("비로그인", f"{path} 응답", data == answer, data.decode("utf-8", "replace")[:50])
@@ -308,7 +308,7 @@ def read_only(clients, admin_id):
         "/auth/student/faq/faqList/1?searchOption=title&searchText=수강",
         "/auth/student/faq/faqList/1?searchOption=content&searchText=수강",
         "/auth/student/note/noteReceiveList/1?searchText=상담", "/auth/student/note/noteDispatchList/1?searchText=상담",
-        "/auth/student/note/insertNote", "/auth/student/note/insertNote/teacher01/강예시",
+        "/auth/student/note/insertNote", "/auth/student/note/insertNote/teacher01/강은정",
         "/auth/student/note/accountList/강"], ["/auth/student/", "/resource/"])
     crawl(clients["강사"], [
         "/auth/teacher/index/1", "/auth/chatroomList", "/auth/rooms/demo-chatroom-01", "/auth/teacher/lecture/1",
@@ -324,7 +324,7 @@ def read_only(clients, admin_id):
         "/auth/teacher/faq/faqList/1?searchOption=title&searchText=수강",
         "/auth/teacher/faq/faqList/1?searchOption=content&searchText=수강",
         "/auth/teacher/note/noteReceiveList/1?searchText=상담", "/auth/teacher/note/noteDispatchList/1?searchText=상담",
-        "/auth/teacher/note/insertNote", "/auth/teacher/note/insertNote/student01/김샘플",
+        "/auth/teacher/note/insertNote", "/auth/teacher/note/insertNote/student01/김태겸",
         "/auth/teacher/note/accountList/김"], ["/auth/teacher/", "/resource/"])
     chart = "/auth/manager/chart/"
     crawl(clients["운영자"], [
@@ -337,7 +337,7 @@ def read_only(clients, admin_id):
                               "avgReportByStudent/1", "studentStarRatingScore/4")],
         "/auth/manager/lecture/1/isLectureTotalFull/1", "/auth/manager/lecture/1/studentManagement",
         "/auth/manager/lecture/updateLecture/3", "/auth/manager/note/accountList/김",
-        "/auth/manager/note/insertNote", "/auth/manager/note/insertNote/teacher01/강예시",
+        "/auth/manager/note/insertNote", "/auth/manager/note/insertNote/teacher01/강은정",
         "/auth/manager/textbook/textbookCheck/9790000000011", "/auth/manager/subject/subjectOne/1",
         "/auth/manager/subject/updateSubject/1", "/auth/manager/classroom/updateClassroom/1",
         "/auth/manager/textbook/updateTextbook/9790000000011", "/auth/manager/faq/updateFaq/1",
@@ -396,7 +396,7 @@ def write_flow(clients, admin_id, password, state):
             guest.post(f"/{role}/signup", {
                 "accountId": aid, "accountPw": password, "accountState": "대기", "accountLevel": level,
                 f"{role}Email": aid + "@example.com", f"{role}Name": tag, f"{role}Phone": "010-0000-9999",
-                f"{role}Gender": "남", f"{role}Birth": "2000-01-01", f"{role}AddressMain": "가상시", f"{role}AddressSub": "1호"})
+                f"{role}Gender": "남", f"{role}Birth": "2000-01-01", f"{role}AddressMain": "한빛시", f"{role}AddressSub": "1호"})
     shown(manager, "학생 승인 대기 목록", "/auth/manager/student/studentQueueList/1", acc + "sa")
     manager.post(f"/auth/manager/student/accessStudent/1/{acc}sa")
     manager.post(f"/auth/manager/student/negativeStudent/{acc}sb")
@@ -424,20 +424,20 @@ def write_flow(clients, admin_id, password, state):
     manager.post("/auth/manager/subject/updateSubject", {"subjectNo": subject, "subjectName": tag, "subjectTotalday": 12, "subjectInfo": "수정"})
     shown(manager, "과목 등록과 수정", f"/auth/manager/subject/subjectOne/{subject}", tag)
     isbn = "979" + time.strftime("%m%d%H%M%S")
-    book = {"textbookIsbn": isbn, "textbookTitle": tag, "textbookWriter": "점검", "textbookPublisher": "가상출판",
+    book = {"textbookIsbn": isbn, "textbookTitle": tag, "textbookWriter": "점검", "textbookPublisher": "늘솔출판",
             "textbookPublishdate": "2024-01-01", "textbookInfo": "점검", "textbookPrice": 1000}
     manager.post("/auth/manager/textbook/insertTextbook", book)
     manager.post("/auth/manager/textbook/updateTextbook", {**book, "textbookPrice": 2000})
     shown(manager, "교재 등록과 수정", f"/auth/manager/textbook/textbookOne/{isbn}", tag)
-    manager.post("/auth/manager/faq/insertFaq", {"accountId": "manager01", "faqWriter": "한가상", "faqTitle": tag, "faqContent": "점검", "faqCategory": "기타"})
+    manager.post("/auth/manager/faq/insertFaq", {"accountId": "manager01", "faqWriter": "남기훈", "faqTitle": tag, "faqContent": "점검", "faqCategory": "기타"})
     faq = manager.newest("/auth/manager/faq/faqList/1", r"faqOne/(\d+)")
     manager.post("/auth/manager/faq/updateFaq", {"faqNo": faq, "faqTitle": tag + "수정", "faqContent": "점검", "faqCategory": "계정"})
     shown(manager, "FAQ 등록과 수정", f"/auth/manager/faq/faqOne/{faq}", tag + "수정")
-    manager.post("/auth/manager/lmsNotice/insertLmsNoticeOne", {"accountId": "manager01", "lmsNoticeWriter": "한가상", "lmsNoticeTitle": tag, "lmsNoticeContent": "점검"})
+    manager.post("/auth/manager/lmsNotice/insertLmsNoticeOne", {"accountId": "manager01", "lmsNoticeWriter": "남기훈", "lmsNoticeTitle": tag, "lmsNoticeContent": "점검"})
     notice = manager.newest("/auth/manager/lmsNotice/lmsNoticeList/1", r"lmsNoticeOne/(\d+)")
     manager.post("/auth/manager/lmsNotice/updateLmsNoticeOne", {"lmsNoticeNo": notice, "lmsNoticeTitle": tag + "수정", "lmsNoticeContent": "점검"})
     shown(manager, "공지사항 등록과 수정", f"/auth/manager/lmsNotice/lmsNoticeOne/{notice}", tag + "수정")
-    lecture = {"lectureName": tag, "accountId": "teacher01", "teacherName": "강예시", "subjectNo": subject, "lectureTotal": 10,
+    lecture = {"lectureName": tag, "accountId": "teacher01", "teacherName": "강은정", "subjectNo": subject, "lectureTotal": 10,
                "textbookIsbn": isbn, "classroomNo": room, "lectureStartdate": later(5), "lectureEnddate": later(30)}
     manager.post("/auth/manager/lecture/insertLecture", lecture)
     lec = manager.newest("/auth/manager/lecture/lectureList/1", r"lectureOne/(\d+)")
@@ -467,7 +467,7 @@ def write_flow(clients, admin_id, password, state):
     shown(teacher, "강좌 공지 등록과 수정", f"{t}/notice/noticeOne/{no}", tag + "수정")
     teacher.post(f"{t}/notice/deleteNotice/{no}")
     word = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
+    teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강은정", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "자료.docx", sample, word)])
     ar = teacher.newest(f"{t}/archive/archiveList/1", r"archiveOne/(\d+)")
     file1 = download(teacher, "강좌 자료", f"{t}/archive/archiveOne/{ar}", "archiveFile", sample)
@@ -475,7 +475,7 @@ def write_flow(clients, admin_id, password, state):
     manager.post(f"/auth/manager/lecture/{lec}/archive/archiveFileCount/{file1}")
     joined["s"].post(f"/auth/student/lecture/archive/archiveFileCount/{file1}")
     download(joined["s"], "강좌 자료(학생)", f"/auth/student/lecture/{lec}/archive/archiveOne/{ar}", "archiveFile", sample)
-    teacher.post(f"{t}/archive/updateArchive", {"lectureNo": lec, "lectureArchiveNo": ar, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag + "수정", "lectureArchiveContent": "점검"},
+    teacher.post(f"{t}/archive/updateArchive", {"lectureNo": lec, "lectureArchiveNo": ar, "accountId": "teacher01", "lectureArchiveWriter": "강은정", "lectureArchiveTitle": tag + "수정", "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "추가.txt", b"extra", "text/plain")])
     shown(teacher, "강좌 자료 수정", f"{t}/archive/archiveOne/{ar}", tag + "수정")
     teacher.post(f"{t}/syllabus/insertSyllabus", {"lectureNo": lec}, [("syllabusFileList", "계획서.pdf", sample, "application/pdf")])
@@ -586,7 +586,7 @@ def write_flow(clients, admin_id, password, state):
     for key, role, client in (("s", "student", joined["s"]), ("t", "teacher", joined["t"]), ("m", "manager", joined["m"])):
         base = f"/auth/{role}/mypage"
         fields = {f"{role}Id": f"{acc}{key}a", f"{role}Email": f"{acc}{key}a@example.com", f"{role}Name": tag, f"{role}Phone": "010-0000-8888",
-                  f"{role}Gender": "여", f"{role}Birth": "2000-01-02", f"{role}AddressMain": "가상시", f"{role}AddressSub": "2호"}
+                  f"{role}Gender": "여", f"{role}Birth": "2000-01-02", f"{role}AddressMain": "한빛시", f"{role}AddressSub": "2호"}
         if role == "teacher":
             fields["teacherInfo"] = "점검"
         client.post(f"{base}/updateMypage", fields, [(f"{role}Image", "사진.png", png, "image/png")])
@@ -603,9 +603,9 @@ def write_flow(clients, admin_id, password, state):
                 client.post(f"{base}/deleteMypage{kind}/{n}")
 
     print("쪽지와 채팅")
-    student.post("/auth/student/note/insertNote", {"noteReceiverId": "teacher01", "noteReceiverName": "강예시", "noteTitle": tag, "noteContent": "점검"})
-    teacher.post("/auth/teacher/note/insertNote", {"noteReceiverId": "manager01", "noteReceiverName": "한가상", "noteTitle": tag, "noteContent": "점검"})
-    manager.post("/auth/manager/note/insertNote", {"noteReceiverId": "student01", "noteReceiverName": "김샘플", "noteTitle": tag, "noteContent": "점검"})
+    student.post("/auth/student/note/insertNote", {"noteReceiverId": "teacher01", "noteReceiverName": "강은정", "noteTitle": tag, "noteContent": "점검"})
+    teacher.post("/auth/teacher/note/insertNote", {"noteReceiverId": "manager01", "noteReceiverName": "남기훈", "noteTitle": tag, "noteContent": "점검"})
+    manager.post("/auth/manager/note/insertNote", {"noteReceiverId": "student01", "noteReceiverName": "김태겸", "noteTitle": tag, "noteContent": "점검"})
     for client, role in ((student, "student"), (teacher, "teacher"), (manager, "manager")):
         base = f"/auth/{role}/note"
         got = client.newest(f"{base}/noteReceiveList/1", r"noteReceiveOne/(\d+)")
@@ -614,26 +614,26 @@ def write_flow(clients, admin_id, password, state):
             shown(client, "받은 쪽지", f"{base}/noteReceiveOne/{got}", tag)
             client.get(f"{base}/noteDispatchOne/{sent}")
             client.post(f"{base}/deleteNote/{sent}/dispatcher")
-    student.post("/auth/room/new/student01/김샘플/teacher02/윤예시")
+    student.post("/auth/room/new/student01/김태겸/teacher02/윤성훈")
     student.get("/auth/chat/insertChatList/강")
     try:
         a, b = WebSocket(student), WebSocket(teacher)
         check("채팅", "WebSocket 연결", a.status == 101 and b.status == 101, f"{a.status}, {b.status}")
         talk = lambda kind, who, name, **kw: {"chatRoomId": "demo-chatroom-01", "type": kind, "writerId": who, "writerName": name, **kw}
-        a.send(talk("ENTER", "student01", "김샘플"))
+        a.send(talk("ENTER", "student01", "김태겸"))
         time.sleep(0.5)
-        b.send(talk("ENTER", "teacher01", "강예시"))
+        b.send(talk("ENTER", "teacher01", "강은정"))
         time.sleep(0.5)
-        a.send(talk("CHAT", "student01", "김샘플", message=tag))
+        a.send(talk("CHAT", "student01", "김태겸", message=tag))
         check("채팅", "상대에게 메세지 전달", tag in b.receive() and tag in a.receive())
-        a.send(talk("LEAVE", "student01", "김샘플"))
-        b.send(talk("LEAVE", "teacher01", "강예시"))
+        a.send(talk("LEAVE", "student01", "김태겸"))
+        b.send(talk("LEAVE", "teacher01", "강은정"))
         time.sleep(0.5)
         a.close()
         b.close()
     except (OSError, ValueError, IndexError) as err:
         check("채팅", "WebSocket 연결", False, repr(err))
-    student.post("/auth/chat/insertChatList", {"chatroomUuid": "demo-chatroom-01", "chatSendId": "teacher01", "chatSendName": "강예시", "chatReceiveId": "student01", "chatReceiveName": "김샘플", "chatText": tag})
+    student.post("/auth/chat/insertChatList", {"chatroomUuid": "demo-chatroom-01", "chatSendId": "teacher01", "chatSendName": "강은정", "chatReceiveId": "student01", "chatReceiveName": "김태겸", "chatText": tag})
     rejected(student, "빈 채팅", "POST", "/auth/chat/insertChatList", 400, {"chatroomUuid": "demo-chatroom-01"})
     shown(teacher, "채팅 내용 저장", "/auth/rooms/demo-chatroom-01", tag)
 
@@ -665,7 +665,7 @@ def write_flow(clients, admin_id, password, state):
     for cno in set(re.findall(r"deleteQuestionComment/(\d+)", manager.text(f"{mq}/questionOne/{qn}/1"))):
         manager.post(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
     manager.post(f"{mq}/deleteQuestion/{qn}")
-    teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
+    teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강은정", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "삭제.txt", b"extra", "text/plain")])
     ar = teacher.newest(f"{t}/archive/archiveList/1", r"archiveOne/(\d+)")
     manager.post(f"/auth/manager/lecture/{lec}/archive/archiveOne/deleteArchive/{ar}")

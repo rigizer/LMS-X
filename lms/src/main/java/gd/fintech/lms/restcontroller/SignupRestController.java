@@ -35,7 +35,7 @@ public class SignupRestController {
 	@Operation(summary = "도로명으로 주소 검색", description = "건물번호를 지정하지 않으려면 null을 문자 그대로 입력합니다.")
 	@ApiResponse(responseCode = "200", description = "입력한 도로명으로 시작하는 주소 (결과가 없으면 빈 목록)", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = Address.class))))
 	@GetMapping("/signup/address/{street}/{building1}/{building2}")
-	public List<Address> selectAddress(@Parameter(description = "도로명", example = "데모로") @PathVariable(name="street") String street,
+	public List<Address> selectAddress(@Parameter(description = "도로명", example = "단풍나무로") @PathVariable(name="street") String street,
 									   @Parameter(description = "건물번호 본번 (없으면 null)", example = "null") @PathVariable(name="building1") String building1,
 									   @Parameter(description = "건물번호 부번 (없으면 null)", example = "null") @PathVariable(name="building2") String building2){
 		

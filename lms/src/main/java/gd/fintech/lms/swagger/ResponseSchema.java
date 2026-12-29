@@ -13,7 +13,7 @@ public final class ResponseSchema {
 	@Schema(name = "AccountItem", description = "계정 검색 결과")
 	public record AccountItem(
 			@Schema(description = "계정 아이디", example = "student01") String accountId,
-			@Schema(description = "이름", example = "홍길동") String accountName) {
+			@Schema(description = "이름", example = "김태겸") String accountName) {
 	}
 	
 	@Schema(name = "CsrfTokenItem", description = "현재 세션의 요청 토큰")

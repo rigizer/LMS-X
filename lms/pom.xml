@@ -141,7 +141,7 @@
 				<directory>src/main/resources</directory>
 			</resource>
 			<!-- 내장 톰캣이 jar 안의 JSP와 정적 파일을 찾는 위치(META-INF/resources)에 webapp을 넣음 -->
-			<!-- 예전에 커밋된 업로드 파일은 제외하고 기본 이미지만 포함 -->
+			<!-- resource 폴더의 업로드 파일은 jar에 넣지 않음 (default.png만 포함) -->
 			<resource>
 				<directory>src/main/webapp</directory>
 				<targetPath>META-INF/resources</targetPath>
