@@ -3,6 +3,7 @@ package gd.fintech.lms;
 import java.io.IOException;
 import java.util.Set;
 
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -42,7 +43,7 @@ public class CsrfFilter implements Filter {
 		chain.doFilter(request, response);
 	}
 	
-	private void check(HttpServletRequest request) throws IOException, ServletException {
+	private void check(HttpServletRequest request) {
 		HttpSession session = request.getSession(false);
 		boolean isLogin = session != null && session.getAttribute("loginId") != null;
 		boolean isMultipart = request.getContentType() != null && request.getContentType().toLowerCase().startsWith("multipart/");
@@ -54,22 +55,22 @@ public class CsrfFilter implements Filter {
 		
 		String token = request.getHeader(CsrfToken.HEADER);
 		if (token == null) {
-			token = request.getParameter(CsrfToken.PARAMETER);
-		}
-		if (token == null && isMultipart) {
-			checkUploadSize(request);
+			token = getParameterToken(request, isMultipart);
 		}
 		if (!CsrfToken.matches(session, token)) {
 			throw new NoticeException(HttpStatus.FORBIDDEN, "화면이 오래되어 요청을 처리하지 못했습니다. 다시 시도해 주세요. 계속되면 화면을 새로고침해 주세요.");
 		}
 	}
 	
-	// 용량을 넘은 첨부파일은 토큰도 읽을 수 없으므로 용량 초과로 안내
-	private void checkUploadSize(HttpServletRequest request) throws IOException, ServletException {
+	// 용량을 넘은 요청은 토큰도 읽을 수 없으므로 용량 초과로 안내 (톰캣 11은 값을 읽을 때 예외가 발생함)
+	private String getParameterToken(HttpServletRequest request, boolean isMultipart) {
 		try {
-			request.getParts();
-		} catch (IllegalStateException e) {
-			throw new NoticeException(HttpStatus.CONTENT_TOO_LARGE, "첨부파일의 용량이 너무 큽니다.");
+			return request.getParameter(CsrfToken.PARAMETER);
+		} catch (InvalidParameterException e) {
+			if (e.getErrorCode() != HttpServletResponse.SC_REQUEST_ENTITY_TOO_LARGE) {
+				throw e;
+			}
+			throw new NoticeException(HttpStatus.CONTENT_TOO_LARGE, isMultipart ? "첨부파일의 용량이 너무 큽니다." : "작성한 내용이 너무 깁니다.");
 		}
 	}
 }

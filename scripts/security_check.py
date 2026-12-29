@@ -483,6 +483,17 @@ def chat(s1, s2, teacher, other):
     b.close()
 
 
+def too_large(client):
+    """용량을 넘은 요청은 오류 화면이 아니라 안내 문구를 보여주고 작성하던 화면으로 돌아간다."""
+    print("용량 초과")
+    probe = Probe(client)
+    for name, res, data in (
+            ("첨부파일", *probe.post("/auth/student/mypage/updateMypage", {"studentId": "student01"}, [("studentImage", "사진.png", b"0" * (11 << 20), "image/png")])),
+            ("긴 내용", *probe.post("/auth/student/note/insertNote", {"noteReceiverId": "teacher01", "noteReceiverName": "강예시", "noteTitle": TAG, "noteContent": "0" * (3 << 20)}))):
+        text = data.decode("utf-8", "replace")
+        check(client.role, f"{name} 용량 초과 안내", res.status == 413 and bool(res.getheader("X-Notice")) and "history.back()" in text, f"{res.status} {text[:80]}")
+
+
 def main():
     need = ["DEMO_PASSWORD", "ADMIN_ID", "ADMIN_PASSWORD"]
     if any(not os.environ.get(k) for k in need):
@@ -501,6 +512,7 @@ def main():
     teachers(teacher, other, s1, s9)
     tests(s1, s9, teacher)
     chat(s1, s2, teacher, other)
+    too_large(s1)
     limits()
 
     failed = [r for r in smoke.results if r[4]]
