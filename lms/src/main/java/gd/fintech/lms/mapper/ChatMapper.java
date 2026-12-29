@@ -1,9 +1,9 @@
 package gd.fintech.lms.mapper;
 
 import java.util.List;
-import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.ChatList;
 import gd.fintech.lms.vo.ChatroomList;
@@ -23,5 +23,5 @@ public interface ChatMapper {
 	int insertChatroomList(ChatroomList chatroomList);
 	
 	// 채팅방 정보 가져오기
-	ChatroomList selectChatroomList(Map<String, Object> map);
+	ChatroomList selectChatroomList(@Param("chatroomUuid") String chatroomUuid, @Param("accountId") String accountId);
 }

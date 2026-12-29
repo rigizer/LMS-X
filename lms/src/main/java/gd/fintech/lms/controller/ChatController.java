@@ -1,9 +1,6 @@
 package gd.fintech.lms.controller;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,11 +12,13 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.service.ChatService;
 import gd.fintech.lms.vo.ChatList;
 import gd.fintech.lms.vo.ChatroomList;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Controller
@@ -43,10 +42,8 @@ public class ChatController {
     public String room(@PathVariable String id, Model model, ServletRequest request){
 		HttpSession session = ((HttpServletRequest)request).getSession();		
 		String accountId = (String)session.getAttribute("loginId");
-		Map<String, Object> map = new HashMap<>();
-		map.put("accountId", accountId);
-		map.put("chatroomUuid", id);
-        ChatroomList chatroomList = chatService.selectChatroomList(map);
+		// 채팅방 참여자가 아니면 중단
+        ChatroomList chatroomList = Access.found(chatService.selectChatroomList(id, accountId));
         List<ChatList> chatList = chatService.selectChatHistory(id);
         List<ChatroomList> chatroomListAll = chatService.selectChatroomListAll(accountId);
         // model.addAttribute("room",room);
@@ -58,14 +55,12 @@ public class ChatController {
 
     // 채팅방 생성
     @GetMapping("/auth/room/new/{chatroomPerson1Id}/{chatroomPerson1Name}/{chatroomPerson2Id}/{chatroomPerson2Name}")
-    public String makeRoom(ChatroomList chatroomList){
-    	// 이미 채팅방이 있을경우 해당 채팅방으로 이동
-    	if(chatService.selectCheckChatroomList(chatroomList) != null) {
-            return "redirect:/auth/rooms/" + chatService.selectCheckChatroomList(chatroomList);  		
-    	}
-    	chatroomList.setChatroomUuid(UUID.randomUUID().toString().replace("-", ""));
-    	chatService.insertChatroomList(chatroomList);
-        return "redirect:/auth/rooms/" + chatroomList.getChatroomUuid();
+    public String makeRoom(ServletRequest request,
+    		@PathVariable String chatroomPerson1Id,
+    		@PathVariable String chatroomPerson2Id){
+		HttpSession session = ((HttpServletRequest)request).getSession();		
+		String accountId = (String)session.getAttribute("loginId");
+        return "redirect:/auth/rooms/" + chatService.openChatroom(accountId, chatroomPerson1Id, chatroomPerson2Id);
     }
 
 }

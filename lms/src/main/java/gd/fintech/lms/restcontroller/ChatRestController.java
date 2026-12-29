@@ -3,6 +3,8 @@ package gd.fintech.lms.restcontroller;
 import java.util.List;
 import java.util.Map;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,8 +25,8 @@ public class ChatRestController {
 	}
 	// 채팅 내용 추가
 	@PostMapping("/auth/chat/insertChatList")
-	public void insertChatList(ChatList chatList) {
-		chatRestService.insertChatList(chatList);
+	public void insertChatList(ChatList chatList, HttpSession session) {
+		chatRestService.insertChatList(chatList, (String)session.getAttribute("loginId"), (String)session.getAttribute("loginName"));
 	}
 
 }
