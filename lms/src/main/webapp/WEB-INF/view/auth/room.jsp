@@ -57,7 +57,7 @@
 				
 				// 소켓 접속
 			    function connect() {
-			        webSocket = new WebSocket('ws://' + document.location.host + '/lms/chat');
+			        webSocket = new WebSocket((document.location.protocol === 'https:' ? 'wss://' : 'ws://') + document.location.host + '${pageContext.request.contextPath}/chat');
 			        webSocket.onopen = onOpen;
 			        webSocket.onclose = onClose;
 			        webSocket.onmessage = onMessage;
