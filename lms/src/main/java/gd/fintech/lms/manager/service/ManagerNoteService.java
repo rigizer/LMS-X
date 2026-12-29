@@ -45,7 +45,6 @@ public class ManagerNoteService {
 	// 발신함 쪽지 상세보기
 	// 쪽지 고유 번호(noteNo) 사용
 	public Note selectNoteDispatchOne(int noteNo) {
-		managerNoteMapper.updateNoteIsRead(noteNo);
 		return managerNoteMapper.selectNoteOne(noteNo);
 	}
 	

@@ -421,8 +421,7 @@ def write_flow(clients, admin_id, password, state):
     teacher.post(f"{t}/archive/updateArchive", {"lectureNo": lec, "lectureArchiveNo": ar, "accountId": "teacher01", "lectureArchiveWriter": "강예시", "lectureArchiveTitle": tag + "수정", "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "추가.txt", b"extra", "text/plain")])
     shown(teacher, "강좌 자료 수정", f"{t}/archive/archiveOne/{ar}", tag + "수정")
-    # 화면의 form action에 치환되지 않은 {lectureNo}가 있어 브라우저와 같은 주소로 보낸다
-    teacher.post("/auth/teacher/lecture/%7BlectureNo%7D/syllabus/insertSyllabus", {"lectureNo": lec}, [("syllabusFileList", "계획서.pdf", sample, "application/pdf")])
+    teacher.post(f"{t}/syllabus/insertSyllabus", {"lectureNo": lec}, [("syllabusFileList", "계획서.pdf", sample, "application/pdf")])
     file2 = download(teacher, "강의계획서", f"{t}/syllabus/syllabusOne", "syllabusFile", sample)
     teacher.post(f"{t}/syllabus/syllabusSubmitFileCount/{file2}")
     joined["s"].post(f"/auth/student/lecture/syllabus/studentSyllabusFileCount/{file2}")

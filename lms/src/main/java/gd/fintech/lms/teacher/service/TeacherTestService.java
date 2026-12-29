@@ -113,7 +113,7 @@ public class TeacherTestService {
 		teacherTestMapper.updateMultiplechoice(multiplechoice);
 		
 		// 객관식 문제 보기 수정
-		multiplechoiceExample.setMultiplechoiceNo(multiplechoiceExample.getMultiplechoiceNo());
+		multiplechoiceExample.setMultiplechoiceNo(multiplechoiceForm.getMultiplechoiceNo());
 		for(int i = 0; i < 5; i++) {
 			multiplechoiceExample.setMultiplechoiceExampleId(multiplechoiceForm.getMultiplechoiceExampleId().get(i));
 			multiplechoiceExample.setMultiplechoiceExampleContent(multiplechoiceForm.getMultiplechoiceExampleContent().get(i));

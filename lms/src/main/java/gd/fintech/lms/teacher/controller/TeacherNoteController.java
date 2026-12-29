@@ -219,7 +219,7 @@ public class TeacherNoteController {
 	public String noteDispatchOne(Model model, 
 			@PathVariable(value = "noteNo") int noteNo) {
 		Note note = teacherNoteService.selectNoteDispatchOne(noteNo);
-		note.setNoteDelete("receiver");
+		note.setNoteDelete("dispatcher");
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("note", note);

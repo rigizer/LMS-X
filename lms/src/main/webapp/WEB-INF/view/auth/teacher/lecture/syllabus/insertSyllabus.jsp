@@ -75,7 +75,7 @@
 			<!-- Page content -->
 			<div class="container-fluid mt--7">
 				<!-- Form -->
-				<form id="insertSyllabusForm" method="post" action="${pageContext.request.contextPath}/auth/teacher/lecture/{lectureNo}/syllabus/insertSyllabus" enctype="multipart/form-data">
+				<form id="insertSyllabusForm" method="post" action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/syllabus/insertSyllabus" enctype="multipart/form-data">
 					<!-- Table -->
 					<div class="row">
 						<div class="col">
