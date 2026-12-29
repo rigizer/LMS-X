@@ -3,10 +3,11 @@ package gd.fintech.lms.teacher.restservice;
 import java.util.Map;
 import java.util.Set;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.NoticeException;
@@ -14,11 +15,12 @@ import gd.fintech.lms.mapper.AccessMapper;
 import gd.fintech.lms.teacher.restmapper.TeacherAttendanceRestMapper;
 
 @Service
+@RequiredArgsConstructor
 public class TeacherAttendanceRestService {
 	private static final Set<String> STATES = Set.of("출석", "결석", "외출", "조퇴", "지각");
 	
-	@Autowired TeacherAttendanceRestMapper teacherAttendanceRestMapper;
-	@Autowired AccessMapper accessMapper;
+	private final TeacherAttendanceRestMapper teacherAttendanceRestMapper;
+	private final AccessMapper accessMapper;
 	
 	// 학생 출석 상태 입력 (이미 입력한 날짜이면 409)
 	public void insertAttendance(Map<String, Object> map) {

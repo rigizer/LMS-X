@@ -16,7 +16,6 @@ import javax.imageio.stream.MemoryCacheImageInputStream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.MediaTypeFactory;
@@ -25,8 +24,11 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 
+import lombok.RequiredArgsConstructor;
+
 // 업로드 파일 저장과 삭제
 @Component
+@RequiredArgsConstructor
 public class FileStore {
 	private static final Logger log = LoggerFactory.getLogger(FileStore.class);
 	
@@ -51,7 +53,7 @@ public class FileStore {
 	
 	public record StoredFile(String uuid, String original, long size, String type) {}
 	
-	@Autowired private PathUtil pathUtil;
+	private final PathUtil pathUtil;
 	
 	// 저장 파일명 형식 확인
 	public static boolean isFileName(String fileName) {
@@ -86,7 +88,7 @@ public class FileStore {
 		if (!isFileName(fileName)) {
 			return;
 		}
-		File file = new File(pathUtil.PATH(dirName, null), fileName);
+		File file = new File(pathUtil.PATH(dirName), fileName);
 		if (!TransactionSynchronizationManager.isSynchronizationActive()) {
 			deleteFile(file);
 			return;
@@ -101,7 +103,7 @@ public class FileStore {
 	
 	private StoredFile store(String dirName, MultipartFile file, String ext) {
 		String fileName = UUID.randomUUID().toString().replace("-", "") + "." + ext;
-		File target = new File(pathUtil.PATH(dirName, null), fileName);
+		File target = new File(pathUtil.PATH(dirName), fileName);
 		
 		if (TransactionSynchronizationManager.isSynchronizationActive()) {
 			TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {

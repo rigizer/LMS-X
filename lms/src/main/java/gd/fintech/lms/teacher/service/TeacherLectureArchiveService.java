@@ -1,15 +1,15 @@
 package gd.fintech.lms.teacher.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -21,10 +21,11 @@ import gd.fintech.lms.vo.LectureArchiveForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureArchiveService {
-	@Autowired private TeacherLectureArchiveMapper teacherLectureArchiveMapper;
-	@Autowired private TeacherLectureArchiveFileMapper teacherLectureArchiveFileMapper;
-	@Autowired private FileStore fileStore;
+	private final TeacherLectureArchiveMapper teacherLectureArchiveMapper;
+	private final TeacherLectureArchiveFileMapper teacherLectureArchiveFileMapper;
+	private final FileStore fileStore;
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
@@ -32,10 +33,10 @@ public class TeacherLectureArchiveService {
 	// 강좌 자료실 목록
 	// 강좌 고유번호(lectureNo)
 	public List<LectureArchive> getTeacherLectureArchiveListByPage(int lectureNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);		// 강좌 고유번호
-		map.put("beginRow", beginRow);			// 시작 데이터
-		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	// 강좌 고유번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지당 표시할 데이터 수
 		
 		List<LectureArchive> lectureArchiveList = teacherLectureArchiveMapper.selectTeacherLectureArchiveListByPage(map);
 		

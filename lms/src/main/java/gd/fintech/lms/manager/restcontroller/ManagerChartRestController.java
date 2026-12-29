@@ -3,7 +3,6 @@ package gd.fintech.lms.manager.restcontroller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,11 +27,13 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "운영자 통계", description = "차트에 사용하는 통계 (데이터가 없으면 빈 목록)")
 @RestController
+@RequiredArgsConstructor
 public class ManagerChartRestController {
-	@Autowired ManagerChartRestService managerChartRestService;
+	private final ManagerChartRestService managerChartRestService;
 	
 	// 해당 강좌의 과제 리스트 가져오기
 	@Operation(summary = "강좌의 과제 목록")

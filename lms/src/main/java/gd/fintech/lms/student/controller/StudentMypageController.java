@@ -2,12 +2,13 @@ package gd.fintech.lms.student.controller;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.student.service.StudentMypageService;
 import gd.fintech.lms.vo.License;
@@ -16,8 +17,9 @@ import gd.fintech.lms.vo.Student;
 import gd.fintech.lms.vo.StudentForm;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentMypageController {
-	@Autowired private StudentMypageService studentMypageService;
+	private final StudentMypageService studentMypageService;
 		
 
 	// 학생 마이페이지

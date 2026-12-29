@@ -3,9 +3,10 @@ package gd.fintech.lms.student.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.student.mapper.StudentFaqMapper;
 import gd.fintech.lms.vo.Faq;
@@ -13,8 +14,9 @@ import gd.fintech.lms.vo.FaqCategory;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentFaqService {
-	@Autowired StudentFaqMapper studentFaqMapper;
+	private final StudentFaqMapper studentFaqMapper;
 	
 	// FAQ 카테고리 목록 가져오기
 	public List<FaqCategory> selectFaqCategoryList(){

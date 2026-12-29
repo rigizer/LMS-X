@@ -6,18 +6,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.HandlerMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.mapper.AccessMapper;
 
 // /auth/** 요청의 계정 상태와 강좌 권한 확인 (역할 확인은 필터에서 처리)
 @Component
+@RequiredArgsConstructor
 public class AccessInterceptor implements HandlerInterceptor {
-	@Autowired private AccessMapper accessMapper;
+	private final AccessMapper accessMapper;
 	
 	@Override
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {

@@ -3,9 +3,10 @@ package gd.fintech.lms.restservice;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.NoticeException;
@@ -15,9 +16,10 @@ import gd.fintech.lms.vo.ChatList;
 import gd.fintech.lms.vo.ChatroomList;
 
 @Service
+@RequiredArgsConstructor
 public class ChatRestService {
-	@Autowired ChatRestMapper chatRestMapper;
-	@Autowired ChatService chatService;
+	private final ChatRestMapper chatRestMapper;
+	private final ChatService chatService;
 	
 	// 사용자 검색
 	public List<Map<String, Object>> selectAccountList(String searchAccount) {

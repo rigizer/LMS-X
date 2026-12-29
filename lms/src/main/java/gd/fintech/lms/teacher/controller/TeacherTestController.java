@@ -4,12 +4,13 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.service.TeacherLectureService;
@@ -21,9 +22,10 @@ import gd.fintech.lms.vo.MultiplechoiceForm;
 import gd.fintech.lms.vo.Test;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherTestController {
-	@Autowired TeacherLectureService teacherLectureService;
-	@Autowired TeacherTestService teacherTestService;
+	private final TeacherLectureService teacherLectureService;
+	private final TeacherTestService teacherTestService;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());

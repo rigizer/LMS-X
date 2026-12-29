@@ -1,8 +1,9 @@
 package gd.fintech.lms.student.restservice;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -10,9 +11,10 @@ import gd.fintech.lms.student.restmapper.StudentReportRestMapper;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentReportRestService {
-	@Autowired StudentReportRestMapper studentReportRestMapper;
-	@Autowired private FileStore fileStore;
+	private final StudentReportRestMapper studentReportRestMapper;
+	private final FileStore fileStore;
 	
 	// 본인 과제의 첨부파일 다운로드 횟수 증가
 	public int updateReportSubmitFileCount(String uuid, String accountId) {

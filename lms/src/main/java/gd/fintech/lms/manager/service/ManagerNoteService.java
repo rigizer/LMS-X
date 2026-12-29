@@ -1,10 +1,11 @@
 package gd.fintech.lms.manager.service;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.common.Access;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,8 +14,9 @@ import gd.fintech.lms.vo.Note;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerNoteService {
-	@Autowired ManagerNoteMapper managerNoteMapper;
+	private final ManagerNoteMapper managerNoteMapper;
 	
 	// 쪽지 수신 목록 가져오기
 	public List<Note> selectNoteReceiveListByPage(Map<String, Object> map) {

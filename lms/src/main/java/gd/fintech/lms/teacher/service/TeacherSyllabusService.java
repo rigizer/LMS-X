@@ -2,10 +2,11 @@ package gd.fintech.lms.teacher.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.teacher.mapper.TeacherSyllabusMapper;
@@ -14,9 +15,10 @@ import gd.fintech.lms.vo.SyllabusForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherSyllabusService {
-	@Autowired private TeacherSyllabusMapper teacherSyllabusMapper;
-	@Autowired private FileStore fileStore;
+	private final TeacherSyllabusMapper teacherSyllabusMapper;
+	private final FileStore fileStore;
 	
 	// 강의계획서 상세보기
 	public Syllabus selectSyllabusOne(int lectureNo) {

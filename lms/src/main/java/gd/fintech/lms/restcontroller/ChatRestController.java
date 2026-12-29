@@ -3,7 +3,6 @@ package gd.fintech.lms.restcontroller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,11 +22,13 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "채팅", description = "채팅 상대 검색과 메세지 저장 (전송은 WebSocket 사용)")
 @RestController
+@RequiredArgsConstructor
 public class ChatRestController {
-	@Autowired ChatRestService chatRestService;
+	private final ChatRestService chatRestService;
 
 	// 사용자 검색
 	@Operation(summary = "채팅 상대 검색")

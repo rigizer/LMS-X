@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherLectureStudentMapper;
@@ -16,8 +17,9 @@ import gd.fintech.lms.vo.License;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureStudentService {
-	@Autowired TeacherLectureStudentMapper teacherLectureStudentMapper;
+	private final TeacherLectureStudentMapper teacherLectureStudentMapper;
 	
 	public List<LectureAndStudentAndClassRegistration> selectTeacherLecutreStudentListByPage(Map<String, Object> map) {
 		return teacherLectureStudentMapper.selectTeacherLectureStudentListByPage(map);

@@ -3,8 +3,9 @@ package gd.fintech.lms.manager.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -13,10 +14,11 @@ import gd.fintech.lms.manager.mapper.ManagerLectureArchiveMapper;
 import gd.fintech.lms.vo.LectureArchive;
 
 @Service
+@RequiredArgsConstructor
 public class ManagerLectureArchiveService {
-	@Autowired ManagerLectureArchiveMapper managerLectureArchiveMapper;
-	@Autowired private ManagerLectureArchiveFileMapper managerLectureArchiveFileMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerLectureArchiveMapper managerLectureArchiveMapper;
+	private final ManagerLectureArchiveFileMapper managerLectureArchiveFileMapper;
+	private final FileStore fileStore;
 	
 	// 자료 목록
 	public List<LectureArchive> getLectureArchiveListByPage(Map<String, Object> map) {

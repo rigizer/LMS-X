@@ -2,11 +2,12 @@ package gd.fintech.lms.student.restservice;
 
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.NoticeException;
@@ -15,8 +16,9 @@ import gd.fintech.lms.vo.Answersheet;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentTestRestService {
-	@Autowired StudentTestRestMapper studentTestRestMapper;
+	private final StudentTestRestMapper studentTestRestMapper;
 	
 	// 해당 문제의 답안을 이미 제출 했는지
 	public int selectCheckAnswersheet(Answersheet answersheet) {

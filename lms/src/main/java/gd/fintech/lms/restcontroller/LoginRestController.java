@@ -1,6 +1,5 @@
 package gd.fintech.lms.restcontroller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,11 +16,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "로그인", description = "로그인 전 계정 상태 확인과 로그아웃")
 @RestController
+@RequiredArgsConstructor
 public class LoginRestController {
-	@Autowired private LoginRestService loginRestService;
+	private final LoginRestService loginRestService;
 	@Operation(summary = "계정 상태 확인", description = "로그인하지는 않습니다. 실패가 반복되면(10분 동안 같은 계정과 IP 10번 또는 같은 IP 100번) 비밀번호가 맞아도 none으로 응답합니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"accountId", "accountPw", "accountLevel"}), schemaProperties = {
 			@SchemaProperty(name = "accountId", schema = @Schema(type = "string", description = "아이디", example = "student01")),
 			@SchemaProperty(name = "accountPw", schema = @Schema(type = "string", format = "password", description = "비밀번호", accessMode = Schema.AccessMode.WRITE_ONLY)),

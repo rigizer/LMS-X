@@ -3,9 +3,10 @@ package gd.fintech.lms.service;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.mapper.ChatMapper;
@@ -15,9 +16,10 @@ import gd.fintech.lms.vo.ChatroomList;
 
 @Service 
 @Transactional
+@RequiredArgsConstructor
 public class ChatService {
-	@Autowired ChatMapper chatMapper;
-	@Autowired ConnectorMapper connectorMapper;
+	private final ChatMapper chatMapper;
+	private final ConnectorMapper connectorMapper;
 	// 채팅방 목록 가져오기
 	public List<ChatroomList> selectChatroomListAll(String accountId){
 		return chatMapper.selectChatroomListAll(accountId);
