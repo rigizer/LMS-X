@@ -63,5 +63,6 @@
 			syllabus
 		WHERE
 			lecture_no = #{lectureNo}
+		FOR UPDATE
 	</select>
 </mapper>
