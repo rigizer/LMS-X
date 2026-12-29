@@ -1,6 +1,6 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.Calendar;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.servlet.http.HttpSession;
@@ -26,27 +26,9 @@ public class ManagerLoginLogController {
 			@PathVariable(name="currentPage") int currentPage,
 			@RequestParam(name="searchText", defaultValue = "") String searchText,
 			@RequestParam(name="searchDate", defaultValue = "date") String searchDate) {
-		// 오늘 날짜을 구하기 위한 코드
-		Calendar logDay = Calendar.getInstance();
-		
-		int currentYear = logDay.get(Calendar.YEAR);		// 년
-		int currentMonth = logDay.get(Calendar.MONTH) + 1;	// 월
-		int currentDay = logDay.get(Calendar.DATE); 		// 일
-		
 		// View에서 오늘 날짜 로그 기록 출력을 위한 if 문	
 		if (searchDate.equals("date")) {
-			String strCurrentMonth = Integer.toString(currentMonth);
-			String strCurrentDay = Integer.toString(currentDay);
-			
-			if (currentMonth < 10) {
-				strCurrentMonth = "0" + currentMonth;
-			}
-			
-			if (currentDay < 10) {
-				strCurrentDay = "0" + currentDay;
-			}
-			
-			searchDate = currentYear + "-" + strCurrentMonth + "-" + strCurrentDay;
+			searchDate = LocalDate.now().toString();	// yyyy-MM-dd
 		}
 		
 		// 한 페이지에 표시할 데이터 수

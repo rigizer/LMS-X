@@ -1,6 +1,7 @@
 package gd.fintech.lms.teacher.controller;
 
-import java.util.Calendar;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -29,32 +30,17 @@ public class TeacherAttendanceController {
 			@PathVariable(name = "lectureNo") int lectureNo, 			// 강좌 고유번호
 			@PathVariable(name = "currentYear") int currentYear, 		// 조회 년
 			@PathVariable(name = "currentMonth") int currentMonth) {	// 조회 월
-		// 오늘 날짜
-		Calendar currentDay = Calendar.getInstance();
-		
-		// currentYear와 currentMonth의 값이 모두 넘어왔을 경우
+		// 이번 달 (currentYear와 currentMonth의 값이 모두 넘어왔을 경우 해당 월)
+		YearMonth month = YearMonth.now();
 		if (currentYear != -1 && currentMonth != -1) {
-			if (currentMonth == 0) {
-				currentYear -= 1;
-				currentMonth = 12;
-			}
-			
-			if (currentMonth == 13) {
-				currentYear += 1;
-				currentMonth = 1;
-			}
-			
-			currentDay.set(Calendar.YEAR, currentYear);
-			
-			// Calendar 함수의 값 보정 위해 1만큼 감안하여 설정
-			currentDay.set(Calendar.MONTH, currentMonth - 1);
+			// 이전, 다음 달 이동으로 0월이나 13월이 넘어오면 전년도 12월, 다음 연도 1월로 처리
+			month = YearMonth.of(currentYear, 1).plusMonths(currentMonth - 1L);
 		}
 		
-		currentDay.set(Calendar.DATE, 1);								// 오늘 날짜 기준 일을 1로 바꾸어 이번 달 1일의 요일을 구한다.
-		currentYear = currentDay.get(Calendar.YEAR);					// 올해 연도
-		currentMonth = currentDay.get(Calendar.MONTH) + 1;				// Calendar.MONTH에 1을 더해야 실제 월이 나온다.
-		int lastDay = currentDay.getActualMaximum(Calendar.DATE); 		// 월 마지막 날짜
-		int firstDayOfWeek = currentDay.get(Calendar.DAY_OF_WEEK);		// 이번 달 1일의 요일
+		currentYear = month.getYear();
+		currentMonth = month.getMonthValue();
+		int lastDay = month.lengthOfMonth();						// 월 마지막 날짜
+		int firstDayOfWeek = month.atDay(1).getDayOfWeek().getValue() % 7 + 1;	// 1일의 요일 (1: 일요일 ~ 7: 토요일)
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("currentYear", currentYear);					// 년도
@@ -74,30 +60,28 @@ public class TeacherAttendanceController {
 			@PathVariable(name = "currentYear", required = true) int currentYear, 		// 현재 년
 			@PathVariable(name = "currentMonth", required = true) int currentMonth, 	// 현재 월
 			@PathVariable(name = "currentDay", required = true) int currentDay) {		// 현재 일
-		Calendar targetDay = Calendar.getInstance();									// Calendar 객체를 이용해 오늘 날짜를 확인한다.
-		targetDay.set(Calendar.YEAR, currentYear);
-		targetDay.set(Calendar.MONTH, currentMonth - 1);
-		targetDay.set(Calendar.DATE, currentDay);
+		// 범위를 벗어난 월과 일은 앞뒤 날짜로 넘겨서 계산
+		LocalDate targetDay = LocalDate.of(currentYear, 1, 1).plusMonths(currentMonth - 1L).plusDays(currentDay - 1L);
 		
 		if (target.equals("pre")) {					// 이전 날짜 이동
-			targetDay.add(Calendar.DATE, -1);
+			targetDay = targetDay.minusDays(1);
 		} else if (target.equals("next")) {			// 다음 날짜 이동
-			targetDay.add(Calendar.DATE, 1);
+			targetDay = targetDay.plusDays(1);
 		}
 		
 		List<Attendance> attendanceList = teacherAttendanceService.getTeacherAttendanceListByDay(
 				lectureNo, 
-				targetDay.get(Calendar.YEAR), 
-				targetDay.get(Calendar.MONTH) + 1, 
-				targetDay.get(Calendar.DATE));
+				targetDay.getYear(), 
+				targetDay.getMonthValue(), 
+				targetDay.getDayOfMonth());
 		
 
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("attendanceList", attendanceList);
 		
-		model.addAttribute("currentYear", targetDay.get(Calendar.YEAR));			// 년도
-		model.addAttribute("currentMonth", targetDay.get(Calendar.MONTH) + 1);		// 월
-		model.addAttribute("currentDay", targetDay.get(Calendar.DATE));				// 일
+		model.addAttribute("currentYear", targetDay.getYear());				// 년도
+		model.addAttribute("currentMonth", targetDay.getMonthValue());		// 월
+		model.addAttribute("currentDay", targetDay.getDayOfMonth());				// 일
 		
 		// [View] /auth/teacher/lecture/attendance/attendanceCalendarByDay.jsp
 		return "/auth/teacher/lecture/attendance/attendanceCalendarByDay";
@@ -106,11 +90,11 @@ public class TeacherAttendanceController {
 	// 오늘 날짜 이동
 	@GetMapping(value = "/auth/teacher/lecture/{lectureNo}/attendance/attendanceToday")
 	String attencanceToday(@PathVariable(name = "lectureNo") int lectureNo) {
-		Calendar targetDay = Calendar.getInstance();
+		LocalDate targetDay = LocalDate.now();
 		
-		int currentYear = targetDay.get(Calendar.YEAR);
-		int currentMonth = targetDay.get(Calendar.MONTH) + 1;
-		int currentDay = targetDay.get(Calendar.DATE);
+		int currentYear = targetDay.getYear();
+		int currentMonth = targetDay.getMonthValue();
+		int currentDay = targetDay.getDayOfMonth();
 		
 		// [Logger] 오늘 날짜(currentYear, currentMonth, currentDay)
 		logger.trace("Today[" + currentYear + "." + currentMonth + "." + currentDay + "]");

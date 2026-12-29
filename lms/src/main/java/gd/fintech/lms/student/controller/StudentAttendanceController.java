@@ -1,6 +1,6 @@
 package gd.fintech.lms.student.controller;
 
-import java.util.Calendar;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,37 +34,21 @@ public class StudentAttendanceController {
 		
 		String accountId = (String)session.getAttribute("loginId");
 
-		// 현재 날짜
-		Calendar currentDay = Calendar.getInstance();
-
-		// currentYear와 currentMonth의 값이 모두 넘어왔을 경우
+		// 이번 달 (currentYear와 currentMonth의 값이 모두 넘어왔을 경우 해당 월)
+		YearMonth month = YearMonth.now();
 		if (currentYear != -1 && currentMonth != -1) {
-			if (currentMonth == 0) {
-				currentYear -= 1;
-				currentMonth = 12;
-			}
-			
-			if (currentMonth == 13) {
-				currentYear += 1;
-				currentMonth = 1;
-			}
-			
-			currentDay.set(Calendar.YEAR, currentYear);
-			
-			// Calendar 함수의 값 보정 위해 1만큼 감안하여 설정
-			currentDay.set(Calendar.MONTH, currentMonth - 1);
+			// 이전, 다음 달 이동으로 0월이나 13월이 넘어오면 전년도 12월, 다음 연도 1월로 처리
+			month = YearMonth.of(currentYear, 1).plusMonths(currentMonth - 1L);
 		}
 
-		currentDay.set(Calendar.DATE, 1); // 2020년 11월 1일
-		
-		int lastDay = currentDay.getActualMaximum(Calendar.DATE);
-		int firstDayOfWeek = currentDay.get(Calendar.DAY_OF_WEEK);
+		int lastDay = month.lengthOfMonth();
+		int firstDayOfWeek = month.atDay(1).getDayOfWeek().getValue() % 7 + 1; // 1일의 요일 (1: 일요일 ~ 7: 토요일)
 		
 		Map<String, Object> map = new HashMap<String, Object>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
-		map.put("currentYear", currentDay.get(Calendar.YEAR));
-		map.put("currentMonth", currentDay.get(Calendar.MONTH) + 1);
+		map.put("currentYear", month.getYear());
+		map.put("currentMonth", month.getMonthValue());
 		 
 		// 해당 달의 출석 리스트
 		List<Attendance> attendanceList = studentAttendanceService.selectAttendanceList(map);
@@ -72,8 +56,8 @@ public class StudentAttendanceController {
 		double attendancePercent = studentAttendanceService.selectAttendancePercent(map);
 		
 		// 뷰 연결
-		model.addAttribute("currentYear", currentDay.get(Calendar.YEAR)); 
-		model.addAttribute("currentMonth", currentDay.get(Calendar.MONTH) + 1); 
+		model.addAttribute("currentYear", month.getYear());
+		model.addAttribute("currentMonth", month.getMonthValue());
 		model.addAttribute("lastDay", lastDay);
 		model.addAttribute("firstDayOfWeek", firstDayOfWeek);
 		model.addAttribute("attendanceList", attendanceList);
