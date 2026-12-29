@@ -1,33 +1,18 @@
--- --------------------------------------------------------
--- 호스트:                          localhost
--- 서버 버전:                        10.3.25-MariaDB - mariadb.org binary distribution
--- 서버 OS:                        Win64
--- HeidiSQL 버전:                  11.1.0.6116
--- --------------------------------------------------------
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET NAMES utf8 */;
-/*!50503 SET NAMES utf8mb4 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-
--- 테이블 lms.account 구조 내보내기
+-- account
 CREATE TABLE IF NOT EXISTS `account` (
   `account_id` varchar(50) NOT NULL,
   `account_pw` varchar(50) NOT NULL,
-  `account_state` enum('대기','활성화','탈퇴') NOT NULL COMMENT '계정 활성화 여부',
+  `account_state` enum('대기','활성화','휴면','탈퇴') NOT NULL COMMENT '계정 활성화 여부',
   `account_level` int(11) NOT NULL COMMENT '계정 권한',
   `account_createdate` datetime NOT NULL,
   `account_updatedate` datetime NOT NULL,
   PRIMARY KEY (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.account:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `account` DISABLE KEYS */;
-/*!40000 ALTER TABLE `account` ENABLE KEYS */;
-
--- 테이블 lms.address 구조 내보내기
+-- address
 CREATE TABLE IF NOT EXISTS `address` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `zip_code` char(5) NOT NULL DEFAULT '' COMMENT '우편번호',
@@ -54,13 +39,9 @@ CREATE TABLE IF NOT EXISTS `address` (
   `serial` varchar(2) NOT NULL DEFAULT '' COMMENT '읍면동일련번호',
   `lotnum2` varchar(4) NOT NULL DEFAULT '' COMMENT '지번부번',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.address:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `address` DISABLE KEYS */;
-/*!40000 ALTER TABLE `address` ENABLE KEYS */;
-
--- 테이블 lms.admin 구조 내보내기
+-- admin
 CREATE TABLE IF NOT EXISTS `admin` (
   `admin_id` varchar(50) NOT NULL,
   `admin_email` varchar(200) NOT NULL,
@@ -68,29 +49,24 @@ CREATE TABLE IF NOT EXISTS `admin` (
   `admin_name` varchar(200) NOT NULL,
   PRIMARY KEY (`admin_id`),
   UNIQUE KEY `admin_email` (`admin_email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.admin:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `admin` DISABLE KEYS */;
-/*!40000 ALTER TABLE `admin` ENABLE KEYS */;
-
--- 테이블 lms.answersheet 구조 내보내기
+-- answersheet
 CREATE TABLE IF NOT EXISTS `answersheet` (
   `multiplechoice_no` int(11) NOT NULL,
-  `acount_id` varchar(50) CHARACTER SET utf8mb4 NOT NULL COMMENT '학생아이디',
+  `account_id` varchar(50) NOT NULL COMMENT '학생아이디',
+  `lecture_no` int(11) NOT NULL,
   `answer_select` enum('1','2','3','4','5') NOT NULL COMMENT '선택한 번호',
   `answer_score` int(11) NOT NULL COMMENT '점수',
-  PRIMARY KEY (`multiplechoice_no`,`acount_id`) USING BTREE,
-  KEY `FK_answersheet_account` (`acount_id`),
-  CONSTRAINT `FK_answersheet_account` FOREIGN KEY (`acount_id`) REFERENCES `account` (`account_id`),
+  PRIMARY KEY (`multiplechoice_no`,`account_id`) USING BTREE,
+  KEY `FK_answersheet_account` (`account_id`),
+  KEY `FK_answersheet_lecture` (`lecture_no`),
+  CONSTRAINT `FK_answersheet_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`),
+  CONSTRAINT `FK_answersheet_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_answersheet_multiplechoice` FOREIGN KEY (`multiplechoice_no`) REFERENCES `multiplechoice` (`multiplechoice_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.answersheet:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `answersheet` DISABLE KEYS */;
-/*!40000 ALTER TABLE `answersheet` ENABLE KEYS */;
-
--- 테이블 lms.attendance 구조 내보내기
+-- attendance
 CREATE TABLE IF NOT EXISTS `attendance` (
   `lecture_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
@@ -103,13 +79,9 @@ CREATE TABLE IF NOT EXISTS `attendance` (
   KEY `FK_attendance_account` (`account_id`),
   CONSTRAINT `FK_attendance_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_attendance_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.attendance:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `attendance` DISABLE KEYS */;
-/*!40000 ALTER TABLE `attendance` ENABLE KEYS */;
-
--- 테이블 lms.career 구조 내보내기
+-- career
 CREATE TABLE IF NOT EXISTS `career` (
   `career_no` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` varchar(50) NOT NULL,
@@ -119,26 +91,18 @@ CREATE TABLE IF NOT EXISTS `career` (
   PRIMARY KEY (`career_no`),
   KEY `FK_career_account` (`account_id`),
   CONSTRAINT `FK_career_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.career:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `career` DISABLE KEYS */;
-/*!40000 ALTER TABLE `career` ENABLE KEYS */;
-
--- 테이블 lms.classroom 구조 내보내기
+-- classroom
 CREATE TABLE IF NOT EXISTS `classroom` (
   `classroom_no` int(11) NOT NULL AUTO_INCREMENT,
   `classroom_number` int(11) NOT NULL,
   `classroom_size` int(11) NOT NULL,
   `classroom_total` int(11) NOT NULL,
   PRIMARY KEY (`classroom_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.classroom:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `classroom` DISABLE KEYS */;
-/*!40000 ALTER TABLE `classroom` ENABLE KEYS */;
-
--- 테이블 lms.class_registration 구조 내보내기
+-- class_registration
 CREATE TABLE IF NOT EXISTS `class_registration` (
   `class_registration_no` int(11) NOT NULL AUTO_INCREMENT COMMENT '학생들 수강신청목록',
   `lecture_no` int(11) NOT NULL,
@@ -147,31 +111,24 @@ CREATE TABLE IF NOT EXISTS `class_registration` (
   `class_registration_point` enum('0','1','2','3','4','5') NOT NULL DEFAULT '0',
   `class_registration_review` text DEFAULT NULL,
   `class_registration_createdate` datetime NOT NULL COMMENT '수강신청일',
+  `class_registration_updatedate` datetime NOT NULL,
   PRIMARY KEY (`class_registration_no`),
   KEY `FK_class_registration_account` (`account_id`),
   KEY `FK_class_registration_lecture` (`lecture_no`),
   CONSTRAINT `FK_class_registration_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_class_registration_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.class_registration:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `class_registration` DISABLE KEYS */;
-/*!40000 ALTER TABLE `class_registration` ENABLE KEYS */;
-
--- 테이블 lms.class_registration_cancel 구조 내보내기
+-- class_registration_cancel
 CREATE TABLE IF NOT EXISTS `class_registration_cancel` (
   `class_registration_no` int(11) NOT NULL,
   `cancel_createdate` datetime NOT NULL,
   `cancel_content` varchar(200) NOT NULL,
   PRIMARY KEY (`class_registration_no`),
   CONSTRAINT `FK__class_registration` FOREIGN KEY (`class_registration_no`) REFERENCES `class_registration` (`class_registration_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.class_registration_cancel:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `class_registration_cancel` DISABLE KEYS */;
-/*!40000 ALTER TABLE `class_registration_cancel` ENABLE KEYS */;
-
--- 테이블 lms.education 구조 내보내기
+-- education
 CREATE TABLE IF NOT EXISTS `education` (
   `education_no` int(11) NOT NULL AUTO_INCREMENT COMMENT '학력(강사,운영자)',
   `account_Id` varchar(50) NOT NULL,
@@ -182,13 +139,9 @@ CREATE TABLE IF NOT EXISTS `education` (
   PRIMARY KEY (`education_no`),
   KEY `FK_education_account` (`account_Id`),
   CONSTRAINT `FK_education_account` FOREIGN KEY (`account_Id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.education:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `education` DISABLE KEYS */;
-/*!40000 ALTER TABLE `education` ENABLE KEYS */;
-
--- 테이블 lms.faq 구조 내보내기
+-- faq
 CREATE TABLE IF NOT EXISTS `faq` (
   `faq_no` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` varchar(50) NOT NULL,
@@ -204,34 +157,25 @@ CREATE TABLE IF NOT EXISTS `faq` (
   KEY `FK_faq_faq_category` (`faq_category`),
   CONSTRAINT `FK_faq_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_faq_faq_category` FOREIGN KEY (`faq_category`) REFERENCES `faq_category` (`faq_category`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.faq:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `faq` DISABLE KEYS */;
-/*!40000 ALTER TABLE `faq` ENABLE KEYS */;
-
--- 테이블 lms.faq_category 구조 내보내기
+-- faq_category
 CREATE TABLE IF NOT EXISTS `faq_category` (
   `faq_category` varchar(50) NOT NULL,
   PRIMARY KEY (`faq_category`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.faq_category:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `faq_category` DISABLE KEYS */;
-/*!40000 ALTER TABLE `faq_category` ENABLE KEYS */;
-
--- 테이블 lms.lecture 구조 내보내기
+-- lecture
 CREATE TABLE IF NOT EXISTS `lecture` (
   `lecture_no` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` varchar(50) NOT NULL,
   `subject_no` int(11) NOT NULL,
   `teacher_name` varchar(50) NOT NULL,
   `lecture_name` varchar(50) NOT NULL,
-  `textbook_isbn` int(11) NOT NULL,
+  `textbook_isbn` varchar(13) NOT NULL,
   `lecture_startdate` date NOT NULL,
   `lecture_enddate` date NOT NULL,
   `lecture_total` int(11) NOT NULL COMMENT '강좌 정원',
-  `syllabus_no` int(11) NOT NULL,
   `classroom_no` int(11) NOT NULL,
   `lecture_createdate` datetime NOT NULL,
   `lecture_updatedate` datetime NOT NULL,
@@ -239,20 +183,14 @@ CREATE TABLE IF NOT EXISTS `lecture` (
   KEY `FK_lecture_account` (`account_id`),
   KEY `FK_lecture_subject` (`subject_no`),
   KEY `FK_lecture_textbook` (`textbook_isbn`),
-  KEY `FK_lecture_syllabus` (`syllabus_no`),
   KEY `FK_lecture_classroom` (`classroom_no`),
   CONSTRAINT `FK_lecture_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_lecture_classroom` FOREIGN KEY (`classroom_no`) REFERENCES `classroom` (`classroom_no`),
   CONSTRAINT `FK_lecture_subject` FOREIGN KEY (`subject_no`) REFERENCES `subject` (`subject_no`),
-  CONSTRAINT `FK_lecture_syllabus` FOREIGN KEY (`syllabus_no`) REFERENCES `syllabus` (`syllabus_no`),
   CONSTRAINT `FK_lecture_textbook` FOREIGN KEY (`textbook_isbn`) REFERENCES `textbook` (`textbook_isbn`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.lecture:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `lecture` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lecture` ENABLE KEYS */;
-
--- 테이블 lms.lecture_archive 구조 내보내기
+-- lecture_archive
 CREATE TABLE IF NOT EXISTS `lecture_archive` (
   `lecture_archive_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
@@ -268,31 +206,23 @@ CREATE TABLE IF NOT EXISTS `lecture_archive` (
   KEY `FK_lecture_archive_account` (`account_id`),
   CONSTRAINT `FK_lecture_archive_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_lecture_archive_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.lecture_archive:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `lecture_archive` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lecture_archive` ENABLE KEYS */;
-
--- 테이블 lms.lecture_archive_file 구조 내보내기
+-- lecture_archive_file
 CREATE TABLE IF NOT EXISTS `lecture_archive_file` (
   `lecture_archive_file_uuid` varchar(500) NOT NULL,
   `lecture_archive_file_original` varchar(500) NOT NULL,
   `lecture_archive_no` int(11) NOT NULL,
   `lecture_archive_file_size` int(11) NOT NULL,
-  `lecture_archive_file_type` varchar(50) NOT NULL,
+  `lecture_archive_file_type` varchar(200) NOT NULL,
   `lecture_archive_file_count` int(11) NOT NULL DEFAULT 0,
   `lecture_archive_file_createdate` datetime NOT NULL,
   PRIMARY KEY (`lecture_archive_file_uuid`),
   KEY `FK__lecture_archive` (`lecture_archive_no`),
   CONSTRAINT `FK__lecture_archive` FOREIGN KEY (`lecture_archive_no`) REFERENCES `lecture_archive` (`lecture_archive_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.lecture_archive_file:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `lecture_archive_file` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lecture_archive_file` ENABLE KEYS */;
-
--- 테이블 lms.lecture_notice 구조 내보내기
+-- lecture_notice
 CREATE TABLE IF NOT EXISTS `lecture_notice` (
   `lecture_notice_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
@@ -304,13 +234,9 @@ CREATE TABLE IF NOT EXISTS `lecture_notice` (
   PRIMARY KEY (`lecture_notice_no`) USING BTREE,
   KEY `FK_lecture_notice_lecture` (`lecture_no`),
   CONSTRAINT `FK_lecture_notice_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.lecture_notice:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `lecture_notice` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lecture_notice` ENABLE KEYS */;
-
--- 테이블 lms.license 구조 내보내기
+-- license
 CREATE TABLE IF NOT EXISTS `license` (
   `license_no` int(11) NOT NULL AUTO_INCREMENT COMMENT 'auto increment',
   `account_id` varchar(50) NOT NULL,
@@ -321,13 +247,9 @@ CREATE TABLE IF NOT EXISTS `license` (
   PRIMARY KEY (`license_no`),
   KEY `FK_license_account` (`account_id`),
   CONSTRAINT `FK_license_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.license:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `license` DISABLE KEYS */;
-/*!40000 ALTER TABLE `license` ENABLE KEYS */;
-
--- 테이블 lms.lms_notice 구조 내보내기
+-- lms_notice
 CREATE TABLE IF NOT EXISTS `lms_notice` (
   `lms_notice_no` int(11) NOT NULL AUTO_INCREMENT COMMENT '게시글 번호',
   `account_id` varchar(50) NOT NULL COMMENT '작성자 아이디',
@@ -340,13 +262,9 @@ CREATE TABLE IF NOT EXISTS `lms_notice` (
   PRIMARY KEY (`lms_notice_no`),
   KEY `FK_lms_notice_account` (`account_id`),
   CONSTRAINT `FK_lms_notice_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.lms_notice:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `lms_notice` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lms_notice` ENABLE KEYS */;
-
--- 테이블 lms.manager 구조 내보내기
+-- manager
 CREATE TABLE IF NOT EXISTS `manager` (
   `manager_id` varchar(50) NOT NULL,
   `manager_email` varchar(200) NOT NULL,
@@ -362,13 +280,9 @@ CREATE TABLE IF NOT EXISTS `manager` (
   `manager_updatedate` datetime NOT NULL,
   PRIMARY KEY (`manager_id`),
   UNIQUE KEY `manager_email` (`manager_email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.manager:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `manager` DISABLE KEYS */;
-/*!40000 ALTER TABLE `manager` ENABLE KEYS */;
-
--- 테이블 lms.manager_queue 구조 내보내기
+-- manager_queue
 CREATE TABLE IF NOT EXISTS `manager_queue` (
   `manager_id` varchar(50) NOT NULL,
   `manager_email` varchar(200) NOT NULL,
@@ -380,55 +294,44 @@ CREATE TABLE IF NOT EXISTS `manager_queue` (
   `manager_address_sub` text NOT NULL,
   PRIMARY KEY (`manager_id`),
   UNIQUE KEY `manager_email` (`manager_email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.manager_queue:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `manager_queue` DISABLE KEYS */;
-/*!40000 ALTER TABLE `manager_queue` ENABLE KEYS */;
-
--- 테이블 lms.multiplechoice 구조 내보내기
+-- multiplechoice
 CREATE TABLE IF NOT EXISTS `multiplechoice` (
   `multiplechoice_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `multiplechoice_id` int(11) NOT NULL,
-  `multiplechoice_question` varchar(200) CHARACTER SET utf8mb4 NOT NULL,
+  `multiplechoice_question` varchar(200) NOT NULL,
   `multiplechoice_answer` enum('1','2','3','4','5') NOT NULL,
+  `multiplechoice_score` int(11) NOT NULL DEFAULT 0 COMMENT '배점',
   `multiplechoice_createdate` datetime NOT NULL,
   `multiplechoice_updatedate` datetime NOT NULL,
   PRIMARY KEY (`multiplechoice_no`),
   KEY `FK_multiplechoice_lecture` (`lecture_no`),
   CONSTRAINT `FK_multiplechoice_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.multiplechoice:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `multiplechoice` DISABLE KEYS */;
-/*!40000 ALTER TABLE `multiplechoice` ENABLE KEYS */;
-
--- 테이블 lms.multiplechoice_example 구조 내보내기
+-- multiplechoice_example
 CREATE TABLE IF NOT EXISTS `multiplechoice_example` (
   `multiplechoice_example_no` int(11) NOT NULL AUTO_INCREMENT,
   `multiplechoice_no` int(11) NOT NULL,
-  `multiplechoice_example_id` enum('1','2','3','4','5') CHARACTER SET utf8mb4 NOT NULL,
-  `multiplechoice_example_content` text CHARACTER SET utf8mb4 NOT NULL,
+  `multiplechoice_example_id` enum('1','2','3','4','5') NOT NULL,
+  `multiplechoice_example_content` text NOT NULL,
   `multiplechoice_example_createdate` datetime NOT NULL,
   `multiplechoice_example_updatedate` datetime NOT NULL,
   PRIMARY KEY (`multiplechoice_example_no`,`multiplechoice_no`,`multiplechoice_example_id`) USING BTREE,
   KEY `FK_multiplechoice_example_multiplechoice` (`multiplechoice_no`) USING BTREE,
   CONSTRAINT `FK_multiplechoice_example_multiplechoice` FOREIGN KEY (`multiplechoice_no`) REFERENCES `multiplechoice` (`multiplechoice_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.multiplechoice_example:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `multiplechoice_example` DISABLE KEYS */;
-/*!40000 ALTER TABLE `multiplechoice_example` ENABLE KEYS */;
-
--- 테이블 lms.question 구조 내보내기
+-- question
 CREATE TABLE IF NOT EXISTS `question` (
   `question_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
   `question_writer` varchar(50) NOT NULL COMMENT '작성자 이름',
   `question_title` varchar(200) NOT NULL,
-  `question_context` text NOT NULL,
+  `question_content` text NOT NULL,
   `question_createdate` datetime NOT NULL,
   `question_updatedate` datetime NOT NULL,
   `question_count` int(11) NOT NULL DEFAULT 0,
@@ -438,19 +341,15 @@ CREATE TABLE IF NOT EXISTS `question` (
   KEY `FK_question_account` (`account_id`),
   CONSTRAINT `FK_question_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_question_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.question:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `question` DISABLE KEYS */;
-/*!40000 ALTER TABLE `question` ENABLE KEYS */;
-
--- 테이블 lms.question_comment 구조 내보내기
+-- question_comment
 CREATE TABLE IF NOT EXISTS `question_comment` (
   `question_comment_no` int(11) NOT NULL AUTO_INCREMENT,
   `question_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
   `question_comment_writer` varchar(50) NOT NULL,
-  `question_comment_context` text NOT NULL,
+  `question_comment_content` text NOT NULL,
   `question_comment_createdate` datetime NOT NULL,
   `question_comment_updatedate` datetime NOT NULL,
   PRIMARY KEY (`question_comment_no`),
@@ -458,33 +357,25 @@ CREATE TABLE IF NOT EXISTS `question_comment` (
   KEY `FK__account` (`account_id`),
   CONSTRAINT `FK__account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK__question` FOREIGN KEY (`question_no`) REFERENCES `question` (`question_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.question_comment:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `question_comment` DISABLE KEYS */;
-/*!40000 ALTER TABLE `question_comment` ENABLE KEYS */;
-
--- 테이블 lms.question_file 구조 내보내기
+-- question_file
 CREATE TABLE IF NOT EXISTS `question_file` (
   `question_file_uuid` varchar(500) NOT NULL,
   `question_file_original` varchar(500) NOT NULL,
   `question_no` int(11) NOT NULL,
   `question_file_size` int(11) NOT NULL,
-  `question_file_type` varchar(50) NOT NULL,
+  `question_file_type` varchar(200) NOT NULL,
   `question_file_count` int(11) NOT NULL DEFAULT 0,
   `question_file_createdate` datetime NOT NULL,
   PRIMARY KEY (`question_file_uuid`) USING BTREE,
   KEY `FK_question_file_question` (`question_no`),
   CONSTRAINT `FK_question_file_question` FOREIGN KEY (`question_no`) REFERENCES `question` (`question_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.question_file:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `question_file` DISABLE KEYS */;
-/*!40000 ALTER TABLE `question_file` ENABLE KEYS */;
-
--- 테이블 lms.report 구조 내보내기
+-- report
 CREATE TABLE IF NOT EXISTS `report` (
-  `report_no` int(11) NOT NULL,
+  `report_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `report_title` varchar(200) NOT NULL,
   `report_content` text NOT NULL,
@@ -495,15 +386,11 @@ CREATE TABLE IF NOT EXISTS `report` (
   PRIMARY KEY (`report_no`),
   KEY `FK__lecture` (`lecture_no`),
   CONSTRAINT `FK__lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.report:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `report` DISABLE KEYS */;
-/*!40000 ALTER TABLE `report` ENABLE KEYS */;
-
--- 테이블 lms.report_submit 구조 내보내기
+-- report_submit
 CREATE TABLE IF NOT EXISTS `report_submit` (
-  `report_submit_no` int(11) NOT NULL,
+  `report_submit_no` int(11) NOT NULL AUTO_INCREMENT,
   `report_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
   `report_submit_writer` varchar(50) NOT NULL,
@@ -518,31 +405,23 @@ CREATE TABLE IF NOT EXISTS `report_submit` (
   KEY `FK_report_submit_account` (`account_id`),
   CONSTRAINT `FK_report_submit_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_report_submit_report` FOREIGN KEY (`report_no`) REFERENCES `report` (`report_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.report_submit:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `report_submit` DISABLE KEYS */;
-/*!40000 ALTER TABLE `report_submit` ENABLE KEYS */;
-
--- 테이블 lms.report_submit_file 구조 내보내기
+-- report_submit_file
 CREATE TABLE IF NOT EXISTS `report_submit_file` (
   `report_submit_file_uuid` varchar(500) NOT NULL,
   `report_submit_file_original` varchar(500) NOT NULL,
   `report_submit_no` int(11) NOT NULL,
   `report_submit_file_size` int(11) NOT NULL,
-  `report_submit_file_type` varchar(50) NOT NULL,
+  `report_submit_file_type` varchar(200) NOT NULL,
   `report_submit_file_count` int(11) NOT NULL DEFAULT 0,
   `report_submit_file_createdate` datetime NOT NULL,
   PRIMARY KEY (`report_submit_file_uuid`),
   KEY `FK_report_submit_file_report_submit` (`report_submit_no`),
   CONSTRAINT `FK_report_submit_file_report_submit` FOREIGN KEY (`report_submit_no`) REFERENCES `report_submit` (`report_submit_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.report_submit_file:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `report_submit_file` DISABLE KEYS */;
-/*!40000 ALTER TABLE `report_submit_file` ENABLE KEYS */;
-
--- 테이블 lms.student 구조 내보내기
+-- student
 CREATE TABLE IF NOT EXISTS `student` (
   `student_id` varchar(50) NOT NULL,
   `student_email` varchar(200) NOT NULL,
@@ -560,13 +439,9 @@ CREATE TABLE IF NOT EXISTS `student` (
   UNIQUE KEY `student_email` (`student_email`),
   KEY `FK_student_account` (`manager_id_access`),
   CONSTRAINT `FK_student_account` FOREIGN KEY (`manager_id_access`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.student:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `student` DISABLE KEYS */;
-/*!40000 ALTER TABLE `student` ENABLE KEYS */;
-
--- 테이블 lms.student_queue 구조 내보내기
+-- student_queue
 CREATE TABLE IF NOT EXISTS `student_queue` (
   `student_id` varchar(50) NOT NULL,
   `student_email` varchar(200) NOT NULL,
@@ -578,13 +453,9 @@ CREATE TABLE IF NOT EXISTS `student_queue` (
   `student_address_sub` text NOT NULL,
   PRIMARY KEY (`student_id`) USING BTREE,
   UNIQUE KEY `student_email` (`student_email`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.student_queue:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `student_queue` DISABLE KEYS */;
-/*!40000 ALTER TABLE `student_queue` ENABLE KEYS */;
-
--- 테이블 lms.subject 구조 내보내기
+-- subject
 CREATE TABLE IF NOT EXISTS `subject` (
   `subject_no` int(11) NOT NULL AUTO_INCREMENT,
   `subject_name` varchar(50) NOT NULL COMMENT '과목 이름',
@@ -593,31 +464,23 @@ CREATE TABLE IF NOT EXISTS `subject` (
   `subject_totalday` int(11) NOT NULL,
   `subject_info` varchar(200) NOT NULL,
   PRIMARY KEY (`subject_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.subject:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `subject` DISABLE KEYS */;
-/*!40000 ALTER TABLE `subject` ENABLE KEYS */;
-
--- 테이블 lms.syllabus 구조 내보내기
+-- syllabus
 CREATE TABLE IF NOT EXISTS `syllabus` (
-  `syllabus_no` int(11) NOT NULL AUTO_INCREMENT,
+  `syllabus_file_uuid` varchar(500) NOT NULL,
+  `syllabus_file_original` varchar(500) NOT NULL,
   `lecture_no` int(11) NOT NULL,
-  `syllabus_content` text NOT NULL,
-  `syllabus_teachersign` varchar(50) NOT NULL,
-  `syllabus_managersign` varchar(50) NOT NULL,
-  `syllabus_createdate` datetime NOT NULL,
-  `syllabus_updatedate` datetime NOT NULL,
-  PRIMARY KEY (`syllabus_no`),
+  `syllabus_file_size` int(11) NOT NULL,
+  `syllabus_file_type` varchar(200) NOT NULL,
+  `syllabus_file_count` int(11) NOT NULL DEFAULT 0,
+  `syllabus_file_createdate` datetime NOT NULL,
+  PRIMARY KEY (`syllabus_file_uuid`),
   KEY `FK_syllabus_lecture` (`lecture_no`),
   CONSTRAINT `FK_syllabus_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.syllabus:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `syllabus` DISABLE KEYS */;
-/*!40000 ALTER TABLE `syllabus` ENABLE KEYS */;
-
--- 테이블 lms.teacher 구조 내보내기
+-- teacher
 CREATE TABLE IF NOT EXISTS `teacher` (
   `teacher_id` varchar(50) NOT NULL,
   `teacher_email` varchar(200) NOT NULL,
@@ -636,13 +499,9 @@ CREATE TABLE IF NOT EXISTS `teacher` (
   UNIQUE KEY `teacher_email` (`teacher_email`),
   KEY `FK_teacher_account` (`manager_id_access`),
   CONSTRAINT `FK_teacher_account` FOREIGN KEY (`manager_id_access`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.teacher:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `teacher` DISABLE KEYS */;
-/*!40000 ALTER TABLE `teacher` ENABLE KEYS */;
-
--- 테이블 lms.teacher_queue 구조 내보내기
+-- teacher_queue
 CREATE TABLE IF NOT EXISTS `teacher_queue` (
   `teacher_id` varchar(50) NOT NULL,
   `teacher_email` varchar(200) NOT NULL,
@@ -655,33 +514,25 @@ CREATE TABLE IF NOT EXISTS `teacher_queue` (
   PRIMARY KEY (`teacher_id`) USING BTREE,
   UNIQUE KEY `teacher_email` (`teacher_email`),
   CONSTRAINT `FK_teacher_queue_account` FOREIGN KEY (`teacher_id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.teacher_queue:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `teacher_queue` DISABLE KEYS */;
-/*!40000 ALTER TABLE `teacher_queue` ENABLE KEYS */;
-
--- 테이블 lms.test 구조 내보내기
+-- test
 CREATE TABLE IF NOT EXISTS `test` (
   `test_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `test_startdate` datetime NOT NULL COMMENT '시험 시작일',
   `test_enddate` datetime NOT NULL COMMENT '시험 종료일',
-  `test_content` text CHARACTER SET utf8mb4 NOT NULL COMMENT '시험내용',
+  `test_content` text NOT NULL COMMENT '시험내용',
   `test_createdate` datetime NOT NULL,
   `test_updatedate` datetime NOT NULL,
   PRIMARY KEY (`test_no`,`lecture_no`),
   KEY `FK_test_lecture` (`lecture_no`),
   CONSTRAINT `FK_test_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.test:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `test` DISABLE KEYS */;
-/*!40000 ALTER TABLE `test` ENABLE KEYS */;
-
--- 테이블 lms.textbook 구조 내보내기
+-- textbook
 CREATE TABLE IF NOT EXISTS `textbook` (
-  `textbook_isbn` int(13) NOT NULL,
+  `textbook_isbn` varchar(13) NOT NULL,
   `textbook_title` varchar(200) NOT NULL COMMENT '교재 이름',
   `textbook_writer` varchar(200) NOT NULL COMMENT '교재 저자',
   `textbook_publisher` varchar(200) NOT NULL COMMENT '교재 출판사',
@@ -689,13 +540,87 @@ CREATE TABLE IF NOT EXISTS `textbook` (
   `textbook_info` text NOT NULL COMMENT '교재 정보',
   `textbook_price` int(11) NOT NULL DEFAULT 0 COMMENT '교재 가격',
   PRIMARY KEY (`textbook_isbn`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 테이블 데이터 lms.textbook:~0 rows (대략적) 내보내기
-/*!40000 ALTER TABLE `textbook` DISABLE KEYS */;
-/*!40000 ALTER TABLE `textbook` ENABLE KEYS */;
+-- note
+CREATE TABLE IF NOT EXISTS `note` (
+  `note_no` int(11) NOT NULL AUTO_INCREMENT,
+  `note_title` varchar(200) NOT NULL,
+  `note_content` text NOT NULL,
+  `note_dispatcher_id` varchar(50) NOT NULL COMMENT '발신자',
+  `note_dispatcher_name` varchar(50) NOT NULL,
+  `note_receiver_id` varchar(50) NOT NULL COMMENT '수신자',
+  `note_receiver_name` varchar(50) NOT NULL,
+  `note_send_date` datetime NOT NULL,
+  `note_is_read` enum('Y','N') NOT NULL DEFAULT 'N',
+  `note_delete` enum('none','dispatcher','receiver') NOT NULL DEFAULT 'none' COMMENT '한쪽만 삭제한 상태',
+  PRIMARY KEY (`note_no`),
+  KEY `note_dispatcher_id` (`note_dispatcher_id`),
+  KEY `note_receiver_id` (`note_receiver_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
-/*!40014 SET FOREIGN_KEY_CHECKS=IF(@OLD_FOREIGN_KEY_CHECKS IS NULL, 1, @OLD_FOREIGN_KEY_CHECKS) */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+-- chatroom_list
+CREATE TABLE IF NOT EXISTS `chatroom_list` (
+  `chatroom_uuid` varchar(50) NOT NULL,
+  `chatroom_person1_id` varchar(50) NOT NULL,
+  `chatroom_person1_name` varchar(50) NOT NULL,
+  `chatroom_person2_id` varchar(50) NOT NULL,
+  `chatroom_person2_name` varchar(50) NOT NULL,
+  PRIMARY KEY (`chatroom_uuid`),
+  KEY `chatroom_person1_id` (`chatroom_person1_id`),
+  KEY `chatroom_person2_id` (`chatroom_person2_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- chat_list
+CREATE TABLE IF NOT EXISTS `chat_list` (
+  `chat_no` int(11) NOT NULL AUTO_INCREMENT,
+  `chatroom_uuid` varchar(50) NOT NULL,
+  `chat_send_id` varchar(50) NOT NULL,
+  `chat_send_name` varchar(50) NOT NULL,
+  `chat_receive_id` varchar(50) NOT NULL,
+  `chat_receive_name` varchar(50) NOT NULL,
+  `chat_text` text NOT NULL,
+  `chat_senddate` datetime NOT NULL,
+  PRIMARY KEY (`chat_no`),
+  KEY `FK_chat_list_chatroom_list` (`chatroom_uuid`),
+  CONSTRAINT `FK_chat_list_chatroom_list` FOREIGN KEY (`chatroom_uuid`) REFERENCES `chatroom_list` (`chatroom_uuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- login_log
+CREATE TABLE IF NOT EXISTS `login_log` (
+  `login_log_no` int(11) NOT NULL AUTO_INCREMENT,
+  `account_id` varchar(50) NOT NULL,
+  `login_log_date` datetime NOT NULL,
+  `login_log_browser` varchar(50) NOT NULL,
+  `login_log_ip` varchar(50) NOT NULL,
+  `login_log_os` varchar(50) NOT NULL,
+  PRIMARY KEY (`login_log_no`),
+  KEY `FK_login_log_account` (`account_id`),
+  CONSTRAINT `FK_login_log_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- mypage_image
+CREATE TABLE IF NOT EXISTS `mypage_image` (
+  `mypage_image_uuid` varchar(200) NOT NULL,
+  `mypage_image_original` varchar(500) NOT NULL,
+  `account_id` varchar(50) NOT NULL,
+  `mypage_image_size` int(11) NOT NULL,
+  `mypage_image_type` varchar(200) NOT NULL,
+  `mypage_image_createdate` datetime NOT NULL,
+  PRIMARY KEY (`mypage_image_uuid`),
+  UNIQUE KEY `account_id` (`account_id`),
+  CONSTRAINT `FK_mypage_image_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- 객관식 답안 채점 : 정답이면 문제 배점, 오답이면 0점
+DELIMITER //
+CREATE PROCEDURE `update_answer_score`(IN p_multiplechoice_no INT, IN p_account_id VARCHAR(50))
+BEGIN
+  UPDATE answersheet a
+  INNER JOIN multiplechoice m ON a.multiplechoice_no = m.multiplechoice_no
+  SET a.answer_score = IF(a.answer_select = m.multiplechoice_answer, m.multiplechoice_score, 0)
+  WHERE a.multiplechoice_no = p_multiplechoice_no AND a.account_id = p_account_id;
+END//
+DELIMITER ;
+
+SET FOREIGN_KEY_CHECKS = 1;
