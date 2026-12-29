@@ -323,9 +323,9 @@
 					}
 	
 					// 비밀번호검사
-					if ($('#teacherPw1').val().length < 7) {
+					if ($('#teacherPw1').val().length < 8) {
 						$('#teacherPw1').focus();
-						$('#teacherPwCheck').html('<span class="text-danger">8~10자 영문, 숫자를 입력해주세요</span>');
+						$('#teacherPwCheck').html('<span class="text-danger">영문과 숫자를 포함해 8~18자로 입력해주세요.</span>');
 						return;
 					} else if ($('#teacherPw2').val().replace(/(\s*)/g, "") == "") {
 						$('#teacherPw2').focus();
@@ -333,7 +333,7 @@
 						return;
 					} else if (isJobPassword($('#teacherPw1').val()) == false) {
 						$('#teacherPw1').focus();
-						$('#teacherPwCheck').html('<span class="text-danger">비밀번호 형식이 맞지 않습니다.</span>');
+						$('#teacherPwCheck').html('<span class="text-danger">영문과 숫자를 포함해 8~18자로 입력해주세요.</span>');
 						return;
 						
 					} else if ($('#teacherPw1').val() != $('#teacherPw2').val()) {
@@ -504,7 +504,7 @@
 									<div class="btn-wrapper text-center mt-3">
 										<div class="input-group input-group-alternative">
 											<span class="text-primary" style="margin: auto; width: 80px;">비밀번호</span>
-											<input type="password" class="form-control" name="accountPw" id="teacherPw1" placeholder="  8~10자 영문, 숫자">
+											<input type="password" class="form-control" name="accountPw" id="teacherPw1" placeholder="  8~18자 영문, 숫자">
 										</div>
 									</div>
 									
