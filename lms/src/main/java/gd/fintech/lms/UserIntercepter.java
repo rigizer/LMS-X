@@ -9,12 +9,11 @@ import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
 
 import gd.fintech.lms.service.LoginService;
 
 @Component
-public class UserIntercepter extends HandlerInterceptorAdapter {
+public class UserIntercepter implements HandlerInterceptor {
 	@Autowired LoginService loginService;
 
 	@Override
