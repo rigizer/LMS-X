@@ -41,6 +41,12 @@ SKIP = re.compile(
     r"|updateStudentClassState|/reportSubmitOne/0$|One/s\d{8}|/(insert|update)Attendance/|/room/new/|FileCount", re.I)
 LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"'#]+)["']|location(?:\.href)?\s*=\s*["']([^"']+)["']""")
 PATTERN_LIMIT = 6
+# 데모 데이터에서 권한이 없는 강좌. 링크를 따라가면 403이어야 하고, 열리면 실패로 센다
+# (student01은 3번 강좌 승인 대기, 3번 강좌 담당은 teacher03)
+DENIED = {
+    "학생": re.compile(r"/auth/student/lecture/(3/|syllabus/syllabus/3$)"),
+    "강사": re.compile(r"/auth/teacher/lecture/3(/|$)"),
+}
 # 업그레이드 전부터 있던 문제. 실패로 세지 않고 따로 표시한다
 KNOWN = []
 
@@ -97,7 +103,9 @@ class Client:
                 return path, b""
             visited.add((method, path.split("?")[0]))
             problem = ""
-            if res.status >= 400:
+            if self.role in DENIED and DENIED[self.role].match(path):
+                problem = "" if res.status == 403 else "권한 없는 강좌가 열림"
+            elif res.status >= 400:
                 problem = "오류 응답"
             elif "text/html" in (res.getheader("Content-Type") or "") and res.status == 200:
                 text = data.decode("utf-8", "replace")
