@@ -330,6 +330,8 @@ def read_only(clients, admin_id):
         "/auth/admin/index/1", "/auth/admin/managerQueue/1", "/auth/admin/managerOne/manager01",
         "/auth/admin/index/1?managerPosition=팀장", "/auth/admin/index/1?managerName=한",
         "/auth/admin/index/1?managerPosition=팀장&managerName=한"], ["/auth/admin/", "/resource/"])
+    rows = json.loads(clients["운영자"].text(f"{chart}loginCountByMonth/{now.year}/{now.month}"))
+    check("운영자", "월별 로그인 횟수", any(r["account_id"] == "manager01" and r["COUNT(*)"] > 0 for r in rows), f"{len(rows)}건")
 
 
 # ---------------------------------------------------------------- 등록, 수정, 삭제

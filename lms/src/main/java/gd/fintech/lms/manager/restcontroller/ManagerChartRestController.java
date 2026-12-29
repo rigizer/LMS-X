@@ -113,8 +113,8 @@ public class ManagerChartRestController {
 	}
 	
 	// 월별 로그인 횟수
-	@Operation(summary = "월별 로그인 횟수", description = "현재는 조회 조건의 이름이 맞지 않아 로그인 기록이 있어도 항상 빈 목록으로 응답합니다.")
-	@ApiResponse(responseCode = "200", description = "계정별 로그인 횟수", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = MonthlyLoginItem.class))))
+	@Operation(summary = "월별 로그인 횟수")
+	@ApiResponse(responseCode = "200", description = "해당 월의 계정별 로그인 횟수 (기록이 없으면 빈 목록)", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = MonthlyLoginItem.class))))
 	@ApiResponse(responseCode = "400", description = "년 또는 월이 숫자가 아님", content = @Content)
 	@GetMapping("auth/manager/chart/loginCountByMonth/{year}/{month}")
 	public List<Map<String, Object>> LoginCountByMonth(

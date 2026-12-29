@@ -190,8 +190,8 @@
 		FROM 
 			login_log
 		WHERE 
-		    YEAR(login_log_date) = #{Year} AND 
-		    MONTH(login_log_date) = #{Month}
+		    YEAR(login_log_date) = #{year} AND 
+		    MONTH(login_log_date) = #{month}
 		GROUP BY 
 		    account_id, 
 		    YEAR(login_log_date), 
