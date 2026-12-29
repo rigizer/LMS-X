@@ -170,7 +170,7 @@ th {
 									<c:choose>
 										<c:when test="${currentPage < lastPage}">
 											<li class="page-item"><a class="page-link"
-												href="${pageContext.request.contextPath}}/auth/manager/lmsNotice/lmsNoticeList/${nextPage}">
+												href="${pageContext.request.contextPath}/auth/manager/lmsNotice/lmsNoticeList/${nextPage}">
 													<i class='fas fa-angle-right'></i>
 											</a></li>
 										</c:when>
@@ -185,7 +185,7 @@ th {
 									<c:choose>
 										<c:when test="${currentPage < lastPage}">
 											<li class="page-item"><a class="page-link"
-												href="${pageContext.request.contextPath}}/auth/manager/lmsNotice/lmsNoticeList/${lastPage}">
+												href="${pageContext.request.contextPath}/auth/manager/lmsNotice/lmsNoticeList/${lastPage}">
 													<i class='fas fa-angle-double-right'></i>
 											</a></li>
 										</c:when>

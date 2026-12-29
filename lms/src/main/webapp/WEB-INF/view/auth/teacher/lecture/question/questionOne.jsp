@@ -278,7 +278,7 @@
 										<c:choose>
 											<c:when test="${currentPage > 1}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/lecture/question/questionOne/${questionNo}/1">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/question/questionOne/${questionNo}/1">
 														<i class='fas fa-angle-double-left'></i>
 													</a>
 												</li>
@@ -334,7 +334,7 @@
 										<c:choose>
 											<c:when test="${currentPage < lastPage}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/lecture/question/questionOne/${questionNo}/${nextPage}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/question/questionOne/${questionNo}/${nextPage}">
 														<i class='fas fa-angle-right'></i>
 													</a>
 												</li>

@@ -280,7 +280,7 @@
 										<c:choose>
 											<c:when test="${currentPage > 1}">
 												<li class="page-item"><a class="page-link"
-													href="${pageContext.request.contextPath}/auth/manager//lecture/${lectureNo}/question/questionOne/${questionNo}/1">
+													href="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/question/questionOne/${questionNo}/1">
 														<i class='fas fa-angle-double-left'></i>
 												</a></li>
 											</c:when>
