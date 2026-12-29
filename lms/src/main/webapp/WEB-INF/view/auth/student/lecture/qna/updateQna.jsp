@@ -159,7 +159,7 @@
 						    		<tr>
 						    			<th>내용</th>
 						    			<td>
-						    				<textarea id="questionContent" name="questionContent" style="width:100%;" rows="22px">${question.questionContent}</textarea>
+						    				<textarea id="questionContent" name="questionContent" style="width:100%;" rows="22px">${fn:escapeXml(question.questionContent)}</textarea>
 						    			</td>
 						    		</tr>
 						    		<tr>

@@ -149,7 +149,7 @@
 										<td><textarea id="lmsNoticeContent"
 												class="form-control autosize"
 												style="min-height: 200px; resize: none;" cols="100px"
-												name="lmsNoticeContent" placeholder="내용을 입력하세요.">${lmsNotice.lmsNoticeContent}</textarea>
+												name="lmsNoticeContent" placeholder="내용을 입력하세요.">${fn:escapeXml(lmsNotice.lmsNoticeContent)}</textarea>
 										</td>
 									</tr>
 								</table>

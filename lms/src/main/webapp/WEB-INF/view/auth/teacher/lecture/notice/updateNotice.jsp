@@ -128,7 +128,7 @@
 										<tr>
 											<th>내용</th>
 											<td>
-												<textarea class="form-control" name="lectureNoticeContent" id="lectureNoticeContent" style="width:100%">${lectureNotice.lectureNoticeContent}</textarea>
+												<textarea class="form-control" name="lectureNoticeContent" id="lectureNoticeContent" style="width:100%">${fn:escapeXml(lectureNotice.lectureNoticeContent)}</textarea>
 												<div class="msgDiv" id="lectureNoticeContentMsg"></div>
 											</td>
 										</tr>

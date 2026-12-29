@@ -134,7 +134,7 @@
 									<tr>
 										<th>내용</th>
 										<td>
-											<textarea name="faqContent" id="faqContent" rows="10" cols="22" class="form-control" style="width: 100%;">${faq.faqContent}</textarea>
+											<textarea name="faqContent" id="faqContent" rows="10" cols="22" class="form-control" style="width: 100%;">${fn:escapeXml(faq.faqContent)}</textarea>
 										</td>
 									</tr>
 								</table>

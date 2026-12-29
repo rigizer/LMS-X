@@ -164,7 +164,7 @@
 										<tr>
 											<th>과제 내용</th>
 											<td>
-												<textarea class="form-control" name="reportContent" id="reportContent" style="width:100%">${report.reportContent}</textarea>
+												<textarea class="form-control" name="reportContent" id="reportContent" style="width:100%">${fn:escapeXml(report.reportContent)}</textarea>
 												<div class="msgDiv" id="reportContentTitleMsg"></div>
 											</td>
 										</tr>

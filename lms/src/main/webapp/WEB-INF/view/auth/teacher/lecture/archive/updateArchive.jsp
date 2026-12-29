@@ -193,7 +193,7 @@
 										<tr>
 											<th>내용</th>
 											<td>
-												<textarea class="form-control" name="lectureArchiveContent" id="lectureArchiveContent" style="width:100%">${lectureArchive[0].lectureArchiveContent}</textarea>
+												<textarea class="form-control" name="lectureArchiveContent" id="lectureArchiveContent" style="width:100%">${fn:escapeXml(lectureArchive[0].lectureArchiveContent)}</textarea>
 												<div class="msgDiv" id="lectureArchiveContentMsg"></div>
 											</td>
 										</tr>
