@@ -3,7 +3,7 @@ package gd.fintech.lms;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.task.TaskSchedulerBuilder;
+import org.springframework.boot.task.ThreadPoolTaskSchedulerBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -18,7 +18,7 @@ public class Scheduler {
 	@Autowired LoginService loginService;
 	
 	@Bean
-	public ThreadPoolTaskScheduler taskScheduler(TaskSchedulerBuilder builder) {
+	public ThreadPoolTaskScheduler taskScheduler(ThreadPoolTaskSchedulerBuilder builder) {
 	    return builder.build();
 	}
 	// Logger 사용

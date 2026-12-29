@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.3.7.RELEASE</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>gd.fintech</groupId>
@@ -16,7 +16,7 @@
 	<description>Demo project for Spring Boot</description>
 
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>25</java.version>
 	</properties>
 
 	<dependencies>
@@ -25,43 +25,63 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
-		<dependency>
-	        <groupId>com.fasterxml.jackson.core</groupId>
-	        <artifactId>jackson-databind</artifactId>
-    	</dependency>
 		<!-- https://mvnrepository.com/artifact/org.apache.tomcat.embed/tomcat-embed-jasper -->
 		<!-- TOMCAT과 JSP를 사용할 수 있는 Dependency -->
 		<dependency>
 		    <groupId>org.apache.tomcat.embed</groupId>
 		    <artifactId>tomcat-embed-jasper</artifactId>
+		    <scope>provided</scope>
 		</dependency>
 		
-		<!-- https://mvnrepository.com/artifact/javax.servlet/jstl -->
 		<!-- JSTL을 사용하기 위한 Dependency -->
 		<dependency>
-		    <groupId>javax.servlet</groupId>
-		    <artifactId>jstl</artifactId>
+		    <groupId>jakarta.servlet.jsp.jstl</groupId>
+		    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+		    <!-- 톰캣에 포함된 API와 겹치지 않도록 제외 -->
+		    <exclusions>
+		        <exclusion>
+		            <groupId>jakarta.servlet</groupId>
+		            <artifactId>jakarta.servlet-api</artifactId>
+		        </exclusion>
+		        <exclusion>
+		            <groupId>jakarta.el</groupId>
+		            <artifactId>jakarta.el-api</artifactId>
+		        </exclusion>
+		    </exclusions>
+		</dependency>
+		<dependency>
+		    <groupId>org.glassfish.web</groupId>
+		    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+		    <!-- 톰캣에 포함된 API와 겹치지 않도록 제외 -->
+		    <exclusions>
+		        <exclusion>
+		            <groupId>jakarta.servlet</groupId>
+		            <artifactId>jakarta.servlet-api</artifactId>
+		        </exclusion>
+		        <exclusion>
+		            <groupId>jakarta.el</groupId>
+		            <artifactId>jakarta.el-api</artifactId>
+		        </exclusion>
+		    </exclusions>
 		</dependency>
 		
 		<!-- 이메일을 사용하기 위한 Dependency  -->
-		<!-- https://mvnrepository.com/artifact/javax.mail/mail -->
 		<dependency>
-		    <groupId>javax.mail</groupId>
-		    <artifactId>mail</artifactId>
-		    <version>1.4.7</version>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 		<!-- Default Dependency -->
 		<!-- Spring Web -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 		
 		<!-- MyBatis Framework -->
 		<dependency>
 			<groupId>org.mybatis.spring.boot</groupId>
 			<artifactId>mybatis-spring-boot-starter</artifactId>
-			<version>2.1.4</version>
+			<version>4.1.0</version>
 		</dependency>
 
 		<!-- Spring Framework DevTools -->
@@ -89,7 +109,7 @@
 		<!-- Spring Boot Starter -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-tomcat</artifactId>
+			<artifactId>spring-boot-starter-tomcat-runtime</artifactId>
 			<scope>provided</scope>
 		</dependency>
 		
@@ -98,12 +118,6 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>org.junit.vintage</groupId>
-					<artifactId>junit-vintage-engine</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 	</dependencies>
 
@@ -111,6 +125,19 @@
 		<!-- 실행 산출물 : target/lms.war (java -jar lms.war) -->
 		<finalName>lms</finalName>
 		<plugins>
+			<!-- JDK 23부터 어노테이션 프로세서를 명시해야 Lombok이 동작함 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
