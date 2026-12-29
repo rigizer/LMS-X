@@ -2,3 +2,6 @@
 !pom.xml
 !src
 **/.DS_Store
+# 예전에 커밋된 업로드 파일 제외 (기본 이미지만 포함)
+src/main/webapp/resource/*/*
+!src/main/webapp/resource/*/default.png
