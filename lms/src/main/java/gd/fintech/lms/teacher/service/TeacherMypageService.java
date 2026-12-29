@@ -1,5 +1,6 @@
 package gd.fintech.lms.teacher.service;
 
+import gd.fintech.lms.common.Access;
 import java.io.File;
 import java.util.UUID;
 
@@ -122,7 +123,7 @@ public class TeacherMypageService {
 	// 강사 마이페이지 경력 삭제
 	public void deleteTeacherMypageCareer(int careerNo, String accountId) {
 		
-		teacherMypageMapper.deleteTeacherMypageCareer(careerNo);
+		Access.changed(teacherMypageMapper.deleteTeacherMypageCareer(careerNo, accountId));
 		teacherMypageMapper.updateTeacherUpdatedate(accountId);
 	}
 	
@@ -134,7 +135,7 @@ public class TeacherMypageService {
 	
 	// 강사 마이페이지 자격증 삭제
 	public void deleteTeacherMypageLicense(int licenseNo, String accountId) {
-		teacherMypageMapper.deleteTeacherMypageLicense(licenseNo);
+		Access.changed(teacherMypageMapper.deleteTeacherMypageLicense(licenseNo, accountId));
 		teacherMypageMapper.updateTeacherUpdatedate(accountId);
 	}
 }

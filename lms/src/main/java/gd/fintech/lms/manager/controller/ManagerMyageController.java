@@ -53,7 +53,9 @@ public class ManagerMyageController {
 		return "auth/manager/mypage/updateMypage";
 	}
 	@PostMapping("/auth/manager/mypage/updateMypage")
-	public String updateMypage(ManagerForm managerForm, HttpServletRequest request) {
+	public String updateMypage(ManagerForm managerForm, HttpSession session, HttpServletRequest request) {
+		// 수정 대상은 요청 값이 아니라 로그인한 계정
+		managerForm.setManagerId((String)session.getAttribute("loginId"));
 		
 		managerMypageService.updateManagerMypage(managerForm, request);
 		return "redirect:/auth/manager/mypage/mypageOne";
@@ -80,7 +82,8 @@ public class ManagerMyageController {
 	
 	// 운영자 마이페이지 경력 추가
 	@PostMapping("/auth/manager/mypage/insertMypageCareer")
-	public String insertMypageCareer(Career career) {
+	public String insertMypageCareer(Career career, HttpSession session) {
+		career.setAccountId((String)session.getAttribute("loginId"));
 		
 		managerMypageService.insertManagerMypageCareer(career);
 		return "redirect:/auth/manager/mypage/updateMypageCareerAndLicense";
@@ -88,7 +91,8 @@ public class ManagerMyageController {
 	
 	// 운영자 마이페이지 자격증 추가
 	@PostMapping("/auth/manager/mypage/insertMypageLicense")
-	public String insertMypageLicense(License license) { 
+	public String insertMypageLicense(License license, HttpSession session) {
+		license.setAccountId((String)session.getAttribute("loginId"));
 		
 		managerMypageService.insertManagerMypageLicense(license);
 		

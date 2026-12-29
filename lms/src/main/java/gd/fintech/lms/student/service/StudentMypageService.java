@@ -1,5 +1,6 @@
 package gd.fintech.lms.student.service;
 
+import gd.fintech.lms.common.Access;
 import java.io.File;
 import java.util.UUID;
 
@@ -121,7 +122,7 @@ public class StudentMypageService {
 		
 		// 학생 마이페이지 자격증 삭제
 		public void deleteStudentMypageLicense(int licenseNo, String accountId) {
-			studentMypageMapper.deleteStudentMypageLicense(licenseNo);
+			Access.changed(studentMypageMapper.deleteStudentMypageLicense(licenseNo, accountId));
 			studentMypageMapper.updateStudentUpdatedate(accountId);
 		}
 }

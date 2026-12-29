@@ -53,7 +53,9 @@ public class TeacherMypageController {
 		return "auth/teacher/mypage/updateMypage";
 	}
 	@PostMapping("/auth/teacher/mypage/updateMypage")
-	public String updateMypage(TeacherForm teacherForm, HttpServletRequest request) {
+	public String updateMypage(TeacherForm teacherForm, HttpSession session, HttpServletRequest request) {
+		// 수정 대상은 요청 값이 아니라 로그인한 계정
+		teacherForm.setTeacherId((String)session.getAttribute("loginId"));
 		
 		log.debug(teacherForm.toString());
 		
@@ -82,7 +84,8 @@ public class TeacherMypageController {
 	
 	// 강사 마이페이지 경력 추가
 	@PostMapping("/auth/teacher/mypage/insertMypageCareer")
-	public String insertMypageCareer(Career career) {
+	public String insertMypageCareer(Career career, HttpSession session) {
+		career.setAccountId((String)session.getAttribute("loginId"));
 		
 		teacherMypageService.insertTeacherMypageCareer(career);
 		return "redirect:/auth/teacher/mypage/updateMypageCareerAndLicense";
@@ -90,7 +93,8 @@ public class TeacherMypageController {
 	
 	// 강사 마이페이지 자격증 추가
 	@PostMapping("/auth/teacher/mypage/insertMypageLicense")
-	public String insertMypageLicense(License license) { 
+	public String insertMypageLicense(License license, HttpSession session) {
+		license.setAccountId((String)session.getAttribute("loginId"));
 		
 		teacherMypageService.insertTeacherMypageLicense(license);
 		

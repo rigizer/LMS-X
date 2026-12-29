@@ -91,11 +91,12 @@
 	</insert>
 	
 	<!-- 강사 마이페이지 자격증 삭제 -->
-	<delete id="deleteStudentMypageLicense" parameterType="int">
+	<delete id="deleteStudentMypageLicense">
 		DELETE FROM
 			license
 		WHERE
-			license_no = #{licenseNo}
+			license_no = #{licenseNo} AND
+			account_id = #{accountId}
 	</delete>
 	
 	<!-- 강사 마이페이지 이미지 추가 -->

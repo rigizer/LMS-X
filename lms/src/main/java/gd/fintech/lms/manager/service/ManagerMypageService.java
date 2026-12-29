@@ -1,5 +1,6 @@
 package gd.fintech.lms.manager.service;
 
+import gd.fintech.lms.common.Access;
 import java.io.File;
 import java.util.UUID;
 
@@ -120,7 +121,7 @@ public class ManagerMypageService {
 	// 운영자 마이페이지 경력 삭제
 	public void deleteManagerMypageCareer(int careerNo, String accountId) {
 		
-		managerMypageMapper.deleteManagerMypageCareer(careerNo);
+		Access.changed(managerMypageMapper.deleteManagerMypageCareer(careerNo, accountId));
 		managerMypageMapper.updateManagerUpdatedate(accountId);
 	}
 	
@@ -132,7 +133,7 @@ public class ManagerMypageService {
 	
 	// 운영자 마이페이지 자격증 삭제
 	public void deleteManagerMypageLicense(int licenseNo, String accountId) {
-		managerMypageMapper.deleteManagerMypageLicense(licenseNo);
+		Access.changed(managerMypageMapper.deleteManagerMypageLicense(licenseNo, accountId));
 		managerMypageMapper.updateManagerUpdatedate(accountId);
 	}
 }

@@ -107,11 +107,12 @@
 	</update>
 	
 	<!-- 강사 마이페이지 경력 삭제 -->
-	<delete id="deleteTeacherMypageCareer" parameterType="int">
+	<delete id="deleteTeacherMypageCareer">
 		DELETE FROM
 			career
 		WHERE
-			career_no = #{careerNo}
+			career_no = #{careerNo} AND
+			account_id = #{accountId}
 	</delete>
 	
 	<!-- 강사 마이페이지 자격증 추가 -->
@@ -132,11 +133,12 @@
 	</insert>
 	
 	<!-- 강사 마이페이지 자격증 삭제 -->
-	<delete id="deleteTeacherMypageLicense" parameterType="int">
+	<delete id="deleteTeacherMypageLicense">
 		DELETE FROM
 			license
 		WHERE
-			license_no = #{licenseNo}
+			license_no = #{licenseNo} AND
+			account_id = #{accountId}
 	</delete>
 	
 	<!-- 강사 마이페이지 이미지 추가 -->

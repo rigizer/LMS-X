@@ -51,7 +51,9 @@ public class StudentMypageController {
 		return "auth/student/mypage/updateMypage";
 	}
 	@PostMapping("/auth/student/mypage/updateMypage")
-	public String updateMypage(StudentForm studentForm, HttpServletRequest request) {
+	public String updateMypage(StudentForm studentForm, HttpSession session, HttpServletRequest request) {
+		// 수정 대상은 요청 값이 아니라 로그인한 계정
+		studentForm.setStudentId((String)session.getAttribute("loginId"));
 		
 		log.debug(studentForm.toString());
 		
@@ -71,7 +73,8 @@ public class StudentMypageController {
 	
 	// 학생 마이페이지 자격증 추가
 	@PostMapping("/auth/student/mypage/insertMypageLicense")
-	public String insertMypageLicense(License license) { 
+	public String insertMypageLicense(License license, HttpSession session) {
+		license.setAccountId((String)session.getAttribute("loginId"));
 		
 		studentMypageService.insertStudentMypageLicense(license);
 		
