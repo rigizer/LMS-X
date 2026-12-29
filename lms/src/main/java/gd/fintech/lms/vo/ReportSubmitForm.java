@@ -6,6 +6,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import lombok.Data;
 
+import gd.fintech.lms.common.HtmlSanitizer;
+
 @Data
 public class ReportSubmitForm {
 	private int		reportSubmitNo;						// 과제 제출 고유번호
@@ -20,4 +22,9 @@ public class ReportSubmitForm {
 	private String	reportSubmitUpdatedate;				// 과제 제출 업데이트 일시
 	private List<MultipartFile> reportSubmitFileList;  // 과제 제출 파일 
 
+	
+	// 에디터 본문은 허용한 태그와 서식만 보관
+	public void setReportSubmitContent(String reportSubmitContent) {
+		this.reportSubmitContent = HtmlSanitizer.clean(reportSubmitContent);
+	}
 }

@@ -7,6 +7,8 @@ import org.springframework.web.multipart.MultipartFile;
 import lombok.Data;
 import lombok.ToString;
 
+import gd.fintech.lms.common.HtmlSanitizer;
+
 @Data
 public class QuestionForm {
 	private int		questionNo;						// 질문 고유번호
@@ -22,4 +24,9 @@ public class QuestionForm {
 	private String	questionPassword;				// 질문 비밀번호 (비밀글 설정시 필요)
 	private List<MultipartFile> questionFile;		// MultipartFile 클래스를 사용한 File 업로드
 													// 업로드한 File을 핸들러에서 손쉽게 다룰 수 있도록 도와주는 Handler의 매개변수 중 하나
+	
+	// 에디터 본문은 허용한 태그와 서식만 보관
+	public void setQuestionContent(String questionContent) {
+		this.questionContent = HtmlSanitizer.clean(questionContent);
+	}
 }

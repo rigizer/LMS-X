@@ -83,6 +83,13 @@
 			<artifactId>spring-security-crypto</artifactId>
 		</dependency>
 		
+		<!-- 에디터 본문(HTML) 정화 -->
+		<dependency>
+			<groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
+			<artifactId>owasp-java-html-sanitizer</artifactId>
+			<version>20261228.1</version>
+		</dependency>
+		
 		<!-- MyBatis Framework -->
 		<dependency>
 			<groupId>org.mybatis.spring.boot</groupId>

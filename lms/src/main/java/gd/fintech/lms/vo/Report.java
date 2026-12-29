@@ -2,6 +2,8 @@ package gd.fintech.lms.vo;
 
 import lombok.Data;
 
+import gd.fintech.lms.common.HtmlSanitizer;
+
 // 과제 Vo
 // 강사가 출제한 과제를 기록한다.
 
@@ -15,4 +17,9 @@ public class Report {
 	private String	reportUpdatedate;	// 과제 업데이트 일시
 	private String	reportStartdate;	// 과제 시작일
 	private String	reportEnddate;		// 과제 마감일
+	
+	// 에디터 본문은 허용한 태그와 서식만 보관
+	public void setReportContent(String reportContent) {
+		this.reportContent = HtmlSanitizer.clean(reportContent);
+	}
 }
