@@ -52,8 +52,8 @@ public class ManagerChartRestController {
 	}
 	
 	// 강의별 성적 평균
-	@Operation(summary = "강좌별 답안 점수 평균")
-	@ApiResponse(responseCode = "200", description = "제출한 답안이 있는 강좌의 평균 점수", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = AvgGradeItem.class))))
+	@Operation(summary = "강좌별 최종평가 평균 성적")
+	@ApiResponse(responseCode = "200", description = "제출한 답안이 있는 강좌의 학생별 총점 평균", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = AvgGradeItem.class))))
 	@GetMapping("auth/manager/chart/avgGradeByLecture")
 	public List<Map<String, Object>> AvgGradeByLecture(){
 		return managerChartRestService.selectAvgGradeByLecture();

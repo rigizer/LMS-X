@@ -29,19 +29,27 @@
 		ORDER BY 
 			DATE_FORMAT(login_log_date, '%Y-%m-%d') ASC
 	</select>
-	<!-- 강의별 성적 평균 -->
+	<!-- 강의별 성적 평균 (학생별 총점의 평균, 답안을 제출하지 않은 학생은 제외) -->
 	<select id="selectAvgGradeByLecture" resultType="java.util.Map">
 		SELECT
-		    l.lecture_no,
-		    l.lecture_name,
-		    AVG(a.answer_score) avg
-		FROM 
-		    answersheet a
-		JOIN 
-		    lecture l ON
-		    a.lecture_no = l.lecture_no
+		    lecture_no,
+		    lecture_name,
+		    AVG(sum_score) avg
+		FROM (
+		    SELECT
+		        a.lecture_no,
+		        l.lecture_name,
+		        SUM(a.answer_score) sum_score
+		    FROM 
+		        answersheet a
+		    JOIN 
+		        lecture l ON
+		        a.lecture_no = l.lecture_no
+		    GROUP BY 
+		        a.account_id, a.lecture_no
+		        ) s
 		GROUP BY 
-		    a.lecture_no
+		    lecture_no
 	</select>
 	
 	<!-- 강의별 최대/최소 성적 -->
