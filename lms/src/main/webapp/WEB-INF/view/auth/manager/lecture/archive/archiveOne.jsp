@@ -116,7 +116,7 @@
 								
 												<div class="modal-footer">
 													<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='location.href='${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/archive/archiveOne/deleteArchive/${lectureArchiveNo}'">삭제</button>
+													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/archive/archiveOne/deleteArchive/${lectureArchiveNo}'">삭제</button>
 												</div>
 											</div>
 										</div>
