@@ -6,6 +6,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<title>index</title>
 	<!-- Favicon -->
 	<link href="${pageContext.request.contextPath}/assets/img/brand/favicon.png" rel="icon" type="image/png">
@@ -36,10 +37,10 @@
 					<div class="card shadow">
 						<div class="card-header bg-white border-0">
 							<div class="row align-items-center">
-								<div class="col-6">
+								<div class="col-12 col-md-6">
 									<h3 class="mb-0">운영자 목록</h3>
 								</div>
-								<div class="col-6 text-right">
+								<div class="col-12 col-md-6 text-right">
 									<form method="get" action="${pageContext.request.contextPath}/auth/admin/index/1">
 										<div class="input-group">
 											<select class="form-control" name="managerPosition">

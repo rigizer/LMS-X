@@ -5,6 +5,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<title>updateSubject</title>
 		<link href="${pageContext.request.contextPath}/assets/img/brand/favicon.png" rel="icon" type="image/png">
 		<!-- Fonts -->
@@ -79,7 +80,7 @@
 									<table class="table align-items-center table-flush">
 										<tr>
 											<th width="20%">과목 번호</th>
-											<th width="80%"><input type="text" name="subjectNo" class="form-control" readonly="readonly" value="${subject.subjectNo}" readonly="readonly"></td>
+											<td width="80%"><input type="text" name="subjectNo" class="form-control" readonly="readonly" value="${subject.subjectNo}" readonly="readonly"></td>
 										</tr>
 										<tr>
 											<th>과목 이름</th>

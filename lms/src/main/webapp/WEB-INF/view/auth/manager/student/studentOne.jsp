@@ -5,6 +5,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<title>studentOne</title>
 	<link href="${pageContext.request.contextPath}/assets/img/brand/favicon.png" rel="icon" type="image/png">
 	<!-- Fonts -->
@@ -40,7 +41,7 @@
 						<div class="row justify-content-center">
 							<div class="col-lg-3 order-lg-2">
 								<div class="card-profile-image">
-									<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(studentImage)}">
+									<img id="img" style="width: 180px; height: 180px; object-fit: cover;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(studentImage)}">
 								</div>
 							</div>
 						</div>

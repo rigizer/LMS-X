@@ -18,6 +18,7 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
+		<link href="${pageContext.request.contextPath}/assets/css/responsive.css" rel="stylesheet" />
 		<!-- jQuery library -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<!-- reCAPTCHA -->
@@ -530,13 +531,13 @@
 									</div>
 									<!-- 이름, 성별 -->
 									<div class="row" style="margin: auto;">
-										<div class="btn-wrapper text-center mt-3 ">
+										<div class="btn-wrapper text-center mt-3 signup-half">
 											<div class="input-group input-group-alternative">
 												<span class="text-primary" style="margin: auto; width: 80px;">이름</span>
 												<input type="text" class="form-control" name="studentName" id="studentName" placeholder="  이름을 입력하세요">
 											</div>
 										</div>
-										<div class="btn-wrapper text-center mt-3" style="margin: auto; " >
+										<div class="btn-wrapper text-center mt-3 signup-half" style="margin: auto; " >
 										
 											<div class="input-group-text input-group-alternative " style="width: 220px; height: 45px; ">
 												<span class="text-primary" style="margin: auto;"><input type="radio" class="studentGender" name="studentGender" value="남">&nbsp;남&nbsp;&nbsp;</span>

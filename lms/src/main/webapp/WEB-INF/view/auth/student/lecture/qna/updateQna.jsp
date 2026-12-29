@@ -6,6 +6,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<title>updateQna</title>
 	<!-- Favicon -->
 	<link href="${pageContext.request.contextPath}/assets/img/brand/favicon.png" rel="icon" type="image/png">
@@ -101,11 +102,7 @@
 		</script>
 	</head>
 	<body>
-		<nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light bg-white" id="sidenav-main">
-			<div class="container-fluid">
-				<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
-		    </div>	
-		</nav>   		
+		<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
 		<div class="main-content">
 			<!-- 상단 Navbar -->
 			<div class="container-fluid">
@@ -135,7 +132,7 @@
 		    	
 			    	<!-- 질문 수정 폼 -->
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 				    		<form id="updateQnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${question.lectureNo}/qna/updateQna/${question.questionNo}">
 				    			<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 				    			<input type="hidden" id="questionNo" name="questionNo" value="${question.questionNo}">   	 

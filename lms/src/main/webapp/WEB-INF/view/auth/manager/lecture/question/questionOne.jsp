@@ -5,6 +5,7 @@
 <html>
 	<head>
 		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<title>questionOne</title>
 		<!-- Favicon -->
 		<link
@@ -202,7 +203,7 @@
 											<th width="15%">작성일시</th>
 											<th width="15%">수정일시</th>
 											<th width="8%">삭제</th>
-										<tr>
+										</tr>
 									</thead>
 									<tbody>
 										<c:if test="${!empty questionComment[0].questionCommentNo}">

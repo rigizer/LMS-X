@@ -5,6 +5,7 @@
 <html>
 	<head>
 		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<title>attendanceByMonth</title>
 		<!-- Favicon -->
 		<link href="${pageContext.request.contextPath}/assets/img/brand/favicon.png" rel="icon" type="image/png">
@@ -33,12 +34,7 @@
 	</head>
 	<body class="">
 		<!-- 메인 Navbar -->
-		
-		<nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light bg-white" id="sidenav-main">
-			<div class="container-fluid">
-				<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
-		    </div>	
-		</nav>   		
+		<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
 		<div class="main-content">
 			<!-- 상단 Navbar -->
 			<div class="container-fluid">
@@ -150,11 +146,12 @@
 								</tbody>
 							</table>
 						</div>
+						</div>
 					</div>
 				</div>
+				<!-- Footer -->
+				<jsp:include page="/WEB-INF/view/auth/include/footer.jsp"></jsp:include> 		
 			</div>
-			<!-- Footer -->
-			<jsp:include page="/WEB-INF/view/auth/include/footer.jsp"></jsp:include> 		
 		</div>
 		<!--   Core   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

@@ -339,23 +339,17 @@
 	</head>
 	<body class="">
 		<!-- 메인 Navbar -->
-		
-		<nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light bg-white" id="sidenav-main">
-			
-			<div class="container-fluid">
-				<c:choose>
-					<c:when test="${loginLevel == 1}">
-						<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
-					</c:when>
-					<c:when test="${loginLevel == 2}">
-						<jsp:include page="/WEB-INF/view/auth/teacher/include/menu.jsp" />
-					</c:when>
-					<c:when test="${loginLevel == 3}">
-						<jsp:include page="/WEB-INF/view/auth/manager/include/menu.jsp" />
-					</c:when>
-				</c:choose>
-		    </div>	
-		</nav>   		
+		<c:choose>
+			<c:when test="${loginLevel == 1}">
+				<jsp:include page="/WEB-INF/view/auth/student/include/menu.jsp" />
+			</c:when>
+			<c:when test="${loginLevel == 2}">
+				<jsp:include page="/WEB-INF/view/auth/teacher/include/menu.jsp" />
+			</c:when>
+			<c:when test="${loginLevel == 3}">
+				<jsp:include page="/WEB-INF/view/auth/manager/include/menu.jsp" />
+			</c:when>
+		</c:choose>
 		<div class="main-content">
 			<!-- 상단 Navbar -->
 			<div class="container-fluid">			

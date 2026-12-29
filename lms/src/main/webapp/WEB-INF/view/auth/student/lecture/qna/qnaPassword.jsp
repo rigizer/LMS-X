@@ -6,6 +6,7 @@
 <html>
 	<head>
 		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<title>qnaPassword</title>
 		<!-- Favicon -->
 		<link href="${pageContext.request.contextPath}/assets/img/brand/favicon.png" rel="icon" type="image/png">
@@ -59,7 +60,7 @@
 			
 	    	<!-- 접속자 -->
 			<jsp:include page="/WEB-INF/view/auth/student/include/connector.jsp" />
-   			<div class="container-fluid mt--7" style="width:50%">
+   			<div class="container-fluid mt--7" style="width:50%; min-width:min(100%, 20rem)">
 				<div class="card shadow">
 					<div class="card-header border-0">
 						<div class="row align-items-center">

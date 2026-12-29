@@ -26,7 +26,7 @@
 							<div style="height:120px; overflow: auto; width: 100%; max-height: 120px;">	
 								<c:forEach var="con" items="${connector}">
 									<div>
-								        <ul class="navbar-nav d-none d-md-flex">
+								        <ul class="navbar-nav">
 											<li class="nav-item dropdown">
 												<a class="nav-link pr-0" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 													<div class="media align-items-center">
