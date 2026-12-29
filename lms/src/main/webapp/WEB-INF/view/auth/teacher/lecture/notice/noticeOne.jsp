@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -102,13 +103,13 @@
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lectureNotice.lectureNoticeCreatedate}</td>
+										<td><c:out value="${lectureNotice.lectureNoticeCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lectureNotice.lectureNoticeUpdatedate}</td>				
+										<td><c:out value="${lectureNotice.lectureNoticeUpdatedate}"/></td>				
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${lectureNotice.lectureNoticeTitle}</td>
+										<td colspan="3"><c:out value="${lectureNotice.lectureNoticeTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>

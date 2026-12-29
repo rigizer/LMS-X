@@ -93,10 +93,10 @@
 												<tr>
 													<td>${tlal.lectureArchiveNo}</td>
 													<td>
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/archive/archiveOne/${tlal.lectureArchiveNo}">${tlal.lectureArchiveTitle}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/archive/archiveOne/${tlal.lectureArchiveNo}"><c:out value="${tlal.lectureArchiveTitle}"/></a>
 													</td>
-													<td>${tlal.lectureArchiveWriter}</td>
-													<td>${tlal.lectureArchiveCreatedate}</td>
+													<td><c:out value="${tlal.lectureArchiveWriter}"/></td>
+													<td><c:out value="${tlal.lectureArchiveCreatedate}"/></td>
 													<td>${tlal.lectureArchiveCount}</td>
 												</tr>
 											</c:forEach>

@@ -164,11 +164,11 @@
 									<input type="hidden" name="lectureNo" value="${lectureNo}">
 	
 									<!-- 강사 아이디 -->
-									<input type="hidden" name="accountId" value="${teacherId}">
+									<input type="hidden" name="accountId" value="${fn:escapeXml(teacherId)}">
 	
 									<!-- 강사 이름 -->
 									<input type="hidden" name="lectureArchiveWriter"
-										value="${teacherName}">
+										value="${fn:escapeXml(teacherName)}">
 									<table class="table align-items-center table-flush">
 										<tr>
 											<th width="20%">제목</th>

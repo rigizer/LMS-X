@@ -178,15 +178,15 @@
 									<input type="hidden" name="lectureNo" value="${lectureNo}">
 									
 									<!-- 강사 아이디 -->
-									<input type="hidden" name="accountId" value="${sessionScope.loginId}">
+									<input type="hidden" name="accountId" value="${fn:escapeXml(sessionScope.loginId)}">
 									
 									<!-- 강사 이름 -->
-									<input type="hidden" name="lectureArchiveWriter" value="${sessionScope.loginName}">
+									<input type="hidden" name="lectureArchiveWriter" value="${fn:escapeXml(sessionScope.loginName)}">
 									<table class="table align-items-center table-flush">
 										<tr>
 											<th width="20%">제목</th>
 											<td width="80%">
-												<input type="text" class="form-control" name="lectureArchiveTitle" id="lectureArchiveTitle" value="${lectureArchive[0].lectureArchiveTitle}">
+												<input type="text" class="form-control" name="lectureArchiveTitle" id="lectureArchiveTitle" value="${fn:escapeXml(lectureArchive[0].lectureArchiveTitle)}">
 												<div class="msgDiv" id="lectureArchiveTitleMsg"></div>
 											</td>
 										</tr>
@@ -205,10 +205,10 @@
 														<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 					      								<c:set var="uuid">${laf.lectureArchiveFileUuid}</c:set>
 														
-														<div class="input-group mb-3" id="${fn:split(uuid ,'.')[0]}">
-															<input type="text" class="form-control" value="${laf.lectureArchiveFileOriginal}" readonly="readonly">
+														<div class="input-group mb-3" id="${fn:escapeXml(fn:split(uuid ,'.')[0])}">
+															<input type="text" class="form-control" value="${fn:escapeXml(laf.lectureArchiveFileOriginal)}" readonly="readonly">
 															<div class="input-group-append">
-																<button type="button" class="btn btn-sm btn-danger deleteArchiveFileOneBtn" value="${laf.lectureArchiveFileUuid}">파일 삭제</button>
+																<button type="button" class="btn btn-sm btn-danger deleteArchiveFileOneBtn" value="${fn:escapeXml(laf.lectureArchiveFileUuid)}">파일 삭제</button>
 															</div>
 														</div>
 													</c:forEach>

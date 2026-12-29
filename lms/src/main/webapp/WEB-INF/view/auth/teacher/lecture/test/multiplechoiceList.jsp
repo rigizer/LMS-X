@@ -94,10 +94,10 @@
 												<tr>
 													<td>${mcl.multiplechoiceId}</td>
 													<td>
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/multiplechoiceOne/${mcl.multiplechoiceNo}">${mcl.multiplechoiceQuestion}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/multiplechoiceOne/${mcl.multiplechoiceNo}"><c:out value="${mcl.multiplechoiceQuestion}"/></a>
 													</td>
-													<td>${mcl.multiplechoiceAnswer}</td>
-													<td>${mcl.multiplechoiceScore}</td>
+													<td><c:out value="${mcl.multiplechoiceAnswer}"/></td>
+													<td><c:out value="${mcl.multiplechoiceScore}"/></td>
 													<td>
 														<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/updateMultiplechoice/${mcl.multiplechoiceNo}'">수정</button>
 													</td>

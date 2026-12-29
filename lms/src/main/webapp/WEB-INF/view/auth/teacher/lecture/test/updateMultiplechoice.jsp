@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -192,7 +193,7 @@
 										<thead class="thead-light">
 											<tr>
 												<th width="10%"><input type="hidden" name="multiplechoiceId" class="form-control" value="${exampleList.multiplechoiceId}">객관식 문제 ${exampleList.multiplechoiceId}번.</th>
-												<th width="50%" style="text-align:left">문제<input type="text" class="form-control" name="multiplechoiceQuestion" id="multiplechoiceQuestion" value="${exampleList.multiplechoiceQuestion}"></th>
+												<th width="50%" style="text-align:left">문제<input type="text" class="form-control" name="multiplechoiceQuestion" id="multiplechoiceQuestion" value="${fn:escapeXml(exampleList.multiplechoiceQuestion)}"></th>
 												<th style="text-align:left">
 													정답
 													<select class="form-control" name="multiplechoiceAnswer" readonly="readonly">
@@ -228,17 +229,17 @@
 														</c:if>
 													</select>
 												</th>
-												<th style="text-align:left">점수<input type="number" name="multiplechoiceScore" id="multiplechoiceScore" class="form-control" value="${exampleList.multiplechoiceScore}"></th>
+												<th style="text-align:left">점수<input type="number" name="multiplechoiceScore" id="multiplechoiceScore" class="form-control" value="${fn:escapeXml(exampleList.multiplechoiceScore)}"></th>
 											</tr>
 										</thead>
 										<c:forEach var="me" items="${exampleList.multiplechoiceExampleList}">
 											<tr>
 												<th>
-													<input type="hidden" name="multiplechoiceExampleId" class="form-control multiplechoiceExampleId" value="${me.multiplechoiceExampleId}">
-													${me.multiplechoiceExampleId}
+													<input type="hidden" name="multiplechoiceExampleId" class="form-control multiplechoiceExampleId" value="${fn:escapeXml(me.multiplechoiceExampleId)}">
+													<c:out value="${me.multiplechoiceExampleId}"/>
 												</th>
 												<td colspan="3">
-													<input type="text" name="multiplechoiceExampleContent" class="form-control multiplechoiceExampleContent" value="${me.multiplechoiceExampleContent}">
+													<input type="text" name="multiplechoiceExampleContent" class="form-control multiplechoiceExampleContent" value="${fn:escapeXml(me.multiplechoiceExampleContent)}">
 												</td>
 											</tr>
 										</c:forEach>

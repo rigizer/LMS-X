@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -156,7 +157,7 @@
 										<tr>
 											<th>과제 이름</th>
 											<td>
-												<input type="text" class="form-control" name="reportTitle" id="reportTitle" value="${report.reportTitle}">
+												<input type="text" class="form-control" name="reportTitle" id="reportTitle" value="${fn:escapeXml(report.reportTitle)}">
 												<div class="msgDiv" id="reportTitleMsg"></div>
 											</td>
 										</tr>
@@ -170,14 +171,14 @@
 										<tr>
 											<th>과제 시작일시</th>
 											<td>
-												<input type="datetime-local" class="form-control" name="reportStartdate" id="reportStartdate" value="${report.reportStartdate}">
+												<input type="datetime-local" class="form-control" name="reportStartdate" id="reportStartdate" value="${fn:escapeXml(report.reportStartdate)}">
 												<div class="msgDiv" id="reportStartdateMsg"></div>
 											</td>
 										</tr>
 										<tr>
 											<th>과제 종료일시</th>
 											<td>
-												<input type="datetime-local" class="form-control" name="reportEnddate" id="reportEnddate" value="${report.reportEnddate}">
+												<input type="datetime-local" class="form-control" name="reportEnddate" id="reportEnddate" value="${fn:escapeXml(report.reportEnddate)}">
 												<div class="msgDiv" id="reportEnddateMsg"></div>
 											</td>
 										</tr>

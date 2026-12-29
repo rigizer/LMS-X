@@ -67,7 +67,7 @@
 							<div class="card-header bg-white border-0">
 								<div class="row align-items-center">
 									<div class="col-8">
-										<h3 class="mb-0">학생 답안지 조회&nbsp;&nbsp;<span class="badge badge-primary">${studentId}</span></h3>
+										<h3 class="mb-0">학생 답안지 조회&nbsp;&nbsp;<span class="badge badge-primary"><c:out value="${studentId}"/></span></h3>
 									</div>
 									<div class="col-4 text-right">
 										<button class="btn btn-sm btn-dark" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/answersheetList'">목록</button>
@@ -81,7 +81,7 @@
 										<thead class="thead-light">
 											<tr>
 												<th colspan="3" width="20%">${mcl.multiplechoiceId}</th>
-												<th width="80%">${mcl.multiplechoiceQuestion}</th>
+												<th width="80%"><c:out value="${mcl.multiplechoiceQuestion}"/></th>
 											</tr>
 										</thead>
 										<thead>
@@ -114,7 +114,7 @@
 														<td></td>
 													</c:if>
 													<td>
-														${mcel.multiplechoiceExampleContent}
+														<c:out value="${mcel.multiplechoiceExampleContent}"/>
 													</td>
 												</tr>
 											</c:forEach>

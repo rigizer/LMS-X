@@ -93,11 +93,11 @@
 											<c:forEach var="tll" items="${teacherLectureList}">
 												<tr>
 													<td>${tll.lectureNo}</td>
-													<td>${tll.subject.subjectName}</td>
-													<td>${tll.teacherName}</td>
-													<td>${tll.lectureName}</td>
-													<td>${tll.lectureStartdate}</td>
-													<td>${tll.lectureEnddate}</td>
+													<td><c:out value="${tll.subject.subjectName}"/></td>
+													<td><c:out value="${tll.teacherName}"/></td>
+													<td><c:out value="${tll.lectureName}"/></td>
+													<td><c:out value="${tll.lectureStartdate}"/></td>
+													<td><c:out value="${tll.lectureEnddate}"/></td>
 													<td><button type="button" class="btn btn-primary btn-sm" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${tll.lectureNo}'">강좌 이동</button></td>
 												</tr>
 											</c:forEach>

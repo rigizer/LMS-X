@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -89,12 +90,12 @@
 									<tbody>
 										<c:forEach var="ansl" items="${answersheetList}">
 											<tr>
-												<td>${ansl.accountId}</td>
-												<td>${ansl.student.studentName}</td>
-												<td>${ansl.student.studentGender}</td>
+												<td><c:out value="${ansl.accountId}"/></td>
+												<td><c:out value="${ansl.student.studentName}"/></td>
+												<td><c:out value="${ansl.student.studentGender}"/></td>
 												<td>${ansl.answerScore}</td>
 												<td>
-													<button class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/answersheetOne/${ansl.accountId}'">답안지 확인</button>
+													<button class="btn btn-sm btn-primary" data-href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/answersheetOne/${fn:escapeXml(ansl.accountId)}" onclick="location.href=this.dataset.href">답안지 확인</button>
 												</td>
 											</tr>
 										</c:forEach>

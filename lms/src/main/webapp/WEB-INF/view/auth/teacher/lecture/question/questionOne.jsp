@@ -71,7 +71,7 @@
 					type:'post',
 					success: function(data){
 						let html = '다운로드 횟수 : ' + data + '회';
-						$('#fileCount' + fileId).html(html);
+						$('#fileCount' + fileId).text(html);
 					}
 				});
 			}
@@ -113,19 +113,19 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">작성자</th>
-										<td width="40%">${question[0].questionWriter}</td>
+										<td width="40%"><c:out value="${question[0].questionWriter}"/></td>
 										<th width="10%">조회수</th>
 										<td width="40%">${question[0].questionCount}</td>
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${question[0].questionCreatedate}</td>
+										<td><c:out value="${question[0].questionCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${question[0].questionUpdatedate}</td>
+										<td><c:out value="${question[0].questionUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${question[0].questionTitle}</td>
+										<td colspan="3"><c:out value="${question[0].questionTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -139,9 +139,9 @@
 											<c:set var="uuid">${qfl.questionFileUuid}</c:set>
 											<c:if test="${!empty question[0].questionFileList[0].questionFileOriginal}">
 												<a
-													onclick="fileDownloadCount('${qfl.questionFileUuid}','${qfl.questionFileCount}')"
-													href="${pageContext.request.contextPath}/resource/questionFile/${qfl.questionFileUuid}" download="${qfl.questionFileOriginal}">
-													${qfl.questionFileOriginal}
+													data-uuid="${fn:escapeXml(qfl.questionFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${qfl.questionFileCount}')"
+													href="${pageContext.request.contextPath}/resource/questionFile/${fn:escapeXml(qfl.questionFileUuid)}" download="${fn:escapeXml(qfl.questionFileOriginal)}">
+													<c:out value="${qfl.questionFileOriginal}"/>
 												</a>
 												
 												<!-- 파일 사이즈 -->
@@ -156,7 +156,7 @@
 					                                    <fmt:formatNumber value="${qfl.questionFileSize}" type="pattern" pattern="0.00" />KB
 					                                </c:otherwise>
 					                            </c:choose>
-					                            <div id="fileCount${fn:split(uuid, '.')[0]}" style="display: inline;">다운로드 횟수 : ${qfl.questionFileCount}회</div>
+					                            <div id="fileCount${fn:escapeXml(fn:split(uuid, '.')[0])}" style="display: inline;">다운로드 횟수 : ${qfl.questionFileCount}회</div>
 											</c:if>
 											<br>
 											</c:forEach>
@@ -206,10 +206,10 @@
 											<c:forEach var="qc" items="${questionComment}">					
 												<tr>
 													<td>${qc.questionCommentNo}</td>
-													<td>${qc.questionCommentWriter}</td>
-													<td>${qc.questionCommentContent}</td>
-													<td>${qc.questionCommentCreatedate}</td>
-													<td>${qc.questionCommentUpdatedate}</td>
+													<td><c:out value="${qc.questionCommentWriter}"/></td>
+													<td><c:out value="${qc.questionCommentContent}"/></td>
+													<td><c:out value="${qc.questionCommentCreatedate}"/></td>
+													<td><c:out value="${qc.questionCommentUpdatedate}"/></td>
 													<c:if test="${sessionScope.loginId == qc.accountId}">
 														<td>
 															<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/question/questionOne/${questionNo}/updateQuestionComment/${qc.questionCommentNo}'">수정</button>

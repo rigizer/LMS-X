@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -106,7 +107,7 @@
 										<tr>
 											<th>평가 내용</th>
 											<td>
-												<input type="text" class="form-control" name="reportSubmitFeedback" id="reportSubmitFeedback" value="${reportSubmit[0].reportSubmitFeedback}">
+												<input type="text" class="form-control" name="reportSubmitFeedback" id="reportSubmitFeedback" value="${fn:escapeXml(reportSubmit[0].reportSubmitFeedback)}">
 												<div class="msgDiv" id="reportSubmitFeedbackMsg"></div>
 											</td>
 										</tr>
