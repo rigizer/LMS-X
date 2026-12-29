@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gd.fintech.lms.mapper.AccessMapper">
+	<!-- 활성화 상태인 계정인지 확인 -->
+	<select id="isActiveAccount" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM account
+			WHERE
+				account_id = #{accountId} AND
+				account_level = #{accountLevel} AND
+				account_state = '활성화'
+		)
+	</select>
+	
+	<!-- 강좌의 담당 강사인지 확인 -->
+	<select id="isLectureTeacher" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM lecture
+			WHERE
+				lecture_no = #{lectureNo} AND
+				account_id = #{accountId}
+		)
+	</select>
+	
+	<!-- 강좌의 수강이 승인된 학생인지 확인 (대기, 취소 제외) -->
+	<select id="isLectureStudent" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM class_registration
+			WHERE
+				lecture_no = #{lectureNo} AND
+				account_id = #{accountId} AND
+				class_registration_state IN ('수강중', '수료', '과락')
+		)
+	</select>
+</mapper>
