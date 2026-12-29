@@ -116,6 +116,8 @@
 	</dependencies>
 
 	<build>
+		<!-- 실행 산출물 : target/lms.war (java -jar lms.war) -->
+		<finalName>lms</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
