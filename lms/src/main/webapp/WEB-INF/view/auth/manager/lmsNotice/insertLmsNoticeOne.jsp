@@ -30,20 +30,11 @@
 
 <!-- jQuery library -->
 <script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 
-<!-- Bootstrap 4 Icons -->
-<link rel="stylesheet"
-	href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-	integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-	crossorigin="anonymous">
-
-<!-- jQuery library -->
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <!-- NAVER SmartEditor2 스크립트 -->
 <script 
-	src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
+	src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
 <script>
 	$(document).ready(function(){
 		$('#insertBtn').click(function() {
@@ -75,24 +66,12 @@
 </script>
 <!-- textArea자동조절 라이브러리 -->
 <script
-	src="https://rawgit.com/jackmoore/autosize/master/dist/autosize.min.js"></script>
+	src="${pageContext.request.contextPath}/assets/js/plugins/autosize/dist/autosize.min.js"></script>
 
 <script>
 	$(document).ready(function() {
 		//textarea 크기 자동 조정
 		autosize($("textArea"));
-
-		$('#insertBtn').click(function() {
-			if ($('#lmsNoticeTitle').val() == "") {
-				$('#lmsNoticeTitle').focus();
-				return;
-			}
-			if ($('#lmsNoticeContent').val() == "") {
-				$('#lmsNoticeContent').focus();
-				return;
-			}
-			$('#insertForm').submit();
-		});
 	});
 </script>
 </head>
@@ -161,8 +140,6 @@
 	</div>
 	<!--   Core   -->
 	<script
-		src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-	<script
 		src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 	<!--   Optional JS   -->
 	<script
@@ -172,12 +149,5 @@
 	<!--   Argon JS   -->
 	<script
 		src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-	<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-	<script>
-		window.TrackJS && TrackJS.install({
-			token : "ee6fab19c5a04ac1a32a645abde4613a",
-			application : "argon-dashboard-free"
-		});
-	</script>
 </body>
 </html>
