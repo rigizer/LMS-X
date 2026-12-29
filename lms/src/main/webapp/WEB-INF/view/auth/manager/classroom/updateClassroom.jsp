@@ -20,7 +20,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2"	rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){
 				$('#classroomBtn').click(function(){
@@ -106,8 +106,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script
-			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->

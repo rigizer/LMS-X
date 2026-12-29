@@ -30,7 +30,7 @@
 		
 		<!-- jQuery library -->
 		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<!-- Bootstrap 4 Icons -->
 		<link rel="stylesheet"
@@ -38,10 +38,6 @@
 			integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
 			crossorigin="anonymous">
 		
-		<!-- jQuery library -->
-		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-			
 		<script>
 			$(document).ready(function() {
 				$('#updateBtn').click(function() {
@@ -192,8 +188,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script
-			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
