@@ -150,10 +150,10 @@
 						</div>
 					</div>
 				</div>
+				
+				<!-- Footer -->
+				<jsp:include page="/WEB-INF/view/auth/include/footer.jsp"></jsp:include>
 			</div>
-			
-			<!-- Footer -->
-			<jsp:include page="/WEB-INF/view/auth/include/footer.jsp"></jsp:include>
 		</div>
 		<!--   Core   -->
 		<script
