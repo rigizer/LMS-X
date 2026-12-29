@@ -31,4 +31,10 @@ public interface StudentQnaMapper {
 	
 	// 학생 : 질문 게시판 조회수 증가
 	int updateQuestionCount(int questionNo);
+	
+	// 비밀글 비밀번호 목록 (암호화 전환)
+	List<Question> selectQnaPasswordList();
+	
+	// 비밀글 비밀번호를 암호화된 값으로 변경 (그동안 바뀌지 않은 글만)
+	int updateQnaPasswordHash(@Param("questionNo") int questionNo, @Param("oldPassword") String oldPassword, @Param("newPassword") String newPassword);
 }

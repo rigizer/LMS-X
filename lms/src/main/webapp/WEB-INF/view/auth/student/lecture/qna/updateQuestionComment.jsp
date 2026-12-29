@@ -67,13 +67,13 @@
 								<h3 class="mb-0">댓글 수정</h3>
 							</div>
 							<div class="col-4 text-right">
-								<a class="btn btn-sm btn-dark" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/1/${fn:escapeXml(questionPassword)}">목록</a>
+								<a class="btn btn-sm btn-dark" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/1">목록</a>
 								<button class="btn btn-sm btn-primary" id="updateBtn">수정</button>
 							</div>
 						</div>
 					</div>	
 
-		<form method="post" id="updateCommentForm" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateStduentQuestionComment/${fn:escapeXml(questionPassword)}">
+		<form method="post" id="updateCommentForm" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateStduentQuestionComment">
 			<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 		<input type="hidden" name="questionNo" value="${questionComment.questionNo}">
 		<input type="hidden" name="questionCommentNo" value="${questionComment.questionCommentNo}" readonly="readonly"  class="form-control">

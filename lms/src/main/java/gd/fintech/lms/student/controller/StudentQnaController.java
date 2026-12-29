@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import gd.fintech.lms.common.Access;
-import gd.fintech.lms.common.OpenedQuestions;
 import gd.fintech.lms.student.service.StudentQnaCommentService;
 import gd.fintech.lms.student.service.StudentQnaService;
 import gd.fintech.lms.vo.Question;
@@ -104,22 +103,20 @@ public class StudentQnaController {
 	}
 	
 	// Qna 상세보기
-	@GetMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/{currentPage}/{questionPassword}")
+	@GetMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/{currentPage}")
 	public String qnaOne(Model model, ServletRequest request,
 			@PathVariable(name = "currentPage", required = true) int currentPage,
 			@PathVariable(name = "lectureNo") int lectureNo,
-			@PathVariable(name = "questionNo") int questionNo,
-			@PathVariable(name = "questionPassword") String questionPassword) {
+			@PathVariable(name = "questionNo") int questionNo) {
 		
 		HttpSession session = ((HttpServletRequest)request).getSession();
 		String accountId = (String)session.getAttribute("loginId");
 		
-		// 비밀글이면 작성자이거나 비밀번호가 맞을 때만 표시
+		// 비밀글이면 작성자이거나 비밀번호를 확인한 뒤에만 표시
 		Question question = studentQnaService.getStudentQnaOne(questionNo, lectureNo);
-		if (!studentQnaService.canRead(question, accountId, questionPassword)) {
+		if (!studentQnaService.canRead(question, session)) {
 			return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaPassword/" + questionNo;
 		}
-		OpenedQuestions.add(session, questionNo);
 		
 		// 한 페이지에 출력할 게시물의 수
 		int rowPerPage = 10;
@@ -235,11 +232,10 @@ public class StudentQnaController {
 	}
 	
 	// Qna 수정 폼
-	@GetMapping("/auth/student/lecture/{lectureNo}/qna/updateQna/{questionNo}/{questionPassword}")
+	@GetMapping("/auth/student/lecture/{lectureNo}/qna/updateQna/{questionNo}")
 	public String updateQna(Model model, HttpSession session,
 			@PathVariable(name = "questionNo") int questionNo,
-			@PathVariable(name = "lectureNo") int lectureNo,
-			@PathVariable(name = "questionPassword") String questionPassword)  {
+			@PathVariable(name = "lectureNo") int lectureNo)  {
 		
 		// 본인이 작성한 질문만 수정 가능
 		Question question = studentQnaService.getMyQnaOne(questionNo, lectureNo, (String)session.getAttribute("loginId"));
@@ -268,11 +264,7 @@ public class StudentQnaController {
 		model.addAttribute("lectureNo", lectureNo);
 		model.addAttribute("questionNo", questionNo);
 		
-		if(questionForm.getQuestionPassword() == null || questionForm.getQuestionPassword().equals("")) {
-			questionForm.setQuestionPassword("0");
-		}
-		
-		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1/" + questionForm.getQuestionPassword();
+		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1";
 		
 	}
 	
@@ -286,12 +278,11 @@ public class StudentQnaController {
 		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaList/1";
 	}
 	// 댓글 작성 
-	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/insertStduentQuestionComment/{questionPassword}")
+	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/insertStduentQuestionComment")
 	public String insertStduentQuestionComment(QuestionComment questionComment,
 			ServletRequest request,
 			@PathVariable(name = "lectureNo") int lectureNo,
-			@PathVariable(name = "questionNo") int questionNo,
-			@PathVariable(name = "questionPassword") String questionPassword) {
+			@PathVariable(name = "questionNo") int questionNo) {
 		
 		HttpSession session = ((HttpServletRequest)request).getSession();
 		String accountId = (String)session.getAttribute("loginId");
@@ -299,7 +290,7 @@ public class StudentQnaController {
 		
 		// 볼 수 있는 질문에만 댓글 작성 가능
 		Question question = studentQnaService.getStudentQnaOne(questionNo, lectureNo);
-		Access.check(studentQnaService.canRead(question, accountId, questionPassword));
+		Access.check(studentQnaService.canRead(question, session));
 		
 		questionComment.setQuestionNo(questionNo);
 		questionComment.setAccountId(accountId);
@@ -307,22 +298,21 @@ public class StudentQnaController {
 		
 		studentQnaCommentService.insertQnaComment(questionComment);
 		
-		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1/" + questionPassword;
+		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1";
 	}
 	
 	// 댓글 수정 폼
-	@GetMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/updateQuestionComment/{questionCommentNo}/{questionPassword}")
+	@GetMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/updateQuestionComment/{questionCommentNo}")
 	public String updateStudentQuestionComment(Model model, HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo,
-			@PathVariable(name = "questionCommentNo") int questionCommentNo,
-			@PathVariable(name = "questionPassword") String questionPassword) {
+			@PathVariable(name = "questionCommentNo") int questionCommentNo) {
 		
 	String accountId = (String)session.getAttribute("loginId");
 	
 	// 볼 수 있는 질문의 본인 댓글만 수정 가능
 	Question question = studentQnaService.getStudentQnaOne(questionNo, lectureNo);
-	Access.check(studentQnaService.canRead(question, accountId, questionPassword));
+	Access.check(studentQnaService.canRead(question, session));
 	QuestionComment questionComment = studentQnaCommentService.QnaCommentOne(questionCommentNo, questionNo, accountId);
 	
 	
@@ -336,30 +326,28 @@ public class StudentQnaController {
 	}
 	
 	// 댓글 수정 액션
-	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/updateStduentQuestionComment/{questionPassword}")
+	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/updateStduentQuestionComment")
 	public String updateStduentQuestionComment(QuestionComment questionComment, HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
-			@PathVariable(name = "questionNo") int questionNo,
-			@PathVariable(name = "questionPassword") String questionPassword) {
+			@PathVariable(name = "questionNo") int questionNo) {
 		
 		questionComment.setQuestionNo(questionNo);
 		questionComment.setAccountId((String)session.getAttribute("loginId"));
 		studentQnaCommentService.updateQnaComment(questionComment);
 		
-		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1/" + questionPassword;
+		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1";
 	}
 	
 	// 댓글 삭제
-	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/deleteQuestionComment/{questionCommentNo}/{questionPassword}")
+	@PostMapping("/auth/student/lecture/{lectureNo}/qna/qnaOne/{questionNo}/deleteQuestionComment/{questionCommentNo}")
 	public String deleteQuestionComment(HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo,
-			@PathVariable(name = "questionCommentNo") int questionCommentNo,
-			@PathVariable(name = "questionPassword") String questionPassword) {
+			@PathVariable(name = "questionCommentNo") int questionCommentNo) {
 		
 		studentQnaCommentService.deleteQnaComment(questionCommentNo, questionNo, (String)session.getAttribute("loginId"));
 		
-		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1/" + questionPassword;
+		return "redirect:/auth/student/lecture/" + lectureNo + "/qna/qnaOne/" + questionNo + "/1";
 	}
 	
 }

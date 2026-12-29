@@ -36,7 +36,7 @@
 		)
 	</select>
 	
-	<!-- 첨부파일의 강좌, 작성자, 비밀글 여부 -->
+	<!-- 첨부파일의 강좌, 작성자, 비밀글 비밀번호 -->
 	<select id="selectDownloadFile" resultType="gd.fintech.lms.vo.DownloadFile">
 		<choose>
 			<when test="folder == 'questionFile'">
@@ -45,7 +45,7 @@
 					q.lecture_no lectureNo,
 					q.account_id ownerId,
 					q.question_no questionNo,
-					IFNULL(q.question_password, '') != '' secret
+					q.question_password questionPassword
 				FROM
 					question_file qf
 				JOIN

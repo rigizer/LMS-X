@@ -27,11 +27,11 @@ public class StudentQnaRestController {
 		studentQnaRestService.deleteStudentQnaFileOne(questionFileUuid, (String)session.getAttribute("loginId"));
 	}
 	
-	// 질문 비밀글 비밀번호 확인 (저장된 비밀번호는 응답하지 않음)
+	// 질문 비밀글 비밀번호 확인 (맞으면 세션에 기록하여 열람 허용)
 	@PostMapping("auth/student/lecture/qna/checkQnaPassword/{questionNo}")
 	public boolean checkQnaPassword(HttpSession session,
 			@PathVariable(name = "questionNo") int questionNo,
 			@RequestParam(name = "questionPassword", defaultValue = "") String questionPassword) {
-		return studentQnaRestService.checkQnaPassword(questionNo, (String)session.getAttribute("loginId"), questionPassword);
+		return studentQnaRestService.checkQnaPassword(questionNo, session, questionPassword);
 	}
 }

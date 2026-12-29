@@ -107,7 +107,7 @@
 									<div class="col-4 text-right">
 										<a class="btn btn-sm btn-dark" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaList/1">목록</a>
 										<c:if test="${sessionScope.loginId == question.accountId}">
-											<a class="btn btn-sm btn-primary" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/updateQna/${question.questionNo}/${fn:escapeXml(questionPassword)}">수정</a>
+											<a class="btn btn-sm btn-primary" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/updateQna/${question.questionNo}">수정</a>
 											<a class="btn btn-sm btn-danger" href="#" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/deleteQuestion/${question.questionNo}">삭제</a>
 										</c:if>
 									</div>
@@ -218,7 +218,7 @@
 														
 														<c:if test="${sessionScope.loginId == qc.accountId}">
 															<td>
-																<button type="button" class="btn btn-sm btn-primary" data-href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateQuestionComment/${qc.questionCommentNo}/${fn:escapeXml(questionPassword)}" onclick="location.href=this.dataset.href">수정</button>														
+																<button type="button" class="btn btn-sm btn-primary" data-href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateQuestionComment/${qc.questionCommentNo}" onclick="location.href=this.dataset.href">수정</button>														
 															</td>
 															<td>
 																<!-- ALERT -->
@@ -250,7 +250,7 @@
 																
 																				<div class="modal-footer">
 																					<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																					<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/deleteQuestionComment/${qc.questionCommentNo}/${fn:escapeXml(questionPassword)}">삭제</button>
+																					<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/deleteQuestionComment/${qc.questionCommentNo}">삭제</button>
 																				</div>
 																			</div>
 																		</div>
@@ -283,7 +283,7 @@
 										<c:choose>
 											<c:when test="${currentPage > 1}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/1/${fn:escapeXml(questionPassword)}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/1">
 														<i class='fas fa-angle-double-left'></i>
 													</a>
 												</li>
@@ -301,7 +301,7 @@
 										<c:choose>
 											<c:when test="${currentPage > 1}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${prePage}/${fn:escapeXml(questionPassword)}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${prePage}">
 														<i class='fas fa-angle-left'></i>
 													</a>
 												</li>
@@ -328,7 +328,7 @@
 													<%-- 현재 페이지가 아닌 선택 가능한 페이지 --%>
 													<c:otherwise>
 														<li class="page-item">
-															<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${i}/${fn:escapeXml(questionPassword)}">${i}</a>
+															<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${i}">${i}</a>
 														</li>
 													</c:otherwise>
 												</c:choose>
@@ -339,7 +339,7 @@
 										<c:choose>
 											<c:when test="${currentPage < lastPage}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${nextPage}/${fn:escapeXml(questionPassword)}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${nextPage}">
 														<i class='fas fa-angle-right'></i>
 													</a>
 												</li>
@@ -357,7 +357,7 @@
 										<c:choose>
 											<c:when test="${currentPage < lastPage}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${lastPage}/${fn:escapeXml(questionPassword)}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${lastPage}">
 														<i class='fas fa-angle-double-right'></i>
 													</a>
 												</li>
@@ -387,7 +387,7 @@
 							
 							<div class="card-footer py-4">
 								<nav aria-label="...">
-									<form action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/insertStduentQuestionComment/${fn:escapeXml(questionPassword)}" method="post" id="insertCommentForm">
+									<form action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/insertStduentQuestionComment" method="post" id="insertCommentForm">
 										<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 										<div>
 											<div>

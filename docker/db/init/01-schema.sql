@@ -395,7 +395,7 @@ CREATE TABLE `question` (
   `question_createdate` datetime NOT NULL,
   `question_updatedate` datetime NOT NULL,
   `question_count` int(11) NOT NULL DEFAULT 0,
-  `question_password` varchar(50) DEFAULT NULL COMMENT '비밀글',
+  `question_password` varchar(100) DEFAULT NULL COMMENT '비밀글',
   PRIMARY KEY (`question_no`),
   KEY `FK_question_lecture` (`lecture_no`),
   KEY `FK_question_account` (`account_id`),

@@ -148,4 +148,26 @@
 		WHERE
 			question_no = #{questionNo}
 	</update>
+	
+	<!-- 비밀글 비밀번호 목록 -->
+	<select id="selectQnaPasswordList" resultType="gd.fintech.lms.vo.Question">
+		SELECT
+			question_no questionNo,
+			question_password questionPassword
+		FROM
+			question
+		WHERE
+			question_password != ''
+	</select>
+	
+	<!-- 비밀글 비밀번호를 암호화된 값으로 변경 -->
+	<update id="updateQnaPasswordHash">
+		UPDATE
+			question
+		SET
+			question_password = #{newPassword}
+		WHERE
+			question_no = #{questionNo} AND
+			question_password = #{oldPassword}
+	</update>
 </mapper>

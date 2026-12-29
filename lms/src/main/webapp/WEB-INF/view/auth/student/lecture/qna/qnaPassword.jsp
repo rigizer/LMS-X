@@ -36,7 +36,7 @@
 								document.getElementById('questionPassword').value = '';
 								return;
 							}
-							$(location).attr('href', '${pageContext.request.contextPath}/auth/student/lecture/' + ${lectureNo} + '/qna/qnaOne/' + ${questionNo} + '/1/' + $('#questionPassword').val());
+							$(location).attr('href', '${pageContext.request.contextPath}/auth/student/lecture/' + ${lectureNo} + '/qna/qnaOne/' + ${questionNo} + '/1');
 						}
 					});
 				})

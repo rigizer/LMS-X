@@ -1,19 +1,29 @@
 package gd.fintech.lms.student.restservice;
 
+import java.time.Duration;
+
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.OpenedQuestions;
+import gd.fintech.lms.common.QuestionPassword;
+import gd.fintech.lms.common.RequestLimiter;
 import gd.fintech.lms.student.restmapper.StudentQnaRestMapper;
-import gd.fintech.lms.vo.Question;
 
 @Service
 @Transactional
 public class StudentQnaRestService {
+	private static final Duration WINDOW = Duration.ofMinutes(10);
+	
 	@Autowired StudentQnaRestMapper studentQnaRestMapper;
 	@Autowired private FileStore fileStore;
+	@Autowired private QuestionPassword questionPassword;
+	@Autowired private RequestLimiter requestLimiter;
 	
 	// 본인 질문의 첨부파일 한개만 삭제
 	public int deleteStudentQnaFileOne(String questionFileUuid, String accountId) {
@@ -30,9 +40,22 @@ public class StudentQnaRestService {
 	}
 	
 	// 질문 비밀글 비밀번호 확인 (수강 중인 강좌의 질문만)
-	public boolean checkQnaPassword(int questionNo, String accountId, String questionPassword) {
-		Question question = Access.found(studentQnaRestMapper.selectQnaPassword(questionNo, accountId));
-		String password = question.getQuestionPassword();
-		return password == null || password.isEmpty() || password.equals(questionPassword);
+	public boolean checkQnaPassword(int questionNo, HttpSession session, String password) {
+		String accountId = (String)session.getAttribute("loginId");
+		String saved = Access.found(studentQnaRestMapper.selectQnaPassword(questionNo, accountId)).getQuestionPassword();
+		if (OpenedQuestions.isOpen(session, questionNo, saved)) {
+			return true;
+		}
+		
+		// 계정별, 계정과 질문별 시도 횟수 제한
+		String key = "question:" + accountId;
+		requestLimiter.check(key, 100, WINDOW);
+		requestLimiter.check(key + ":" + questionNo, 10, WINDOW);
+		if (!questionPassword.matches(password, saved)) {
+			return false;
+		}
+		requestLimiter.reset(key + ":" + questionNo);
+		OpenedQuestions.add(session, questionNo, saved);
+		return true;
 	}
 }

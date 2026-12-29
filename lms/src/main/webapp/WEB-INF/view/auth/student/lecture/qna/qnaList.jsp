@@ -95,7 +95,7 @@
 											<c:forEach var="q" items="${question}">
 												<tr>
 													<td>${q.questionNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${q.lectureNo}/qna/qnaOne/${q.questionNo}/1/0"><c:out value="${q.questionTitle}"/></a></td>
+													<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${q.lectureNo}/qna/qnaOne/${q.questionNo}/1"><c:out value="${q.questionTitle}"/></a></td>
 													<td><c:out value="${q.questionWriter}"/></td>
 													<td><c:out value="${q.questionCreatedate}"/></td>
 													<td>${q.questionCount}</td>

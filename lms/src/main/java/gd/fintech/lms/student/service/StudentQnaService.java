@@ -3,6 +3,8 @@ package gd.fintech.lms.student.service;
 import java.util.List;
 import java.util.Map;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -11,6 +13,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.OpenedQuestions;
+import gd.fintech.lms.common.QuestionPassword;
 import gd.fintech.lms.student.mapper.StudentQnaFileMapper;
 import gd.fintech.lms.student.mapper.StudentQnaMapper;
 import gd.fintech.lms.vo.Question;
@@ -21,6 +25,7 @@ import gd.fintech.lms.vo.QuestionForm;
 @Transactional(isolation = Isolation.READ_COMMITTED)
 public class StudentQnaService {
 	@Autowired private FileStore fileStore;
+	@Autowired private QuestionPassword questionPassword;
 	@Autowired StudentQnaMapper studentQnaMapper;
 	@Autowired StudentQnaFileMapper studentQnaFileMapper;
 	
@@ -41,10 +46,10 @@ public class StudentQnaService {
 		return question;
 	}
 	
-	// 비밀글은 작성자이거나 비밀번호가 맞아야 볼 수 있음
-	public boolean canRead(Question question, String accountId, String questionPassword) {
-		String password = question.getQuestionPassword();
-		return password == null || password.isEmpty() || password.equals(questionPassword) || question.getAccountId().equals(accountId);
+	// 비밀글은 작성자이거나 비밀번호를 확인한 세션에서만 볼 수 있음
+	public boolean canRead(Question question, HttpSession session) {
+		return question.getAccountId().equals(session.getAttribute("loginId"))
+				|| OpenedQuestions.isOpen(session, question.getQuestionNo(), question.getQuestionPassword());
 	}
 	
 	// 학생 : 질문 게시판 리스트 페이지별 보기 (페이징)
@@ -70,7 +75,7 @@ public class StudentQnaService {
 		question.setQuestionContent(questionForm.getQuestionContent());
 		question.setQuestionCreatedate(questionForm.getQuestionCreatedate());
 		question.setQuestionUpdatedate(questionForm.getQuestionUpdatedate());
-		question.setQuestionPassword(questionForm.getQuestionPassword());
+		question.setQuestionPassword(questionPassword.encode(questionForm.getQuestionPassword()));
 		studentQnaMapper.insertStudentQna(question);
 		
 		// 첨부파일 저장
@@ -104,11 +109,19 @@ public class StudentQnaService {
 		question.setQuestionTitle(questionForm.getQuestionTitle());
 		question.setQuestionContent(questionForm.getQuestionContent());
 		question.setQuestionUpdatedate(questionForm.getQuestionUpdatedate());
-		question.setQuestionPassword(questionForm.getQuestionPassword());
+		question.setQuestionPassword(getUpdatedPassword(questionForm));
 		Access.changed(studentQnaMapper.updateStudentQna(question));
 		
 		// 첨부파일 저장
 		insertQuestionFile(question.getQuestionNo(), questionForm.getQuestionFile());
+	}
+	
+	// 비밀번호를 새로 입력하지 않으면 기존 비밀번호 유지
+	private String getUpdatedPassword(QuestionForm questionForm) {
+		if (questionForm.getQuestionPassword() != null && !questionForm.getQuestionPassword().isEmpty()) {
+			return questionPassword.encode(questionForm.getQuestionPassword());
+		}
+		return questionForm.isSecretOff() ? "" : getMyQnaOne(questionForm.getQuestionNo(), questionForm.getLectureNo(), questionForm.getAccountId()).getQuestionPassword();
 	}
 	
 	// 첨부파일 저장과 정보 추가

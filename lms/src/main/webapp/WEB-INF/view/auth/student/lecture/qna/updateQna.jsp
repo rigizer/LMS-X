@@ -56,9 +56,6 @@
 						alert('내용을 입력해 주세요.');
 						oEditors.getById["qc"].exec("FOCUS");
 						
-					} else if($('#qnaPassword').val() == '0'){
-						alert('0은 비밀번호로 설정이 불가능합니다.');
-						return;
 					}
 					// 첨부 파일 유효성 검사
 					let submitCk = true;
@@ -154,7 +151,10 @@
 						    		<tr>
 						    			<th>비밀번호(선택)</th>
 						    			<td>
-						    				<input id="qnaPassword" type="password" placeholder="비밀글로 설정하실려면 비밀번호를 입력해주세요" name="questionPassword" class="form-control" value="${fn:escapeXml(question.questionPassword)}">
+						    				<input id="qnaPassword" type="password" placeholder="${empty question.questionPassword ? '비밀글로 설정하실려면 비밀번호를 입력해주세요' : '비밀번호를 바꿀 때만 입력해주세요 (비워두면 기존 비밀번호 유지)'}" name="questionPassword" class="form-control" autocomplete="new-password">
+						    				<c:if test="${!empty question.questionPassword}">
+						    					<label class="mt-2 mb-0"><input type="checkbox" name="secretOff" value="true"> 비밀글 해제</label>
+						    				</c:if>
 						    			</td>
 						    		</tr>
 						    		<tr>

@@ -22,6 +22,7 @@ public class QuestionForm {
 	private int		questionCount;					// 질문 조회수
 	@ToString.Exclude
 	private String	questionPassword;				// 질문 비밀번호 (비밀글 설정시 필요)
+	private boolean	secretOff;						// 비밀글 해제 여부 (수정 화면)
 	private List<MultipartFile> questionFile;		// MultipartFile 클래스를 사용한 File 업로드
 													// 업로드한 File을 핸들러에서 손쉽게 다룰 수 있도록 도와주는 Handler의 매개변수 중 하나
 	

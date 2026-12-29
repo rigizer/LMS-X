@@ -75,7 +75,7 @@ public class DownloadInterceptor implements HandlerInterceptor {
 		if (loginId.equals(file.getOwnerId())) {
 			return true;
 		}
-		if (folder.equals("reportSubmitFile") || file.isSecret() && !OpenedQuestions.contains(session, file.getQuestionNo())) {
+		if (folder.equals("reportSubmitFile") || !OpenedQuestions.isOpen(session, file.getQuestionNo(), file.getQuestionPassword())) {
 			return false;
 		}
 		return accessMapper.isLectureStudent(file.getLectureNo(), loginId);
