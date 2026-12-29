@@ -156,7 +156,7 @@
 	</select>
 	
 	<!-- 객관식 문제 보기 조회 -->
-	<select id="selectMultiplechoiceExampleList" parameterType="Integer" resultMap="selectMultiplechoiceOneResult">
+	<select id="selectMultiplechoiceExampleList" resultMap="selectMultiplechoiceOneResult">
 		SELECT
 			mc.multiplechoice_no, 
 			mc.lecture_no, 
@@ -173,7 +173,8 @@
 			multiplechoice_example mce ON
 			mc.multiplechoice_no = mce.multiplechoice_no
 		WHERE 
-			mc.multiplechoice_no = #{multiplechoiceExampleNo}
+			mc.multiplechoice_no = #{multiplechoiceNo} AND
+			mc.lecture_no = #{lectureNo}
 	</select>
 	
 	<!-- 객관식 문제 보기 수정 -->
@@ -198,7 +199,8 @@
 			multiplechoice_score = #{multiplechoiceScore},
 			multiplechoice_updatedate = NOW()
 		WHERE
-			multiplechoice_no = #{multiplechoiceNo}	
+			multiplechoice_no = #{multiplechoiceNo} AND
+			lecture_no = #{lectureNo}
 	</update>
 	
 	<!-- 객관식 문제 추가 -->

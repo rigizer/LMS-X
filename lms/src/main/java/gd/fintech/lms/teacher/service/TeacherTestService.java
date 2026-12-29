@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherTestMapper;
 import gd.fintech.lms.vo.Answersheet;
 import gd.fintech.lms.vo.Multiplechoice;
@@ -48,7 +49,7 @@ public class TeacherTestService {
 		// [Logger] 평가(test)
 		logger.trace("test[" + test + "]");
 		
-		teacherTestMapper.updateTest(test);
+		Access.changed(teacherTestMapper.updateTest(test));
 	}
 	
 	// 평가 답안지 학생 목록
@@ -96,8 +97,8 @@ public class TeacherTestService {
 	}
 	
 	// 객관식 문제 보기
-	public Multiplechoice selectMultiplechoiceExampleList(int multiplechoiceNo){
-		return teacherTestMapper.selectMultiplechoiceExampleList(multiplechoiceNo);
+	public Multiplechoice selectMultiplechoiceExampleList(int multiplechoiceNo, int lectureNo){
+		return Access.found(teacherTestMapper.selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo));
 	}
 	
 	// 객관식 문제 수정
@@ -110,7 +111,10 @@ public class TeacherTestService {
 		multiplechoice.setMultiplechoiceAnswer(multiplechoiceForm.getMultiplechoiceAnswer());
 		multiplechoice.setMultiplechoiceScore(multiplechoiceForm.getMultiplechoiceScore());
 		
-		teacherTestMapper.updateMultiplechoice(multiplechoice);
+		multiplechoice.setLectureNo(multiplechoiceForm.getLectureNo());
+		
+		// 해당 강좌의 문제가 아니면 중단
+		Access.changed(teacherTestMapper.updateMultiplechoice(multiplechoice));
 		
 		// 객관식 문제 보기 수정
 		multiplechoiceExample.setMultiplechoiceNo(multiplechoiceForm.getMultiplechoiceNo());
@@ -150,6 +154,9 @@ public class TeacherTestService {
 	
 	// 객관식 문제 삭제
 	public void deleteMultiplechoice(int multiplechoiceNo, int lectureNo) {
+		// 해당 강좌의 문제가 아니면 중단
+		selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo);
+		
 		teacherTestMapper.deleteAnswersheetList(multiplechoiceNo);
 		teacherTestMapper.deleteMultiplechoiceExample(multiplechoiceNo);
 		teacherTestMapper.deleteMultiplechoice(multiplechoiceNo);

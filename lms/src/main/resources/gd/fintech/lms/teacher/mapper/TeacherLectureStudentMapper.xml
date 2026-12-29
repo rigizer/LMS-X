@@ -63,8 +63,6 @@
 			ON l.lecture_no = cr.lecture_no
 		LEFT OUTER JOIN student s
 			ON s.student_id = cr.account_id
-		LEFT OUTER JOIN teacher t
-			ON t.teacher_name = l.teacher_name
 		WHERE
 			(cr.class_registration_state = "수강중" OR
 			cr.class_registration_state = "수료") AND
@@ -118,12 +116,10 @@
 			ON l.lecture_no = cr.lecture_no
 		LEFT OUTER JOIN student s
 			ON s.student_id = cr.account_id
-		LEFT OUTER JOIN teacher t
-			ON t.teacher_name = l.teacher_name
 		WHERE 
 			cr.lecture_no = #{lectureNo} AND 
-			t.teacher_name = #{teacherName} AND 
-			cr.account_id = #{accountId}
+			cr.account_id = #{accountId} AND
+			cr.class_registration_state IN ('수강중', '수료', '과락')
 	</select>
 	
 	<!-- 강의를 듣는 학생 이미지  -->
@@ -178,7 +174,8 @@
 			attendance a ON
 			cr.account_id = a.account_id AND
 			YEAR(a.attendance_day) = #{currentYear} AND
-			MONTH(a.attendance_day) = #{currentMonth} 
+			MONTH(a.attendance_day) = #{currentMonth} AND
+			cr.lecture_no = a.lecture_no
 		WHERE
 			(cr.class_registration_state = "수강중" OR
 			cr.class_registration_state = "수료") AND

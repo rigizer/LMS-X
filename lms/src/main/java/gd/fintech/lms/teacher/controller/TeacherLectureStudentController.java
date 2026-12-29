@@ -5,10 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import jakarta.servlet.ServletRequest;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,7 +16,6 @@ import gd.fintech.lms.vo.Attendance;
 import gd.fintech.lms.vo.LectureAndStudentAndClassRegistration;
 import gd.fintech.lms.vo.License;
 
-
 @Controller
 public class TeacherLectureStudentController {
 	@Autowired TeacherLectureStudentService teacherLectureStudentService;
@@ -28,21 +23,14 @@ public class TeacherLectureStudentController {
 	// 강의를 듣는 학생 리스트
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/student/studentList/{currentPage}")
 	public String studentList(Model model,
-			ServletRequest request,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "currentPage") int currentPage) {
 		
-		//세션에서 강사의 이름을 가져오기
-		HttpSession session =  ((HttpServletRequest)request).getSession();
-		String teacherName = (String)session.getAttribute("loginName");
-		
 		Map<String, Object> map2 = new HashMap<>();
-		map2.put("teacherName", teacherName);
 		map2.put("lectureNo", lectureNo);
 		
 		int rowPerPage = 10; // 한페이지에 출력할 개수
 		int totalCount = teacherLectureStudentService.getTeacherLectureStudentCount(map2);
-		System.out.println(totalCount + "총 갯수");
 		int beginRow = (currentPage - 1) * rowPerPage; // 시작 페이지
 
 		// 마지막 페이지 구하기
@@ -62,7 +50,6 @@ public class TeacherLectureStudentController {
 		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
-		map.put("teacherName",teacherName);
 		map.put("lectureNo", lectureNo);
 		
 		List<LectureAndStudentAndClassRegistration> LASACR = teacherLectureStudentService.selectTeacherLecutreStudentListByPage(map);
@@ -109,19 +96,13 @@ public class TeacherLectureStudentController {
 	// 강의를 듣는 학생의 개인정보
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/student/studentOne/{accountId}/{currentYear}/{currentMonth}")
 	public String teacherLectureStudentOne(Model model,
-			ServletRequest request,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "accountId") String accountId,
 			@PathVariable(name = "currentYear") int currentYear,
 			@PathVariable(name = "currentMonth") int currentMonth) {
 		
-		// 세션에서 강사의 이름을 가져오기
-		HttpSession session =  ((HttpServletRequest)request).getSession();
-		String teacherName = (String)session.getAttribute("loginName");
-				
 		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo",lectureNo);
-		map.put("teacherName", teacherName);
 		map.put("accountId", accountId);
 		
 		// 오늘 날짜
@@ -150,8 +131,10 @@ public class TeacherLectureStudentController {
 		int lastDay = currentDay.getActualMaximum(Calendar.DATE); 		// 월 마지막 날짜
 		int firstDayOfWeek = currentDay.get(Calendar.DAY_OF_WEEK);		// 이번 달 1일의 요일
 		
-		List<Attendance> attendanceList = teacherLectureStudentService.getTeacherAttendanceByStudentAndMonth(lectureNo, currentYear, currentMonth, accountId);
+		// 해당 강좌의 수강생이 아니면 중단
 		LectureAndStudentAndClassRegistration LASACR = teacherLectureStudentService.getStudentOne(map);
+		
+		List<Attendance> attendanceList = teacherLectureStudentService.getTeacherAttendanceByStudentAndMonth(lectureNo, currentYear, currentMonth, accountId);
 		String studentImage = teacherLectureStudentService.getTeacherLectureStudentOneImage(accountId);
 		List<License> studentLicenseList = teacherLectureStudentService.getTeacherLectureStudentOneLicense(accountId);
 		
