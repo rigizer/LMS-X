@@ -152,7 +152,9 @@
 			class_registration_review = #{classRegistrationReview},
 			class_registration_updatedate = NOW()
 		WHERE 
-			class_registration_no = #{classRegistrationNo}
+			class_registration_no = #{classRegistrationNo} AND
+			account_id = #{accountId} AND
+			class_registration_state IN ('수강중', '수료', '과락')
 	</update>
 	
 	<!-- 학생이 신청할 수 있는 강좌 목록 -->
@@ -221,23 +223,38 @@
 			class_registration_state,
 			class_registration_createdate,
 			class_registration_updatedate
-		) VALUES (
-			#{lectureNo},
+		)
+		<!-- 개강 전이고 아직 신청하지 않은 강좌만 추가 -->
+		SELECT
+			l.lecture_no,
 			#{accountId},
 			'대기',
 			NOW(),
 			NOW()
-		)
+		FROM
+			lecture l
+		WHERE
+			l.lecture_no = #{lectureNo} AND
+			l.lecture_startdate > DATE_FORMAT(NOW(), '%Y-%m-%d') AND
+			NOT EXISTS (
+				SELECT 1
+				FROM class_registration cr
+				WHERE
+					cr.lecture_no = l.lecture_no AND
+					cr.account_id = #{accountId}
+			)
 	</insert>
 	<!-- 수강 대기 상태일시 수강 상태를 취소 변경 -->
-	<update id="updateClassRegistrationState" parameterType="int">
+	<update id="updateClassRegistrationState">
 		UPDATE 
 			class_registration 
 		SET 
 			class_registration_state = '취소',
 			class_registration_updatedate = NOW()
 		WHERE 
-			class_registration_no = #{classRegistrationNo}
+			class_registration_no = #{classRegistrationNo} AND
+			account_id = #{accountId} AND
+			class_registration_state = '대기'
 	</update>
 	<!-- 수강신청 취소시 수강신청 취소 테이블 입력 -->
 	<insert id="insertClassRegistrationCancel" parameterType="gd.fintech.lms.vo.ClassRegistrationCancel">

@@ -20,7 +20,6 @@ import gd.fintech.lms.student.service.StudentLectureService;
 import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.ClassRegistrationCancel;
 import gd.fintech.lms.vo.Lecture;
-import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubject;
 import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubjectAndTextbookAndClassroom;
 
 @Controller
@@ -48,7 +47,8 @@ public class StudentLectureController {
 	
 	// 학생이 수강하는 강의의 후기를 수정하는 액션
 	@PostMapping("auth/student/lecture/updateClassReview")
-	public String updateClassReview(ClassRegistration classRegistration) {
+	public String updateClassReview(ClassRegistration classRegistration, HttpSession session) {
+		classRegistration.setAccountId((String)session.getAttribute("loginId"));
 		studentLectureService.updateStudentClassReview(classRegistration);
 		return "redirect:/auth/student/lecture/classOne/" + classRegistration.getLectureNo();
 	}
@@ -138,8 +138,8 @@ public class StudentLectureController {
 	// 수강 대기 상태일시 수강 취소 액션
 	@PostMapping("auth/student/lecture/cancelClass")
 	public String cancelClass(ClassRegistrationCancel classRegistrationCancel,
-			@RequestParam(name="lectureNo") int lectureNo) {
-		studentLectureService.updateClassRegistrationState(classRegistrationCancel);
+			@RequestParam(name="lectureNo") int lectureNo, HttpSession session) {
+		studentLectureService.updateClassRegistrationState(classRegistrationCancel, (String)session.getAttribute("loginId"));
 		return "redirect:/auth/student/lecture/classOne/" + lectureNo;
 	}
 }
