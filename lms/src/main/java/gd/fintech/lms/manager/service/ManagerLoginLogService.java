@@ -4,8 +4,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,9 +15,6 @@ import gd.fintech.lms.vo.LoginLog;
 @Transactional
 public class ManagerLoginLogService {
 	@Autowired private ManagerLoginLogMapper managerLoginLogMapper;
-	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
 	// 로그인 로그 목록 출력
 	public List<LoginLog> getLoginLogList(int beginRow, int rowPerPage, String searchText, String searchDate) {

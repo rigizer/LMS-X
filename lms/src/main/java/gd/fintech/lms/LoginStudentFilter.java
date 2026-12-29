@@ -24,7 +24,6 @@ public class LoginStudentFilter implements Filter {
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {
 
-		//System.out.println("Debug: LoginStudentFilter 실행");
 		log.debug("LoginStudentFilter 실행");
 		HttpSession session = ((HttpServletRequest) request).getSession();
 

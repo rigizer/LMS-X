@@ -25,7 +25,6 @@ public class LoginAdminFilter implements Filter {
 			throws IOException, ServletException {
 		
 		
-		//System.out.println("Debug: LoginAdminFilter 실행");
 		log.debug("LoginAdminFilter 실행");
 		HttpSession session = ((HttpServletRequest) request).getSession();
 

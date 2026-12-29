@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import gd.fintech.lms.student.service.StudentFaqService;
 import gd.fintech.lms.vo.Faq;
 import gd.fintech.lms.vo.FaqCategory;
-import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubject;
 
 @Controller
 public class StudentFaqController {

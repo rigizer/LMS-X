@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import gd.fintech.lms.manager.service.ManagerChartService;
 import gd.fintech.lms.vo.Lecture;
-import gd.fintech.lms.vo.Report;
 
 @Controller
 public class ManagerChartController {

@@ -17,13 +17,6 @@ public class UserIntercepter implements HandlerInterceptor {
 	@Autowired LoginService loginService;
 
 	@Override
-	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
-			throws Exception {
-		return true;
-	}
-
-	
-	@Override
 	public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
 			@Nullable ModelAndView modelAndView) throws Exception {
 		// 해당 계정의 안읽은 수신 쪽지 개수

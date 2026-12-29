@@ -1,7 +1,5 @@
 package gd.fintech.lms.vo;
 
-import java.util.List;
-
 import lombok.Data;
 
 // 강좌 수강 Vo

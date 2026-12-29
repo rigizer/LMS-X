@@ -117,7 +117,6 @@ public class LoginController {
 	//로그아웃
 	@PostMapping("/auth/logout")
 	public String logout(HttpSession session) {
-		// System.out.println("로그아웃");
 		log.debug("로그아웃");
 		
 		// session데이터 삭제
