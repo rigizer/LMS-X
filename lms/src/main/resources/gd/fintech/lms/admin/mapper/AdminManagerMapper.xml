@@ -35,11 +35,13 @@
 	</delete>
 	
 	<!-- 계정 삭제 -->
-	<delete id="deleteAccount" parameterType="String">
+	<delete id="deleteAccount">
 		DELETE FROM
 			account
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 3 AND
+			account_state = '대기'
 	</delete>
 	
 	<!-- 계정 상태 업데이트 -->
@@ -50,7 +52,9 @@
 			account_state = #{accountState},
 			account_updatedate = now()
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 3 AND
+			account_state = '대기'
 	</update>
 	
 	<!-- 운영자 승인 대기 정보 검색 -->
@@ -189,7 +193,9 @@
 			account_state = #{accountState},
 			account_updatedate = now()
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 3 AND
+			account_state IN ('활성화', '휴면')
 	</update>
 	<!-- 운영자 정보 삭제 -->
 	<delete id="deleteManagerOne" parameterType="String">

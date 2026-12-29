@@ -4,13 +4,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import gd.fintech.lms.admin.mapper.AdminManagerMapper;
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.vo.Account;
 import gd.fintech.lms.vo.Manager;
@@ -23,8 +22,6 @@ public class AdminManagerService {
 	@Autowired private AdminManagerMapper adminManagerMapper;
 	@Autowired private FileStore fileStore;
 	
-	private static final Logger log = LoggerFactory.getLogger(AdminManagerService.class);
-
 	// 운영자 승인 대기 목록
 	public List<ManagerQueue> getManagerQueueList(int beginRow, int rowPerPage){
 		
@@ -46,7 +43,7 @@ public class AdminManagerService {
 		// 운영자 승인대기테이블 삭제
 		adminManagerMapper.deleteManagerQueue(accountId);
 		// 계정 테이블 삭제
-		adminManagerMapper.deleteAccount(accountId);
+		Access.changed(adminManagerMapper.deleteAccount(accountId));
 	}
 	
 	// 운영자 승인
@@ -56,12 +53,11 @@ public class AdminManagerService {
 		account.setAccountId(accountId);
 		account.setAccountState("활성화");
 		
-		log.debug(account.toString());
 		// 계정 정보 찾기
-		Manager manager = adminManagerMapper.selectManagerQueueOne(accountId);
+		Manager manager = Access.found(adminManagerMapper.selectManagerQueueOne(accountId));
 		manager.setManagerPosition("사원");
 		// 계정 상태 업데이트
-		adminManagerMapper.updateAccountState(account);
+		Access.changed(adminManagerMapper.updateAccountState(account));
 		// 운영자 테이블 추가
 		adminManagerMapper.insertManager(manager);
 		// 운영자 승인대기테이블 삭제
@@ -99,7 +95,7 @@ public class AdminManagerService {
 			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
 		// 운영자 계정(탈퇴) 업데이트
-		adminManagerMapper.updateManagerAccount(account);
+		Access.changed(adminManagerMapper.updateManagerAccount(account));
 		// 운영자 정보 삭제
 		adminManagerMapper.deleteManagerOne(managerId);
 		// 운영자 경력 삭제

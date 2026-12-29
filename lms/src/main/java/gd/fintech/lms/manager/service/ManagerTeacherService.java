@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.manager.mapper.ManagerTeacherMapper;
 import gd.fintech.lms.vo.Account;
@@ -67,7 +68,7 @@ public class ManagerTeacherService {
 		// 강사 승인대기 테이블 삭제
 		managerTeacherMapper.deleteTeacherQueue(accountId);
 		// 계정 테이블 삭제
-		managerTeacherMapper.deleteAccount(accountId);
+		Access.changed(managerTeacherMapper.deleteAccount(accountId));
 	}
 	
 	// 강사 승인
@@ -76,10 +77,10 @@ public class ManagerTeacherService {
 		account.setAccountState("활성화");
 		account.setAccountId(accountId);
 		// 계정 정보 찾기
-		Teacher teacher = managerTeacherMapper.selectTeacherQueueOne(accountId);
+		Teacher teacher = Access.found(managerTeacherMapper.selectTeacherQueueOne(accountId));
 		teacher.setManagerIdAccess(loginId);
 		// 계정 상태 업데이트
-		managerTeacherMapper.updateAccountState(account);
+		Access.changed(managerTeacherMapper.updateAccountState(account));
 		// 강사 테이블 추가
 		managerTeacherMapper.insertTeacher(teacher);
 		// 강사 승인대기 테이블 삭제
@@ -88,7 +89,7 @@ public class ManagerTeacherService {
 	
 	// 강사 휴면 해제
 	public void dormantTeacher(String teacherId) {
-		managerTeacherMapper.dormantTeacher(teacherId);
+		Access.changed(managerTeacherMapper.dormantTeacher(teacherId));
 	}
 	
 	// 강사 탈퇴
@@ -98,7 +99,7 @@ public class ManagerTeacherService {
 		account.setAccountState("탈퇴");
 		
 		// 강사 계정 탈퇴 업데이트
-		managerTeacherMapper.updateAccountState(account);
+		Access.changed(managerTeacherMapper.updateTeacherAccount(account));
 		// 강사 정보 삭제
 		managerTeacherMapper.deleteTeacher(accountId);
 		// 강사 자격증 삭제

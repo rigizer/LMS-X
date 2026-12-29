@@ -117,11 +117,13 @@
 	</delete>
 	
 	<!-- 계정 삭제 -->
-	<delete id="deleteAccount" parameterType="String">
+	<delete id="deleteAccount">
 		DELETE FROM
 			account
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 1 AND
+			account_state = '대기'
 	</delete>
 	
 	<!-- 계정 상태 업데이트 -->
@@ -132,7 +134,9 @@
 			account_state = #{accountState},
 			account_updatedate = now()
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 1 AND
+			account_state = '대기'
 	</update>
 	
 	<!-- 학생 승인대기 상세 -->
@@ -190,7 +194,9 @@
 			account_state = #{accountState},
 			account_updatedate = now()
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 1 AND
+			account_state IN ('활성화', '휴면')
 	</update>
 	
 	<!-- 학생 정보 삭제 -->
@@ -218,13 +224,15 @@
 	</delete>
 	
 	<!-- 학생 휴면 해제 -->
-	<update id="dormantStudent" parameterType="String">
+	<update id="dormantStudent">
 		UPDATE 
 		   account 
 		SET 
 		   account_state = '활성화', 
 		   account_updatedate = NOW()
 		WHERE 
-		   account_id = #{accountId}
+		   account_id = #{accountId} AND
+			account_level = 1 AND
+			account_state = '휴면'
 	</update>
 </mapper>

@@ -174,11 +174,13 @@
 	</delete>
 	
 	<!-- 계정 삭제 -->
-	<delete id="deleteAccount" parameterType="String">
+	<delete id="deleteAccount">
 		DELETE FROM
 			account
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state = '대기'
 	</delete>
 	
 	<!-- 계정 상태 업데이트 -->
@@ -189,7 +191,9 @@
 			account_state = #{accountState},
 			account_updatedate = now()
 		WHERE
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state = '대기'
 	</update>
 	
 	<!-- 강사 승인대기 상세 -->
@@ -242,6 +246,17 @@
 	
 	<!-- 강사 탈퇴 -->
 	<!-- 강사 정보 삭제  -->
+	<update id="updateTeacherAccount" parameterType="gd.fintech.lms.vo.Account">
+		UPDATE
+			account
+		SET
+			account_state = #{accountState},
+			account_updatedate = now()
+		WHERE
+			account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state IN ('활성화', '휴면')
+	</update>
 	<delete id="deleteTeacher" parameterType="String">
 		DELETE FROM
 			teacher 
@@ -274,13 +289,15 @@
 	</delete>
 	
 	<!-- 강사 휴면 해제 -->
-	<update id="dormantTeacher" parameterType="String">
+	<update id="dormantTeacher">
 		UPDATE 
 		   account 
 		SET 
 		   account_state = '활성화', 
 		   account_updatedate = NOW()
 		WHERE 
-		   account_id = #{accountId}
+		   account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state = '휴면'
 	</update>
 </mapper>

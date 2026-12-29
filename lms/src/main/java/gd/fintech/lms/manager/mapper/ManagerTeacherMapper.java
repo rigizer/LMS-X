@@ -39,6 +39,8 @@ public interface ManagerTeacherMapper {
 	
 	// 강사 승인과 탈퇴 상태 업데이트
 	public int updateAccountState(Account account);
+	// 강사 계정 탈퇴
+	public int updateTeacherAccount(Account account);
 	
 	// 강사 승인대기 상세
 	public Teacher selectTeacherQueueOne(String accountId);

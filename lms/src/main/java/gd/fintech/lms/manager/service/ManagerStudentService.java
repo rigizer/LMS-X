@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.manager.mapper.ManagerStudentMapper;
 import gd.fintech.lms.vo.Account;
@@ -62,7 +63,7 @@ public class ManagerStudentService {
 		// 학생 승인대기 테이블 삭제
 		managerStudentMapper.deleteStudentQueue(accountId);
 		// 계정 테이블 삭제
-		managerStudentMapper.deleteAccount(accountId);
+		Access.changed(managerStudentMapper.deleteAccount(accountId));
 	}
 	
 	// 학생 승인
@@ -71,11 +72,11 @@ public class ManagerStudentService {
 		account.setAccountState("활성화");
 		account.setAccountId(accountId);
 		// 계정 정보 찾기
-		Student student = managerStudentMapper.selectStudentQueueOne(accountId);
+		Student student = Access.found(managerStudentMapper.selectStudentQueueOne(accountId));
 		student.setManagerIdAccess(loginId);
 		// student.setStudentImage("default.jpg");
 		// 계정 상태 업데이트
-		managerStudentMapper.updateAccountState(account);
+		Access.changed(managerStudentMapper.updateAccountState(account));
 		// 학생 테이블 추가
 		managerStudentMapper.insertStudent(student);
 		// 학생 승인대기 테이블 삭제
@@ -84,7 +85,7 @@ public class ManagerStudentService {
 	
 	// 학생 휴면 해제
 	public void dormantStudent(String studentId) {
-		managerStudentMapper.dormantStudent(studentId);
+		Access.changed(managerStudentMapper.dormantStudent(studentId));
 	}
 
 	// 학생 계정 탈퇴
@@ -103,7 +104,7 @@ public class ManagerStudentService {
 			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
 		// 학생 계정(탈퇴) 업데이트
-		managerStudentMapper.updateStudentAccount(account);
+		Access.changed(managerStudentMapper.updateStudentAccount(account));
 		// 학생 정보 삭제
 		managerStudentMapper.deleteStudentOne(studentId);
 		// 학생 자격증 삭제
