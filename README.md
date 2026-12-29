@@ -162,6 +162,7 @@ LMS-X
 ├── .env.example              환경변수 예시
 ├── .github                   자동 점검과 릴리스
 ├── docker-compose.yml        앱과 MariaDB 실행 구성
+├── docker-compose.external-db.yml  실행 중인 MariaDB에 앱만 연결하는 구성
 ├── docker/db
 │   ├── init                  스키마, 초기 데이터, 관리자 계정 생성
 │   ├── migration             기존 DB 변경 SQL
@@ -292,10 +293,11 @@ java -jar target/lms.jar
 | `ADMIN_NAME` | 선택 | `관리자` | 관리자 이름 |
 | `ADMIN_EMAIL` | 선택 | `admin@example.com` | 관리자 이메일 |
 | `ADMIN_PHONE` | 선택 | `010-0000-0000` | 관리자 전화번호 |
-| `DB_HOST` | 선택 | `localhost` | DB 주소. 로컬 실행에서만 사용 |
-| `DB_PORT` | 선택 | `3306` | DB 포트. 로컬 실행에서만 사용 |
+| `DB_HOST` | 선택 | `localhost` | DB 주소. 로컬 실행과 외부 DB 구성에서 사용(외부 DB 구성에서는 필수) |
+| `DB_PORT` | 선택 | `3306` | DB 포트. 로컬 실행과 외부 DB 구성에서 사용 |
 | `DB_NAME` | 선택 | `lms` | DB 이름 |
 | `DB_USERNAME` | 선택 | `lms` | DB 사용자 |
+| `DB_NETWORK` | 외부 DB 구성 필수 | - | DB 컨테이너가 연결된 Docker 네트워크 이름 |
 
 ### 앱
 
@@ -379,6 +381,42 @@ docker compose up -d --build
 
 백업 파일에는 개인정보가 들어 있으므로 저장소 밖의 안전한 곳으로 옮깁니다.
 계정 비밀번호는 각 회원이 로그인할 때, 비밀글 비밀번호는 앱을 시작할 때 BCrypt 암호화 값으로 바뀝니다. 바뀐 값은 원래 값으로 되돌릴 수 없으므로, 변경 전으로 돌아가려면 백업한 DB를 복원해야 합니다.
+
+### 실행 중인 DB에 연결하기
+
+이미 Docker로 실행 중인 MariaDB가 있으면 `docker-compose.external-db.yml`로 앱만 실행합니다. DB 컨테이너를 만들지 않고, 스키마와 초기 데이터, 관리자 계정도 넣지 않습니다.
+
+1. DB 컨테이너의 이름과 네트워크를 확인합니다.
+
+   ```bash
+   docker ps
+   docker inspect -f '{{range $name, $_ := .NetworkSettings.Networks}}{{println $name}}{{end}}' <DB 컨테이너>
+   ```
+
+2. `.env`에 접속 정보를 적습니다. `ADMIN_*`와 `DB_ROOT_PASSWORD`는 필요하지 않습니다.
+
+   ```properties
+   DB_HOST=<DB 컨테이너>
+   DB_PORT=3306
+   DB_NAME=lms
+   DB_USERNAME=lms
+   DB_PASSWORD=
+   DB_NETWORK=<네트워크>
+   ```
+
+3. 기존 LMS 데이터가 있으면 [기존 DB 올리기](#기존-db-올리기)의 백업과 컬럼 변경을 먼저 진행합니다. 빈 DB라면 [릴리스 파일로 실행](#2-c-릴리스-파일로-실행)의 3번처럼 스키마를 넣습니다.
+4. 앱을 실행합니다.
+
+   ```bash
+   docker compose -f docker-compose.external-db.yml up -d --build
+   ```
+
+DB 계정에는 해당 DB의 `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `EXECUTE` 권한이 필요합니다. 업로드 파일은 `uploads` 볼륨에 저장됩니다. 기존 파일이 있으면 4번 전에 폴더의 절대 경로를 넣어 옮깁니다.
+
+```bash
+docker compose -f docker-compose.external-db.yml build
+docker compose -f docker-compose.external-db.yml run --rm -u root --entrypoint sh -v <기존 업로드 폴더>:/from:ro app -c 'cp -r /from/. /data/uploads/ && chown -R lms:lms /data/uploads'
+```
 
 ### 알아둘 동작
 
