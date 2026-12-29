@@ -3,30 +3,22 @@ package gd.fintech.lms;
 import java.util.HashMap;
 
 import javax.servlet.ServletContext;
-import javax.servlet.annotation.WebListener;
 import javax.servlet.http.HttpSessionAttributeListener;
 import javax.servlet.http.HttpSessionBindingEvent;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.builder.SpringApplicationBuilder;
-import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import org.springframework.stereotype.Component;
 
 import gd.fintech.lms.service.ConnectorService;
 import gd.fintech.lms.vo.Account;
 
 
-@WebListener
-public class UserListener extends SpringBootServletInitializer implements HttpSessionAttributeListener {
+@Component
+public class UserListener implements HttpSessionAttributeListener {
 	@Autowired ConnectorService connectorService;
 
-	// aws에 배포를 위한 코드
-	@Override
-	protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {
-		return builder.sources(UserListener.class); 
-	}
-	
 	public ServletContext context;
 	HashMap<String, Account> map = new HashMap<>();
 	
