@@ -77,6 +77,15 @@
 							myChart.data.datasets[1].borderColor.push("rgba(" + ranColor4 +  ", "+ ranColor5 + ", " + ranColor6 + ", 0.8)");							
 						});
 						
+						// 강좌가 하나면 이을 선이 없으므로 가운데에 점으로 표시
+						if (data.length === 1) {
+							myChart.options.scales.xAxes = [{ offset: true }];
+							myChart.data.datasets.forEach(function(dataset) {
+								dataset.pointRadius = 6;
+								dataset.pointBackgroundColor = dataset.borderColor;
+							});
+						}
+						
 						var ctx = document.getElementById('chart-bars').getContext('2d');
 						var chart = new Chart(ctx, myChart);
 					}
