@@ -405,6 +405,8 @@ docker compose up -d --build
    ```
 
 3. 기존 LMS 데이터가 있으면 [기존 DB 올리기](#기존-db-올리기)의 백업과 컬럼 변경을 먼저 진행합니다. 빈 DB라면 [릴리스 파일로 실행](#2-c-릴리스-파일로-실행)의 3번처럼 스키마를 넣습니다.
+   - 그 절의 `docker compose` 명령은 `docker-compose.yml`의 DB에만 맞습니다. 여기서는 `docker compose exec -T mariadb`를 `docker exec -i <DB 컨테이너>`로 바꾸고, `docker compose stop`과 `docker compose up`은 실행하지 않습니다.
+   - DB 컨테이너에 `MARIADB_ROOT_PASSWORD`나 `MARIADB_DATABASE` 환경변수가 없으면 해당 값을 직접 지정합니다. 컬럼을 변경하기 전에 백업 파일에 내용이 있는지 확인합니다.
 4. 앱을 실행합니다.
 
    ```bash
