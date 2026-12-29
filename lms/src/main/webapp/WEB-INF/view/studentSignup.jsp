@@ -483,6 +483,7 @@
 						<div class="card bg-secondary shadow border-0">
 							<div class="card-header bg-transparent">
 								<form id="studentForm" method="post" action="${pageContext.request.contextPath}/student/signup" onsubmit="return formSubmit();">
+									<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 									<input type="text" hidden="hidden" name="accountLevel" value="1">
 									<input type="text" hidden="hidden" name="accountState" value="대기">
 									<!-- 아이디 -->

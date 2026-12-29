@@ -98,6 +98,7 @@
 					<div class="col">
 						<div class="card shadow">
 							<form method="post" action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/insertMultiplechoice" id="submitForm">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<div class="col-8">

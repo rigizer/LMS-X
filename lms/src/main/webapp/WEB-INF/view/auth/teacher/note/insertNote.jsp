@@ -98,6 +98,7 @@
 			<div class="container-fluid mt--7"> 
 				<!-- Table -->
 				<form id="insertNoteForm" method="post" action="${pageContext.request.contextPath}/auth/teacher/note/insertNote">
+					<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 					<div class="row">
 						<div class="col">
 							<div class="card shadow">

@@ -32,3 +32,4 @@
 		</div>
 	</div>
 </footer>
+<jsp:include page="/WEB-INF/view/include/request.jsp" />

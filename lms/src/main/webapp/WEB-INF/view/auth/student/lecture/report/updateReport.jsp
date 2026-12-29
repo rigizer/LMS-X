@@ -191,7 +191,8 @@
 								
 						    <!-- 과제 제출 수정 폼 -->
 						    <div>
-						    	<form id="reportSubmitForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${report.lectureNo}/report/updateReport">   	
+						    	<form id="reportSubmitForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${report.lectureNo}/report/updateReport">
+						    		<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">   	
 						    		<input id="lectureNo" type="hidden" name="lectureNo" value="${lectureNo}"> 	
 						    		<input id="reportNo" type="hidden" name="reportNo" value="${reportNo}">
 						    		<input id="reportSubmitNo" type="hidden" name="reportSubmitNo" value="${reportSubmit.reportSubmitNo}">

@@ -155,6 +155,7 @@
 					<div class="col-xl-8 mb-5 mb-xl-0">
 						<div class="card shadow">
 							<form id="classReviewForm" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/updateClassReview">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<div class="col-8">
@@ -238,6 +239,7 @@
 								<!-- 수강 대기상태 일시 수강 취소 가능 -->
 								<c:if test="${lcstc.classRegistration.classRegistrationState == '대기'}">	
 									<form id="cancelClassForm" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/cancelClass">
+										<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 										<input type="hidden" name="classRegistrationNo" id="classRegistrationNo" value="${lcstc.classRegistration.classRegistrationNo}">
 										<input type="hidden" name="lectureNo" id="lectureNo" value="${lcstc.lecture.lectureNo}">
 										<div id="cancelClass"></div>

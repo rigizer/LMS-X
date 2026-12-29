@@ -158,6 +158,7 @@
 												<td>${l.studentTotal}/${l.lectureTotal}명</td>
 												<td>
 													<form id="classRegistrationForm${l.lectureNo}" action="${pageContext.request.contextPath}/auth/student/lecture/registrationClass" method="post">
+														<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 														<input type="hidden" name="lectureNo" value="${l.lectureNo}">
 														<button type="button" class="classRegistrationBtn btn btn-sm btn-primary" value="${l.lectureNo}-${l.studentTotal}-${l.lectureTotal}">수강 신청</button>
 														<div id="parentModal"></div>

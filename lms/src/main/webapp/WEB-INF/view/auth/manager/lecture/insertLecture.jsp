@@ -88,6 +88,7 @@
 							<form method="post"
 								action="${pageContext.request.contextPath}/auth/manager/lecture/insertLecture"
 								id="insertLectureForm">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<div class="col-8">

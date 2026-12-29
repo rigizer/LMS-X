@@ -72,6 +72,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>학생 로그인</h3>
 								</div>
@@ -192,6 +193,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>강사 로그인</h3>
 								</div>
@@ -312,6 +314,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>운영자 로그인</h3>
 								</div>
@@ -435,6 +438,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>관리자 로그인</h3>
 								</div>

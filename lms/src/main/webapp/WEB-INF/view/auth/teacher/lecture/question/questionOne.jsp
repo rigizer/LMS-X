@@ -383,6 +383,7 @@
 							<div class="card-footer py-4">
 								<nav aria-label="...">
 									<form action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/question/questionOne/${questionNo}/insertTeacherQuestionComment" method="post" id="commentForm">
+										<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 										<div>
 											<div>
 												<textarea class="form-control" rows="3" cols="50" name="questionCommentContent" id="questionCommentContent"></textarea>

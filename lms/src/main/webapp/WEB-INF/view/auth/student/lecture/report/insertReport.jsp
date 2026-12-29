@@ -173,7 +173,8 @@
 							<div class="table-responsive">
 								<!-- 과제 제출 폼 -->
 							    <div>
-							    	<form id="reportSubmitForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${report.lectureNo}/report/insertReport">   	
+							    	<form id="reportSubmitForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${report.lectureNo}/report/insertReport">
+							    		<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">   	
 							    		<input id="lectureNo" type="hidden" name="lectureNo" value="${lectureNo}"> 	
 							    		<input id="reportNo" type="hidden" name="reportNo" value="${reportNo}">
 							    		<!-- 내용 -->

@@ -89,6 +89,7 @@
 					<div class="col">
 						<div class="card shadow">
 							<form id="textbookForm" method="post" action="${pageContext.request.contextPath}/auth/manager/textbook/insertTextbook">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<br>

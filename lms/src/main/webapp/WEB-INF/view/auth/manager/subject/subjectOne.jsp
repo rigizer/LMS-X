@@ -105,6 +105,8 @@
 				</div>
 			</div>
 		</div>
+		<!-- 요청 공통 설정 -->
+		<jsp:include page="/WEB-INF/view/include/request.jsp" />
 		<!--   Core   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script

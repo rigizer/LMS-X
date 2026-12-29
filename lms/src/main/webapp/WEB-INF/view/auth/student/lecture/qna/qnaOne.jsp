@@ -388,6 +388,7 @@
 							<div class="card-footer py-4">
 								<nav aria-label="...">
 									<form action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/insertStduentQuestionComment/${fn:escapeXml(questionPassword)}" method="post" id="insertCommentForm">
+										<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 										<div>
 											<div>
 												<textarea rows="3" cols="50" name="questionCommentContent" class="form-control" id="questionCommentContent"></textarea>

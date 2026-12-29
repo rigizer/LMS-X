@@ -198,6 +198,7 @@
 					<div class="card bg-secondary shadow border-0">
 						<div class="card-header bg-transparent pb-5">
 							<form id="managerForm" method="post" action="${pageContext.request.contextPath}/forgotIdAndPassword">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<input type="text" hidden="hidden" name="level" value="3">
 								<!-- 이메일 -->
 								<div class="btn-wrapper text-center mt-3">

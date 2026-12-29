@@ -98,6 +98,7 @@
 				<!-- Form -->
 				<form method="post"
 					action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/notice/updateNotice/${lectureNoticeNo}" id="noticeForm">
+					<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 					<!-- Table -->
 					<div class="row">
 						<div class="col">

@@ -485,6 +485,7 @@
 						<div class="card bg-secondary shadow border-0">
 							<div class="card-header bg-transparent">
 								<form id="managerForm" method="post" action="${pageContext.request.contextPath}/manager/signup" onsubmit="return formSubmit();">
+									<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 									<input type="text" hidden="hidden" name="accountLevel" value="3">
 									<input type="text" hidden="hidden" name="accountState" value="대기">
 									<!-- 아이디 -->

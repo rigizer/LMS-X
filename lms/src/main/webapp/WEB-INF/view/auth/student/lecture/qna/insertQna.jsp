@@ -125,7 +125,8 @@
 		   		 <div>
 		   		 	<div class="row align-items-center">
 						<div class="col-12">
-				    	<form id="qnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/insertQna">   	
+				    	<form id="qnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/insertQna">
+				    		<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">   	
 				    		<input id="lectureNo" type="hidden" name="lectureNo" value="${lectureNo}"> 
 				    		<!-- 내용 -->
 					    	<table class="table">

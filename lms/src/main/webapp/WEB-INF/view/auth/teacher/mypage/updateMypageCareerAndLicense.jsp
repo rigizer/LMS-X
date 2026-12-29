@@ -36,6 +36,7 @@
 				$('#insertCareerBtn').click(function(){
 					let insertCareerHtml = `
 						<form id="careerForm" method="post" action="${pageContext.request.contextPath}/auth/teacher/mypage/insertMypageCareer">
+							<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 							<div style="float: right;" >
 								<button id="careerBtn" class="btn btn-sm btn-primary" type="button" >등록</button>
 								<button id="insertCareerBtnDelete" class="btn btn-sm btn-primary" type="button" >취소</button>
@@ -107,6 +108,7 @@
 				$('#insertLicenseBtn').click(function(){
 					let insertLicenseHtml = `
 						<form id="licenseForm" method="post" action="${pageContext.request.contextPath}/auth/teacher/mypage/insertMypageLicense">
+							<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 							<div style="float: right;" >
 								<button id="licenseBtn" class="btn btn-sm btn-primary" type="button" >등록</button>
 								<button id="insertLicenseBtnDelete" class="btn btn-sm btn-primary" type="button" >취소</button>

@@ -86,7 +86,8 @@
 			
    			<div class="container-fluid mt--7">
 				<div class="card shadow">
-					<form id="insertNoteForm" method="post" action="${pageContext.request.contextPath}/auth/student/note/insertNote">      		
+					<form id="insertNoteForm" method="post" action="${pageContext.request.contextPath}/auth/student/note/insertNote">
+						<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">      		
 						<div class="card-header border-0">
 							<div class="row align-items-center">
 								<div class="col">

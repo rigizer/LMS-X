@@ -74,6 +74,7 @@
 					</div>	
 
 		<form method="post" id="updateCommentForm" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateStduentQuestionComment/${fn:escapeXml(questionPassword)}">
+			<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 		<input type="hidden" name="questionNo" value="${questionComment.questionNo}">
 		<input type="hidden" name="questionCommentNo" value="${questionComment.questionCommentNo}" readonly="readonly"  class="form-control">
 		<input type="hidden" name="questionCommentWriter" value="${fn:escapeXml(questionComment.questionCommentWriter)}" readonly="readonly" class="form-control">

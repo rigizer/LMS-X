@@ -396,6 +396,7 @@
 							<div class="card-body">
 								<h6 class="heading-small text-muted mb-4">개인정보 <button type="button" style="float: right" class="btn btn-sm btn-primary" id="btn">수정</button> </h6> 
 								<form id="studentForm" method="post" enctype="multipart/form-data"  action="${pageContext.request.contextPath}/auth/student/mypage/updateMypage">
+									<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 									<div class="pl-lg-4">
 										<div class="row">
 											<div class="col-lg-6">

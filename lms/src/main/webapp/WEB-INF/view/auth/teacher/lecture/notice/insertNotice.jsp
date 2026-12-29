@@ -96,6 +96,7 @@
 			<div class="container-fluid mt--7">
 				<!-- Form -->
 				<form method="post" action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/notice/insertNotice" id="noticeForm">
+					<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 					<!-- Table -->
 					<div class="row">
 						<div class="col">

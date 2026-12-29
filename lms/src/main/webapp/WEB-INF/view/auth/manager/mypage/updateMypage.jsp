@@ -382,6 +382,7 @@
 								</div>
 							</div>
 							<form id="managerForm" method="post" enctype="multipart/form-data"  action="${pageContext.request.contextPath}/auth/manager/mypage/updateMypage">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="pl-lg-4">
 									<div class="row">
 										<div class="col-lg-6">

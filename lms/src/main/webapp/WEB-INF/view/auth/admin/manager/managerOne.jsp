@@ -80,6 +80,7 @@
 							<h6 class="heading-small text-muted mb-4">개인정보</h6>
 							<div class="pl-lg-4">
 								<form method="post"	action="${pageContext.request.contextPath}/auth/admin/updatePosition/${fn:escapeXml(manager.managerId)}">
+									<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 									<div class="row">
 										<div class="col-lg-6">
 											<div class="form-group">
