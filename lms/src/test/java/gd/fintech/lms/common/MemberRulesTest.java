@@ -29,7 +29,7 @@ class MemberRulesTest {
 	}
 	
 	@ParameterizedTest
-	@ValueSource(strings = { "김샘플", "John Smith Jr.", "O'Neil", "마리-클레르", "김샘플(A)" })
+	@ValueSource(strings = { "김태겸", "John Smith Jr.", "O'Neil", "마리-클레르", "김태겸(A)" })
 	void 이름_허용(String name) {
 		assertThatCode(() -> MemberRules.checkName(name)).doesNotThrowAnyException();
 	}
