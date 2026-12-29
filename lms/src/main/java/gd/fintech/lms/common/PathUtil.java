@@ -4,27 +4,28 @@ import java.io.File;
 
 import javax.servlet.http.HttpServletRequest;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
 public class PathUtil {
 
-	private final Logger logger = LoggerFactory.getLogger(PathUtil.class);
+	private final File uploadDir;
 	
-    private String OS = System.getProperty("os.name").toLowerCase(); // 현재 운영체제가 무엇인지
-    
-    public String PATH(String dirName, HttpServletRequest request) { 
-        logger.debug("Server OS = " + OS);      
-    	// 운영체제가 리눅스일 경우
-        if ( OS.indexOf("nux") >= 0) {
-			// return "/home/ubuntu/tomcat9/webapps/lms/resource/" + dirName + "/";
-			return request.getSession().getServletContext().getRealPath("/") + "/resource/" + dirName + "/";
-        // 운영체제가 윈도우일 경우
-        } else {
-            File file = new File("");
-        	return file.getAbsolutePath() + "\\src\\main\\webapp\\resource\\" + dirName + "\\";
-        }
-    }
+	public PathUtil(@Value("${lms.upload.dir}") String uploadDir) {
+		// transferTo()는 상대 경로를 임시 폴더 기준으로 처리하므로 절대 경로로 변환
+		this.uploadDir = new File(uploadDir).getAbsoluteFile();
+	}
+	
+	// 업로드 최상위 폴더
+	public File getUploadDir() {
+		return uploadDir;
+	}
+	
+	// 업로드 종류별 폴더 경로 (폴더가 없으면 생성)
+	public String PATH(String dirName, HttpServletRequest request) {
+		File dir = new File(uploadDir, dirName);
+		dir.mkdirs();
+		return dir.getPath() + File.separator;
+	}
 }
