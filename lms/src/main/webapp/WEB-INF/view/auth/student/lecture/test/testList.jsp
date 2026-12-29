@@ -112,7 +112,7 @@
 											<td>${test.testStartdate}</td>
 											<td>${test.testEnddate}</td>
 											<td id="totalScore">				
-												${test.totalScore}
+												${empty test.totalScore ? '평가 종료 후 공개' : test.totalScore}
 											</td>
 										</tr>
 									</c:if>

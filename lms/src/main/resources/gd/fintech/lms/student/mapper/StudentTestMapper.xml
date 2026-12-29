@@ -2,14 +2,15 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.student.mapper.StudentTestMapper">
 	<!-- 평가 목록 가져오기 -->
-	<select id="selectTestListByPage" parameterType="java.util.Map" resultType="gd.fintech.lms.vo.Test">
+	<select id="selectTestListByPage" resultType="gd.fintech.lms.vo.Test">
 		SELECT 
 			t.lecture_no lectureNo,
 			t.test_startdate testStartdate,
 			t.test_enddate testEnddate,
 			t.test_content testContent,
 			t.test_createdate testCreatedate,
-			SUM(a.answer_score) totalScore
+			<!-- 총점은 평가가 끝난 뒤에만 조회 (한국 시간 기준) -->
+			CASE WHEN CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+09:00') > t.test_enddate THEN IFNULL(SUM(a.answer_score), 0) END totalScore
 		FROM
 			answersheet a 
 		RIGHT JOIN  
@@ -22,13 +23,23 @@
 			a.lecture_no
 	</select>
 	
-	<!-- 평가 문제들 가져오기 -->
+	<!-- 평가가 시작되었는지 확인 (한국 시간 기준) -->
+	<select id="isTestStarted" parameterType="int" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM test
+			WHERE
+				lecture_no = #{lectureNo} AND
+				CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+09:00') >= test_startdate
+		)
+	</select>
+	
+	<!-- 평가 문제들 가져오기 (정답과 점수는 조회하지 않음) -->
 	<resultMap type="gd.fintech.lms.vo.Multiplechoice" id="selectTestOneResult">
         <result property="multiplechoiceNo" column="multiplechoice_no" />
         <result property="lectureNo" column="lecture_no" />
         <result property="multiplechoiceId" column="multiplechoice_id" />
         <result property="multiplechoiceQuestion" column="multiplechoice_question" />
-        <result property="multiplechoiceAnswer" column="multiplechoice_answer" />
         <result property="multiplechoiceCreatedate" column="multiplechoice_createdate" />
         <result property="multiplechoiceScore" column="multiplechoice_score" />
         <!-- 문제 보기 -->
@@ -42,16 +53,14 @@
              <result property="multiplechoiceNo" column="multiplechoice_no" />
              <result property="accountId" column="account_id" />
              <result property="answerSelect" column="answer_select" />
-             <result property="answerScore" column="answer_score" />
 		</collection>
 	</resultMap>
-	<select id="selectTestOne" parameterType="java.util.Map" resultMap="selectTestOneResult">
+	<select id="selectTestOne" resultMap="selectTestOneResult">
 		SELECT 
 			m.multiplechoice_no,
 			m.lecture_no,
 			m.multiplechoice_id,
 			m.multiplechoice_question,
-			m.multiplechoice_answer,
 			m.multiplechoice_createdate,
 			m.multiplechoice_score,
 			me.multiplechoice_no,
@@ -60,8 +69,7 @@
 			me.multiplechoice_example_content,
 			a.multiplechoice_no,
 			a.account_id,
-			a.answer_select,
-			a.answer_score
+			a.answer_select
 		FROM 
 			multiplechoice m
 		LEFT JOIN

@@ -17,4 +17,7 @@ public interface StudentTestMapper {
 	public List<Multiplechoice> selectTestOne(Map<String, Object> map);
 	// 평가 - 문제 개수 가져오기
 	public int selectMultiplechoiceCount(int lectureNo);
+	
+	// 평가가 시작되었는지 확인
+	public boolean isTestStarted(int lectureNo);
 }

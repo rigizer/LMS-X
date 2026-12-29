@@ -495,14 +495,20 @@ def write_flow(clients, admin_id, password, state):
         for no, pick in ((nums[0], 2), (nums[1], 1)):
             taker.post(f"{x}/selectCheckAnswersheet", {"multiplechoiceNo": no})
             taker.post(f"{x}/insertAnswersheet", {"multiplechoiceNo": no, "lectureNo": lec, "answerSelect": pick})
-        score = lambda: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", taker.text(f"/auth/student/lecture/{lec}/test/testList")))
-        check("학생", "채점 결과 20점", re.search(r"\b20\b(?!\s*[-:0-9])", score()) is not None, "점수 표시 없음")
+        plain = lambda client, path: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", client.text(path)))
+        # 평가 중에는 학생에게 점수를 보여주지 않으므로 채점 결과는 강사 화면에서 확인하고, 학생 화면은 평가를 끝낸 뒤 확인한다
+        has = lambda text, point: re.search(rf"\b{point}\b(?!\s*[-:0-9])", text) is not None
+        check("강사", "채점 결과 20점", has(plain(teacher, f"{e}/answersheetList"), 20), "점수 표시 없음")
         taker.post(f"{x}/updateAnswersheet", {"multiplechoiceNo": nums[1], "lectureNo": lec, "answerSelect": 3})
-        check("학생", "답안 수정 후 30점", re.search(r"\b30\b(?!\s*[-:0-9])", score()) is not None, "점수 표시 없음")
+        check("강사", "답안 수정 후 30점", has(plain(teacher, f"{e}/answersheetList"), 30), "점수 표시 없음")
+        during = plain(taker, f"/auth/student/lecture/{lec}/test/testList")
+        check("학생", "평가 중 점수 비공개", "평가 종료 후 공개" in during and not has(during, 30), "점수가 표시됨")
         _, done = taker.post(f"{x}/selectCheckTestFinish/{lec}")
         check("학생", "응시 완료", done == b"true", done.decode("utf-8", "replace")[:50])
         teacher.get(f"{e}/answersheetList")
         teacher.get(f"{e}/answersheetOne/{acc}sa")
+        teacher.post(f"{e}/updateTest", {**period, "testEnddate": later(0) + "T00:00"})
+        check("학생", "평가 종료 후 30점", has(plain(taker, f"/auth/student/lecture/{lec}/test/testList"), 30), "점수 표시 없음")
 
     print("마이페이지")
     for key, role, client in (("s", "student", joined["s"]), ("t", "teacher", joined["t"]), ("m", "manager", joined["m"])):
