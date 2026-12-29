@@ -31,17 +31,7 @@
 
 <!-- jQuery library -->
 <script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-<!-- Bootstrap 4 Icons -->
-<link rel="stylesheet"
-	href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-	integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-	crossorigin="anonymous">
-
-<!-- jQuery library -->
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 
 <style>
 .table {
@@ -100,9 +90,9 @@ th {
 									<c:if test="${!empty noteList[0].noteNo}">
 										<c:forEach var="nl" items="${noteList}">
 											<tr>
-												<td>${nl.noteReceiverName}(${nl.noteReceiverId})</td>
+												<td><c:out value="${nl.noteReceiverName}"/>(<c:out value="${nl.noteReceiverId}"/>)</td>
 												<td>
-													<a href="${pageContext.request.contextPath}/auth/manager/note/noteDispatchOne/${nl.noteNo}">${nl.noteTitle}</a>
+													<a href="${pageContext.request.contextPath}/auth/manager/note/noteDispatchOne/${nl.noteNo}"><c:out value="${nl.noteTitle}"/></a>
 												</td>
 												<td>
 													<c:if test="${nl.noteIsRead == 'Y'}">
@@ -112,7 +102,7 @@ th {
 														!
 													</c:if>
 												</td>
-												<td>${nl.noteSendDate}</td>
+												<td><c:out value="${nl.noteSendDate}"/></td>
 											</tr>
 										</c:forEach>
 									</c:if>
@@ -230,8 +220,6 @@ th {
 	</div>
 	<!--   Core   -->
 	<script
-		src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-	<script
 		src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 	<!--   Optional JS   -->
 	<script
@@ -241,12 +229,5 @@ th {
 	<!--   Argon JS   -->
 	<script
 		src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-	<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-	<script>
-		window.TrackJS && TrackJS.install({
-			token : "ee6fab19c5a04ac1a32a645abde4613a",
-			application : "argon-dashboard-free"
-		});
-	</script>
 </body>
 </html>

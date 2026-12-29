@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!-- Header -->
 <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
 	<div class="container-fluid">
@@ -31,23 +32,23 @@
 													<div class="media align-items-center">
 														<span class="avatar avatar-sm rounded-circle" style="width:18px; height:18px"> 
 															<c:if test="${!empty con.value.accountImage}">
-																<img src="${pageContext.request.contextPath}/resource/mypageImage/${con.value.accountImage}">
+																<img src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(con.value.accountImage)}">
 															</c:if>
 															<c:if test="${empty con.value.accountImage}">
 																<img src="${pageContext.request.contextPath}/resource/mypageImage/default.png">
 															</c:if>
 														</span>
 														&nbsp;
-														<span style="font-size:13px">${con.value.accountName}</span>
-														<span style="font-size:13px">(${con.value.accountId})</span>
+														<span style="font-size:13px"><c:out value="${con.value.accountName}"/></span>
+														<span style="font-size:13px">(<c:out value="${con.value.accountId}"/>)</span>
 														<span>&nbsp;<i class="far fa-envelope"></i></span>
 													</div>
 												</a>
 												<div class="dropdown-menu dropdown-menu-arrow dropdown-menu-right">
-													<a href="${pageContext.request.contextPath}/auth/student/note/insertNote/${con.value.accountId}/${con.value.accountName}" class="dropdown-item">
+													<a href="${pageContext.request.contextPath}/auth/student/note/insertNote/${fn:escapeXml(con.value.accountId)}/${fn:escapeXml(con.value.accountName)}" class="dropdown-item">
 													 	<i	class="far fa-envelope"></i> <span>쪽지 보내기</span>
 													</a>
-													<a href="${pageContext.request.contextPath}/auth/room/new/${loginId}/${loginName}/${con.value.accountId}/${con.value.accountName}" class="dropdown-item">
+													<a href="#" data-post="${pageContext.request.contextPath}/auth/room/new/${fn:escapeXml(loginId)}/${fn:escapeXml(loginName)}/${fn:escapeXml(con.value.accountId)}/${fn:escapeXml(con.value.accountName)}" class="dropdown-item">
 													 	<i	class="fa fa-comments"></i> <span>실시간 채팅</span>
 													</a>
 												</div>

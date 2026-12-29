@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.QuestionComment;
 
@@ -23,13 +24,16 @@ public interface TeacherQuestionCommentMapper {
 	
 	// 질문 댓글 삭제
 	// 댓글 번호(questionCommentNo) 사용
-	int deleteQuestionComment(int questionCommentNo);
+	int deleteQuestionComment(@Param("comment") QuestionComment comment, @Param("lectureNo") int lectureNo);
 	
 	// 질문 댓글 수정
 	// 댓글 객체에 있는 정보 사용
-	int updateTeacherQuestionComment(QuestionComment questionComment);
+	int updateTeacherQuestionComment(@Param("comment") QuestionComment comment, @Param("lectureNo") int lectureNo);
 	
 	// 질문 댓글 상세 보기
 	// 댓글 고유 번호 사용
-	QuestionComment selecteTeacherQuestionCommentOne(int questionCommentNo);
+	QuestionComment selecteTeacherQuestionCommentOne(@Param("comment") QuestionComment comment, @Param("lectureNo") int lectureNo);
+	
+	// 해당 강좌의 질문인지 확인
+	Integer selectQuestionNo(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
 }

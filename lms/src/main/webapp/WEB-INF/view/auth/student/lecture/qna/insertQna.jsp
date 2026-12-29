@@ -17,8 +17,8 @@
 	<!-- CSS Files -->
 	<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 	<!-- NAVER SmartEditor2 스크립트 -->
-	<script src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){	
 				// 파일 추가 버튼
@@ -51,9 +51,6 @@
 					} else if(qc == "" || qc == null || qc == '&nbsp;' || qc == '<p>&nbsp;</p>'){
 						alert('내용을 입력해 주세요.');
 						oEditors.getById["qc"].exec("FOCUS");
-						return;
-					} else if($('#qnaPassword').val() == '0'){
-						alert('0은 비밀번호로 설정이 불가능합니다.');
 						return;
 					}
 					// 첨부 파일 유효성 검사
@@ -125,7 +122,8 @@
 		   		 <div>
 		   		 	<div class="row align-items-center">
 						<div class="col-12">
-				    	<form id="qnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/insertQna">   	
+				    	<form id="qnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/insertQna">
+				    		<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">   	
 				    		<input id="lectureNo" type="hidden" name="lectureNo" value="${lectureNo}"> 
 				    		<!-- 내용 -->
 					    	<table class="table">
@@ -138,7 +136,7 @@
 								<tr>
 					    			<th>비밀 글 설정</th>
 					    			<td>
-					    				<input class="form-control" id="qnaPassword" type="password" placeholder="비밀글로 설정하실려면 비밀번호를 입력해주세요" name="questionPassword">
+					    				<input class="form-control" id="qnaPassword" type="password" placeholder="비밀글로 설정하실려면 비밀번호를 입력해주세요" name="questionPassword" autocomplete="new-password">
 					    			</td>
 					    		</tr>
 					    		<tr>
@@ -180,20 +178,11 @@
 	</div>
 </div>
 	    <!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
 	</body>
 </html>

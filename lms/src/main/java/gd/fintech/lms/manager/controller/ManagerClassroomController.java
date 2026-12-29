@@ -1,22 +1,23 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerClassroomService;
 import gd.fintech.lms.vo.Classroom;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerClassroomController {
-	@Autowired private ManagerClassroomService managerClassroomService;
+	private final ManagerClassroomService managerClassroomService;
 	
 	@GetMapping("/auth/manager/classroom/classroomList/{currentPage}")
 	public String classroomList(Model model,
@@ -30,9 +31,7 @@ public class ManagerClassroomController {
 		} else {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
-		Map<String, Object> map = new HashMap<>();	// 강의 목록 출력
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);	// 강의 목록 출력
 		List<Classroom> classroomList = managerClassroomService.getClassroomListByPage(map);	// 강의 목록
 		
 		int navPerPage = 10; 											// 네비에 출력할 페이지 개수
@@ -88,7 +87,7 @@ public class ManagerClassroomController {
 		return "redirect:/auth/manager/classroom/classroomList/1";
 	}
 	
-	@GetMapping("/auth/manager/classroom/deleteClassroom/{classroomNo}")
+	@PostMapping("/auth/manager/classroom/deleteClassroom/{classroomNo}")
 	public String deleteClassroom(
 			@PathVariable(name = "classroomNo") int classroomNo) {
 		managerClassroomService.deleteClassroom(classroomNo);

@@ -6,17 +6,19 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.teacher.mapper.TeacherLectureMapper;
 import gd.fintech.lms.vo.Lecture;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureService {
-	@Autowired private TeacherLectureMapper teacherLectureMapper;
+	private final TeacherLectureMapper teacherLectureMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -24,7 +26,7 @@ public class TeacherLectureService {
 	// 강사가 수업중인 강좌 목록을 출력
 	// 강사 아이디(teacherId)
 	public List<Lecture> getTeacherLectureListByPage(String teacherId, int beginRow, int rowPerPage) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("teacherId", teacherId);		// 강사 아이디
 		map.put("beginRow", beginRow);			// 시작 데이터
 		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수

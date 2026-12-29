@@ -4,27 +4,28 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.service.TeacherLectureService;
 import gd.fintech.lms.teacher.service.TeacherTestService;
 import gd.fintech.lms.vo.Answersheet;
 import gd.fintech.lms.vo.Lecture;
 import gd.fintech.lms.vo.Multiplechoice;
-import gd.fintech.lms.vo.MultiplechoiceExample;
 import gd.fintech.lms.vo.MultiplechoiceForm;
-import gd.fintech.lms.vo.Report;
 import gd.fintech.lms.vo.Test;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherTestController {
-	@Autowired TeacherLectureService teacherLectureService;
-	@Autowired TeacherTestService teacherTestService;
+	private final TeacherLectureService teacherLectureService;
+	private final TeacherTestService teacherTestService;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -69,7 +70,8 @@ public class TeacherTestController {
 	
 	// 시험 정보 입력 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/test/insertTest")
-	public String insertTest(Test test) {
+	public String insertTest(Test test, @PathVariable(name = "lectureNo") int lectureNo) {
+		test.setLectureNo(lectureNo);
 		// [Logger] 평가(test)
 		logger.trace("test[" + test + "]");
 		
@@ -83,7 +85,7 @@ public class TeacherTestController {
 	public String updateTest(Model model, 
 			@PathVariable(name = "lectureNo") int lectureNo) {		// 강좌 고유번호
 		// 시험 정보
-		Test test = teacherTestService.selectTestOne(lectureNo);
+		Test test = Access.found(teacherTestService.selectTestOne(lectureNo));
 		
 		// testStartdate의 String 형태를 yyyy-MM-ddThh:mm 형식으로 변환한다
 		test.setTestStartdate(test.getTestStartdate().replace(" ", "T"));
@@ -103,7 +105,8 @@ public class TeacherTestController {
 	
 	// 시험 정보 수정 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/test/updateTest")
-	public String updateTest(Test test) {
+	public String updateTest(Test test, @PathVariable(name = "lectureNo") int lectureNo) {
+		test.setLectureNo(lectureNo);
 		// [Logger] 평가(test)
 		logger.trace("test[" + test + "]");
 		
@@ -229,7 +232,7 @@ public class TeacherTestController {
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "multiplechoiceNo") int multiplechoiceNo) {
 		
-		Multiplechoice exampleList = teacherTestService.selectMultiplechoiceExampleList(multiplechoiceNo);
+		Multiplechoice exampleList = teacherTestService.selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo);
 		
 		model.addAttribute("exampleList", exampleList);
 		
@@ -243,7 +246,7 @@ public class TeacherTestController {
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "multiplechoiceNo") int multiplechoiceNo) {
 		
-		Multiplechoice exampleList = teacherTestService.selectMultiplechoiceExampleList(multiplechoiceNo);
+		Multiplechoice exampleList = teacherTestService.selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo);
 		
 		model.addAttribute("exampleList", exampleList);
 		
@@ -257,6 +260,7 @@ public class TeacherTestController {
 			@PathVariable(name = "multiplechoiceNo") int multiplechoiceNo) {
 		
 		multiplechoiceForm.setMultiplechoiceNo(multiplechoiceNo);
+		multiplechoiceForm.setLectureNo(lectureNo);
 		teacherTestService.updateMultiplechoiceExampleList(multiplechoiceForm);
 		
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/test/updateMultiplechoice/" + multiplechoiceNo;
@@ -280,7 +284,7 @@ public class TeacherTestController {
 	}
 	
 	// 객관식 문제 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/test/deleteMultiplechoice/{multiplechoiceNo}")
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/test/deleteMultiplechoice/{multiplechoiceNo}")
 	public String deleteMultiplechoice(
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "multiplechoiceNo") int multiplechoiceNo) {

@@ -22,13 +22,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -67,7 +61,7 @@
 							<div class="card-header bg-white border-0">
 								<div class="row align-items-center">
 									<div class="col-8">
-										<h3 class="mb-0">학생 답안지 조회&nbsp;&nbsp;<span class="badge badge-primary">${studentId}</span></h3>
+										<h3 class="mb-0">학생 답안지 조회&nbsp;&nbsp;<span class="badge badge-primary"><c:out value="${studentId}"/></span></h3>
 									</div>
 									<div class="col-4 text-right">
 										<button class="btn btn-sm btn-dark" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/answersheetList'">목록</button>
@@ -81,7 +75,7 @@
 										<thead class="thead-light">
 											<tr>
 												<th colspan="3" width="20%">${mcl.multiplechoiceId}</th>
-												<th width="80%">${mcl.multiplechoiceQuestion}</th>
+												<th width="80%"><c:out value="${mcl.multiplechoiceQuestion}"/></th>
 											</tr>
 										</thead>
 										<thead>
@@ -114,7 +108,7 @@
 														<td></td>
 													</c:if>
 													<td>
-														${mcel.multiplechoiceExampleContent}
+														<c:out value="${mcel.multiplechoiceExampleContent}"/>
 													</td>
 												</tr>
 											</c:forEach>
@@ -131,7 +125,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -139,13 +132,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

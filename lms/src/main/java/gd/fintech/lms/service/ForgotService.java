@@ -1,6 +1,8 @@
 package gd.fintech.lms.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.PasswordHasher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,8 +14,10 @@ import gd.fintech.lms.vo.Teacher;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ForgotService {
-	@Autowired private ForgotMapper forgotMapper;
+	private final ForgotMapper forgotMapper;
+	private final PasswordHasher passwordHasher;
 	
 	
 	// 학생 정보 찾기
@@ -50,7 +54,7 @@ public class ForgotService {
 	public int updateAccountPassword(String accountId, String password) {
 		Account account = new Account();
 		account.setAccountId(accountId);
-		account.setAccountPw(password);
+		account.setAccountPw(passwordHasher.encode(password));
 		
 		return forgotMapper.updateAccountPassword(account);
 	}

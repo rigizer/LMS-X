@@ -2,24 +2,23 @@ package gd.fintech.lms.admin.controller;
 
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.admin.service.AdminIndexService;
 import gd.fintech.lms.vo.Manager;
 
 @Controller
+@RequiredArgsConstructor
 public class AdminIndexController {
-	@Autowired private AdminIndexService adminIndexService;
+	private final AdminIndexService adminIndexService;
 	
-	private static final Logger log = LoggerFactory.getLogger(AdminIndexController.class);
 	
 	@GetMapping("/auth/admin/index/{currentPage}")
 	public String index(Model model, HttpSession session,
@@ -49,8 +48,7 @@ public class AdminIndexController {
 		int totalCount = adminIndexService.getManagerCount(managerSearch);
 	
 		
-		log.debug(managerList.toString());
-		
+
 		// 페이징 코드
 		// 전체 데이터 수
 

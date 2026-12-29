@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -20,13 +21,8 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){
 				// 받는사람 검색 버튼
@@ -38,7 +34,8 @@
 						type:'get',
 						success: function(data){									
 							$(data).each(function(key, value) {
-								$('#selectAccount').append('<div><a href="${pageContext.request.contextPath}/auth/room/new/'+ value.accountId + '/' + value.accountName + '/${loginId}/${loginName}" class="btn btn-secondry form-control">' + value.accountName + '(' + value.accountId + ')</a></div>');
+								let href = '${pageContext.request.contextPath}/auth/room/new/' + [value.accountId, value.accountName, $('#selectAccount').attr('data-login-id'), $('#selectAccount').attr('data-login-name')].map(encodeURIComponent).join('/');
+								$('#selectAccount').append($('<div>').append($('<a class="btn btn-secondry form-control">').attr({ href : '#', 'data-post' : href }).text(value.accountName + '(' + value.accountId + ')')));
 							});
 
 							// 계정 한개 선택시
@@ -99,10 +96,6 @@
 				border:none;
 				border-radius:3px;
 				color:#fff;
-				background-image:url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1940306/ico_search.png);
-				background-repeat:no-repeat;
-				background-position:400px;
-				background-size:40px;
 			}
 			aside input::placeholder{
 				color:#fff;
@@ -346,25 +339,25 @@
 									</div>
 								</header>
 								<ul>
-							    	<div id="selectAccount" style="overflow: auto; width: 90%; max-height: 200px;">
+							    	<div id="selectAccount" data-login-id="${fn:escapeXml(loginId)}" data-login-name="${fn:escapeXml(loginName)}" style="overflow: auto; width: 90%; max-height: 200px;">
 									</div>
 									<c:forEach var="cl" items="${chatroomList}">
-										<a href="${pageContext.request.contextPath}/auth/rooms/${cl.chatroomUuid}">
+										<a href="${pageContext.request.contextPath}/auth/rooms/${fn:escapeXml(cl.chatroomUuid)}">
 											<li>
 												<c:if test="${empty cl.chatroomImage}">
 													<img width="30px" src="${pageContext.request.contextPath}/resource/mypageImage/default.png" alt="">												
 												</c:if>
 												<c:if test="${!empty cl.chatroomImage}">
-													<img width="30px" src="${pageContext.request.contextPath}/resource/mypageImage/${cl.chatroomImage}" alt="">												
+													<img width="30px" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(cl.chatroomImage)}" alt="">												
 												</c:if>
 												<div>
 													<h2>
 														<c:choose>
 															<c:when test="${cl.chatroomPerson1Id == loginId}">
-																${cl.chatroomPerson2Name}(${cl.chatroomPerson2Id})
+																<c:out value="${cl.chatroomPerson2Name}"/>(<c:out value="${cl.chatroomPerson2Id}"/>)
 															</c:when>
 															<c:otherwise>
-																${cl.chatroomPerson1Name}(${cl.chatroomPerson1Id})												
+																<c:out value="${cl.chatroomPerson1Name}"/>(<c:out value="${cl.chatroomPerson1Id}"/>)												
 															</c:otherwise>
 														</c:choose>
 													</h2>
@@ -382,21 +375,14 @@
 				</div>
 			</div>		
 		</div>
+		<!-- 요청 공통 설정 -->
+		<jsp:include page="/WEB-INF/view/include/request.jsp" />
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
 	</body>
 </html>

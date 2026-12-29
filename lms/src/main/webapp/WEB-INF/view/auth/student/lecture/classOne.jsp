@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -16,10 +17,10 @@
 		<link href="${pageContext.request.contextPath}/assets/js/plugins/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){
-				let paramPoint = ${lcstc.classRegistration.classRegistrationPoint};
+				let paramPoint = Number($('#classRegistrationPoint').val());
 				// 별점을 변경해주는 함수 
 				// - 파라미터 값이 없으면 컨트롤러에서 받아온 값을 별점으로 지정
 				// - 파라미터 값이 있으면 기존 값에서 파라미터 값을 합연산함
@@ -115,11 +116,11 @@
 									<th width="10%">강좌 번호</th>
 									<td width="40%">${lcstc.lecture.lectureNo}</td>
 									<th width="10%">강사 이름</th>
-									<td width="40%">${lcstc.lecture.teacherName}</td>
+									<td width="40%"><c:out value="${lcstc.lecture.teacherName}"/></td>
 								</tr>
 								<tr>
 									<th>강좌 기간</th>
-									<td>${lcstc.lecture.lectureStartdate} &nbsp; ~ &nbsp; ${lcstc.lecture.lectureEnddate}</td>
+									<td><c:out value="${lcstc.lecture.lectureStartdate}"/> &nbsp; ~ &nbsp; <c:out value="${lcstc.lecture.lectureEnddate}"/></td>
 									<th>과목 총일수</th>
 									<td>${lcstc.subject.subjectTotalday}일</td>
 								</tr>
@@ -127,23 +128,23 @@
 									<th>강좌 정원</th>
 									<td>${lcstc.lecture.lectureTotal}명</td>
 									<th>강좌 이름</th>
-									<td>${lcstc.lecture.lectureName}</td>
+									<td><c:out value="${lcstc.lecture.lectureName}"/></td>
 								</tr>
 								<tr>
 									<th>수강 상태</th>
-									<td>${lcstc.classRegistration.classRegistrationState}</td>
+									<td><c:out value="${lcstc.classRegistration.classRegistrationState}"/></td>
 									<th>과목 이름</th>
-									<td>${lcstc.subject.subjectName}</td>
+									<td><c:out value="${lcstc.subject.subjectName}"/></td>
 								</tr>
 								<tr>
 									<th>교재</th>
-									<td>${lcstc.textbook.textbookTitle}</td>
+									<td><c:out value="${lcstc.textbook.textbookTitle}"/></td>
 									<th>강의실</th>
 									<td>${lcstc.classroom.classroomNumber}</td>
 								</tr>
 								<tr>
 									<th>과목 정보</th>
-									<td colspan="3">${lcstc.subject.subjectInfo}</td>
+									<td colspan="3"><c:out value="${lcstc.subject.subjectInfo}"/></td>
 								</tr>
 							</table>
 						</div>
@@ -154,6 +155,7 @@
 					<div class="col-xl-8 mb-5 mb-xl-0">
 						<div class="card shadow">
 							<form id="classReviewForm" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/updateClassReview">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<div class="col-8">
@@ -197,7 +199,7 @@
 								</div>
 								
 								<div class="table-responsive">
-									<input type="hidden" name="classRegistrationPoint" id="classRegistrationPoint" value="${lcstc.classRegistration.classRegistrationPoint}">
+									<input type="hidden" name="classRegistrationPoint" id="classRegistrationPoint" value="${fn:escapeXml(lcstc.classRegistration.classRegistrationPoint)}">
 									<input type="hidden" name="classRegistrationNo" id="classRegistrationNo" value="${lcstc.classRegistration.classRegistrationNo}">
 									<input type="hidden" name="lectureNo" id="lectureNo" value="${lcstc.lecture.lectureNo}">
 									<table class="table align-items-center">
@@ -214,7 +216,7 @@
 										<tr>
 											<th>강좌 리뷰</th>
 											<td style="padding-left: 9px;">
-												<textarea class="form-control" cols="50" rows="3" name="classRegistrationReview">${lcstc.classRegistration.classRegistrationReview}</textarea>
+												<textarea class="form-control" cols="50" rows="3" name="classRegistrationReview"><c:out value="${lcstc.classRegistration.classRegistrationReview}"/></textarea>
 											</td>
 										</tr>
 									</table>
@@ -237,6 +239,7 @@
 								<!-- 수강 대기상태 일시 수강 취소 가능 -->
 								<c:if test="${lcstc.classRegistration.classRegistrationState == '대기'}">	
 									<form id="cancelClassForm" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/cancelClass">
+										<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 										<input type="hidden" name="classRegistrationNo" id="classRegistrationNo" value="${lcstc.classRegistration.classRegistrationNo}">
 										<input type="hidden" name="lectureNo" id="lectureNo" value="${lcstc.lecture.lectureNo}">
 										<div id="cancelClass"></div>
@@ -302,20 +305,11 @@
 			</div>		
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
   	</body>
 </html>

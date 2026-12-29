@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.LectureNotice;
 
@@ -23,18 +24,18 @@ public interface TeacherLectureNoticeMapper {
 	
 	// 공지사항 상세보기
 	// 강좌 공지사항 번호(lectureNoticeNo) 사용
-	LectureNotice selectTeacherLectureNoticeOne(int lectureNoticeNo);
+	LectureNotice selectTeacherLectureNoticeOne(@Param("lectureNoticeNo") int lectureNoticeNo, @Param("lectureNo") int lectureNo);
 	
 	// 공지사항 조회수 증가
 	// 강좌 공지사항 번호(lectureNoticeNo) 사용
-	int updateTeacherLectureNoticeCountUp(int lectureNoticeNo);
+	int updateTeacherLectureNoticeCountUp(@Param("lectureNoticeNo") int lectureNoticeNo, @Param("lectureNo") int lectureNo);
 	// 공지사항 작성
 	// LectureNotice 객체에 담겨 있는 정보 사용
 	int insertTeacherLectureNotice(LectureNotice lectureNotice);
 	
 	// 공지사항 삭제
 	// 강좌 공지사항 번호(lectureNoticeNo) 사용
-	int deleteTeacherLectureNotice(int lectureNoticeNo);
+	int deleteTeacherLectureNotice(@Param("lectureNoticeNo") int lectureNoticeNo, @Param("lectureNo") int lectureNo);
 	
 	// 공지사항 수정
 	// LectureNotice 객체에 담겨 있는 정보 사용

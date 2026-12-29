@@ -2,6 +2,8 @@ package gd.fintech.lms.vo;
 
 import lombok.Data;
 
+import gd.fintech.lms.common.HtmlSanitizer;
+
 // 자주 묻는 질문(FAQ) Vo
 
 @Data
@@ -15,4 +17,9 @@ public class Faq {
 	private String	faqUpdatedate;	// FAQ 정보 업데이트 일시
 	private int		faqCount;		// FAQ 조회수
 	private String	faqCategory;	// FAQ 카테고리
+	
+	// 에디터 본문은 허용한 태그와 서식만 보관
+	public void setFaqContent(String faqContent) {
+		this.faqContent = HtmlSanitizer.clean(faqContent);
+	}
 }

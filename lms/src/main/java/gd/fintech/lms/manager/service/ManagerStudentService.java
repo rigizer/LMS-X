@@ -1,17 +1,16 @@
 package gd.fintech.lms.manager.service;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import gd.fintech.lms.common.PathUtil;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.manager.mapper.ManagerStudentMapper;
 import gd.fintech.lms.vo.Account;
 import gd.fintech.lms.vo.MypageImage;
@@ -20,13 +19,14 @@ import gd.fintech.lms.vo.StudentQueue;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerStudentService {
-	@Autowired ManagerStudentMapper managerStudentMapper;
-	@Autowired private PathUtil pathUtil;
+	private final ManagerStudentMapper managerStudentMapper;
+	private final FileStore fileStore;
 	
 	// 학생 목록 페이징
 	public List<Student> getStudentListByPage(int beginRow, int rowPerPage, String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);			// 시작 데이터
 		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
 		map.put("searchText", searchText);		// 문자열 검색
@@ -35,7 +35,7 @@ public class ManagerStudentService {
 	
 	// 학생 목록 페이징 카운트
 	public int getCountStudent(String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("searchText", searchText);	// 문자열 검색
 		return managerStudentMapper.selectStudentCount(map);
 	}
@@ -65,7 +65,7 @@ public class ManagerStudentService {
 		// 학생 승인대기 테이블 삭제
 		managerStudentMapper.deleteStudentQueue(accountId);
 		// 계정 테이블 삭제
-		managerStudentMapper.deleteAccount(accountId);
+		Access.changed(managerStudentMapper.deleteAccount(accountId));
 	}
 	
 	// 학생 승인
@@ -74,11 +74,10 @@ public class ManagerStudentService {
 		account.setAccountState("활성화");
 		account.setAccountId(accountId);
 		// 계정 정보 찾기
-		Student student = managerStudentMapper.selectStudentQueueOne(accountId);
+		Student student = Access.found(managerStudentMapper.selectStudentQueueOne(accountId));
 		student.setManagerIdAccess(loginId);
-		// student.setStudentImage("default.jpg");
 		// 계정 상태 업데이트
-		managerStudentMapper.updateAccountState(account);
+		Access.changed(managerStudentMapper.updateAccountState(account));
 		// 학생 테이블 추가
 		managerStudentMapper.insertStudent(student);
 		// 학생 승인대기 테이블 삭제
@@ -87,11 +86,11 @@ public class ManagerStudentService {
 	
 	// 학생 휴면 해제
 	public void dormantStudent(String studentId) {
-		managerStudentMapper.dormantStudent(studentId);
+		Access.changed(managerStudentMapper.dormantStudent(studentId));
 	}
 
 	// 학생 계정 탈퇴
-	public void deleteStudentAll(String studentId, HttpServletRequest request) {
+	public void deleteStudentAll(String studentId) {
 			
 		Account account = new Account();
 		account.setAccountId(studentId);
@@ -102,19 +101,11 @@ public class ManagerStudentService {
 		
 		// 데이터베이스에 기존에 있던 이미지가 있으면 파일삭제
 		if(mi != null) {
-			// 이미지 경로 + 이미지 이름
-			File file = new File(pathUtil.PATH("mypageImage", request) + mi.getMypageImageUuid());
-			
-			// 이미지가 존재하는 경우
-			if (file.exists()) {
-				// 이미지 삭제
-				file.delete();
-			}
-			// 데이터베이스의 이미지 파일 삭제
-			managerStudentMapper.selectStudentImage(studentId);
+			managerStudentMapper.deleteStudentImage(studentId);
+			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
 		// 학생 계정(탈퇴) 업데이트
-		managerStudentMapper.updateStudentAccount(account);
+		Access.changed(managerStudentMapper.updateStudentAccount(account));
 		// 학생 정보 삭제
 		managerStudentMapper.deleteStudentOne(studentId);
 		// 학생 자격증 삭제

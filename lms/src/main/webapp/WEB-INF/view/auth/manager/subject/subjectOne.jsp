@@ -18,7 +18,7 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 </head>
 	<body>
 	<!-- 내비게이션 메인 메뉴 -->
@@ -73,7 +73,7 @@
 							
 											<div class="modal-footer">
 												<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-												<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/subject/deleteSubject/${subject.subjectNo}'">삭제</button>
+												<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/subject/deleteSubject/${subject.subjectNo}">삭제</button>
 											</div>
 										</div>
 									</div>
@@ -88,7 +88,7 @@
 									</tr>
 									<tr>
 										<th>과목 이름</th>
-										<td>${subject.subjectName}</td>
+										<td><c:out value="${subject.subjectName}"/></td>
 									</tr>
 									<tr>
 										<th>과목 총 일수</th>
@@ -96,7 +96,7 @@
 									</tr>
 									<tr>
 										<th>과목 정보</th>
-										<td>${subject.subjectInfo}</td>
+										<td><c:out value="${subject.subjectInfo}"/></td>
 									</tr>
 								</table>
 							</div>
@@ -105,8 +105,9 @@
 				</div>
 			</div>
 		</div>
+		<!-- 요청 공통 설정 -->
+		<jsp:include page="/WEB-INF/view/include/request.jsp" />
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -114,13 +115,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>	
 	</body>
 </html>

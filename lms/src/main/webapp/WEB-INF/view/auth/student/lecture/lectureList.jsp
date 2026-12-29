@@ -18,7 +18,7 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -149,15 +149,16 @@
 									<c:if test="${!empty lectureList}">
 										<c:forEach items="${lectureList}" var="l">
 											<tr>
-												<td>${l.teacherName}</td>
-												<td>${l.subject.subjectName}</td>
-												<td>${l.lectureName}</td>
+												<td><c:out value="${l.teacherName}"/></td>
+												<td><c:out value="${l.subject.subjectName}"/></td>
+												<td><c:out value="${l.lectureName}"/></td>
 												<td>${l.subject.subjectTotalday}일</td>
-												<td>${l.lectureStartdate}</td>
-												<td>${l.lectureEnddate}</td>
+												<td><c:out value="${l.lectureStartdate}"/></td>
+												<td><c:out value="${l.lectureEnddate}"/></td>
 												<td>${l.studentTotal}/${l.lectureTotal}명</td>
 												<td>
 													<form id="classRegistrationForm${l.lectureNo}" action="${pageContext.request.contextPath}/auth/student/lecture/registrationClass" method="post">
+														<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 														<input type="hidden" name="lectureNo" value="${l.lectureNo}">
 														<button type="button" class="classRegistrationBtn btn btn-sm btn-primary" value="${l.lectureNo}-${l.studentTotal}-${l.lectureTotal}">수강 신청</button>
 														<div id="parentModal"></div>
@@ -290,20 +291,11 @@
 			</div>		
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
   	</body>
 </html>

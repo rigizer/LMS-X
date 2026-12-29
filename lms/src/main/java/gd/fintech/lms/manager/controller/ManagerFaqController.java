@@ -1,17 +1,17 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.service.ManagerAccountService;
 import gd.fintech.lms.manager.service.ManagerFaqService;
@@ -20,9 +20,10 @@ import gd.fintech.lms.vo.Faq;
 import gd.fintech.lms.vo.FaqCategory;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerFaqController {
-	@Autowired private ManagerFaqService managerFaqService;
-	@Autowired private ManagerAccountService managerAccountService;
+	private final ManagerFaqService managerFaqService;
+	private final ManagerAccountService managerAccountService;
 	
 	
 	@GetMapping("/auth/manager/faq/faqList/{currentPage}")
@@ -37,9 +38,7 @@ public class ManagerFaqController {
 		} else {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
-		Map<String, Object> map = new HashMap<>();	// FAQ 목록 출력
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);	// FAQ 목록 출력
 		List<Faq> faqList = managerFaqService.getFaqListByPage(map); // FAQ 목록
 
 		int navPerPage = 10; 											// 네비에 출력할 페이지 개수
@@ -95,7 +94,6 @@ public class ManagerFaqController {
 	
 	@PostMapping("/auth/manager/faq/insertFaq")
 	public String insertFaq(Faq faq, HttpSession session) {
-		System.out.println(faq);
 		faq.setFaqWriter((String)session.getAttribute("loginName"));
 		faq.setAccountId((String)session.getAttribute("loginId"));
 		
@@ -103,7 +101,7 @@ public class ManagerFaqController {
 		return "redirect:/auth/manager/faq/faqList/1";
 	}
 	
-	@GetMapping("/auth/manager/faq/deleteFaq/{faqNo}")
+	@PostMapping("/auth/manager/faq/deleteFaq/{faqNo}")
 	public String deleteFaq(
 			@PathVariable(name="faqNo") int faqNo) {
 		managerFaqService.deleteFaq(faqNo);

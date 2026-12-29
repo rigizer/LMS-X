@@ -22,13 +22,8 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 	</head>
 	
 	<body>
@@ -65,19 +60,19 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">작성자</th>
-										<td width="40%">${lmsNotice.lmsNoticeWriter}</td>
+										<td width="40%"><c:out value="${lmsNotice.lmsNoticeWriter}"/></td>
 										<th width="10%">조회수</th>
 										<td width="40%">${lmsNotice.lmsNoticeCount}</td>
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lmsNotice.lmsNoticeCreatedate}</td>
+										<td><c:out value="${lmsNotice.lmsNoticeCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lmsNotice.lmsNoticeUpdatedate}</td>
+										<td><c:out value="${lmsNotice.lmsNoticeUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${lmsNotice.lmsNoticeTitle}</td>
+										<td colspan="3"><c:out value="${lmsNotice.lmsNoticeTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -94,7 +89,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -102,13 +96,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

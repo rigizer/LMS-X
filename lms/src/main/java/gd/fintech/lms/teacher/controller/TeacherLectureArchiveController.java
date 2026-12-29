@@ -2,25 +2,26 @@ package gd.fintech.lms.teacher.controller;
 
 import java.util.List;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.teacher.service.TeacherLectureArchiveService;
 import gd.fintech.lms.vo.LectureArchive;
 import gd.fintech.lms.vo.LectureArchiveForm;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherLectureArchiveController {
-	@Autowired private TeacherLectureArchiveService teacherLectureArchiveService;
+	private final TeacherLectureArchiveService teacherLectureArchiveService;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -109,14 +110,12 @@ public class TeacherLectureArchiveController {
 			@PathVariable(value = "lectureNo") int lectureNo, 		// 강좌 고유번호
 			@PathVariable(value = "archiveNo") int archiveNo) {		// 자료 고유번호
 		// 자료 조회 조회수 증가
-		teacherLectureArchiveService.updateTeacherLectureArchiveCountUp(archiveNo);
+		teacherLectureArchiveService.updateTeacherLectureArchiveCountUp(archiveNo, lectureNo);
 		
 		// 자료 조회
-		List<LectureArchive> lectureArchive = teacherLectureArchiveService.selectTeacherLectureArchiveOne(archiveNo);
+		List<LectureArchive> lectureArchive = teacherLectureArchiveService.selectTeacherLectureArchiveOne(archiveNo, lectureNo);
 		
-		// [Logger] 세션에 있는 teacherId, teacherName 확인
-		logger.trace("lectureArchive[ " + lectureArchive + " ]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("lectureArchive", lectureArchive);
 		
@@ -132,9 +131,7 @@ public class TeacherLectureArchiveController {
 		String teacherId = (String)session.getAttribute("loginId");
 		String teacherName = (String)session.getAttribute("loginName");
 		
-		// [Logger] 세션에 있는 teacherId, teacherName 확인
-		logger.trace("nowSession[ " + teacherId + ", " + teacherName + " ]");
-		
+
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("teacherId", teacherId);
 		model.addAttribute("teacherName", teacherName);
@@ -145,8 +142,14 @@ public class TeacherLectureArchiveController {
 	
 	// 자료 입력 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/archive/insertArchive")
-	public String insertArchive(LectureArchiveForm lectureArchiveForm, HttpServletRequest request) {
-		LectureArchive lectureArchive = teacherLectureArchiveService.insertTeacherLectureArchive(lectureArchiveForm, request);
+	public String insertArchive(LectureArchiveForm lectureArchiveForm, HttpSession session,
+			@PathVariable(value = "lectureNo") int lectureNo) {
+		// 강좌 번호와 작성자는 요청 값이 아니라 주소와 세션 값으로 지정
+		lectureArchiveForm.setLectureNo(lectureNo);
+		lectureArchiveForm.setAccountId((String)session.getAttribute("loginId"));
+		lectureArchiveForm.setLectureArchiveWriter((String)session.getAttribute("loginName"));
+		
+		LectureArchive lectureArchive = teacherLectureArchiveService.insertTeacherLectureArchive(lectureArchiveForm);
 		
 		// [Redirect] 자료 입력 후 새로 생성된 강좌 고유번호(lectureNo)에 해당하는 게시글로 이동
 		return "redirect:/auth/teacher/lecture/" + lectureArchiveForm.getLectureNo() + "/archive/archiveOne/" + lectureArchive.getLectureArchiveNo();
@@ -157,7 +160,7 @@ public class TeacherLectureArchiveController {
 	public String updateArchive(Model model, 
 			@PathVariable(value = "lectureNo") int lectureNo, 		// 강좌 고유번호
 			@PathVariable(value = "archiveNo") int archiveNo) {		// 자료 고유번호
-		List<LectureArchive> lectureArchive = teacherLectureArchiveService.selectTeacherLectureArchiveOne(archiveNo);
+		List<LectureArchive> lectureArchive = teacherLectureArchiveService.selectTeacherLectureArchiveOne(archiveNo, lectureNo);
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("lectureArchive", lectureArchive);
@@ -168,22 +171,26 @@ public class TeacherLectureArchiveController {
 	
 	// 자료 수정 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/archive/updateArchive")
-	public String updateArchive(LectureArchiveForm lectureArchiveForm, HttpServletRequest request) {
-		// [Logger] 자료 Form(lectureArchiveForm)
-		logger.trace("lectureArchiveForm[ " + lectureArchiveForm + "]");
+	public String updateArchive(LectureArchiveForm lectureArchiveForm, HttpSession session,
+			@PathVariable(value = "lectureNo") int lectureNo) {
+		// 강좌 번호와 작성자는 요청 값이 아니라 주소와 세션 값으로 지정
+		lectureArchiveForm.setLectureNo(lectureNo);
+		lectureArchiveForm.setAccountId((String)session.getAttribute("loginId"));
+		lectureArchiveForm.setLectureArchiveWriter((String)session.getAttribute("loginName"));
 		
-		teacherLectureArchiveService.updateTeacherLectureArchive(lectureArchiveForm, request);
+
+		teacherLectureArchiveService.updateTeacherLectureArchive(lectureArchiveForm);
 		
 		// [Redirect] 강좌 고유번호(lectureNo)에 해당하는 게시글로 이동
 		return "redirect:/auth/teacher/lecture/" + lectureArchiveForm.getLectureNo() + "/archive/archiveOne/" + lectureArchiveForm.getLectureArchiveNo();
 	}
 	
 	// 자료 삭제
-	@GetMapping("/auth/teacher/lecture/{lectureNo}/archive/deleteArchive/{archiveNo}")
-	public String deleteArchive(Model model, HttpServletRequest request,
+	@PostMapping("/auth/teacher/lecture/{lectureNo}/archive/deleteArchive/{archiveNo}")
+	public String deleteArchive(
 			@PathVariable(value = "lectureNo") int lectureNo, 		// 강좌 고유번호
 			@PathVariable(value = "archiveNo") int archiveNo) {		// 자료 고유번호
-		teacherLectureArchiveService.deleteTeacherLectureArchive(archiveNo, request);
+		teacherLectureArchiveService.deleteTeacherLectureArchive(archiveNo, lectureNo);
 		
 		// [Redirect] 자료 삭제시 이동할 페이지가 없으므로 자료 목록의 1페이지로 이동
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/archive/archiveList/1";

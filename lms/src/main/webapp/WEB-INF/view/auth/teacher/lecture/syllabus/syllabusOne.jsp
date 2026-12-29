@@ -24,13 +24,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<script>
 			// 다운로드 횟수 증가 시키기
@@ -41,7 +35,7 @@
 					type : 'post',
 					success : function(data) {
 						let html = data + '회';
-						$('#fileCount' + fileId).html(html);
+						$('#fileCount' + fileId).text(html);
 					}
 				});
 			}
@@ -106,7 +100,7 @@
 								
 												<div class="modal-footer">
 													<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/syllabus/deleteSyllabus'">삭제</button>
+													<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/syllabus/deleteSyllabus">삭제</button>
 												</div>
 											</div>
 										</div>
@@ -119,19 +113,19 @@
 									<c:if test="${!empty syllabus.syllabusFileUuid}">
 										<tr>
 											<th width="15%">업로드 날짜</th>
-											<td width="35%">${syllabus.syllabusFileCreatedate}</td>
+											<td width="35%"><c:out value="${syllabus.syllabusFileCreatedate}"/></td>
 											<th width="15%">다운로드 횟수</th>
 											<td width="35%">
-												<div id="fileCount${fn:split(uuid, '.')[0]}" style="display: inline;">${syllabus.syllabusFileCount}회</div>
+												<div id="fileCount${fn:escapeXml(fn:split(uuid, '.')[0])}" style="display: inline;">${syllabus.syllabusFileCount}회</div>
 											</td>
 										</tr>
 										<tr>
 											<th>다운로드</th>
 											<td>
-												<a onclick="fileDownloadCount('${syllabus.syllabusFileUuid}','${syllabus.syllabusFileCount}')"
-													href="${pageContext.request.contextPath}/resource/syllabusFile/${syllabus.syllabusFileUuid}"
-													download="${syllabus.syllabusFileOriginal}">
-													${syllabus.syllabusFileOriginal}
+												<a data-uuid="${fn:escapeXml(syllabus.syllabusFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${syllabus.syllabusFileCount}')"
+													href="${pageContext.request.contextPath}/resource/syllabusFile/${fn:escapeXml(syllabus.syllabusFileUuid)}"
+													download="${fn:escapeXml(syllabus.syllabusFileOriginal)}">
+													<c:out value="${syllabus.syllabusFileOriginal}"/>
 												</a>
 												<br>
 											</td>
@@ -171,7 +165,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -179,13 +172,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

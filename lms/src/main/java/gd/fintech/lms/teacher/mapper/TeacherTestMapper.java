@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.Answersheet;
 import gd.fintech.lms.vo.Multiplechoice;
@@ -41,7 +42,7 @@ public interface TeacherTestMapper {
 	List<Multiplechoice> selectMultiplechoiceOne(Map<String, Object> map);
 	
 	// 객관식 문제 보기
-	Multiplechoice selectMultiplechoiceExampleList(int multiplechoiceNo);
+	Multiplechoice selectMultiplechoiceExampleList(@Param("multiplechoiceNo") int multiplechoiceNo, @Param("lectureNo") int lectureNo);
 	
 	// 객관식 문제 보기 수정
 	int updateMultiplechoiceExample(MultiplechoiceExample multiplechoiceExample);

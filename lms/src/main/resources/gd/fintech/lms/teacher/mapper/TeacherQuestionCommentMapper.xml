@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gd.fintech.lms.teacher.mapper.TeacherQuestionCommentMapper">
+	<!-- 페이징을 적용하여 질문 댓글 테이블에서 질문 고유 번호에 해당하는 데이터 목록을 가져온다 -->
+	<select id="selectTeacherQuestionCommentListByPage" parameterType="java.util.Map" resultType="gd.fintech.lms.vo.QuestionComment">
+		SELECT
+			question_no questionNo,
+			question_comment_no questionCommentNo,
+			question_comment_writer questionCommentWriter,
+			question_comment_content questionCommentContent,
+			question_comment_createdate questionCommentCreatedate,
+			question_comment_updatedate questionCommentUpdatedate,
+			account_id accountId
+		FROM 
+			question_comment
+		WHERE
+			question_no = #{questionNo}
+		ORDER BY
+			question_comment_createdate 
+		LIMIT
+			#{beginRow},#{rowPerPage}
+	</select>
+	<!-- 질문 고유번호에 해당하는 총 데이터 수를 출력한다 -->
+	<select id="selectQuestionCommentCount" parameterType="Integer" resultType="Integer">
+		SELECT
+			COUNT(*)
+		FROM
+			question_comment
+		WHERE
+			question_no = #{questionNo}
+	</select>
+	<!-- 댓글 테이블에 질문 번호(questionNo)에 해당하는 데이터를 저장한다 -->
+	<insert id="insertQuestionComment" parameterType="gd.fintech.lms.vo.QuestionComment">
+		INSERT INTO question_comment (
+			question_no,
+			account_id,
+			question_comment_writer,
+			question_comment_content,
+			question_comment_createdate,
+			question_comment_updatedate
+		) VALUE (
+			#{questionNo},
+			#{accountId},
+			#{questionCommentWriter},
+			#{questionCommentContent},
+			NOW(),
+			NOW()
+		)
+	</insert>
+	<!-- 댓글 테이블에 있는 데이터 삭제 -->
+	<delete id="deleteQuestionComment">
+		DELETE FROM 
+			question_comment
+		WHERE 
+			question_comment_no = #{comment.questionCommentNo} AND
+			question_no = #{comment.questionNo} AND
+			account_id = #{comment.accountId} AND
+			question_no IN (SELECT question_no FROM question WHERE lecture_no = #{lectureNo})
+	</delete>
+	<!-- 댓글 테이블에 있는 데이터 업데이트 -->
+	<update id="updateTeacherQuestionComment">
+		UPDATE
+			question_comment
+		SET
+			question_comment_content = #{comment.questionCommentContent},
+			question_comment_updatedate = NOW()
+		WHERE
+			question_comment_no = #{comment.questionCommentNo} AND
+			question_no = #{comment.questionNo} AND
+			account_id = #{comment.accountId} AND
+			question_no IN (SELECT question_no FROM question WHERE lecture_no = #{lectureNo})
+	</update>
+	
+	<!-- 댓글 고유 번호에 해당하는 데이터를 출력한다 -->
+	<select id="selecteTeacherQuestionCommentOne" resultType="gd.fintech.lms.vo.QuestionComment">
+		SELECT
+			question_no questionNo,
+			question_comment_no questionCommentNo,
+			question_comment_writer questionCommentWriter,
+			question_comment_content questionCommentContent,
+			question_comment_createdate questionCommentCreatedate,
+			question_comment_updatedate questionCommentUpdatedate,
+			account_id accountId
+		FROM
+			question_comment
+		WHERE
+			question_comment_no = #{comment.questionCommentNo} AND
+			question_no = #{comment.questionNo} AND
+			account_id = #{comment.accountId} AND
+			question_no IN (SELECT question_no FROM question WHERE lecture_no = #{lectureNo})
+	</select>
+	
+	<!-- 해당 강좌의 질문인지 확인 -->
+	<select id="selectQuestionNo" resultType="Integer">
+		SELECT
+			question_no
+		FROM
+			question
+		WHERE
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo}
+	</select>
+</mapper>

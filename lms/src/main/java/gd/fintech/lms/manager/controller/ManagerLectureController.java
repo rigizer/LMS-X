@@ -4,21 +4,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
-import gd.fintech.lms.manager.service.ManagerAccountService;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.manager.service.ManagerClassroomService;
 import gd.fintech.lms.manager.service.ManagerLectureService;
 import gd.fintech.lms.manager.service.ManagerSubjectService;
 import gd.fintech.lms.manager.service.ManagerTeacherService;
 import gd.fintech.lms.manager.service.ManagerTextbookService;
-import gd.fintech.lms.vo.Account;
 import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.Classroom;
 import gd.fintech.lms.vo.Lecture;
@@ -28,16 +27,17 @@ import gd.fintech.lms.vo.Teacher;
 import gd.fintech.lms.vo.Textbook;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerLectureController {
-	@Autowired private ManagerLectureService managerLectureService;
+	private final ManagerLectureService managerLectureService;
 	// 강사 계정 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerTeacherService managerTeacherService;
+	private final ManagerTeacherService managerTeacherService;
 	// 과목 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerSubjectService managerSubjectService;
+	private final ManagerSubjectService managerSubjectService;
 	// 교재 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerTextbookService managertextbookService;
+	private final ManagerTextbookService managertextbookService;
 	// 강의실 리스트 출력을 위한 AutoWired
-	@Autowired private ManagerClassroomService managerClassroomService;
+	private final ManagerClassroomService managerClassroomService;
 	//운영자가 추가한 강의 목록 리스트
 	@GetMapping("/auth/manager/lecture/lectureList/{currentPage}")
 	public String lectureList(Model model,
@@ -53,9 +53,7 @@ public class ManagerLectureController {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
 		// 강의 목록 출력
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		// 강의 목록
 		List<Lecture> lectureList = managerLectureService.getLectureListByPage(map);
 		
@@ -103,7 +101,7 @@ public class ManagerLectureController {
 	// 강의 개설 액션 
 	@PostMapping("/auth/manager/lecture/insertLecture")
 	public String insertLecture(Lecture lecture) { // 커맨트 객체
-		Teacher teacherOne = managerTeacherService.getTeacherOne(lecture.getAccountId());
+		Teacher teacherOne = Access.found(managerTeacherService.getTeacherOne(lecture.getAccountId()));
 		lecture.setTeacherName(teacherOne.getTeacherName());
 		managerLectureService.insertLecture(lecture);
 		return "redirect:/auth/manager/lecture/lectureList/1";
@@ -131,7 +129,6 @@ public class ManagerLectureController {
 	@GetMapping("/auth/manager/lecture/lectureOne/{lectureNo}")
 	public String lectureOne(Model model, @PathVariable(value = "lectureNo") int lectureNo) {
 		LectureAndClassAndTextbook lectureAndClassAndTextbook = managerLectureService.getLectureOne(lectureNo);
-		System.out.println(lectureAndClassAndTextbook);
 		model.addAttribute("lct", lectureAndClassAndTextbook);
 		
 		return "/auth/manager/lecture/lectureOne";
@@ -140,8 +137,9 @@ public class ManagerLectureController {
 	//강의 수정 액션
 	@PostMapping("/auth/manager/lecture/updateLecture/{lectureNo}")
 	public String updateLecture(Lecture lecture, @PathVariable(value = "lectureNo") int lectureNo) {
-		Teacher teacherOne = managerTeacherService.getTeacherOne(lecture.getAccountId());
+		Teacher teacherOne = Access.found(managerTeacherService.getTeacherOne(lecture.getAccountId()));
 		lecture.setTeacherName(teacherOne.getTeacherName());
+		lecture.setLectureNo(lectureNo);
 		managerLectureService.updateLecture(lecture);
 		return "redirect:/auth/manager/lecture/lectureOne/"+ lectureNo;
 	}
@@ -168,8 +166,9 @@ public class ManagerLectureController {
 	}
 	
 	// 강의 상태 변경 액션
-	@RequestMapping("/auth/manager/lecture/updateLectureStat/{lectureNo}")
+	@PostMapping("/auth/manager/lecture/updateLectureStat/{lectureNo}")
 	public String updateLectureStat(Lecture lecture, @PathVariable(value = "lectureNo") int lectureNo) {
+		lecture.setLectureNo(lectureNo);
 		managerLectureService.updateLectureStat(lecture);
 		return "redirect:/auth/manager/lecture/lectureList/1";
 	}
@@ -194,18 +193,21 @@ public class ManagerLectureController {
 		return "/auth/manager/lecture/studentManagement";
 	}
 	// 수강 학생 상태 변경
-	@GetMapping("/auth/manager/lecture/{lectureNo}/updateStudentClassState/{accountId}/{state}")
+	@PostMapping("/auth/manager/lecture/{lectureNo}/updateStudentClassState/{accountId}/{state}")
 	public String updateStudentClassState(
 			@PathVariable(value = "lectureNo") int lectureNo,
 			@PathVariable(value = "accountId") String accountId,
 			@PathVariable(value = "state") String state) {
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		// 대기중인 신청의 승인, 거절만 가능
+		Access.check("수강중".equals(state) || "취소".equals(state));
+		
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
 		map.put("state", state);
 		
-		managerLectureService.updateClassRegistrationState(map);
+		Access.changed(managerLectureService.updateClassRegistrationState(map));
 		
 		return "redirect:/auth/manager/lecture/" + lectureNo + "/studentManagement";
 	}

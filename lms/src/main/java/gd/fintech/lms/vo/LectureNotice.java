@@ -2,6 +2,8 @@ package gd.fintech.lms.vo;
 
 import lombok.Data;
 
+import gd.fintech.lms.common.HtmlSanitizer;
+
 // 강좌 공지사항 Vo
 
 @Data
@@ -13,4 +15,9 @@ public class LectureNotice {
 	private String	lectureNoticeCreatedate;	// 강좌 공지사항 정보 생성 일시
 	private String	lectureNoticeUpdatedate;	// 강좌 공지사항 정보 업데이트 일시
 	private int		lectureNoticeCount;			// 강좌 공지사항 조회수
+	
+	// 에디터 본문은 허용한 태그와 서식만 보관
+	public void setLectureNoticeContent(String lectureNoticeContent) {
+		this.lectureNoticeContent = HtmlSanitizer.clean(lectureNoticeContent);
+	}
 }

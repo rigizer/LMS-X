@@ -1,5 +1,6 @@
 package gd.fintech.lms.mapper;
 
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Mapper;
 
 import gd.fintech.lms.vo.Account;
@@ -11,8 +12,14 @@ import gd.fintech.lms.vo.Teacher;
 
 @Mapper
 public interface LoginMapper {
-	// 로그인 아이디 있는지 체크 
-	public Account selectLoginCheck(Account account);
+	// 로그인 계정 조회
+	public Account selectLoginAccount(String accountId);
+	
+	// 기존 방식으로 저장된 비밀번호를 새 방식으로 변경
+	public int updateAccountPwHash(@Param("accountId") String accountId, @Param("oldHash") String oldHash, @Param("newHash") String newHash);
+	
+	// 비밀번호 변경
+	public int updateAccountPw(@Param("accountId") String accountId, @Param("accountPw") String accountPw);
 	
 	// 학생 이름 찾기
 	public Student selectStudentName(String accountId);

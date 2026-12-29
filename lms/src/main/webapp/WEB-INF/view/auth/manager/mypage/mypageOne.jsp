@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -15,8 +16,8 @@
 		<link href="${pageContext.request.contextPath}/assets/js/plugins/@fortawesome/fontawesome-free/css/all.min.css"	rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<!-- jQuery / Ajax Google CDN -->
-		<script	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<!-- jQuery library -->
+		<script	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){
 				
@@ -78,45 +79,41 @@
 							$('#pwCheck').html('');
 						}
 						
+						// 현재 비밀번호와 새 비밀번호를 함께 보내 서버에서 확인
 						$.ajax({
-							url : '${pageContext.request.contextPath}/auth/pwUpdate/selectPw/'+$('#nowPw').val(),
-							type : 'get',
-							success : function(data){
-								if (data == 'false') {
+							url : '${pageContext.request.contextPath}/auth/pwUpdate/updatePw',
+							type : 'post',
+							data : { nowPw : $('#nowPw').val(), nextPw : $('#nextPw1').val() },
+							success : function(data) {
+								if (!data) {
 									$('#nowPw').focus();
 									$('#pwCheck').html('<span class="text-danger">현재 비밀번호를 확인해주세요</span>')
-								} else {
-									$.ajax({
-										url : '${pageContext.request.contextPath}/auth/pwUpdate/updatePw/'+$('#nextPw1').val(),
-										type : 'get',
-										success : function(data) {
-											$('#insertUpdatePW').html(`
-												<div>
-													<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
-														<div class="modal-dialog modal-dialog-centered" role="document">
-															<div class="modal-content">
-																<div class="modal-header">
-																	<h5 class="modal-title" id="infoModalLabel">정보</h5>
-																	<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-																		<span aria-hidden="true">&times;</span>
-																	</button>
-																</div>
-																<div class="modal-body">비밀번호가 정상적으로 변경되었습니다.</div>
-																<div class="modal-footer">
-																	<button type="button" class="btn btn-secondary" data-dismiss="modal">닫기</button>
-																</div>
-															</div>
-														</div>
+									return;
+								}
+								$('#insertUpdatePW').html(`
+									<div>
+										<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+											<div class="modal-dialog modal-dialog-centered" role="document">
+												<div class="modal-content">
+													<div class="modal-header">
+														<h5 class="modal-title" id="infoModalLabel">정보</h5>
+														<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+															<span aria-hidden="true">&times;</span>
+														</button>
+													</div>
+													<div class="modal-body">비밀번호가 정상적으로 변경되었습니다.</div>
+													<div class="modal-footer">
+														<button type="button" class="btn btn-secondary" data-dismiss="modal">닫기</button>
 													</div>
 												</div>
-											`);
-											$("#infoModal").modal("show");
-											$('#pwBtn').html(`
-												<button type="button" class="btn btn-sm btn-primary" id="insertUpdatePwBtn">비밀번호 수정</button>
-											`);
-										}
-									});
-								}
+											</div>
+										</div>
+									</div>
+								`);
+								$("#infoModal").modal("show");
+								$('#pwBtn').html(`
+									<button type="button" class="btn btn-sm btn-primary" id="insertUpdatePwBtn">비밀번호 수정</button>
+								`);
 							}
 						});
 					});
@@ -143,7 +140,7 @@
 							<div class="row justify-content-center">
 								<div class="col-lg-3 order-lg-2">
 									<div class="card-profile-image">
-										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${sessionScope.loginImage}">
+										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(sessionScope.loginImage)}">
 									</div>
 								</div>
 							</div>
@@ -156,19 +153,19 @@
 								</div>
 								<div class="text-center">
 									<h3>
-										${manager.managerName}<span class="font-weight-light">,	${manager.managerGender}</span>
+										<c:out value="${manager.managerName}"/><span class="font-weight-light">,	<c:out value="${manager.managerGender}"/></span>
 									</h3>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${manager.managerEmail}
+										<i class="ni location_pin mr-2"></i><c:out value="${manager.managerEmail}"/>
 									</div>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${manager.managerPhone}
+										<i class="ni location_pin mr-2"></i><c:out value="${manager.managerPhone}"/>
 									</div>
 									<div class="h5 mt-4">
-										<i class="ni business_briefcase-24 mr-2"></i>${manager.managerAddressMain}
+										<i class="ni business_briefcase-24 mr-2"></i><c:out value="${manager.managerAddressMain}"/>
 									</div>
 									<div>
-										<i class="ni education_hat mr-2"></i>${manager.managerAddressSub}
+										<i class="ni education_hat mr-2"></i><c:out value="${manager.managerAddressSub}"/>
 									</div>
 									<hr class="my-4" />
 									<div id="pwBtn">
@@ -203,7 +200,7 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >직급</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerPosition}" disabled="disabled" >
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerPosition)}" disabled="disabled" >
 											</div>
 										</div>
 									</div>
@@ -211,13 +208,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >아이디</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerId}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerId)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >생년월일</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerBirth}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerBirth)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -225,13 +222,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >이름</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerName}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerName)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >성별</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerGender}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerGender)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -241,13 +238,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >이메일</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerEmail}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerEmail)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >전화번호</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerPhone}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerPhone)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -256,7 +253,7 @@
 										<div class="col-lg-12">
 											<div class="form-group">
 												<label class="form-control-label" >주소</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${manager.managerAddressMain} ${manager.managerAddressSub}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(manager.managerAddressMain)} ${fn:escapeXml(manager.managerAddressSub)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -279,12 +276,12 @@
 												<div class="row">
 													<div class="col-lg-8">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${c.careerContent}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(c.careerContent)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-4">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="( ${c.careerStartdate} ~ ${c.careerEnddate} )"	disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="( ${fn:escapeXml(c.careerStartdate)} ~ ${fn:escapeXml(c.careerEnddate)} )"	disabled="disabled">
 														</div>
 													</div>
 												</div>
@@ -307,22 +304,22 @@
 												<div class="row">
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseNumber}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseNumber)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseName}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseName)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseAgency}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseAgency)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseGetdate}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseGetdate)}" disabled="disabled">
 														</div>
 													</div>
 												</div>
@@ -346,17 +343,9 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script	src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<!--   Argon JS   -->
 		<script	src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-			window.TrackJS && TrackJS.install({
-				token : "ee6fab19c5a04ac1a32a645abde4613a",
-				application : "argon-dashboard-free"
-			});
-		</script>
 	</body>
 </html>

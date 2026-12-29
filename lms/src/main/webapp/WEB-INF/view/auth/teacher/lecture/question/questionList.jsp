@@ -22,13 +22,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -91,9 +85,9 @@
 											<c:forEach items="${teacherQuestList}" var="q">
 												<tr>
 													<td>${q.questionNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/question/questionOne/${q.questionNo}/1">${q.questionTitle}</a></td>
-													<td>${q.questionWriter}</td>
-													<td>${q.questionCreatedate}</td>
+													<td><a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/question/questionOne/${q.questionNo}/1"><c:out value="${q.questionTitle}"/></a></td>
+													<td><c:out value="${q.questionWriter}"/></td>
+													<td><c:out value="${q.questionCreatedate}"/></td>
 													<td>${q.questionCount}</td>
 												</tr>
 											</c:forEach>
@@ -212,7 +206,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -220,13 +213,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

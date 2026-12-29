@@ -24,13 +24,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.reportListTable {
@@ -84,19 +78,19 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">과제<br>시작일시</th>
-										<td width="40%">${report.reportStartdate}</td>
+										<td width="40%"><c:out value="${report.reportStartdate}"/></td>
 										<th width="10%">과제<br>마감일시</th>
-										<td width="40%">${report.reportEnddate}</td>
+										<td width="40%"><c:out value="${report.reportEnddate}"/></td>
 									</tr>
 									<tr>
 										<th>과제<br>출제일시</th>
-										<td>${report.reportCreatedate}</td>
+										<td><c:out value="${report.reportCreatedate}"/></td>
 										<th>과제<br>수정일시</th>
-										<td>${report.reportUpdatedate}</td>
+										<td><c:out value="${report.reportUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${report.reportTitle}</td>
+										<td colspan="3"><c:out value="${report.reportTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -138,10 +132,10 @@
 										<c:if test="${reportSubmitList[0].reportSubmitNo != null}">
 											<c:forEach var="rsl" items="${reportSubmitList}">
 												<tr>
-													<td>${rsl.accountId}</td>
-													<td>${rsl.student.studentName}</td>
+													<td><c:out value="${rsl.accountId}"/></td>
+													<td><c:out value="${rsl.student.studentName}"/></td>
 													<td>
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/report/reportOne/${reportNo}/reportSubmitOne/${rsl.reportSubmitNo}">${rsl.reportSubmitTitle}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/report/reportOne/${reportNo}/reportSubmitOne/${rsl.reportSubmitNo}"><c:out value="${rsl.reportSubmitTitle}"/></a>
 													</td>
 													
 													<td>${rsl.reportSubmitPoint}</td>
@@ -165,7 +159,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -173,13 +166,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

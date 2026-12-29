@@ -4,28 +4,25 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletRequest;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerNoteService;
 import gd.fintech.lms.vo.Note;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerNoteController {
-	@Autowired ManagerNoteService managerNoteService;
-	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
+	private final ManagerNoteService managerNoteService;
 	
 	// 쪽지 수신 목록
 	@GetMapping("auth/manager/note/noteReceiveList/{currentPage}")
@@ -55,7 +52,7 @@ public class ManagerNoteController {
 		}
 		
 		// 쪽지 수신 목록 가져오기
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("accountId", accountId);
@@ -136,7 +133,7 @@ public class ManagerNoteController {
 		}
 
 		// 쪽지 수신 목록 가져오기
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("accountId", accountId);
@@ -190,15 +187,13 @@ public class ManagerNoteController {
 	
 	// 수신함 쪽지 상세 보기
 	@GetMapping("auth/manager/note/noteReceiveOne/{noteNo}")
-	public String noteReceiveOne(Model model,
+	public String noteReceiveOne(Model model, HttpSession session,
 			@PathVariable(value="noteNo") int noteNo) {
 		
-		Note note = managerNoteService.selectNoteReceiveOne(noteNo);
+		Note note = managerNoteService.selectNoteReceiveOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("receiver");
 		
-		// [Logger] 수신된 쪽지
-		logger.trace("note[" + note + "]");
-		
+
 		// model을 통해 view에 다음과 같은 정보들을 보내준다.
 		model.addAttribute("note",note);
 		// [View] /auth/manager/note/noteReceiveOne.jsp
@@ -207,15 +202,13 @@ public class ManagerNoteController {
 	
 	// 발신함 쪽지 상세 보기
 	@GetMapping("auth/manager/note/noteDispatchOne/{noteNo}")
-	public String noteDispatchOne(Model model,
+	public String noteDispatchOne(Model model, HttpSession session,
 			@PathVariable(value = "noteNo") int noteNo) {
 		
-		Note note = managerNoteService.selectNoteDispatchOne(noteNo);
+		Note note = managerNoteService.selectNoteDispatchOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("dispatcher");
 		
-		// [Logger] 수신된 쪽지
-		logger.trace("note[" + note + "]");
-		
+
 		// model을 통해 view에 다음과 같은 정보들을 보내준다.
 		model.addAttribute("note",note);
 		return "/auth/manager/note/noteOne";
@@ -252,13 +245,15 @@ public class ManagerNoteController {
 	}
 	
 	// 쪽지 삭제하기
-	@GetMapping("auth/manager/note/deleteNote/{noteNo}/{noteDelete}")
-	public String deleteNote(Note note) {
+	@PostMapping("auth/manager/note/deleteNote/{noteNo}/{noteDelete}")
+	public String deleteNote(HttpSession session,
+			@PathVariable(name="noteNo") int noteNo,
+			@PathVariable(name="noteDelete") String noteDelete) {
 		// 쪽지 삭제하기
-		managerNoteService.deleteNote(note);
+		managerNoteService.deleteNote(noteNo, (String)session.getAttribute("loginId"), noteDelete);
 		
 		// 발신 목록에서 왔을 경우 다시 발신 목록으로 redirect
-		if (note.getNoteDelete().equals("dispatcher")) {
+		if (noteDelete.equals("dispatcher")) {
 			return "redirect:/auth/manager/note/noteDispatchList/1";
 		} else { // 수신 목록에서 왔을 경우 다시 수신 목록으로 redirect
 			return "redirect:/auth/manager/note/noteReceiveList/1";

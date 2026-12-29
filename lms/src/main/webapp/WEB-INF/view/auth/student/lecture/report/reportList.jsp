@@ -19,6 +19,9 @@
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
+		<!-- jQuery library -->
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
+		
 		<style>
 			.table {
 				text-align: center;
@@ -78,8 +81,8 @@
 									<c:forEach items="${reportList}" var="r">
 										<tr>
 											<td>${r.reportNo}</td>
-											<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${r.lectureNo}/report/reportOne/${r.reportNo}">${r.reportTitle}</a></td>
-											<td>${r.reportStartdate} ~ ${r.reportEnddate}</td>
+											<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${r.lectureNo}/report/reportOne/${r.reportNo}"><c:out value="${r.reportTitle}"/></a></td>
+											<td><c:out value="${r.reportStartdate}"/> ~ <c:out value="${r.reportEnddate}"/></td>
 										</tr>	
 									</c:forEach>
 								</c:if>
@@ -206,20 +209,11 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
   	</body>
 </html>

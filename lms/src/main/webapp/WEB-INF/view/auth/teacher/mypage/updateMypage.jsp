@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -22,13 +23,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<script>
 			$(document).ready(function(){
@@ -45,13 +40,14 @@
 						} else {
 							if ($('#teacherEmail').val() != $('#originalTeacherEmail').val()) {
 								$.ajax({
-									url : '${pageContext.request.contextPath}/signup/emailCheck/'+$('#teacherEmail').val(),
-									type : 'get',
+									url : '${pageContext.request.contextPath}/signup/emailCheck',
+									type : 'post',
+									data : { email : $('#teacherEmail').val() },
 									success : function(data) {
 										$('#teacherEmailCheck').html('');
 										if ( data == "true" ) {
 											$('#teacherEmailCheck').html('<span class="text-success">사용 가능한 이메일입니다.</span>');
-											 emailCheck = "ture";
+											 emailCheck = "true";
 											return;
 											
 										} else {
@@ -64,7 +60,7 @@
 								});
 							} else {
 								$('#teacherEmailCheck').html('<span class="text-success">동일한 이메일 입니다. 사용 가능 이메일입니다.</span>');
-								emailCheck = "ture";
+								emailCheck = "true";
 							}
 						}
 					}
@@ -169,13 +165,13 @@
 								for (i = 0; i < data.length; i++) {
 									// building2 데이터가 있으면
 									if (data[i].building2 != 0) {
-										$('#selectAddress').append('<div><button type="button" class="addressBtn form-control form-control-alternative" value="' + '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city+' ' + data[i].town+' ' + data[i].street+' ' + data[i].building1+'-'+ data[i].building2+'">'
-												+  '('+data[i].zipCode + ')' +  data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 + '-' + data[i].building2 +'</button></div>');
+										let addressText = '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 + '-' + data[i].building2;
+										$('#selectAddress').append($('<div>').append($('<button type="button" class="addressBtn form-control form-control-alternative">').val(addressText).text(addressText)));
 									}
 									// building2 데이터가 없으면
 									if (data[i].building2 == 0) {
-										$('#selectAddress').append('<div><button type="button" class="addressBtn form-control form-control-alternative" value="' + '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 +'">'
-												+ '('+data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 + '</button></div>');
+										let addressText = '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1;
+										$('#selectAddress').append($('<div>').append($('<button type="button" class="addressBtn form-control form-control-alternative">').val(addressText).text(addressText)));
 									}
 								}
 								
@@ -351,7 +347,7 @@
 							<div class="row justify-content-center">
 								<div class="col-lg-3 order-lg-2">
 									<div class="card-profile-image">
-										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${sessionScope.loginImage}">
+										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(sessionScope.loginImage)}">
 									</div>
 								</div>
 							</div>
@@ -364,22 +360,22 @@
 								</div>
 								<div class="text-center">
 									<h3>
-										${teacher.teacherName}<span class="font-weight-light">,	${teacher.teacherGender}</span>
+										<c:out value="${teacher.teacherName}"/><span class="font-weight-light">,	<c:out value="${teacher.teacherGender}"/></span>
 									</h3>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${teacher.teacherEmail}
+										<i class="ni location_pin mr-2"></i><c:out value="${teacher.teacherEmail}"/>
 									</div>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${teacher.teacherPhone}
+										<i class="ni location_pin mr-2"></i><c:out value="${teacher.teacherPhone}"/>
 									</div>
 									<div class="h5 mt-4">
-										<i class="ni business_briefcase-24 mr-2"></i>${teacher.teacherAddressMain}
+										<i class="ni business_briefcase-24 mr-2"></i><c:out value="${teacher.teacherAddressMain}"/>
 									</div>
 									<div>
-										<i class="ni education_hat mr-2"></i>${teacher.teacherAddressSub}
+										<i class="ni education_hat mr-2"></i><c:out value="${teacher.teacherAddressSub}"/>
 									</div>
 									<hr class="my-4" />
-									<p>${teacher.teacherInfo}</p>
+									<p><c:out value="${teacher.teacherInfo}"/></p>
 								</div>
 							</div>
 						</div>
@@ -396,18 +392,19 @@
 							<div class="card-body">
 								<h6 class="heading-small text-muted mb-4">개인정보 <button type="button" style="float: right" class="btn btn-sm btn-primary" id="btn">수정</button> </h6> 
 								<form id="teacherForm" method="post" enctype="multipart/form-data"  action="${pageContext.request.contextPath}/auth/teacher/mypage/updateMypage">
+									<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 									<div class="pl-lg-4">
 										<div class="row">
 											<div class="col-lg-6">
 												<div class="form-group">
 													<label class="form-control-label">아이디</label>
-													<input type="text" name="teacherId" class="form-control form-control-alternative" style="background-color: white;" value="${teacher.teacherId}" readonly="readonly">
+													<input type="text" name="teacherId" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(teacher.teacherId)}" readonly="readonly">
 												</div>
 											</div>
 											<div class="col-lg-6">
 												<div class="form-group">
 													<label class="form-control-label">생년월일</label>
-													<input type="date" class="form-control form-control-alternative" name="teacherBirth" id="teacherBirth" value="${teacher.teacherBirth}">
+													<input type="date" class="form-control form-control-alternative" name="teacherBirth" id="teacherBirth" value="${fn:escapeXml(teacher.teacherBirth)}">
 												</div>
 												<div id="teacherBirthCheck"></div>
 											</div>
@@ -416,7 +413,7 @@
 											<div class="col-lg-6">
 												<div class="form-group">
 													<label class="form-control-label">이름</label>
-													<input type="text" class="form-control form-control-alternative" name="teacherName" id="teacherName" placeholder="이름을 입력하세요" value="${teacher.teacherName}">
+													<input type="text" class="form-control form-control-alternative" name="teacherName" id="teacherName" placeholder="이름을 입력하세요" value="${fn:escapeXml(teacher.teacherName)}">
 												</div>
 											</div>
 											<div class="col-lg-6">
@@ -450,7 +447,7 @@
 											<div class="col-lg-6">
 												<div class="form-group">
 													<label class="form-control-label" >전화번호</label>
-													<input type="text" class="form-control form-control-alternative" name="teacherPhone" id="teacherPhone" placeholder="000-0000-000" value="${teacher.teacherPhone}">
+													<input type="text" class="form-control form-control-alternative" name="teacherPhone" id="teacherPhone" placeholder="000-0000-000" value="${fn:escapeXml(teacher.teacherPhone)}">
 													<div id="teacherPhoneCheck"></div>
 												</div>
 											</div>
@@ -459,9 +456,9 @@
 											<div class="col-lg-12">
 												<div class="form-group">
 													<label class="form-control-label">이메일</label>
-														<input type="email" class="form-control form-control-alternative" value="${teacher.teacherEmail}" id="originalTeacherEmail" hidden="hidden">
+														<input type="email" class="form-control form-control-alternative" value="${fn:escapeXml(teacher.teacherEmail)}" id="originalTeacherEmail" hidden="hidden">
 													<div class="input-group">
-														<input type="email" class="form-control form-control-alternative" name="teacherEmail" id="teacherEmail" value="${teacher.teacherEmail}" placeholder="  abc@abc.abc">
+														<input type="email" class="form-control form-control-alternative" name="teacherEmail" id="teacherEmail" value="${fn:escapeXml(teacher.teacherEmail)}" placeholder="  abc@abc.abc">
 														<div class="input-group-append">
 															<button type="button" class="btn btn-primary" id="emailCheck">중복 체크</button>
 														</div>
@@ -474,7 +471,7 @@
 											<div class="col-lg-12">
 												<div class="form-group">
 													<label class="form-control-label">자기소개</label>
-													<input type="text" class="form-control form-control-alternative" name="teacherInfo" id="teacherInfo" value="${teacher.teacherInfo}">
+													<input type="text" class="form-control form-control-alternative" name="teacherInfo" id="teacherInfo" value="${fn:escapeXml(teacher.teacherInfo)}">
 												</div>
 											</div>
 										</div>
@@ -494,7 +491,7 @@
 												<div class="form-group">
 													<label class="form-control-label">주소</label>
 													<div id="addressView">
-														<input id="teacherAddressMain" class="form-control form-control-alternative" style="margin-bottom:5px; background-color: white;" type="text" name="teacherAddressMain"  value="${teacher.teacherAddressMain}" readonly="readonly" >
+														<input id="teacherAddressMain" class="form-control form-control-alternative" style="margin-bottom:5px; background-color: white;" type="text" name="teacherAddressMain"  value="${fn:escapeXml(teacher.teacherAddressMain)}" readonly="readonly" >
 													</div>
 												</div>
 												
@@ -502,7 +499,7 @@
 												<div class="col-lg-6">
 												<div class="form-group">
 													<label class="form-control-label">상세 주소</label>
-													<input type="text" class="form-control form-control-alternative" id="teacherAddressSub" placeholder="상세 주소를 입력하세요" value="${teacher.teacherAddressSub}" name="teacherAddressSub" >
+													<input type="text" class="form-control form-control-alternative" id="teacherAddressSub" placeholder="상세 주소를 입력하세요" value="${fn:escapeXml(teacher.teacherAddressSub)}" name="teacherAddressSub" >
 												</div>
 											</div>
 										</div>
@@ -542,12 +539,12 @@
 												<div class="row">
 													<div class="col-lg-8">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${c.careerContent}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(c.careerContent)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-4">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="( ${c.careerStartdate} ~ ${c.careerEnddate} )"	disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="( ${fn:escapeXml(c.careerStartdate)} ~ ${fn:escapeXml(c.careerEnddate)} )"	disabled="disabled">
 														</div>
 													</div>
 												</div>
@@ -570,22 +567,22 @@
 												<div class="row">
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseNumber}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseNumber)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseName}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseName)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseAgency}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseAgency)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseGetdate}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseGetdate)}" disabled="disabled">
 														</div>
 													</div>
 												</div>
@@ -610,7 +607,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -618,13 +614,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

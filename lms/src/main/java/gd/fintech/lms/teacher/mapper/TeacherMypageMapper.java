@@ -1,5 +1,6 @@
 package gd.fintech.lms.teacher.mapper;
 
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Mapper;
 
 import gd.fintech.lms.vo.Career;
@@ -22,13 +23,13 @@ public interface TeacherMypageMapper {
 	public int updateTeacherUpdatedate(String accountId);
 	
 	// 강사 마이페이지 경력 삭제
-	public int deleteTeacherMypageCareer(int careerNo);
+	public int deleteTeacherMypageCareer(@Param("careerNo") int careerNo, @Param("accountId") String accountId);
 	
 	// 강사 마이페이지 자격증 추가
 	public int insertTeacherMypageLicense(License license);
 	
 	// 강사 마이페이지 자격증 삭제
-	public int deleteTeacherMypageLicense(int licenseNo);
+	public int deleteTeacherMypageLicense(@Param("licenseNo") int licenseNo, @Param("accountId") String accountId);
 	
 	// 강사 마이페이지 이미지 추가
 	public int insertTeacherMypageImage(MypageImage mypageImage);

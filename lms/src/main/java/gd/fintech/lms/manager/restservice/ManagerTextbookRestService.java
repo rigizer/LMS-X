@@ -1,15 +1,17 @@
 package gd.fintech.lms.manager.restservice;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.restmapper.ManagerTextbookRestMapper;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerTextbookRestService {
-	@Autowired private ManagerTextbookRestMapper managerTextbookRestMapper;
+	private final ManagerTextbookRestMapper managerTextbookRestMapper;
 	
 	// 중복 교재 ISBN 체크
 	public String selectManagerTextbookCheck(String textbookIsbn) {

@@ -1,5 +1,6 @@
 package gd.fintech.lms.student.mapper;
 
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Mapper;
 
 import gd.fintech.lms.vo.License;
@@ -21,7 +22,7 @@ public interface StudentMypageMapper {
 	public int insertStudentMypageLicense(License license);
 	
 	// 학생 마이페이지 자격증 삭제
-	public int deleteStudentMypageLicense(int licenseNo);
+	public int deleteStudentMypageLicense(@Param("licenseNo") int licenseNo, @Param("accountId") String accountId);
 	
 	// 학생 마이페이지 이미지 추가
 	public int insertStudentMypageImage(MypageImage mypageImage);

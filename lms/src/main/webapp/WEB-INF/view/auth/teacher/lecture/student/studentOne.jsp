@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -22,13 +23,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.attendanceTable {
@@ -64,7 +59,7 @@
 							<div class="row justify-content-center">
 								<div class="col-lg-3 order-lg-2">
 									<div class="card-profile-image">
-										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${studentImage}">
+										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(studentImage)}">
 									</div>
 								</div>
 							</div>
@@ -77,19 +72,19 @@
 								</div>
 								<div class="text-center">
 									<h3>
-										${LASACR.classRegistration.accountId}<span class="font-weight-light">,	${LASACR.student.studentGender}</span>
+										<c:out value="${LASACR.classRegistration.accountId}"/><span class="font-weight-light">,	<c:out value="${LASACR.student.studentGender}"/></span>
 									</h3>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${LASACR.student.studentEmail}
+										<i class="ni location_pin mr-2"></i><c:out value="${LASACR.student.studentEmail}"/>
 									</div>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${LASACR.student.studentPhone}
+										<i class="ni location_pin mr-2"></i><c:out value="${LASACR.student.studentPhone}"/>
 									</div>
 									<div class="h5 mt-4">
-										<i class="ni business_briefcase-24 mr-2"></i>${LASACR.student.studentAddressMain}
+										<i class="ni business_briefcase-24 mr-2"></i><c:out value="${LASACR.student.studentAddressMain}"/>
 									</div>
 									<div>
-										<i class="ni education_hat mr-2"></i>${LASACR.student.studentAddressSub}
+										<i class="ni education_hat mr-2"></i><c:out value="${LASACR.student.studentAddressSub}"/>
 									</div>
 									<hr class="my-4" />
 								</div>
@@ -120,13 +115,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >아이디</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.classRegistration.accountId}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.classRegistration.accountId)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >생년월일</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.student.studentBirth}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.student.studentBirth)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -134,13 +129,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >이름</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.student.studentName}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.student.studentName)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >성별</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.student.studentGender}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.student.studentGender)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -148,13 +143,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >이메일</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.student.studentEmail}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.student.studentEmail)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >전화번호</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.student.studentPhone}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.student.studentPhone)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -163,7 +158,7 @@
 										<div class="col-lg-12">
 											<div class="form-group">
 												<label class="form-control-label" >주소</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${LASACR.student.studentAddressMain} ${LASACR.student.studentAddressSub}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(LASACR.student.studentAddressMain)} ${fn:escapeXml(LASACR.student.studentAddressSub)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -183,22 +178,22 @@
 												<div class="row">
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseNumber}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseNumber)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseName}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseName)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseAgency}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseAgency)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group ">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseGetdate}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseGetdate)}" disabled="disabled">
 														</div>
 													</div>
 												</div>
@@ -236,7 +231,7 @@
 									<tr>
 										<td width="35%" style="text-align: right;">
 											<button type="button" class="btn btn-secondary"
-												onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${LASACR.lecture.lectureNo}/student/studentOne/${LASACR.classRegistration.accountId}/${currentYear}/${currentMonth - 1}'">
+												data-href="${pageContext.request.contextPath}/auth/teacher/lecture/${LASACR.lecture.lectureNo}/student/studentOne/${fn:escapeXml(LASACR.classRegistration.accountId)}/${currentYear}/${currentMonth - 1}" onclick="location.href=this.dataset.href">
 												<i class='fas fa-angle-double-left' style='font-size: 36px'></i>
 											</button>
 										</td>
@@ -245,7 +240,7 @@
 										</td>
 										<td width="35%" style="text-align: left;">
 											<button type="button" class="btn btn-secondary"
-												onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${LASACR.lecture.lectureNo}/student/studentOne/${LASACR.classRegistration.accountId}/${currentYear}/${currentMonth + 1}'">
+												data-href="${pageContext.request.contextPath}/auth/teacher/lecture/${LASACR.lecture.lectureNo}/student/studentOne/${fn:escapeXml(LASACR.classRegistration.accountId)}/${currentYear}/${currentMonth + 1}" onclick="location.href=this.dataset.href">
 												<i class='fas fa-angle-double-right' style='font-size: 36px'></i>
 											</button>
 										</td>
@@ -265,21 +260,21 @@
 											<c:forEach var="at" items="${attendanceList}">
 												<tr>
 													<c:if test="${at.attendanceDay != null}">
-														<td>${at.attendanceDay}</td>
+														<td><c:out value="${at.attendanceDay}"/></td>
 													</c:if>
 													<c:if test="${at.attendanceDay == null}">
 														<td></td>
 													</c:if>
 		
 													<c:if test="${at.attendanceState != null}">
-														<td>${at.attendanceState}</td>
+														<td><c:out value="${at.attendanceState}"/></td>
 													</c:if>
 													<c:if test="${at.attendanceState == null}">
 														<td></td>
 													</c:if>
 		
 													<c:if test="${at.attendanceRemark != null}">
-														<td>${at.attendanceRemark}</td>
+														<td><c:out value="${at.attendanceRemark}"/></td>
 													</c:if>
 													<c:if test="${at.attendanceRemark == null}">
 														<td></td>
@@ -305,7 +300,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -313,13 +307,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

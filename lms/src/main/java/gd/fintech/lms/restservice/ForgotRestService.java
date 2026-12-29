@@ -1,8 +1,9 @@
 package gd.fintech.lms.restservice;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.restmapper.ForgotRestMapper;
 import gd.fintech.lms.vo.Manager;
@@ -11,8 +12,9 @@ import gd.fintech.lms.vo.Teacher;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ForgotRestService {
-	@Autowired private ForgotRestMapper forgotRestMapper;
+	private final ForgotRestMapper forgotRestMapper;
 	
 	// 학생 정보 찾기 있으면 true , 없으면 false
 	public String selectStudent(String email, String name, String phone) {
@@ -21,13 +23,7 @@ public class ForgotRestService {
 		student.setStudentName(name);
 		student.setStudentPhone(phone);
 		
-		Student selectStudent = forgotRestMapper.selectStudent(student);
-		String returnString = "false";
-		if(selectStudent != null) {
-			returnString = "ture";
-		}
-		
-		return returnString;
+		return String.valueOf(forgotRestMapper.selectStudent(student) != null);
 	}
 	
 	// 강사 정보 찾기 있으면 true , 없으면 false
@@ -37,13 +33,7 @@ public class ForgotRestService {
 		teacher.setTeacherName(name);
 		teacher.setTeacherPhone(phone);
 		
-		Teacher selectTeacher = forgotRestMapper.selectTeacher(teacher);
-		String returnString = "false";
-		if(selectTeacher != null) {
-			returnString = "ture";
-		}
-		
-		return returnString;
+		return String.valueOf(forgotRestMapper.selectTeacher(teacher) != null);
 	}
 		
 	// 운영자 정보 찾기 있으면 true , 없으면 false
@@ -53,12 +43,6 @@ public class ForgotRestService {
 		manager.setManagerName(name);
 		manager.setManagerPhone(phone);
 		
-		Manager selectManager = forgotRestMapper.selectManager(manager);
-		String returnString = "false";
-		if(selectManager != null) {
-			returnString = "ture";
-		}
-		
-		return returnString;
+		return String.valueOf(forgotRestMapper.selectManager(manager) != null);
 	}	
 }

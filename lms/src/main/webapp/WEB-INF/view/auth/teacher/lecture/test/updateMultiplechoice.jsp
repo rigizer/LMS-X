@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -22,13 +23,8 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){
 				$('#multiplechoiceQuestion').focus();		// 시작 시 폼 커서를 multiplechoiceQuestion쪽으로 이동
@@ -85,6 +81,7 @@
 					<div class="col">
 						<div class="card shadow">
 							<form method="post" action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/updateMultiplechoice/${multiplechoiceNo}" id="submitForm">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<div class="col-8">
@@ -192,7 +189,7 @@
 										<thead class="thead-light">
 											<tr>
 												<th width="10%"><input type="hidden" name="multiplechoiceId" class="form-control" value="${exampleList.multiplechoiceId}">객관식 문제 ${exampleList.multiplechoiceId}번.</th>
-												<th width="50%" style="text-align:left">문제<input type="text" class="form-control" name="multiplechoiceQuestion" id="multiplechoiceQuestion" value="${exampleList.multiplechoiceQuestion}"></th>
+												<th width="50%" style="text-align:left">문제<input type="text" class="form-control" name="multiplechoiceQuestion" id="multiplechoiceQuestion" value="${fn:escapeXml(exampleList.multiplechoiceQuestion)}"></th>
 												<th style="text-align:left">
 													정답
 													<select class="form-control" name="multiplechoiceAnswer" readonly="readonly">
@@ -228,17 +225,17 @@
 														</c:if>
 													</select>
 												</th>
-												<th style="text-align:left">점수<input type="number" name="multiplechoiceScore" id="multiplechoiceScore" class="form-control" value="${exampleList.multiplechoiceScore}"></th>
+												<th style="text-align:left">점수<input type="number" name="multiplechoiceScore" id="multiplechoiceScore" class="form-control" value="${fn:escapeXml(exampleList.multiplechoiceScore)}"></th>
 											</tr>
 										</thead>
 										<c:forEach var="me" items="${exampleList.multiplechoiceExampleList}">
 											<tr>
 												<th>
-													<input type="hidden" name="multiplechoiceExampleId" class="form-control multiplechoiceExampleId" value="${me.multiplechoiceExampleId}">
-													${me.multiplechoiceExampleId}
+													<input type="hidden" name="multiplechoiceExampleId" class="form-control multiplechoiceExampleId" value="${fn:escapeXml(me.multiplechoiceExampleId)}">
+													<c:out value="${me.multiplechoiceExampleId}"/>
 												</th>
 												<td colspan="3">
-													<input type="text" name="multiplechoiceExampleContent" class="form-control multiplechoiceExampleContent" value="${me.multiplechoiceExampleContent}">
+													<input type="text" name="multiplechoiceExampleContent" class="form-control multiplechoiceExampleContent" value="${fn:escapeXml(me.multiplechoiceExampleContent)}">
 												</td>
 											</tr>
 										</c:forEach>
@@ -254,7 +251,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -262,13 +258,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

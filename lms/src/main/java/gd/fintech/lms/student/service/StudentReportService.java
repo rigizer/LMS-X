@@ -1,25 +1,20 @@
 package gd.fintech.lms.student.service;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
-import javax.servlet.http.HttpServletRequest;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import gd.fintech.lms.common.PathUtil;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.NoticeException;
 import gd.fintech.lms.student.mapper.StudentReportFileMapper;
 import gd.fintech.lms.student.mapper.StudentReportMapper;
-import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.Report;
 import gd.fintech.lms.vo.ReportSubmit;
 import gd.fintech.lms.vo.ReportSubmitFile;
@@ -27,16 +22,16 @@ import gd.fintech.lms.vo.ReportSubmitForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentReportService {
-	@Autowired StudentReportMapper studentReportMapper;
-	@Autowired StudentReportFileMapper studentReportFileMapper;
-	@Autowired private PathUtil pathUtil;
-	// Logger
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-	
+	private final StudentReportMapper studentReportMapper;
+	private final StudentReportFileMapper studentReportFileMapper;
+	private final FileStore fileStore;
 	
 	// 과제 제출 (입력)
-	public void insertReportSubmit(ReportSubmitForm reportSubmitForm, HttpServletRequest request) {
+	public void insertReportSubmit(ReportSubmitForm reportSubmitForm, int lectureNo) {
+		checkSubmitPeriod(reportSubmitForm.getReportNo(), lectureNo);
+		
 		// 과제 내용 추가
 		ReportSubmit reportSubmit = new ReportSubmit();
 		reportSubmit.setReportNo(reportSubmitForm.getReportNo());
@@ -44,50 +39,46 @@ public class StudentReportService {
 		reportSubmit.setReportSubmitWriter(reportSubmitForm.getReportSubmitWriter());
 		reportSubmit.setReportSubmitTitle(reportSubmitForm.getReportSubmitTitle());
 		reportSubmit.setReportSubmitContent(reportSubmitForm.getReportSubmitContent());
+		// 이미 제출한 과제는 수정만 가능
+		if (selectReportSubmitOne(reportSubmit) != null) {
+			throw new NoticeException(HttpStatus.CONFLICT, "이미 제출한 과제입니다.");
+		}
 		studentReportMapper.insertReportSubmit(reportSubmit);
 		
-		// 공지사항 파일 추가
-		// 파일이 들어 올 시 실제 파일 저장, 리스트에 파일 정보 저장
-		List<ReportSubmitFile> reportFile = null;
-		if(reportSubmitForm.getReportSubmitFileList() != null) {
-			reportFile = new ArrayList<ReportSubmitFile>();
-			
-			// 파일을 각각 저장 -> 파일의 개수만큼 반복
-			for(MultipartFile mf : reportSubmitForm.getReportSubmitFileList()) {
-				ReportSubmitFile rsf = new ReportSubmitFile();
-				int p = mf.getOriginalFilename().lastIndexOf("."); // 확장자 저장
-				String ext = mf.getOriginalFilename().substring(p).toLowerCase(); // 확장자
-				String filename = UUID.randomUUID().toString().replace("-", ""); // uuid 생성
-
-				// 파일 정보 저장
-				rsf.setReportSubmitNo(reportSubmit.getReportSubmitNo());
-				rsf.setReportSubmitFileOriginal(mf.getOriginalFilename()); // 오리지널 이름
-				rsf.setReportSubmitFileUuid(filename + ext); // uuid
-				rsf.setReportSubmitFileSize(mf.getSize());
-				rsf.setReportSubmitFileType(mf.getContentType());
-				
-				// 리스트에 저장
-				reportFile.add(rsf);
-				
-				try {
-					mf.transferTo(new File(pathUtil.PATH("reportSubmitFile", request) + filename + ext));
-				} catch(Exception e) {
-					e.printStackTrace();
-					throw new RuntimeException();
-				}
-			}
+		// 첨부파일 저장
+		insertReportFile(reportSubmit.getReportSubmitNo(), reportSubmitForm.getReportSubmitFileList());
+	}
+	
+	// 첨부파일 저장과 정보 추가
+	private void insertReportFile(int reportSubmitNo, List<MultipartFile> reportSubmitFileList) {
+		if (reportSubmitFileList == null) {
+			return;
 		}
-		// logger
-		logger.trace("reportFile["+reportFile+"]");
-		
-		// 파일이 들어 올 시 리스트를 DB에 저장
-		if(reportFile != null) {
-			for(ReportSubmitFile nf : reportFile) {
-				studentReportFileMapper.insertReportSubmitFile(nf);
+		for (MultipartFile mf : reportSubmitFileList) {
+			if (FileStore.isEmpty(mf)) {
+				continue;
 			}
-		}
+			FileStore.StoredFile storedFile = fileStore.save("reportSubmitFile", mf);
 			
-		return;
+			ReportSubmitFile rsf = new ReportSubmitFile();
+			rsf.setReportSubmitNo(reportSubmitNo);
+			rsf.setReportSubmitFileOriginal(storedFile.original());
+			rsf.setReportSubmitFileUuid(storedFile.uuid());
+			rsf.setReportSubmitFileSize(storedFile.size());
+			rsf.setReportSubmitFileType(storedFile.type());
+			studentReportFileMapper.insertReportSubmitFile(rsf);
+		}
+	}
+	
+	// 과제 제출 기간인지 확인 (해당 강좌의 과제가 아닌 경우도 false)
+	public boolean isSubmitPeriod(int reportNo, int lectureNo) {
+		return studentReportMapper.isSubmitPeriod(reportNo, lectureNo);
+	}
+	
+	private void checkSubmitPeriod(int reportNo, int lectureNo) {
+		if (!isSubmitPeriod(reportNo, lectureNo)) {
+			throw new NoticeException(HttpStatus.FORBIDDEN, "과제 제출 기간이 아닙니다.");
+		}
 	}
 	
 	// 강사가 출제한 과제 목록
@@ -99,8 +90,8 @@ public class StudentReportService {
 		return studentReportMapper.selectReportListCount(classNo);	
 	}
 	// 과제 상세보기
-	public Report selectReportOne(int reportNo) {
-		return studentReportMapper.selectReportOne(reportNo);
+	public Report selectReportOne(int reportNo, int lectureNo) {
+		return Access.found(studentReportMapper.selectReportOne(reportNo, lectureNo));
 	}
 	// 제출한 과제 상세보기
 	public ReportSubmit selectReportSubmitOne(ReportSubmit reportSubmit) {
@@ -108,69 +99,40 @@ public class StudentReportService {
 	}
 	
 	// 과제 제출 수정
-	public void updateReportSubmit(ReportSubmitForm reportSubmitForm, HttpServletRequest request) {
+	public void updateReportSubmit(ReportSubmitForm reportSubmitForm, int lectureNo) {
+		checkSubmitPeriod(reportSubmitForm.getReportNo(), lectureNo);
+		
 		// 과제 내용 추가
 		ReportSubmit reportSubmit = new ReportSubmit();
 		reportSubmit.setReportSubmitNo(reportSubmitForm.getReportSubmitNo());
+		reportSubmit.setReportNo(reportSubmitForm.getReportNo());
+		reportSubmit.setAccountId(reportSubmitForm.getAccountId());
 		reportSubmit.setReportSubmitTitle(reportSubmitForm.getReportSubmitTitle());
 		reportSubmit.setReportSubmitContent(reportSubmitForm.getReportSubmitContent());
-		studentReportMapper.updateReportSubmit(reportSubmit);
+		Access.changed(studentReportMapper.updateReportSubmit(reportSubmit));
 		
-		// 공지사항 파일 추가
-		// 파일이 들어 올 시 실제 파일 저장, 리스트에 파일 정보 저장
-		List<ReportSubmitFile> reportFile = null;
-		if(reportSubmitForm.getReportSubmitFileList() != null) {
-			reportFile = new ArrayList<ReportSubmitFile>();
-			
-			// 파일을 각각 저장 -> 파일의 개수만큼 반복
-			for(MultipartFile mf : reportSubmitForm.getReportSubmitFileList()) {
-				ReportSubmitFile rsf = new ReportSubmitFile();
-				int p = mf.getOriginalFilename().lastIndexOf("."); // 확장자 저장
-				String ext = mf.getOriginalFilename().substring(p).toLowerCase(); // 확장자
-				String filename = UUID.randomUUID().toString().replace("-", ""); // uuid 생성
-
-				// 파일 정보 저장
-				rsf.setReportSubmitNo(reportSubmit.getReportSubmitNo());
-				rsf.setReportSubmitFileOriginal(mf.getOriginalFilename()); // 오리지널 이름
-				rsf.setReportSubmitFileUuid(filename + ext); // uuid
-				rsf.setReportSubmitFileSize(mf.getSize());
-				rsf.setReportSubmitFileType(mf.getContentType());
-				
-				// 리스트에 저장
-				reportFile.add(rsf);
-				
-				try {
-					mf.transferTo(new File(pathUtil.PATH("reportSubmitFile", request) + filename + ext));
-				} catch(Exception e) {
-					e.printStackTrace();
-					throw new RuntimeException();
-				}
-			}
-		}
-		// logger
-		logger.trace("reportFile["+reportFile+"]");
-		
-		// 파일이 들어 올 시 리스트를 DB에 저장
-		if(reportFile != null) {
-			for(ReportSubmitFile nf : reportFile) {
-				studentReportFileMapper.insertReportSubmitFile(nf);
-			}
-		}
-			
-		return;
+		// 첨부파일 저장
+		insertReportFile(reportSubmit.getReportSubmitNo(), reportSubmitForm.getReportSubmitFileList());
 	}
 	
 	// 과제 제출 삭제하기
-	public void deleteReportSubmit(int reportSubmitNo, HttpServletRequest request) {
+	public void deleteReportSubmit(int reportSubmitNo, int reportNo, int lectureNo, String accountId) {
+		checkSubmitPeriod(reportNo, lectureNo);
 		
-		// 실제 파일 이름들 가져오기
-		List<String> fileNameList= studentReportFileMapper.selectReportSubmitFileName(reportSubmitNo);
-		for(String fn : fileNameList) {
-			File f = new File(pathUtil.PATH("reportSubmitFile", request) + fn);
-			f.delete();		
-		}
+		// 본인이 제출한 과제가 아니면 중단
+		ReportSubmit reportSubmit = new ReportSubmit();
+		reportSubmit.setReportNo(reportNo);
+		reportSubmit.setAccountId(accountId);
+		Access.check(Access.found(selectReportSubmitOne(reportSubmit)).getReportSubmitNo() == reportSubmitNo);
+		
 		// DB 삭제
+		List<String> fileNameList= studentReportFileMapper.selectReportSubmitFileName(reportSubmitNo);
 		studentReportFileMapper.deleteReportSubmitFile(reportSubmitNo);
-		studentReportMapper.deleteReportSubmit(reportSubmitNo);
+		Access.changed(studentReportMapper.deleteReportSubmit(reportSubmitNo, accountId));
+		
+		// 실제 파일 삭제
+		for(String fn : fileNameList) {
+			fileStore.delete("reportSubmitFile", fn);
+		}
 	}
 }

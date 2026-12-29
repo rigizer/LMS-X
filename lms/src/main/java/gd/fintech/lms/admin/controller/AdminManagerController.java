@@ -2,16 +2,15 @@ package gd.fintech.lms.admin.controller;
 
 import java.util.List;
 
-import javax.servlet.http.HttpServletRequest;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.admin.service.AdminManagerService;
 import gd.fintech.lms.vo.Manager;
@@ -19,8 +18,9 @@ import gd.fintech.lms.vo.ManagerQueue;
 import gd.fintech.lms.vo.MypageImage;
 
 @Controller
+@RequiredArgsConstructor
 public class AdminManagerController {
-	@Autowired private AdminManagerService adminManagerService;
+	private final AdminManagerService adminManagerService;
 		
 	private static final Logger log = LoggerFactory.getLogger(AdminManagerController.class);
 
@@ -97,7 +97,7 @@ public class AdminManagerController {
 	}
 	
 	// 운영자 승인 거절
-	@GetMapping("/auth/admin/negativeManager/{currentPage}/{accountId}")
+	@PostMapping("/auth/admin/negativeManager/{currentPage}/{accountId}")
 	public String negativeManager(@PathVariable(name="currentPage") String currentPage,
 								  @PathVariable(name="accountId") String accountId){
 		
@@ -105,7 +105,7 @@ public class AdminManagerController {
 		return "redirect:/auth/admin/managerQueue/"+currentPage;
 	}
 	// 운영자 승인
-	@GetMapping("/auth/admin/accessManager/{currentPage}/{accountId}")
+	@PostMapping("/auth/admin/accessManager/{currentPage}/{accountId}")
 	public String accessManager(@PathVariable(name="currentPage") String currentPage, 
 								@PathVariable(name="accountId") String accountId){
 		
@@ -119,7 +119,6 @@ public class AdminManagerController {
 		
 		Manager manager = adminManagerService.getManagerOne(managerId);
 		MypageImage mypageImage = adminManagerService.getManagerImage(managerId);
-		System.out.println(mypageImage);
 		String managerImage = null;
 		if (mypageImage == null) {
 			managerImage = "default.png";
@@ -144,14 +143,13 @@ public class AdminManagerController {
 	}
 	
 	// 운영자 탈퇴
-	@GetMapping("/auth/admin/deleteManager/{currentPage}/{managerId}")
+	@PostMapping("/auth/admin/deleteManager/{currentPage}/{managerId}")
 	public String deleteManager(
-				HttpServletRequest request,
 				@PathVariable(name="currentPage") String currentPage,
 								@PathVariable(name="managerId") String managerId,
 								Manager manager) {
 		
-		adminManagerService.deleteManagerAll(managerId, request);
+		adminManagerService.deleteManagerAll(managerId);
 		return "redirect:/auth/admin/index/"+currentPage+"?managerPosition="+manager.getManagerPosition()+"&"+"managerName="+manager.getManagerName();
 	}
 }	

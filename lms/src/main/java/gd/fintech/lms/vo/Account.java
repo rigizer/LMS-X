@@ -1,12 +1,16 @@
 package gd.fintech.lms.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import lombok.ToString;
 
 // 계정 Vo
 
 @Data
 public class Account {
 	private String	accountId;			// 계정 아이디
+	@ToString.Exclude
+	@Schema(hidden = true)
 	private String	accountPw;			// 계정 비밀번호
 	private String	accountState;		// 계정 활성화 상태 (대기, 활성화, 탈퇴)
 	private int		accountLevel;		// 계정 권한 (1: 학생, 2: 강사, 3: 운영자, 4: 관리자)

@@ -1,22 +1,24 @@
 package gd.fintech.lms.teacher.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherLectureNoticeMapper;
 import gd.fintech.lms.vo.LectureNotice;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureNoticeService {
-	@Autowired private TeacherLectureNoticeMapper teacherLectureNoticeMapper;
+	private final TeacherLectureNoticeMapper teacherLectureNoticeMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -35,10 +37,10 @@ public class TeacherLectureNoticeService {
 	// 강좌 공지사항 목록 출력
 	// 강좌 공지사항 번호(lectureNoticeNo)
 	public List<LectureNotice> getTeacherNoticeListByPage(int lectureNo, int beginRow, int rowPerPage){
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);	// 강의실 고유 번호
-		map.put("beginRow", beginRow);		// 시작 데이터
-		map.put("rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	// 강의실 고유 번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
 		
 		List<LectureNotice> teacherLectureNoticeList = teacherLectureNoticeMapper.selectTeacherLectuceNoticeListByPage(map);
 		
@@ -56,14 +58,14 @@ public class TeacherLectureNoticeService {
 	
 	// 강좌 공지사항 상세보기
 	// 강좌 공지사항 번호(lectureNoticeNo)
-	public LectureNotice getTeacherNoticeOne(int lectureNoticeNo) {
-		return teacherLectureNoticeMapper.selectTeacherLectureNoticeOne(lectureNoticeNo);
+	public LectureNotice getTeacherNoticeOne(int lectureNoticeNo, int lectureNo) {
+		return Access.found(teacherLectureNoticeMapper.selectTeacherLectureNoticeOne(lectureNoticeNo, lectureNo));
 	}
 	
 	// 강좌 공지사항 상세보기 조회수 증가
 	// 강좌 공지사항 번호(lectureNoticeNo)
-	public int updateTeacherLectureNoticeCountUp(int lectureNoticeNo) {
-		return teacherLectureNoticeMapper.updateTeacherLectureNoticeCountUp(lectureNoticeNo);
+	public void updateTeacherLectureNoticeCountUp(int lectureNoticeNo, int lectureNo) {
+		Access.changed(teacherLectureNoticeMapper.updateTeacherLectureNoticeCountUp(lectureNoticeNo, lectureNo));
 	}
 	
 	// 강좌 공지사항 작성
@@ -73,13 +75,13 @@ public class TeacherLectureNoticeService {
 	
 	// 강좌 공지사항 삭제
 	// 강좌 공지사항 번호(lectureNoticeNo)
-	public void deleteTeacherLectureNotice(int lectureNoticeNo) {
-		teacherLectureNoticeMapper.deleteTeacherLectureNotice(lectureNoticeNo);
+	public void deleteTeacherLectureNotice(int lectureNoticeNo, int lectureNo) {
+		Access.changed(teacherLectureNoticeMapper.deleteTeacherLectureNotice(lectureNoticeNo, lectureNo));
 	}
 	
 	// 강좌 공지사항 수정
 	// lectureNotice에 객체에 담긴 데이터 수정
 	public void updateTeacherLectureNotice(LectureNotice lectureNotice) {
-		teacherLectureNoticeMapper.updateTeacherLectureNotice(lectureNotice);
+		Access.changed(teacherLectureNoticeMapper.updateTeacherLectureNotice(lectureNotice));
 	}
 }

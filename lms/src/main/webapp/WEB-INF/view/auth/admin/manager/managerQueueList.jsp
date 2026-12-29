@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,8 +16,8 @@
 	<link href="${pageContext.request.contextPath}/assets/js/plugins/@fortawesome/fontawesome-free/css/all.min.css"	rel="stylesheet" />
 	<!-- CSS Files -->
 	<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-	<!-- jQuery / Ajax Google CDN -->
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<!-- jQuery library -->
+	<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 </head>
 <body>
 	<jsp:include page="/WEB-INF/view/auth/admin/include/menu.jsp"/>
@@ -62,16 +63,16 @@
 									<c:if test="${!empty managerQueueList}">
 										<c:forEach var="mql" items="${managerQueueList}">
 											<tr>
-												<td style="font-size: 13px;">${mql.managerId}</td>
-												<td style="font-size: 13px;">${mql.managerEmail}</td>
-												<td style="font-size: 13px;">${mql.managerPhone}</td>
-												<td style="font-size: 13px;">${mql.managerName}</td>
-												<td style="font-size: 13px;">${mql.managerGender}</td>
-												<td style="font-size: 13px;">${mql.managerBirth}</td>
-												<td style="font-size: 10px;">${mql.managerAddressMain}<br> ${mql.managerAddressSub}</td>
+												<td style="font-size: 13px;"><c:out value="${mql.managerId}"/></td>
+												<td style="font-size: 13px;"><c:out value="${mql.managerEmail}"/></td>
+												<td style="font-size: 13px;"><c:out value="${mql.managerPhone}"/></td>
+												<td style="font-size: 13px;"><c:out value="${mql.managerName}"/></td>
+												<td style="font-size: 13px;"><c:out value="${mql.managerGender}"/></td>
+												<td style="font-size: 13px;"><c:out value="${mql.managerBirth}"/></td>
+												<td style="font-size: 10px;"><c:out value="${mql.managerAddressMain}"/><br> <c:out value="${mql.managerAddressSub}"/></td>
 												<td style="font-size: 13px;">
-													<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${mql.managerId}">승인</button>
-													<div class="modal fade" id="modal-default-${mql.managerId}" tabindex="-1"
+													<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${fn:escapeXml(mql.managerId)}">승인</button>
+													<div class="modal fade" id="modal-default-${fn:escapeXml(mql.managerId)}" tabindex="-1"
 														role="dialog" aria-labelledby="modal-default" aria-hidden="true">
 														<div class="modal-dialog modal- modal-dialog-centered modal-"
 															role="document">
@@ -90,22 +91,22 @@
 																	<div class="py-3 text-center">
 																		<i class="ni ni-bell-55 ni-3x"></i>
 																		<h4 class="heading mt-4">승인 확인</h4>
-																		<p>${mql.managerId} 운영자의 회원가입을 승인하시겠습니까?</p>
+																		<p><c:out value="${mql.managerId}"/> 운영자의 회원가입을 승인하시겠습니까?</p>
 																	</div>
 												
 																</div>
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-primary ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/admin/accessManager/${currentPage}/${mql.managerId}'">승인</button>
+																	<button type="button" class="btn btn-primary ml-auto" data-post="${pageContext.request.contextPath}/auth/admin/accessManager/${currentPage}/${fn:escapeXml(mql.managerId)}">승인</button>
 																</div>
 															</div>
 														</div>
 													</div>	
 												</td>
 												<td style="font-size: 13px;">
-													<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${mql.managerId}">거절</button>
-													<div class="modal fade" id="modal-notification-${mql.managerId}" tabindex="-1"
+													<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${fn:escapeXml(mql.managerId)}">거절</button>
+													<div class="modal fade" id="modal-notification-${fn:escapeXml(mql.managerId)}" tabindex="-1"
 														role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
 														<div class="modal-dialog modal-danger modal-dialog-centered modal-"
 															role="document">
@@ -124,14 +125,14 @@
 																	<div class="py-3 text-center">
 																		<i class="ni ni-bell-55 ni-3x"></i>
 																		<h4 class="heading mt-4">거절 확인</h4>
-																		<p>${mql.managerId} 운영자의 회원가입을 거절하시겠습니까?</p>
+																		<p><c:out value="${mql.managerId}"/> 운영자의 회원가입을 거절하시겠습니까?</p>
 																	</div>
 												
 																</div>
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/admin/negativeManager/${currentPage}/${mql.managerId}'">거절</button>
+																	<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/admin/negativeManager/${currentPage}/${fn:escapeXml(mql.managerId)}">거절</button>
 																</div>
 															</div>
 														</div>
@@ -266,17 +267,9 @@
 		</div>
 	</div>
 	<!--   Core   -->
-	<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 	<script	src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 	<!--   Optional JS   -->
 	<!--   Argon JS   -->
 	<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-	<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-	<script>
-		window.TrackJS && TrackJS.install({
-			token : "ee6fab19c5a04ac1a32a645abde4613a",
-			application : "argon-dashboard-free"
-		});
-	</script>
 </body>
 </html>

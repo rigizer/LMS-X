@@ -1,6 +1,9 @@
 package gd.fintech.lms.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.LoginAttemptLimiter;
+import gd.fintech.lms.common.PasswordHasher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,19 +17,61 @@ import gd.fintech.lms.vo.Teacher;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class LoginService {
-	@Autowired private LoginMapper loginMapper;
+	private final LoginMapper loginMapper;
+	private final PasswordHasher passwordHasher;
+	private final LoginAttemptLimiter loginAttemptLimiter;
 	
-	// 로그인 체크 
-	public Account getLoginCheck(Account account){
-		Account loginCheck = loginMapper.selectLoginCheck(account);
-		
-		// loginCheck가 null이 아니면 loginCheck값을 리턴 
-		if ( loginCheck != null ) {
-			return loginCheck;
+	// 로그인 체크 (아이디, 비밀번호, 권한이 모두 맞으면 상태를 포함한 계정 정보, 아니면 null)
+	// 같은 계정이나 IP에서 실패가 반복되면 일정 시간 동안 비밀번호를 확인하지 않고 실패로 처리
+	public Account getLoginCheck(Account account, String ip) {
+		if ( loginAttemptLimiter.isBlocked(account.getAccountId(), ip) ) {
+			return null;
 		}
-		// loginCheck가 null이면 null 리턴
-		return null;
+		Account loginAccount = findLoginAccount(account);
+		if ( loginAccount == null ) {
+			loginAttemptLimiter.fail(account.getAccountId(), ip);
+		} else {
+			loginAttemptLimiter.success(account.getAccountId(), ip);
+		}
+		return loginAccount;
+	}
+	
+	private Account findLoginAccount(Account account) {
+		Account loginAccount = loginMapper.selectLoginAccount(account.getAccountId());
+		String storedHash = loginAccount == null ? null : loginAccount.getAccountPw();
+		
+		if ( !passwordHasher.matches(account.getAccountPw(), storedHash)
+				|| loginAccount.getAccountLevel() != account.getAccountLevel() ) {
+			return null;
+		}
+		// 기존 방식으로 저장된 비밀번호는 로그인에 성공했을 때 새 방식으로 저장
+		if ( passwordHasher.needsUpgrade(account.getAccountPw(), storedHash) ) {
+			loginMapper.updateAccountPwHash(loginAccount.getAccountId(), storedHash, passwordHasher.encode(account.getAccountPw()));
+		}
+		loginAccount.setAccountPw(null);
+		return loginAccount;
+	}
+	
+	// 로그인한 사용자의 현재 비밀번호 확인
+	public boolean checkPassword(String accountId, String accountPw, String ip) {
+		if ( loginAttemptLimiter.isBlocked(accountId, ip) ) {
+			return false;
+		}
+		Account account = loginMapper.selectLoginAccount(accountId);
+		boolean matched = passwordHasher.matches(accountPw, account == null ? null : account.getAccountPw());
+		if ( matched ) {
+			loginAttemptLimiter.success(accountId, ip);
+		} else {
+			loginAttemptLimiter.fail(accountId, ip);
+		}
+		return matched;
+	}
+	
+	// 비밀번호 변경
+	public int updatePassword(String accountId, String accountPw) {
+		return loginMapper.updateAccountPw(accountId, passwordHasher.encode(accountPw));
 	}
 	
 	// 학생 이름 찾기

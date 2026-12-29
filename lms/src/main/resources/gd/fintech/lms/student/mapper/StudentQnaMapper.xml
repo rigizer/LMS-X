@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gd.fintech.lms.student.mapper.StudentQnaMapper">
+	
+	<!-- select 쿼리 태그에 관계도를 위한 resultMap 속성 추가  -->
+	<!--질문 정보-->
+	<resultMap type="gd.fintech.lms.vo.Question" id="selectStudentQnaOneResult">
+		<result property="lectureNo" column="lecture_no"/>
+		<result property="questionNo" column="question_no"/>
+		<result property="questionWriter" column="question_writer"/>
+		<result property="accountId" column="account_id"/>
+		<result property="questionTitle" column="question_title"/>
+		<result property="questionContent" column="question_content"/>
+		<result property="questionCount" column="question_count"/>
+		<result property="questionCreatedate" column="question_createdate"/>
+		<result property="questionUpdatedate" column="question_updatedate"/>
+		<result property="questionPassword" column="question_password"/>
+		
+		<!-- 질문 파일 정보  -->  
+		<collection property="questionFileList" ofType="gd.fintech.lms.vo.QuestionFile">
+			<result property="questionFileUuid" column="question_file_uuid"/>
+			<result property="questionFileOriginal" column="question_file_original"/>
+			<result property="questionFileSize" column="question_file_size"/>
+			<result property="questionFileType" column="question_file_type"/>
+			<result property="questionFileCount" column="question_file_count"/>
+			<result property="questionFileCreatedate" column="question_file_createdate"/>
+		</collection>
+	</resultMap>
+	
+	<!-- 질문 리스트 페이징 + 학생이 질문 리스트 출력시 질문 번호 강의 번호 글쓴이 이름 제목 생성일 조회수를 보여준다  --> 
+	<select id="selectStudentQnaListByPage" parameterType="java.util.Map" resultType="gd.fintech.lms.vo.Question">
+		SELECT
+			question_no questionNo,
+			lecture_no lectureNo,
+			question_writer questionWriter,
+			account_id accountId,
+			question_title questionTitle,
+			question_createdate questionCreatedate,
+			question_count questionCount,
+			question_updatedate questionUpdatedate
+		FROM
+			question
+		WHERE 
+			lecture_no = #{lectureNo}
+		ORDER BY 
+			question_no DESC
+		LIMIT 
+			#{beginRow}, #{rowPerPage}
+	</select>
+	
+	<!-- 질문 게시판의 게시글 수 : 학생  -->
+	<select id="selectQnaCount" parameterType="int" resultType="int">
+		SELECT
+			COUNT(*)
+		FROM 
+			question 
+		WHERE 
+			lecture_no = #{lectureNo}
+	</select>
+	
+	<!--질문 게시판 게시글 작성-->
+	<insert id="insertStudentQna" parameterType="gd.fintech.lms.vo.Question">
+		<selectKey resultType="int" keyProperty="questionNo" order="AFTER">
+			SELECT LAST_INSERT_ID()
+		</selectKey>
+		INSERT INTO question(
+			account_id,
+			lecture_no,
+			question_writer,
+			question_title,
+			question_content,
+			question_createdate,
+			question_updatedate,
+			question_count,
+			question_password
+		) VALUES (
+			#{accountId},
+			#{lectureNo},
+			#{questionWriter},
+			#{questionTitle},
+			#{questionContent},
+			now(),
+			now(),
+			0,
+			#{questionPassword}
+		)
+	</insert>
+	<!--질문 게시판 상세보기-->
+	<select id="selectStudentQnaOne" resultMap="selectStudentQnaOneResult">
+		SELECT
+			q.lecture_no,
+			q.question_no,
+			q.question_writer,
+			q.account_id,
+			q.question_title,
+			q.question_content,
+			q.question_count,
+			q.question_createdate,
+			q.question_updatedate,
+			q.question_password,
+			qf.question_file_uuid,
+			qf.question_file_original,
+			qf.question_file_size,
+			qf.question_file_type,
+			qf.question_file_count,
+			qf.question_file_createdate
+		From 
+			question q
+		LEFT OUTER JOIN 
+			question_file qf ON 
+			q.question_no = qf.question_no
+		WHERE 
+			q.question_no = #{questionNo} AND
+			q.lecture_no = #{lectureNo}
+	</select>
+	
+	<!--질문 게시판 내용 수정-->
+	<update id="updateStudentQna" parameterType="gd.fintech.lms.vo.Question">
+		UPDATE 
+			question
+		SET
+			question_title = #{questionTitle},
+			question_content = #{questionContent},
+			question_updatedate = NOW(),
+			question_password = #{questionPassword}
+		WHERE
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo} AND
+			account_id = #{accountId}
+	</update>
+	
+	<!-- 질문 게시판 게시글 삭제 -->
+	<delete id="deleteStudentQna">
+		DELETE FROM 
+			question
+		WHERE 
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo} AND
+			account_id = #{accountId}
+	</delete>
+	
+	<!--질문 게시판 조회수 증가-->
+	<update id="updateQuestionCount" parameterType="gd.fintech.lms.vo.Question">
+		UPDATE 
+			question
+		SET
+			question_count = question_count + 1
+		WHERE
+			question_no = #{questionNo}
+	</update>
+	
+	<!-- 비밀글 비밀번호 목록 -->
+	<select id="selectQnaPasswordList" resultType="gd.fintech.lms.vo.Question">
+		SELECT
+			question_no questionNo,
+			question_password questionPassword
+		FROM
+			question
+		WHERE
+			question_password != ''
+	</select>
+	
+	<!-- 비밀글 비밀번호를 암호화된 값으로 변경 -->
+	<update id="updateQnaPasswordHash">
+		UPDATE
+			question
+		SET
+			question_password = #{newPassword}
+		WHERE
+			question_no = #{questionNo} AND
+			question_password = #{oldPassword}
+	</update>
+</mapper>

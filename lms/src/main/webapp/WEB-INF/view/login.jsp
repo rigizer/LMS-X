@@ -18,8 +18,8 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<!-- jQuery / Ajax Google CDN -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<!-- jQuery library -->
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<!-- reCAPTCHA -->
 		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 		
@@ -72,6 +72,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>학생 로그인</h3>
 								</div>
@@ -82,7 +83,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="youngi">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -91,7 +92,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 								<div class="text-danger" id="idCheck"></div>
@@ -147,8 +148,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {
 								// 승인 대기 상태 
 								if (data == "wait") {
@@ -192,6 +194,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>강사 로그인</h3>
 								</div>
@@ -202,7 +205,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="sunghyun">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -211,7 +214,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 								<div class="text-danger" id="idCheck"></div>
@@ -267,8 +270,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {
 								// 승인 대기 상태
 								if (data == "wait") {
@@ -312,6 +316,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>운영자 로그인</h3>
 								</div>
@@ -322,7 +327,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="manager1">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -331,7 +336,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 						
@@ -389,8 +394,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {
 							
 								// 승인 대기 상태
@@ -435,6 +441,7 @@
 					let loginInput = `
 						<div class="card-body px-lg-5 py-lg-5">
 							<form id="loginForm" method="post" action="${pageContext.request.contextPath}/login" onsubmit="return formSubmit();">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="text-center text-muted mb-4">
 									<h3>관리자 로그인</h3>
 								</div>
@@ -445,7 +452,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="admin">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -454,7 +461,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 								<div class="text-danger" id="idCheck"></div>
@@ -500,8 +507,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {	
 											
 								// 정보가 없는 경우
@@ -795,18 +803,9 @@
 			<jsp:include page="/WEB-INF/view/include/footer.jsp"></jsp:include>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script	src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

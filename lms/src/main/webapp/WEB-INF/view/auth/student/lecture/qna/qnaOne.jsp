@@ -24,13 +24,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.commentTable {
@@ -55,7 +49,7 @@
 					type:'post',
 					success: function(data){
 						let html = '다운 횟수 : ' + data + '회';
-						$('#fileCount' + fileId).html(html)
+						$('#fileCount' + fileId).text(html)
 					}
 				});
 			}
@@ -107,8 +101,8 @@
 									<div class="col-4 text-right">
 										<a class="btn btn-sm btn-dark" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaList/1">목록</a>
 										<c:if test="${sessionScope.loginId == question.accountId}">
-											<a class="btn btn-sm btn-primary" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/updateQna/${question.questionNo}/${questionPassword}">수정</a>
-											<a class="btn btn-sm btn-danger" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/deleteQuestion/${question.questionNo}">삭제</a>
+											<a class="btn btn-sm btn-primary" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/updateQna/${question.questionNo}">수정</a>
+											<a class="btn btn-sm btn-danger" href="#" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/deleteQuestion/${question.questionNo}">삭제</a>
 										</c:if>
 									</div>
 								</div>
@@ -118,19 +112,19 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">작성자</th>
-										<td width="40%">${question.questionWriter}</td>
+										<td width="40%"><c:out value="${question.questionWriter}"/></td>
 										<th width="10%">조회수</th>
 										<td width="40%">${question.questionCount}</td>
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${question.questionCreatedate}</td>
+										<td><c:out value="${question.questionCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${question.questionUpdatedate}</td>
+										<td><c:out value="${question.questionUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${question.questionTitle}</td>
+										<td colspan="3"><c:out value="${question.questionTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -144,9 +138,9 @@
 											<c:set var="uuid">${qfl.questionFileUuid}</c:set>
 											<c:if test="${!empty question.questionFileList}">
 												<a
-													onclick="fileDownloadCount('${qfl.questionFileUuid}','${qfl.questionFileCount}')"
-													href="${pageContext.request.contextPath}/resource/questionFile/${qfl.questionFileUuid}" download="${qfl.questionFileOriginal}">
-													${qfl.questionFileOriginal}
+													data-uuid="${fn:escapeXml(qfl.questionFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${qfl.questionFileCount}')"
+													href="${pageContext.request.contextPath}/resource/questionFile/${fn:escapeXml(qfl.questionFileUuid)}" download="${fn:escapeXml(qfl.questionFileOriginal)}">
+													<c:out value="${qfl.questionFileOriginal}"/>
 												</a>
 												
 												<!-- 파일 사이즈 -->
@@ -161,7 +155,7 @@
 					                                    <fmt:formatNumber value="${qfl.questionFileSize}" type="pattern" pattern="0.00" />KB
 					                                </c:otherwise>
 					                            </c:choose>
-					                            <div id="fileCount${fn:split(uuid, '.')[0]}" style="display: inline;">다운로드 횟수 : ${qfl.questionFileCount}회</div>
+					                            <div id="fileCount${fn:escapeXml(fn:split(uuid, '.')[0])}" style="display: inline;">다운로드 횟수 : ${qfl.questionFileCount}회</div>
 											</c:if>
 											<br>
 											</c:forEach>
@@ -211,14 +205,14 @@
 											<c:forEach var="qc" items="${questionComment}">					
 													<tr>
 														<td>${qc.questionCommentNo}</td>
-														<td>${qc.questionCommentWriter}</td>
-														<td>${qc.questionCommentContent}</td>
-														<td>${qc.questionCommentCreatedate}</td>
-														<td>${qc.questionCommentUpdatedate}</td>
+														<td><c:out value="${qc.questionCommentWriter}"/></td>
+														<td><c:out value="${qc.questionCommentContent}"/></td>
+														<td><c:out value="${qc.questionCommentCreatedate}"/></td>
+														<td><c:out value="${qc.questionCommentUpdatedate}"/></td>
 														
 														<c:if test="${sessionScope.loginId == qc.accountId}">
 															<td>
-																<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateQuestionComment/${qc.questionCommentNo}/${questionPassword}'">수정</button>														
+																<button type="button" class="btn btn-sm btn-primary" data-href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/updateQuestionComment/${qc.questionCommentNo}" onclick="location.href=this.dataset.href">수정</button>														
 															</td>
 															<td>
 																<!-- ALERT -->
@@ -250,7 +244,7 @@
 																
 																				<div class="modal-footer">
 																					<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																					<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/deleteQuestionComment/${qc.questionCommentNo}/${questionPassword}'">삭제</button>
+																					<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/deleteQuestionComment/${qc.questionCommentNo}">삭제</button>
 																				</div>
 																			</div>
 																		</div>
@@ -283,7 +277,7 @@
 										<c:choose>
 											<c:when test="${currentPage > 1}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/1/${questionPassword}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/1">
 														<i class='fas fa-angle-double-left'></i>
 													</a>
 												</li>
@@ -301,7 +295,7 @@
 										<c:choose>
 											<c:when test="${currentPage > 1}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${prePage}/${questionPassword}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${prePage}">
 														<i class='fas fa-angle-left'></i>
 													</a>
 												</li>
@@ -328,7 +322,7 @@
 													<%-- 현재 페이지가 아닌 선택 가능한 페이지 --%>
 													<c:otherwise>
 														<li class="page-item">
-															<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${i}/${questionPassword}">${i}</a>
+															<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${i}">${i}</a>
 														</li>
 													</c:otherwise>
 												</c:choose>
@@ -339,7 +333,7 @@
 										<c:choose>
 											<c:when test="${currentPage < lastPage}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${nextPage}/${questionPassword}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${nextPage}">
 														<i class='fas fa-angle-right'></i>
 													</a>
 												</li>
@@ -357,7 +351,7 @@
 										<c:choose>
 											<c:when test="${currentPage < lastPage}">
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${lastPage}/${questionPassword}">
+													<a class="page-link" href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/${lastPage}">
 														<i class='fas fa-angle-double-right'></i>
 													</a>
 												</li>
@@ -387,7 +381,8 @@
 							
 							<div class="card-footer py-4">
 								<nav aria-label="...">
-									<form action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/insertStduentQuestionComment/${questionPassword}" method="post" id="insertCommentForm">
+									<form action="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/qna/qnaOne/${questionNo}/insertStduentQuestionComment" method="post" id="insertCommentForm">
+										<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 										<div>
 											<div>
 												<textarea rows="3" cols="50" name="questionCommentContent" class="form-control" id="questionCommentContent"></textarea>
@@ -407,7 +402,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -415,13 +409,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

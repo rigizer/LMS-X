@@ -22,13 +22,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -94,10 +88,10 @@
 												<tr>
 													<td>${mcl.multiplechoiceId}</td>
 													<td>
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/multiplechoiceOne/${mcl.multiplechoiceNo}">${mcl.multiplechoiceQuestion}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/multiplechoiceOne/${mcl.multiplechoiceNo}"><c:out value="${mcl.multiplechoiceQuestion}"/></a>
 													</td>
-													<td>${mcl.multiplechoiceAnswer}</td>
-													<td>${mcl.multiplechoiceScore}</td>
+													<td><c:out value="${mcl.multiplechoiceAnswer}"/></td>
+													<td><c:out value="${mcl.multiplechoiceScore}"/></td>
 													<td>
 														<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/updateMultiplechoice/${mcl.multiplechoiceNo}'">수정</button>
 													</td>
@@ -129,7 +123,7 @@
 													
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																		<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/deleteMultiplechoice/${mcl.multiplechoiceNo}'">삭제</button>
+																		<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/test/deleteMultiplechoice/${mcl.multiplechoiceNo}">삭제</button>
 																	</div>
 																</div>
 															</div>
@@ -155,7 +149,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -163,13 +156,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

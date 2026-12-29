@@ -20,7 +20,7 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>			
 			// 다운로드 횟수 증가 시키기
 			function fileDownloadCount(paramUuid){
@@ -30,7 +30,7 @@
 					type:'post',
 					success: function(data){
 						let html = '다운 횟수 : ' + data + '회';
-						$('#fileCount' + fileId).html(html)
+						$('#fileCount' + fileId).text(html)
 					}
 				});
 			}
@@ -74,19 +74,19 @@
 								<table class="table align-items-center table-flush">
 						    		<tr>
 						    			<th width="10%">작성자</th>
-						    			<td width="40%">${archive.lectureArchiveWriter}</td>
+						    			<td width="40%"><c:out value="${archive.lectureArchiveWriter}"/></td>
 						    			<th width="10%">조회수</th>
 						    			<td width="40%">${archive.lectureArchiveCount}</td>
 						    		</tr>
 						    		<tr>
 						    			<th>작성일시</th>
-						    			<td>${archive.lectureArchiveCreatedate}</td>
+						    			<td><c:out value="${archive.lectureArchiveCreatedate}"/></td>
 						    			<th>수정일시</th>
-						    			<td>${archive.lectureArchiveUpdatedate}</td>
+						    			<td><c:out value="${archive.lectureArchiveUpdatedate}"/></td>
 						    		</tr>
 						    		<tr>
 						    			<th>제목</th>
-						    			<td colspan="3">${archive.lectureArchiveTitle}</td>
+						    			<td colspan="3"><c:out value="${archive.lectureArchiveTitle}"/></td>
 						    		</tr>
 						    		<tr>
 						    			<th>내용</th>
@@ -109,7 +109,7 @@
 								    			<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 								   				<c:set var="uuid">${laf.lectureArchiveFileUuid}</c:set>
 								    			<tr>
-								    				<td><a onclick="fileDownloadCount('${laf.lectureArchiveFileUuid}','${laf.lectureArchiveFileCount}')" download="${laf.lectureArchiveFileOriginal}" href="${pageContext.request.contextPath}/resource/archiveFile/${laf.lectureArchiveFileUuid}">${laf.lectureArchiveFileOriginal}</a></td>
+								    				<td><a data-uuid="${fn:escapeXml(laf.lectureArchiveFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${laf.lectureArchiveFileCount}')" download="${fn:escapeXml(laf.lectureArchiveFileOriginal)}" href="${pageContext.request.contextPath}/resource/archiveFile/${fn:escapeXml(laf.lectureArchiveFileUuid)}"><c:out value="${laf.lectureArchiveFileOriginal}"/></a></td>
 								    				<td>
 								    					<!-- 파일 사이즈 -->
 								    					<c:choose>
@@ -124,7 +124,7 @@
 								    						</c:otherwise>
 								    					</c:choose>
 								    				</td>
-								    				<td id="fileCount${fn:split(uuid ,'.')[0]}">다운 횟수 : ${laf.lectureArchiveFileCount}회</td>
+								    				<td id="fileCount${fn:escapeXml(fn:split(uuid ,'.')[0])}">다운 횟수 : ${laf.lectureArchiveFileCount}회</td>
 								    			</tr>
 								    		</c:forEach>
 							    		</c:if>
@@ -144,20 +144,11 @@
 			</div>		
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
   	</body>
 </html>

@@ -2,13 +2,10 @@ package gd.fintech.lms.teacher.controller;
 
 import java.util.List;
 
-import javax.servlet.ServletRequest;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,15 +13,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.teacher.service.TeacherNoteService;
 import gd.fintech.lms.vo.Note;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherNoteController {
-	@Autowired TeacherNoteService teacherNoteService;
-	
-	// Logger 사용
-	private final Logger logger = LoggerFactory.getLogger(getClass());
+	private final TeacherNoteService teacherNoteService;
 	
 	// 쪽지 수신함
 	@GetMapping("/auth/teacher/note/noteReceiveList/{currentPage}")
@@ -37,9 +34,7 @@ public class TeacherNoteController {
 		// 세션에 있는 아이디를 가져온다 (강사)
 		String teacherId = (String)session.getAttribute("loginId");
 		
-		// [Logger] 세션에 있는 teacherId 확인
-		logger.trace("nowSessionId[" + teacherId + "]");
-		
+
 		// 한 페이지에 표시할 데이터 수
 		int rowPerPage = 10;
 		
@@ -48,8 +43,7 @@ public class TeacherNoteController {
 		
 		// [Logger] 데이터베이스로부터 강사 ID에 해당하는 수신 쪽지 목록을 가져온다
 		List<Note> noteReceiveList = teacherNoteService.selectNoteReceiveListByPage(teacherId, beginRow, rowPerPage, searchText);
-		logger.trace("noteReceiveList[" + noteReceiveList + "]");
-		
+
 		// 페이징 코드
 		// 전체 데이터 수
 		int totalCount = teacherNoteService.selectTeacherNoteReceiveCount(teacherId, searchText);
@@ -124,9 +118,7 @@ public class TeacherNoteController {
 		// 세션에 있는 아이디를 가져온다 (강사)
 		String teacherId = (String)session.getAttribute("loginId");
 		
-		// [Logger] 세션에 있는 teacherId 확인
-		logger.trace("nowSessionId[" + teacherId + "]");
-		
+
 		// 한 페이지에 표시할 데이터 수
 		int rowPerPage = 10;
 		
@@ -135,8 +127,7 @@ public class TeacherNoteController {
 		
 		// [Logger] 데이터베이스로부터 강사 ID에 해당하는 발신 쪽지 목록을 가져온다
 		List<Note> noteDispatchList = teacherNoteService.selectNoteDispatchListByPage(teacherId, beginRow, rowPerPage, searchText);
-		logger.trace("noteDispatchList[" + noteDispatchList + "]");
-		
+
 		// 페이징 코드
 		// 전체 데이터 수
 		int totalCount = teacherNoteService.selectTeacherNoteDispatchCount(teacherId, searchText);
@@ -202,9 +193,9 @@ public class TeacherNoteController {
 	
 	// 쪽지 수신 내용
 	@GetMapping("/auth/teacher/note/noteReceiveOne/{noteNo}")
-	public String noteReceiveOne(Model model, 
+	public String noteReceiveOne(Model model, HttpSession session,
 			@PathVariable(value = "noteNo") int noteNo) {
-		Note note = teacherNoteService.selectNoteReceiveOne(noteNo);
+		Note note = teacherNoteService.selectNoteReceiveOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("receiver");
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
@@ -216,10 +207,10 @@ public class TeacherNoteController {
 	
 	// 쪽지 발신 내용
 	@GetMapping("/auth/teacher/note/noteDispatchOne/{noteNo}")
-	public String noteDispatchOne(Model model, 
+	public String noteDispatchOne(Model model, HttpSession session,
 			@PathVariable(value = "noteNo") int noteNo) {
-		Note note = teacherNoteService.selectNoteDispatchOne(noteNo);
-		note.setNoteDelete("receiver");
+		Note note = teacherNoteService.selectNoteDispatchOne(noteNo, (String)session.getAttribute("loginId"));
+		note.setNoteDelete("dispatcher");
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
 		model.addAttribute("note", note);
@@ -259,12 +250,14 @@ public class TeacherNoteController {
 	}
 	
 	// 쪽지 삭제하기
-	@GetMapping("auth/teacher/note/deleteNote/{noteNo}/{noteDelete}")
-	public String deleteNote(Note note) {
+	@PostMapping("auth/teacher/note/deleteNote/{noteNo}/{noteDelete}")
+	public String deleteNote(HttpSession session,
+			@PathVariable(name="noteNo") int noteNo,
+			@PathVariable(name="noteDelete") String noteDelete) {
 		// 쪽지 삭제하기
-		teacherNoteService.deleteNote(note);
+		teacherNoteService.deleteNote(noteNo, (String)session.getAttribute("loginId"), noteDelete);
 		// 발신목록에서 왔을경우 다시 발신 목록으로 redirect
-		if (note.getNoteDelete().equals("dispatcher")) {
+		if (noteDelete.equals("dispatcher")) {
 			return "redirect:/auth/teacher/note/noteDispatchList/1";
 		// 수신 목록에서 왔을경우 다시 수신목록으로 refirect
 		} else {

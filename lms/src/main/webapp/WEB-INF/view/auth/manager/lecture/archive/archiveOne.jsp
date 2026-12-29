@@ -31,17 +31,7 @@
 		
 		<!-- jQuery library -->
 		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet"
-			href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-			integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-			crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<script>
 			// 다운로드 횟수 증가 시키기
@@ -53,11 +43,11 @@
 						.ajax({
 							url : '${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/archive/archiveFileCount/'
 									+ paramUuid,
-							type : 'get',
+							type : 'post',
 							success : function(data) {
 								console.log(data);
 								let html = '다운로드 횟수 : ' + data + '회';
-								$('#fileCount' + fileId).html(html);
+								$('#fileCount' + fileId).text(html);
 							}
 						});
 			}
@@ -116,7 +106,7 @@
 								
 												<div class="modal-footer">
 													<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='location.href='${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/archive/archiveOne/deleteArchive/${lectureArchiveNo}'">삭제</button>
+													<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/archive/archiveOne/deleteArchive/${lectureArchiveNo}">삭제</button>
 												</div>
 											</div>
 										</div>
@@ -134,17 +124,17 @@
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lectureArchive.lectureArchiveCreatedate}</td>
+										<td><c:out value="${lectureArchive.lectureArchiveCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lectureArchive.lectureArchiveUpdatedate}</td>
+										<td><c:out value="${lectureArchive.lectureArchiveUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>작성자</th>
-										<td colspan="3">${lectureArchive.lectureArchiveWriter}</td>
+										<td colspan="3"><c:out value="${lectureArchive.lectureArchiveWriter}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${lectureArchive.lectureArchiveTitle}</td>
+										<td colspan="3"><c:out value="${lectureArchive.lectureArchiveTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -160,13 +150,13 @@
 												<c:if test="${lectureArchive.lectureArchiveFileList[0].lectureArchiveFileOriginal != null}">
 													<div>
 														<a
-															onclick="fileDownloadCount('${laf.lectureArchiveFileUuid}')"
-															href="${pageContext.request.contextPath}/resource/archiveFile/${laf.lectureArchiveFileUuid}"
-															download="${laf.lectureArchiveFileOriginal}">
-															${laf.lectureArchiveFileOriginal} </a>
-														&nbsp;(${laf.lectureArchiveFileType},
+															data-uuid="${fn:escapeXml(laf.lectureArchiveFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid)"
+															href="${pageContext.request.contextPath}/resource/archiveFile/${fn:escapeXml(laf.lectureArchiveFileUuid)}"
+															download="${fn:escapeXml(laf.lectureArchiveFileOriginal)}">
+															<c:out value="${laf.lectureArchiveFileOriginal}"/> </a>
+														&nbsp;(<c:out value="${laf.lectureArchiveFileType}"/>,
 														${laf.lectureArchiveFileSize}KByte,
-														<div id="fileCount${fn:split(uuid, '.')[0]}"
+														<div id="fileCount${fn:escapeXml(fn:split(uuid, '.')[0])}"
 															style="display: inline;">다운로드 횟수 :
 															${laf.lectureArchiveFileCount}회</div>)
 													</div>
@@ -188,8 +178,6 @@
 		</div>
 		<!--   Core   -->
 		<script
-			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script
@@ -199,12 +187,5 @@
 		<!--   Argon JS   -->
 		<script
 			src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-			window.TrackJS && TrackJS.install({
-				token : "ee6fab19c5a04ac1a32a645abde4613a",
-				application : "argon-dashboard-free"
-			});
-		</script>
 	</body>
 </html>

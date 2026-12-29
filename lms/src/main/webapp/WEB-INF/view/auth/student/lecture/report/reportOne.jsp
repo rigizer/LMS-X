@@ -24,13 +24,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<script>
 			$(document).ready(function(){		
@@ -57,7 +51,7 @@
 					type:'post',
 					success: function(data){
 						let html = '다운로드 : ' + data + '회';
-						$('#fileCount' + fileId).html(html)
+						$('#fileCount' + fileId).text(html)
 					}
 				});
 			}
@@ -105,11 +99,11 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 						    			<th width="20%">제출 기간</th>
-						    			<td>${report.reportStartdate} ~ ${report.reportEnddate}</td>
+						    			<td><c:out value="${report.reportStartdate}"/> ~ <c:out value="${report.reportEnddate}"/></td>
 						    		</tr>
 									<tr>
 						    			<th>제목</th>
-						    			<td>${report.reportTitle}</td>
+						    			<td><c:out value="${report.reportTitle}"/></td>
 						    		</tr>
 						    		<tr>
 						    			<th>내용</th>
@@ -133,7 +127,7 @@
 									<div class="col-4 text-right">
 										<div id="navDiv">
 											<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/report/updateReport/${reportSubmit.reportNo}'">수정</button>
-											<button type="button" class="btn btn-sm btn-danger" onclick="location.href='${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/report/${reportSubmit.reportNo}/deleteReport/${reportSubmit.reportSubmitNo}'">삭제</button>
+											<button type="button" class="btn btn-sm btn-danger" data-post="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/report/${reportSubmit.reportNo}/deleteReport/${reportSubmit.reportSubmitNo}">삭제</button>
 										</div>
 									</div>
 								</div>
@@ -143,13 +137,13 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">제출 시간</th>
-										<td width="40%">${reportSubmit.reportSubmitCreatedate}</td>
+										<td width="40%"><c:out value="${reportSubmit.reportSubmitCreatedate}"/></td>
 										<th width="10%">수정 시간</th>
-										<td width="40%">${reportSubmit.reportSubmitUpdatedate}</td>
+										<td width="40%"><c:out value="${reportSubmit.reportSubmitUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${reportSubmit.reportSubmitTitle}</td>
+										<td colspan="3"><c:out value="${reportSubmit.reportSubmitTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -163,7 +157,7 @@
 					   							<c:set var="uuid">${rsf.reportSubmitFileUuid}</c:set>
 												<div class="row">
 													<c:if test="${reportSubmit.reportSubmitFileList[0].reportSubmitFileOriginal != null}">
-														<a onclick="fileDownloadCount('${rsf.reportSubmitFileUuid}','${rsf.reportSubmitFileCount}')" download="${rsf.reportSubmitFileOriginal}" href="${pageContext.request.contextPath}/resource/reportSubmitFile/${rsf.reportSubmitFileUuid}">${rsf.reportSubmitFileOriginal}</a>
+														<a data-uuid="${fn:escapeXml(rsf.reportSubmitFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${rsf.reportSubmitFileCount}')" download="${fn:escapeXml(rsf.reportSubmitFileOriginal)}" href="${pageContext.request.contextPath}/resource/reportSubmitFile/${fn:escapeXml(rsf.reportSubmitFileUuid)}"><c:out value="${rsf.reportSubmitFileOriginal}"/></a>
 														&nbsp;(														
 								    					<!-- 파일 사이즈 -->
 								    					<c:choose>
@@ -178,7 +172,7 @@
 								    						</c:otherwise>
 								    					</c:choose>,
 														 &nbsp;
-														<div id="fileCount${fn:split(uuid ,'.')[0]}">다운로드 : ${rsf.reportSubmitFileCount}회</div>)
+														<div id="fileCount${fn:escapeXml(fn:split(uuid ,'.')[0])}">다운로드 : ${rsf.reportSubmitFileCount}회</div>)
 													</c:if>
 													<c:if test="${reportSubmit.reportSubmitFileList[0].reportSubmitFileOriginal == null}">
 														(첨부파일이 없습니다)	
@@ -228,7 +222,7 @@
 										</c:if>
 										<!-- 평가 내용 입력이 되어 있는 경우 -->
 										<c:if test="${reportSubmit.reportSubmitFeedback != null}">
-											<td id="resultFeedback">${reportSubmit.reportSubmitFeedback}</td>
+											<td id="resultFeedback"><c:out value="${reportSubmit.reportSubmitFeedback}"/></td>
 										</c:if>
 									</tr>
 								</table>
@@ -242,7 +236,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -250,13 +243,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

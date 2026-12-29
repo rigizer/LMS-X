@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.Report;
 import gd.fintech.lms.vo.ReportSubmit;
@@ -20,7 +21,7 @@ public interface TeacherReportMapper {
 	
 	// 강사 과제 정보 조회
 	// 과제 고유번호(reportNo)를 이용
-	Report selectTeacherReportOne(int reportNo);
+	Report selectTeacherReportOne(@Param("reportNo") int reportNo, @Param("lectureNo") int lectureNo);
 	
 	// 학생 과제 제출 목록
 	// 강좌 고유번호(lectureNo), 과제 고유번호(reportNo)를 이용
@@ -36,7 +37,7 @@ public interface TeacherReportMapper {
 	
 	// 학생 과제 제출 조회
 	// 과제 제출 고유번호(reportSubmitNo)를 이용
-	List<ReportSubmit> selectTeacherReportSubmitOne(int reportSubmitNo);
+	List<ReportSubmit> selectTeacherReportSubmitOne(@Param("reportSubmitNo") int reportSubmitNo, @Param("lectureNo") int lectureNo);
 	
 	// 학생 과제 평가 입력
 	// 과제 제출 고유번호(reportSubmitNo)

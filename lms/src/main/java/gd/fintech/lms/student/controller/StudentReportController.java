@@ -1,35 +1,32 @@
 package gd.fintech.lms.student.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletRequest;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-import gd.fintech.lms.student.restservice.StudentReportRestService;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.student.service.StudentReportService;
 import gd.fintech.lms.vo.Report;
 import gd.fintech.lms.vo.ReportSubmit;
 import gd.fintech.lms.vo.ReportSubmitForm;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentReportController {
-	@Autowired StudentReportService studentReportService;
-	@Autowired StudentReportRestService studentReportRestService;
+	private final StudentReportService studentReportService;
 
 	// Logger
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 	
 	// 강사가 출제한 과제 목록
 	@GetMapping("auth/student/lecture/{lectureNo}/report/reportList/{currentPage}")
@@ -54,10 +51,7 @@ public class StudentReportController {
 			currentPage = 0;
 		}
 		// 맵에 페이지 정보 추가
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 		
 		// 과제 목록 가져오기
 		List<Report> reportList = studentReportService.selectReportListByPage(map);
@@ -118,7 +112,7 @@ public class StudentReportController {
 		String accountId = (String)session.getAttribute("loginId");
 		
 		// 출제된 과제 가져오기
-		Report report = studentReportService.selectReportOne(reportNo);
+		Report report = studentReportService.selectReportOne(reportNo, lectureNo);
 		// 제출한 과제 가져오기
 		ReportSubmit paramReportSubmit = new ReportSubmit();
 		paramReportSubmit.setAccountId(accountId);
@@ -127,7 +121,7 @@ public class StudentReportController {
 	
 		
 		// 제출된 과제가 없고, 과제 제출 기간이면 과제 작성 폼으로 이동
-		if (reportSubmit == null && studentReportRestService.selectCheckReportSubmitDate(reportNo) > 0) {
+		if (reportSubmit == null && studentReportService.isSubmitPeriod(reportNo, lectureNo)) {
 			return "redirect:/auth/student/lecture/" + lectureNo + "/report/insertReport/" + reportNo;
 		}
 		
@@ -145,7 +139,7 @@ public class StudentReportController {
 			@PathVariable(name = "reportNo") int reportNo) {
 		
 		// 출제된 과제 가져오기
-		Report report = studentReportService.selectReportOne(reportNo);
+		Report report = studentReportService.selectReportOne(reportNo, lectureNo);
 
 		model.addAttribute("lectureNo", lectureNo);
 		model.addAttribute("report", report);
@@ -155,8 +149,7 @@ public class StudentReportController {
 	
 	// 과제 제출 액션
 	@PostMapping("auth/student/lecture/{lectureNo}/report/insertReport")
-	public String insertReport(HttpServletRequest httprequest,
-			ReportSubmitForm reportSubmitForm, ServletRequest request,
+	public String insertReport(ReportSubmitForm reportSubmitForm, ServletRequest request,
 			@PathVariable(name = "lectureNo") int lectureNo) {
 		// 세션에서 아이디 가져오기
 		HttpSession session = ((HttpServletRequest)request).getSession();	
@@ -165,10 +158,7 @@ public class StudentReportController {
 		reportSubmitForm.setAccountId(accountId);
 		reportSubmitForm.setReportSubmitWriter(studentName);
 		
-		// logger
-		logger.trace("reportSubmitForm["+reportSubmitForm+"]");
-		
-		studentReportService.insertReportSubmit(reportSubmitForm, httprequest);
+		studentReportService.insertReportSubmit(reportSubmitForm, lectureNo);
 		
 		return "redirect:/auth/student/lecture/" + lectureNo + "/report/reportOne/" + reportSubmitForm.getReportNo();
 	}
@@ -183,12 +173,12 @@ public class StudentReportController {
 		String accountId = (String)session.getAttribute("loginId");
 		
 		// 출제된 과제 가져오기
-		Report report = studentReportService.selectReportOne(reportNo);
+		Report report = studentReportService.selectReportOne(reportNo, lectureNo);
 		// 제출한 과제 가져오기
 		ReportSubmit paramReportSubmit = new ReportSubmit();
 		paramReportSubmit.setAccountId(accountId);
 		paramReportSubmit.setReportNo(reportNo);
-		ReportSubmit reportSubmit = studentReportService.selectReportSubmitOne(paramReportSubmit);
+		ReportSubmit reportSubmit = Access.found(studentReportService.selectReportSubmitOne(paramReportSubmit));
 		
 		model.addAttribute("lectureNo", lectureNo);
 		model.addAttribute("report", report);
@@ -199,22 +189,25 @@ public class StudentReportController {
 	
 	// 과제 제출 수정 액션
 	@PostMapping("auth/student/lecture/{lectureNo}/report/updateReport")
-	public String updateReport(HttpServletRequest httprequest,
-			ReportSubmitForm reportSubmitForm, ServletRequest request,
+	public String updateReport(ReportSubmitForm reportSubmitForm, ServletRequest request,
 			@PathVariable(name = "lectureNo") int lectureNo) {
 
-		studentReportService.updateReportSubmit(reportSubmitForm, httprequest);
+		// 세션에서 아이디 가져오기
+		HttpSession session = ((HttpServletRequest)request).getSession();	
+		reportSubmitForm.setAccountId((String)session.getAttribute("loginId"));
+		
+		studentReportService.updateReportSubmit(reportSubmitForm, lectureNo);
 		return "redirect:/auth/student/lecture/" + lectureNo + "/report/reportOne/" + reportSubmitForm.getReportNo();
 	}
 	
 	// 제출한 과제 삭제하기
-	@GetMapping("auth/student/lecture/{lectureNo}/report/{reportNo}/deleteReport/{reportSubmitNo}")
-	public String deleteReport(HttpServletRequest request,
+	@PostMapping("auth/student/lecture/{lectureNo}/report/{reportNo}/deleteReport/{reportSubmitNo}")
+	public String deleteReport(HttpSession session,
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "reportNo") int reportNo,
 			@PathVariable(name = "reportSubmitNo") int reportSubmitNo){
 		
-		studentReportService.deleteReportSubmit(reportSubmitNo, request);
+		studentReportService.deleteReportSubmit(reportSubmitNo, reportNo, lectureNo, (String)session.getAttribute("loginId"));
 		
 		return "redirect:/auth/student/lecture/" + lectureNo + "/report/insertReport/" + reportNo;
 	}

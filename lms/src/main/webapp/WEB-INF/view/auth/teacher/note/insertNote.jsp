@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -22,13 +23,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<script>
 			$(document).ready(function(){
@@ -41,7 +36,7 @@
 						type:'get',
 						success: function(data){									
 							$(data).each(function(key, value) {
-								$('#selectAccount').append('<div><button type="button" class="selectAccountBtn form-control" name="selectAccountRadio" id="' + value.accountId + '" value="' + value.accountName + '">'+ value.accountName + '(' + value.accountId + ')' + '</button></div>');
+								$('#selectAccount').append($('<div>').append($('<button type="button" class="selectAccountBtn form-control" name="selectAccountRadio">').attr('id', value.accountId).val(value.accountName).text(value.accountName + '(' + value.accountId + ')')));
 							});
 
 							// 계정 한개 선택시
@@ -97,6 +92,7 @@
 			<div class="container-fluid mt--7"> 
 				<!-- Table -->
 				<form id="insertNoteForm" method="post" action="${pageContext.request.contextPath}/auth/teacher/note/insertNote">
+					<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 					<div class="row">
 						<div class="col">
 							<div class="card shadow">
@@ -113,8 +109,8 @@
 									</div>
 								</div>
 								<div class="table-responsive"> 		
-								    <input type="hidden" id="noteReceiverId" name="noteReceiverId" value="${accountId}">
-								    <input type="hidden" id="noteReceiverName" name="noteReceiverName" value="${accountName}">
+								    <input type="hidden" id="noteReceiverId" name="noteReceiverId" value="${fn:escapeXml(accountId)}">
+								    <input type="hidden" id="noteReceiverName" name="noteReceiverName" value="${fn:escapeXml(accountName)}">
 								
 									<table class="table align-items-center table-flush">
 										<tr>
@@ -131,7 +127,7 @@
 								    					<input class="form-control" type="text" id="searchAccountText">
 								    				</c:if>
 								    				<c:if test="${!empty accountId}">
-								    					<input class="form-control" type="text" id="searchAccountText" value="${accountId}(${accountName})">
+								    					<input class="form-control" type="text" id="searchAccountText" value="${fn:escapeXml(accountId)}(${fn:escapeXml(accountName)})">
 								    				</c:if>
 								    				<div class="input-group-append">
 														<button type="button" id="searchAccountBtn" class="btn btn-primary">검색</button>
@@ -158,7 +154,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -166,13 +161,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

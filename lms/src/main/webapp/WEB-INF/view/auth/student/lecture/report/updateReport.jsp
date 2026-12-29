@@ -19,9 +19,9 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<!-- NAVER SmartEditor2 스크립트 -->
-		<script src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
+		<script src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
 		<script>
 			$(document).ready(function(){	
 				// 과제가 제출기간이 맞는지 확인
@@ -95,7 +95,7 @@
 					let fileId = uuid.split('.')[0];
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/student/lecture/report/deleteReportSubmitFileOne/' + uuid,
-						type:'get',
+						type:'post',
 						success: function(){
 							$('#' + fileId).remove();
 						}
@@ -159,11 +159,11 @@
 							<table class="table">
 					    		<tr>
 					    			<th width="20%">제목</th>
-					    			<td>${report.reportTitle}</td>
+					    			<td><c:out value="${report.reportTitle}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>제출 기간</th>
-					    			<td>${report.reportStartdate} ~ ${report.reportEnddate}</td>
+					    			<td><c:out value="${report.reportStartdate}"/> ~ <c:out value="${report.reportEnddate}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>내용</th>
@@ -191,7 +191,8 @@
 								
 						    <!-- 과제 제출 수정 폼 -->
 						    <div>
-						    	<form id="reportSubmitForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${report.lectureNo}/report/updateReport">   	
+						    	<form id="reportSubmitForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${report.lectureNo}/report/updateReport">
+						    		<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">   	
 						    		<input id="lectureNo" type="hidden" name="lectureNo" value="${lectureNo}"> 	
 						    		<input id="reportNo" type="hidden" name="reportNo" value="${reportNo}">
 						    		<input id="reportSubmitNo" type="hidden" name="reportSubmitNo" value="${reportSubmit.reportSubmitNo}">
@@ -199,11 +200,11 @@
 							    	<table class="table">
 							    		<tr>
 							    			<th width="20%">제목</th>
-							    			<td><input class="form-control" id="reportSubmitTitle" type="text" name="reportSubmitTitle" value="${reportSubmit.reportSubmitTitle}"></td>
+							    			<td><input class="form-control" id="reportSubmitTitle" type="text" name="reportSubmitTitle" value="${fn:escapeXml(reportSubmit.reportSubmitTitle)}"></td>
 							    		</tr>
 							    		<tr>
 							    			<th>내용</th>
-							    			<td style="width:100%;"><textarea rows="22" cols="10" wrap="hard" name="reportSubmitContent" id="reportSubmitContent" style="width:100%;">${reportSubmit.reportSubmitContent}</textarea></td>
+							    			<td style="width:100%;"><textarea rows="22" cols="10" wrap="hard" name="reportSubmitContent" id="reportSubmitContent" style="width:100%;">${fn:escapeXml(reportSubmit.reportSubmitContent)}</textarea></td>
 							    		</tr>
 							    	</table>
 							    	<!-- 첨부파일 -->
@@ -218,8 +219,8 @@
 									    		<c:forEach items="${reportSubmit.reportSubmitFileList}" var="rsf">
 									    			<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 						      						<c:set var="uuid">${rsf.reportSubmitFileUuid}</c:set>
-									    			<tr id="${fn:split(uuid ,'.')[0]}">
-									    				<td>${rsf.reportSubmitFileOriginal}</td>
+									    			<tr id="${fn:escapeXml(fn:split(uuid ,'.')[0])}">
+									    				<td><c:out value="${rsf.reportSubmitFileOriginal}"/></td>
 									    				<!-- 파일 사이즈 -->
 									    				<td>
 									    					<c:choose>
@@ -235,7 +236,7 @@
 									    					</c:choose>
 									    				</td>
 									    				<td id="fileCount">다운 횟수 : ${rsf.reportSubmitFileCount}회</td>
-									    				<td><button class="deleteReportSubmitFileOneBtn btn btn-outline-danger" value="${rsf.reportSubmitFileUuid}" type="button">X</button></td>
+									    				<td><button class="deleteReportSubmitFileOneBtn btn btn-outline-danger" value="${fn:escapeXml(rsf.reportSubmitFileUuid)}" type="button">X</button></td>
 									    			</tr>
 									    		</c:forEach>
 								    		</c:if>
@@ -277,19 +278,10 @@
 			</div>		
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
 </html>

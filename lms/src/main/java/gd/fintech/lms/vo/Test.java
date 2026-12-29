@@ -14,5 +14,5 @@ public class Test {
 	private String	testCreatedate;		// 시험 생성 일시
 	private String	testUpdatedate;		// 시험 업데이트 일시
 	
-	private int 	totalScore;		// 학생의 시험 총 점수
+	private Integer	totalScore;		// 학생의 시험 총 점수 (평가가 끝나기 전에는 null)
 }

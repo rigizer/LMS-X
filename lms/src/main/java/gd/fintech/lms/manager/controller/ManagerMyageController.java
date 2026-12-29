@@ -1,16 +1,14 @@
 package gd.fintech.lms.manager.controller;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.service.ManagerMypageService;
 import gd.fintech.lms.vo.Career;
@@ -20,10 +18,10 @@ import gd.fintech.lms.vo.ManagerForm;
 import gd.fintech.lms.vo.MypageImage;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerMyageController {
-	@Autowired private ManagerMypageService managerMypageService;
+	private final ManagerMypageService managerMypageService;
 	
-	private static final Logger log = LoggerFactory.getLogger(ManagerMyageController.class);
 	
 	// 운영자 마이페이지
 	@GetMapping("/auth/manager/mypage/mypageOne")
@@ -32,8 +30,7 @@ public class ManagerMyageController {
 		String accountId = (String)session.getAttribute("loginId");
 		Manager manager = managerMypageService.selectManagerMypage(accountId);
 		
-		log.debug(manager.toString());
-		
+
 		//운영자 이미지 찾기
 		MypageImage mypageImage = managerMypageService.selectManagerImage(accountId);
 		if (mypageImage != null) {
@@ -53,9 +50,11 @@ public class ManagerMyageController {
 		return "auth/manager/mypage/updateMypage";
 	}
 	@PostMapping("/auth/manager/mypage/updateMypage")
-	public String updateMypage(ManagerForm managerForm, HttpServletRequest request) {
+	public String updateMypage(ManagerForm managerForm, HttpSession session) {
+		// 수정 대상은 요청 값이 아니라 로그인한 계정
+		managerForm.setManagerId((String)session.getAttribute("loginId"));
 		
-		managerMypageService.updateManagerMypage(managerForm, request);
+		managerMypageService.updateManagerMypage(managerForm);
 		return "redirect:/auth/manager/mypage/mypageOne";
 	}
 	
@@ -70,7 +69,7 @@ public class ManagerMyageController {
 	}
 	
 	// 운영자 마이페이지 경력 삭제
-	@GetMapping("/auth/manager/mypage/deleteMypageCareer/{careerNo}")
+	@PostMapping("/auth/manager/mypage/deleteMypageCareer/{careerNo}")
 	public String deleteMypageCareer(HttpSession session, @PathVariable(name="careerNo") int careerNo) {
 		String accountId = (String)session.getAttribute("loginId");
 		
@@ -80,7 +79,8 @@ public class ManagerMyageController {
 	
 	// 운영자 마이페이지 경력 추가
 	@PostMapping("/auth/manager/mypage/insertMypageCareer")
-	public String insertMypageCareer(Career career) {
+	public String insertMypageCareer(Career career, HttpSession session) {
+		career.setAccountId((String)session.getAttribute("loginId"));
 		
 		managerMypageService.insertManagerMypageCareer(career);
 		return "redirect:/auth/manager/mypage/updateMypageCareerAndLicense";
@@ -88,7 +88,8 @@ public class ManagerMyageController {
 	
 	// 운영자 마이페이지 자격증 추가
 	@PostMapping("/auth/manager/mypage/insertMypageLicense")
-	public String insertMypageLicense(License license) { 
+	public String insertMypageLicense(License license, HttpSession session) {
+		license.setAccountId((String)session.getAttribute("loginId"));
 		
 		managerMypageService.insertManagerMypageLicense(license);
 		
@@ -96,7 +97,7 @@ public class ManagerMyageController {
 		
 	}
 	// 운영자 마이페이지 자격증 삭제
-	@GetMapping("/auth/manager/mypage/deleteMypageLicense/{licenseNo}")
+	@PostMapping("/auth/manager/mypage/deleteMypageLicense/{licenseNo}")
 	public String deleteMypageLicense(HttpSession session, @PathVariable(name="licenseNo") int licenseNo) { 
 		
 		String accountId = (String)session.getAttribute("loginId");

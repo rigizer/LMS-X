@@ -20,7 +20,7 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>			
 			// 다운로드 횟수 증가 시키기
 			function fileDownloadCount(paramUuid){
@@ -30,7 +30,7 @@
 					type:'post',
 					success: function(data){
 						let html = data + '회';
-						$('#fileCount' + fileId).html(html)
+						$('#fileCount' + fileId).text(html)
 					}
 				});
 			}
@@ -75,13 +75,13 @@
 						<c:if test="${!empty syllabus}">
 							<tr>
 								<th width="10%">업로드 날짜</th>
-								<td width="40%">${syllabus.syllabusFileCreatedate}</td>
+								<td width="40%"><c:out value="${syllabus.syllabusFileCreatedate}"/></td>
 								<th width="10%">다운로드</th>
-								<td width="40%" id="fileCount${fn:split(uuid ,'.')[0]}">${syllabus.syllabusFileCount}회</td>
+								<td width="40%" id="fileCount${fn:escapeXml(fn:split(uuid ,'.')[0])}">${syllabus.syllabusFileCount}회</td>
 							</tr>
 							<tr>
 								<th>파일 이름</th>
-								<td><a onclick="fileDownloadCount('${syllabus.syllabusFileUuid}','${syllabus.syllabusFileCount}')" download="${syllabus.syllabusFileOriginal}" href="${pageContext.request.contextPath}/resource/syllabusFile/${syllabus.syllabusFileUuid}">${syllabus.syllabusFileOriginal}</a></td>
+								<td><a data-uuid="${fn:escapeXml(syllabus.syllabusFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${syllabus.syllabusFileCount}')" download="${fn:escapeXml(syllabus.syllabusFileOriginal)}" href="${pageContext.request.contextPath}/resource/syllabusFile/${fn:escapeXml(syllabus.syllabusFileUuid)}"><c:out value="${syllabus.syllabusFileOriginal}"/></a></td>
 								<th>크기</th>
 								<!-- 크기 -->
 								<td>
@@ -112,20 +112,11 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>	
 	</body>
 </html>

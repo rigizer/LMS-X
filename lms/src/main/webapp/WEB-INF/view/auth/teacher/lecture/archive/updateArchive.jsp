@@ -23,13 +23,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			textarea {
@@ -38,7 +32,7 @@
 		</style>
 		
 		<!-- NAVER SmartEditor2 스크립트 -->
-		<script src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
+		<script src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
 		
 		<!-- jQuery를 이용하여 유효성 검사 -->
 		<script>
@@ -110,7 +104,7 @@
 					let fileId = uuid.split('.')[0];
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/archive/deleteArchiveFileOne/' + uuid,
-						type:'get',
+						type:'post',
 						success: function(){
 							$('#' + fileId).remove();
 						}
@@ -153,6 +147,7 @@
 			<div class="container-fluid mt--7">
 				<!-- Form -->
 				<form method="post" action="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/archive/updateArchive" enctype="multipart/form-data" id="lectureArchiveForm">
+					<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 					<!-- Table -->
 					<div class="row">
 						<div class="col">
@@ -178,22 +173,22 @@
 									<input type="hidden" name="lectureNo" value="${lectureNo}">
 									
 									<!-- 강사 아이디 -->
-									<input type="hidden" name="accountId" value="${sessionScope.loginId}">
+									<input type="hidden" name="accountId" value="${fn:escapeXml(sessionScope.loginId)}">
 									
 									<!-- 강사 이름 -->
-									<input type="hidden" name="lectureArchiveWriter" value="${sessionScope.loginName}">
+									<input type="hidden" name="lectureArchiveWriter" value="${fn:escapeXml(sessionScope.loginName)}">
 									<table class="table align-items-center table-flush">
 										<tr>
 											<th width="20%">제목</th>
 											<td width="80%">
-												<input type="text" class="form-control" name="lectureArchiveTitle" id="lectureArchiveTitle" value="${lectureArchive[0].lectureArchiveTitle}">
+												<input type="text" class="form-control" name="lectureArchiveTitle" id="lectureArchiveTitle" value="${fn:escapeXml(lectureArchive[0].lectureArchiveTitle)}">
 												<div class="msgDiv" id="lectureArchiveTitleMsg"></div>
 											</td>
 										</tr>
 										<tr>
 											<th>내용</th>
 											<td>
-												<textarea class="form-control" name="lectureArchiveContent" id="lectureArchiveContent" style="width:100%">${lectureArchive[0].lectureArchiveContent}</textarea>
+												<textarea class="form-control" name="lectureArchiveContent" id="lectureArchiveContent" style="width:100%">${fn:escapeXml(lectureArchive[0].lectureArchiveContent)}</textarea>
 												<div class="msgDiv" id="lectureArchiveContentMsg"></div>
 											</td>
 										</tr>
@@ -205,10 +200,10 @@
 														<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 					      								<c:set var="uuid">${laf.lectureArchiveFileUuid}</c:set>
 														
-														<div class="input-group mb-3" id="${fn:split(uuid ,'.')[0]}">
-															<input type="text" class="form-control" value="${laf.lectureArchiveFileOriginal}" readonly="readonly">
+														<div class="input-group mb-3" id="${fn:escapeXml(fn:split(uuid ,'.')[0])}">
+															<input type="text" class="form-control" value="${fn:escapeXml(laf.lectureArchiveFileOriginal)}" readonly="readonly">
 															<div class="input-group-append">
-																<button type="button" class="btn btn-sm btn-danger deleteArchiveFileOneBtn" value="${laf.lectureArchiveFileUuid}">파일 삭제</button>
+																<button type="button" class="btn btn-sm btn-danger deleteArchiveFileOneBtn" value="${fn:escapeXml(laf.lectureArchiveFileUuid)}">파일 삭제</button>
 															</div>
 														</div>
 													</c:forEach>
@@ -270,7 +265,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -278,13 +272,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

@@ -22,13 +22,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -87,11 +81,11 @@
 									</thead>
 									<tbody>
 										<tr>
-											<td>${lecture.subject.subjectName}</td>
-											<td>${lecture.lectureName}</td>
-											<td>${lecture.teacherName}</td>
-											<td>${lecture.lectureStartdate}</td>
-											<td>${lecture.lectureEnddate}</td>
+											<td><c:out value="${lecture.subject.subjectName}"/></td>
+											<td><c:out value="${lecture.lectureName}"/></td>
+											<td><c:out value="${lecture.teacherName}"/></td>
+											<td><c:out value="${lecture.lectureStartdate}"/></td>
+											<td><c:out value="${lecture.lectureEnddate}"/></td>
 										</tr>
 									</tbody>
 								</table>
@@ -133,9 +127,9 @@
 												<tr>
 													<td width="15%">${lnl.lectureNoticeNo}</td>
 													<td width="45%">
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lnl.lectureNo}/notice/noticeOne/${lnl.lectureNoticeNo}">${lnl.lectureNoticeTitle}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lnl.lectureNo}/notice/noticeOne/${lnl.lectureNoticeNo}"><c:out value="${lnl.lectureNoticeTitle}"/></a>
 													</td>
-													<td width="20%">${lnl.lectureNoticeCreatedate}</td>
+													<td width="20%"><c:out value="${lnl.lectureNoticeCreatedate}"/></td>
 													<td width="20%">${lnl.lectureNoticeCount}</td>
 												</tr>
 											</c:forEach>
@@ -157,7 +151,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -165,13 +158,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

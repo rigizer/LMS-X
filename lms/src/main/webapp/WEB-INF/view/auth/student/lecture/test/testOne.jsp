@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -16,7 +17,7 @@
 		<link href="${pageContext.request.contextPath}/assets/js/plugins/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){	
 				
@@ -134,11 +135,11 @@
 								    				문제${m.multiplechoiceId} - 
 								    			</th>
 								    			<th>
-								    				${m.multiplechoiceQuestion}	
+								    				<c:out value="${m.multiplechoiceQuestion}"/>	
 								    			</th>
 								    			<th width="10%">
 								    				<div class="text-right">		    		
-								    					배점 : ${m.multiplechoiceScore}
+								    					배점 : <c:out value="${m.multiplechoiceScore}"/>
 								    				</div>
 								    			</th>
 								    		</tr>
@@ -149,13 +150,13 @@
 									    		<!-- c:otherwise = 학생이 체크한 정답이 아닐경우 -->
 									    		<c:choose>
 									    			<c:when test="${m.answersheetList[0].answerSelect == me.multiplechoiceExampleId}">
-								    					<td><input checked="checked" type="radio" name="submit${me.multiplechoiceNo}" class="submit${me.multiplechoiceNo}" id="${me.multiplechoiceNo}" value="${me.multiplechoiceExampleId}"> ${me.multiplechoiceExampleId}번</td>			    			
+								    					<td><input checked="checked" type="radio" name="submit${me.multiplechoiceNo}" class="submit${me.multiplechoiceNo}" id="${me.multiplechoiceNo}" value="${fn:escapeXml(me.multiplechoiceExampleId)}"> <c:out value="${me.multiplechoiceExampleId}"/>번</td>			    			
 									    			</c:when>
 									    			<c:otherwise>
-								    					<td><input type="radio" name="submit${me.multiplechoiceNo}" class="submit${me.multiplechoiceNo}" id="${me.multiplechoiceNo}" value="${me.multiplechoiceExampleId}"> ${me.multiplechoiceExampleId}번</td>			    							    		
+								    					<td><input type="radio" name="submit${me.multiplechoiceNo}" class="submit${me.multiplechoiceNo}" id="${me.multiplechoiceNo}" value="${fn:escapeXml(me.multiplechoiceExampleId)}"> <c:out value="${me.multiplechoiceExampleId}"/>번</td>			    							    		
 									    			</c:otherwise>
 									    		</c:choose>
-								    			<td colspan="2">${me.multiplechoiceExampleContent}</td>
+								    			<td colspan="2"><c:out value="${me.multiplechoiceExampleContent}"/></td>
 									   		</tr>
 								    	</c:forEach>
 							    	</table>
@@ -192,20 +193,11 @@
 			</div>		
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
   	</body>
 </html>

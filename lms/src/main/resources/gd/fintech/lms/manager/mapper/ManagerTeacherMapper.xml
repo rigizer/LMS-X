@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gd.fintech.lms.manager.mapper.ManagerTeacherMapper"> 
+	<!-- 강좌 페이지 강사 리스트 -->
+	<select id="selectTeacherList" resultType="gd.fintech.lms.vo.Teacher">
+		SELECT 
+			teacher_id teacherId,
+			teacher_email teacherEmail,
+			teacher_name teacherName,
+			teacher_phone teacherPhone,
+			teacher_gender teacherGender,
+			teacher_birth teacherBirth,
+			teacher_accessdate teacherAccessdate
+		FROM
+			teacher
+	</select>
+	
+	<resultMap type="gd.fintech.lms.vo.Teacher" id="selectTeacherListByPageResult">
+		<result property="teacherId" column="teacher_id" />
+		<result property="teacherEmail" column="teacher_email" />
+		<result property="teacherName" column="teacher_name" />
+		<result property="teacherPhone" column="teacher_phone" />
+		<result property="teacherGender" column="teacher_gender" />
+		<result property="teacherBirth" column="teacher_birth" />
+		<result property="teacherAccessdate" column="teacher_accessdate" />
+		<collection property="account" ofType="gd.fintech.lms.vo.Account">
+			<result property="accountState" column="account_state" />
+		</collection>
+	</resultMap>
+	
+	<!-- 강사목록 리스트와 페이징 -->
+	<select id="selectTeacherListByPage" parameterType="java.util.Map" resultMap="selectTeacherListByPageResult">
+		SELECT 
+			teacher_id,
+			teacher_email,
+			teacher_name,
+			teacher_phone,
+			teacher_gender,
+			teacher_birth,
+			a.account_state,
+			teacher_accessdate
+		FROM
+			teacher t
+		JOIN
+			account a ON
+			a.account_id = t.teacher_id
+		<where>
+			<if test="searchText != ''">
+				AND teacher_id LIKE CONCAT('%',#{searchText},'%')
+			</if>
+		</where>
+		ORDER BY
+			teacher_accessdate DESC
+		LIMIT
+			#{beginRow}, #{rowPerPage}
+	</select>
+	
+	<!-- 강사목록 페이징 카운트 -->
+	<select id="selectTeacherCount" resultType="int">
+		SELECT
+			COUNT(*)
+		FROM
+			teacher
+		<where>
+			<if test="searchText != ''">
+				AND teacher_id LIKE CONCAT('%',#{searchText},'%')
+			</if>
+		</where>
+	</select>
+	
+	<resultMap type="gd.fintech.lms.vo.Teacher" id="selectTeacherOneInfomation">
+		<result property="teacherId" column="teacher_id"/>
+		<result property="teacherEmail" column="teacher_email"/>
+		<result property="teacherName" column="teacher_name"/>
+		<result property="teacherPhone" column="teacher_phone"/>
+		<result property="teacherGender" column="teacher_gender"/>
+		<result property="teacherBirth" column="teacher_birth"/>
+		<result property="teacherAddressMain" column="teacher_address_main"/>
+		<result property="teacherAddressSub" column="teacher_address_sub"/>
+		<result property="teacherInfo" column="teacher_info"/>
+		<result property="teacherAccessdate" column="teacher_accessdate"/>
+		<result property="teacherUpdatedate" column="teacher_updatedate"/>
+		<collection property="careerList"  ofType="gd.fintech.lms.vo.Career">
+			<result property="careerNo" column="career_no"/>
+			<result property="accountId" column="account_id"/>
+			<result property="careerContent" column="career_content"/>
+			<result property="careerStartdate" column="career_startdate"/>
+			<result property="careerEnddate" column="career_enddate"/>
+		</collection>
+		<collection property="licenseList" ofType="gd.fintech.lms.vo.License">
+			<result property="licenseNo" column="license_no"/>
+			<result property="accountId" column="account_id"/>
+			<result property="licenseNumber" column="license_number"/>
+			<result property="licenseName" column="license_name"/>
+			<result property="licenseAgency" column="license_agency"/>
+			<result property="licenseGetdate" column="license_getdate"/>
+		</collection>
+	</resultMap>
+	
+	<!-- 강사목록 상세보기 -->
+	<select id="selectTeacherOne" parameterType="String" resultMap="selectTeacherOneInfomation">
+		SELECT 
+			t.teacher_id,
+			t.teacher_email,
+			t.teacher_name,
+			t.teacher_phone,
+			t.teacher_gender,
+			t.teacher_birth,
+			t.teacher_address_main,
+			t.teacher_address_sub,
+			t.teacher_info,
+			c.career_content,
+			c.career_startdate,
+			c.career_enddate,
+			l.license_number,
+			l.license_name,
+			l.license_agency,
+			l.license_getdate,
+			t.teacher_accessdate,
+			t.teacher_updatedate
+		FROM
+			teacher AS t 
+		LEFT JOIN
+			career AS c ON
+			t.teacher_id = c.account_id
+		LEFT JOIN
+			license  AS l ON
+			c.account_id = l.account_id
+		WHERE
+			teacher_id = #{teacherId}
+	</select>
+	
+	<!-- 이미지 조회 -->
+	<select id="selectTeacherImage" parameterType="String" resultType="gd.fintech.lms.vo.MypageImage">
+		SELECT
+			mypage_image_uuid mypageImageUuid
+		FROM
+			mypage_image
+		WHERE
+			account_id = #{accountId}
+	</select> 
+	
+	<!-- 강사 승인대기 목록 -->
+	<select id="selectTeacherQueueListByPage" parameterType="java.util.Map" resultType="gd.fintech.lms.vo.TeacherQueue">
+		SELECT
+			teacher_id teacherId,
+			teacher_email teacherEmail,
+			teacher_name teacherName,
+			teacher_phone teacherPhone,
+			teacher_gender teacherGender,
+			teacher_birth teacherBirth,
+			teacher_address_main teacherAddressMain,
+			teacher_address_sub teacherAddressSub
+		FROM
+			teacher_queue
+		LIMIT 
+			#{beginRow}, #{rowPerPage}
+	</select>
+	
+	<!-- 강사 승인대기 페이징 카운트 -->
+	<select id="selectTeacherQueueCount" resultType="int">
+		SELECT
+			count(*)
+		FROM
+			teacher_queue
+	</select>
+	
+	<!-- 강사 승인대기 테이블 삭제 -->
+	<delete id="deleteTeacherQueue" parameterType="String">
+		DELETE FROM
+			teacher_queue
+		WHERE
+			teacher_id = #{accountId}
+	</delete>
+	
+	<!-- 계정 삭제 -->
+	<delete id="deleteAccount">
+		DELETE FROM
+			account
+		WHERE
+			account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state = '대기'
+	</delete>
+	
+	<!-- 계정 상태 업데이트 -->
+	<update id="updateAccountState" parameterType="gd.fintech.lms.vo.Account">
+		UPDATE 
+			account
+		SET 
+			account_state = #{accountState},
+			account_updatedate = now()
+		WHERE
+			account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state = '대기'
+	</update>
+	
+	<!-- 강사 승인대기 상세 -->
+	<select id="selectTeacherQueueOne" parameterType="String" resultType="gd.fintech.lms.vo.Teacher">
+		SELECT
+			teacher_id teacherId,
+			teacher_email teacherEmail,
+			teacher_name teacherName,
+			teacher_phone teacherPhone,
+			teacher_gender teacherGender,
+			teacher_birth teacherBirth,
+			teacher_address_main teacherAddressMain,
+			teacher_address_sub teacherAddressSub
+		FROM
+			teacher_queue
+		WHERE
+			teacher_id = #{accountId}
+	</select>
+	
+	<!-- 강사 테이블 추가 -->
+	<insert id="insertTeacher" parameterType="gd.fintech.lms.vo.Teacher">
+		INSERT INTO teacher (
+			teacher_id,
+			teacher_email,
+			teacher_name,
+			teacher_phone,
+			teacher_gender,
+			teacher_birth,
+			teacher_address_main,
+			teacher_address_sub,
+			teacher_accessdate,
+			teacher_updatedate,
+			manager_id_access,
+			teacher_info
+		) VALUES (
+			#{teacherId},
+			#{teacherEmail},
+			#{teacherName},
+			#{teacherPhone},
+			#{teacherGender},
+			#{teacherBirth},
+			#{teacherAddressMain},
+			#{teacherAddressSub},
+			now(),
+			now(),
+			#{managerIdAccess},
+			#{teacherInfo}
+		)
+	</insert>
+	
+	<!-- 강사 탈퇴 -->
+	<!-- 강사 정보 삭제  -->
+	<update id="updateTeacherAccount" parameterType="gd.fintech.lms.vo.Account">
+		UPDATE
+			account
+		SET
+			account_state = #{accountState},
+			account_updatedate = now()
+		WHERE
+			account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state IN ('활성화', '휴면')
+	</update>
+	<delete id="deleteTeacher" parameterType="String">
+		DELETE FROM
+			teacher 
+		WHERE
+			teacher_id = #{accountId}
+	</delete>
+	
+	<!-- 강사 경력 삭제 -->
+	<delete id="deleteTeacherCareer" parameterType="String">
+		DELETE FROM
+			career
+		WHERE
+			account_id = #{accountId}
+	</delete>
+	
+	<!-- 강사 자격증 삭제 -->
+	<delete id="delteTeacherLicense" parameterType="String">
+		DELETE FROM
+			license
+		WHERE
+			account_id = #{accountId}
+	</delete>
+	
+	<!-- 강사 이미지 삭제 -->
+	<delete id="deleteTeacherImage" parameterType="String">
+		DELETE FROM
+			mypage_image
+		WHERE
+			account_id = #{accountId}
+	</delete>
+	
+	<!-- 강사 휴면 해제 -->
+	<update id="dormantTeacher">
+		UPDATE 
+		   account 
+		SET 
+		   account_state = '활성화', 
+		   account_updatedate = NOW()
+		WHERE 
+		   account_id = #{accountId} AND
+			account_level = 2 AND
+			account_state = '휴면'
+	</update>
+</mapper>

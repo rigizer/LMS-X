@@ -1,16 +1,14 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.service.ManagerQuestionCommentService;
 import gd.fintech.lms.manager.service.ManagerQuestionService;
@@ -18,9 +16,10 @@ import gd.fintech.lms.vo.Question;
 import gd.fintech.lms.vo.QuestionComment;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerQuestionController {
-	@Autowired private ManagerQuestionService managerQuestionService;
-	@Autowired private ManagerQuestionCommentService managerQuestionCommentService;
+	private final ManagerQuestionService managerQuestionService;
+	private final ManagerQuestionCommentService managerQuestionCommentService;
 	
 	// 강의에 대한 질문 게시판 목록
 	@GetMapping("/auth/manager/lecture/{lectureNo}/question/questionList/{currentPage}")
@@ -97,11 +96,11 @@ public class ManagerQuestionController {
 	}
 	
 	// 질문 삭제
-	@GetMapping("/auth/manager/lecture/{lectureNo}/question/deleteQuestion/{questionNo}")
-	public String deleteQuestion(HttpServletRequest request,
+	@PostMapping("/auth/manager/lecture/{lectureNo}/question/deleteQuestion/{questionNo}")
+	public String deleteQuestion(
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo) {
-		managerQuestionService.deleteManagerQuestion(questionNo, request);
+		managerQuestionService.deleteManagerQuestion(questionNo);
 		return "redirect:/auth/manager/lecture/" + lectureNo + "/question/questionList/1";
 	}
 	
@@ -119,25 +118,18 @@ public class ManagerQuestionController {
 		// 시작 페이지 계산
 		int beginRow = (currentPage - 1) * rowPerPage;
 		
-		System.out.println("조회수증가 실행");
 		// 조회수 증가
 		managerQuestionService.updateManagerQuestionCountUp(questionNo);
-		System.out.println("조회수증가 종료");
 		
-		System.out.println("질문조회 실행");
 		// 질문 조회
 		Question question = managerQuestionService.getManagerQuestionOne(questionNo);
-		System.out.println("질문조회 종료");
 		
-		System.out.println("댓글목록 실행");
 		// 댓글 목록
 		List<QuestionComment> questionComment = managerQuestionCommentService.getManagerQuestionCommentListByPage(questionNo, beginRow, rowPerPage);
-		System.out.println("댓글목록 종료");
 		
 		// 페이징 코드
 		// 현재 페이지 수
 		int totalCount = managerQuestionCommentService.getManagerCountQuestionComment(questionNo);
-		System.out.println(totalCount);
 		
 		// 마지막 페이지
 		int lastPage = totalCount / rowPerPage;

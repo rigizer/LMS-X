@@ -18,8 +18,8 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
-		<!-- jQuery / Ajax Google CDN -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<!-- jQuery library -->
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<!-- reCAPTCHA -->
 		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 		
@@ -31,8 +31,9 @@
 				$('#idCheck').click(function() {
 					if ($('#accountId').val().replace(/(\s*)/g, "") != "") {
 						$.ajax({
-							url : '${pageContext.request.contextPath}/signup/accountIdCheck/'+$('#accountId').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/signup/accountIdCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val() },
 							success : function(data) {
 								if ($('#accountId').val().length < 4 || $('#accountId').val().length > 12) {
 									$('#accountId').focus();
@@ -69,8 +70,9 @@
 						} else {
 							
 							$.ajax({
-								url : '${pageContext.request.contextPath}/signup/emailCheck/'+$('#managerEmail').val(),
-								type : 'get',
+								url : '${pageContext.request.contextPath}/signup/emailCheck',
+								type : 'post',
+								data : { email : $('#managerEmail').val() },
 								success : function(data) {
 									$('#managerEmailCheck').html('');
 									if ( data == "true" ) {
@@ -177,13 +179,13 @@
 								for (i = 0; i < data.length; i++) {
 									// building2 데이터가 있으면
 									if (data[i].building2 != 0) {
-										$('#selectAddress').append('<div><button type="button" class="addressBtn form-control" value="' + '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city+' ' + data[i].town+' ' + data[i].street+' ' + data[i].building1+'-'+ data[i].building2+'">'
-												+  '('+data[i].zipCode + ')' +  data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 + '-' + data[i].building2 +'</button></div>');
+										let addressText = '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 + '-' + data[i].building2;
+										$('#selectAddress').append($('<div>').append($('<button type="button" class="addressBtn form-control">').val(addressText).text(addressText)));
 									}
 									// building2 데이터가 없으면
 									if (data[i].building2 == 0) {
-										$('#selectAddress').append('<div><button type="button" class="addressBtn form-control" value="' + '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 +'">'
-												+ '('+data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1 + '</button></div>');
+										let addressText = '(' + data[i].zipCode + ')' + data[i].province + ' ' + data[i].city + ' ' + data[i].town + ' ' + data[i].street + ' ' + data[i].building1;
+										$('#selectAddress').append($('<div>').append($('<button type="button" class="addressBtn form-control">').val(addressText).text(addressText)));
 									}
 									
 								}
@@ -485,6 +487,7 @@
 						<div class="card bg-secondary shadow border-0">
 							<div class="card-header bg-transparent">
 								<form id="managerForm" method="post" action="${pageContext.request.contextPath}/manager/signup" onsubmit="return formSubmit();">
+									<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 									<input type="text" hidden="hidden" name="accountLevel" value="3">
 									<input type="text" hidden="hidden" name="accountState" value="대기">
 									<!-- 아이디 -->
@@ -607,19 +610,10 @@
 			<jsp:include page="/WEB-INF/view/include/footer.jsp"></jsp:include>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		      });
-	 	</script>
 	</body>
 </html>

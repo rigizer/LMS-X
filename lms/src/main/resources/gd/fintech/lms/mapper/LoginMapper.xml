@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="gd.fintech.lms.mapper.LoginMapper">
+	<!-- 로그인 계정 조회 (비밀번호는 서비스에서 비교) -->
+	<select id="selectLoginAccount" parameterType="String" resultType="gd.fintech.lms.vo.Account">
+		SELECT
+		 	account_id accountId,
+		 	account_pw accountPw,
+		 	account_state accountState,
+		 	account_level accountLevel
+		FROM 
+			account
+		WHERE 
+			account_id = #{accountId}
+	</select>
+	
+	<!-- 기존 방식으로 저장된 비밀번호를 새 방식으로 변경 -->
+	<update id="updateAccountPwHash">
+		UPDATE
+			account
+		SET
+			account_pw = #{newHash}
+		WHERE
+			account_id = #{accountId} AND
+			account_pw = #{oldHash}
+	</update>
+	
+	<!-- 비밀번호 변경 -->
+	<update id="updateAccountPw">
+		UPDATE
+			account
+		SET
+			account_pw = #{accountPw},
+			account_updatedate = NOW()
+		WHERE
+			account_id = #{accountId}
+	</update>
+	
+	<!--  학생 이름 찾기 -->
+	<select id="selectStudentName" parameterType="String" resultType="gd.fintech.lms.vo.Student">
+		SELECT
+			student_name studentName
+		FROM 
+			student
+		WHERE
+			student_id = #{accountId} 
+	</select>
+	
+	<!--  강사 이름 찾기 -->
+	<select id="selectTeacherName" parameterType="String" resultType="gd.fintech.lms.vo.Teacher">
+		SELECT
+			teacher_name teacherName
+		FROM 
+			teacher
+		WHERE
+			teacher_id = #{accountId} 
+	</select>
+	
+	<!--  운영자 이름 찾기 -->
+	<select id="selectManagerName" parameterType="String" resultType="gd.fintech.lms.vo.Manager">
+		SELECT
+			manager_name managerName
+		FROM 
+			manager
+		WHERE
+			manager_id = #{accountId} 
+	</select>
+	
+	<!--  관리자 이름 찾기 -->
+	<select id="selectAdminName" parameterType="String" resultType="gd.fintech.lms.vo.Admin">
+		SELECT
+			admin_name adminName
+		FROM 
+			admin
+		WHERE
+			admin_id = #{accountId} 
+	</select>
+	<!-- 로그인시 로그인 기록 남기기 -->
+	<insert id="insertLoginLog" parameterType="gd.fintech.lms.vo.LoginLog">
+		INSERT INTO login_log (
+			account_id,
+			login_log_date,
+			login_log_browser,
+			login_log_ip,
+			login_log_os
+		) VALUES (
+			#{accountId},
+			NOW(),
+			#{loginLogBrowser},
+			#{loginLogIp},
+			#{loginLogOs}
+		)
+	</insert>
+	
+	<!-- 로그인 이미지 사진  -->
+	<select id="selectLoginImage" parameterType="String" resultType="String">
+		SELECT
+			mypage_image_uuid
+		FROM
+			mypage_image
+		WHERE
+			account_id = #{accountId}
+	</select>
+	
+	<!-- 읽지 않은 수신 쪽지 개수 가져오기 -->
+	<select id="selectNoteReceiveCount" parameterType="String" resultType="int">
+		SELECT
+			COUNT(*)
+		FROM
+			note
+		WHERE
+			note_receiver_id = #{accountId} AND 
+			note_is_read = 'N'
+	</select>
+	
+	<!-- 6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환 -->
+	<update id="updateDormantAccount">
+		UPDATE 
+		    account a,
+		    (
+		        SELECT 
+		            account_id, 
+		            ml
+		        FROM 
+		            (
+		            SELECT 
+		                a.account_id,
+		                MAX(l.login_log_date) ml
+		            FROM 
+		                login_log l
+		            RIGHT JOIN
+		                account a
+		            ON 
+		                a.account_id = l.account_id
+		            GROUP BY 
+		                a.account_id
+		            ) t1
+		        WHERE 
+		            (DATE_ADD(NOW(), INTERVAL -6 MONTH) > ml) OR 
+		            t1.ml IS NULL
+		    ) t2
+		SET 
+		    a.account_state = '휴면'
+		WHERE 
+		     a.account_id = t2.account_id AND
+		    (a.account_level = 1 OR
+		    a.account_level = 2) AND
+		    a.account_state = '활성화'
+	</update>
+</mapper>

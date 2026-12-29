@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -17,6 +18,9 @@
 			rel="stylesheet" />
 		<!-- CSS Files -->
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
+		
+		<!-- jQuery library -->
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -78,17 +82,17 @@
 								<c:if test="${!empty teacherQueueList}">
 									<c:forEach var="tql" items="${teacherQueueList}">
 										<tr>
-											<td style="font-size: 13px;">${tql.teacherId}</td>
-											<td style="font-size: 13px;">${tql.teacherEmail}</td>
-											<td style="font-size: 13px;">${tql.teacherPhone}</td>
-											<td style="font-size: 13px;">${tql.teacherName}</td>
-											<td style="font-size: 13px;">${tql.teacherGender}</td>
-											<td style="font-size: 13px;">${tql.teacherBirth}</td>
-											<td style="font-size: 10px;">${tql.teacherAddressMain}<br>${tql.teacherAddressSub}</td>
+											<td style="font-size: 13px;"><c:out value="${tql.teacherId}"/></td>
+											<td style="font-size: 13px;"><c:out value="${tql.teacherEmail}"/></td>
+											<td style="font-size: 13px;"><c:out value="${tql.teacherPhone}"/></td>
+											<td style="font-size: 13px;"><c:out value="${tql.teacherName}"/></td>
+											<td style="font-size: 13px;"><c:out value="${tql.teacherGender}"/></td>
+											<td style="font-size: 13px;"><c:out value="${tql.teacherBirth}"/></td>
+											<td style="font-size: 10px;"><c:out value="${tql.teacherAddressMain}"/><br><c:out value="${tql.teacherAddressSub}"/></td>
 											<td style="font-size: 13px;">
-												<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${tql.teacherId}">승인</button>
+												<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${fn:escapeXml(tql.teacherId)}">승인</button>
 											
-												<div class="modal fade" id="modal-default-${tql.teacherId}" tabindex="-1"
+												<div class="modal fade" id="modal-default-${fn:escapeXml(tql.teacherId)}" tabindex="-1"
 													role="dialog" aria-labelledby="modal-default" aria-hidden="true">
 													<div class="modal-dialog modal- modal-dialog-centered modal-"
 														role="document">
@@ -107,23 +111,23 @@
 																<div class="py-3 text-center">
 																	<i class="ni ni-bell-55 ni-3x"></i>
 																	<h4 class="heading mt-4">승인 확인</h4>
-																	<p>${tql.teacherId} 강사의 회원가입을 승인하시겠습니까?</p>
+																	<p><c:out value="${tql.teacherId}"/> 강사의 회원가입을 승인하시겠습니까?</p>
 																</div>
 											
 															</div>
 											
 															<div class="modal-footer">
 																<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-																<button type="button" class="btn btn-primary ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/teacher/accessTeacher/${currentPage}/${tql.teacherId}'">승인</button>
+																<button type="button" class="btn btn-primary ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/teacher/accessTeacher/${currentPage}/${fn:escapeXml(tql.teacherId)}">승인</button>
 															</div>
 														</div>
 													</div>
 												</div>
 											</td>
 											<td style="font-size: 13px;">
-												<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${tql.teacherId}">거절</button>
+												<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${fn:escapeXml(tql.teacherId)}">거절</button>
 											
-												<div class="modal fade" id="modal-notification-${tql.teacherId}" tabindex="-1"
+												<div class="modal fade" id="modal-notification-${fn:escapeXml(tql.teacherId)}" tabindex="-1"
 													role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
 													<div class="modal-dialog modal-danger modal-dialog-centered modal-"
 														role="document">
@@ -142,14 +146,14 @@
 																<div class="py-3 text-center">
 																	<i class="ni ni-bell-55 ni-3x"></i>
 																	<h4 class="heading mt-4">거절 확인</h4>
-																	<p>${tql.teacherId} 강사의 회원가입을 거절하시겠습니까?</p>
+																	<p><c:out value="${tql.teacherId}"/> 강사의 회원가입을 거절하시겠습니까?</p>
 																</div>
 											
 															</div>
 											
 															<div class="modal-footer">
 																<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/teacher/negativeTeacher/${tql.teacherId}'">거절</button>
+																<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/teacher/negativeTeacher/${fn:escapeXml(tql.teacherId)}">거절</button>
 															</div>
 														</div>
 													</div>
@@ -281,20 +285,11 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-		</script>
 	</body>
 </html>

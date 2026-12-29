@@ -1,12 +1,15 @@
 package gd.fintech.lms.teacher.service;
 
 import java.util.HashMap;
-import java.util.List;import java.util.Map;
+import java.util.List;
+import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherLectureStudentMapper;
 import gd.fintech.lms.vo.Attendance;
 import gd.fintech.lms.vo.LectureAndStudentAndClassRegistration;
@@ -14,15 +17,16 @@ import gd.fintech.lms.vo.License;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureStudentService {
-	@Autowired TeacherLectureStudentMapper teacherLectureStudentMapper;
+	private final TeacherLectureStudentMapper teacherLectureStudentMapper;
 	
 	public List<LectureAndStudentAndClassRegistration> selectTeacherLecutreStudentListByPage(Map<String, Object> map) {
 		return teacherLectureStudentMapper.selectTeacherLectureStudentListByPage(map);
 	}
 	
 	public LectureAndStudentAndClassRegistration getStudentOne(Map<String, Object> map) {
-		return teacherLectureStudentMapper.selectTeacherLectureStudentOne(map);
+		return Access.found(teacherLectureStudentMapper.selectTeacherLectureStudentOne(map));
 	}
 	
 	public int getTeacherLectureStudentCount(Map<String, Object> map) {
@@ -31,7 +35,6 @@ public class TeacherLectureStudentService {
 	
 	public String getTeacherLectureStudentOneImage(String accountId) {
 		String studentImage = teacherLectureStudentMapper.selectTeacherLecureStudentOneImage(accountId);
-		System.out.println(studentImage);
 		if (studentImage == null) {
 			studentImage = "default.png";
 		}

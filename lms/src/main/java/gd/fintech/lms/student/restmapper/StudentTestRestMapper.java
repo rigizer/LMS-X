@@ -3,6 +3,7 @@ package gd.fintech.lms.student.restmapper;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.Answersheet;
 
@@ -23,4 +24,7 @@ public interface StudentTestRestMapper {
 	
 	// 시험이 제출일인지
 	public int selectCheckTestDate(int lectureNo);
+	
+	// 응시할 수 있는 문제의 강좌 번호 (응시 기간이 아니거나 수강생이 아니면 null)
+	public Integer selectAnswerableLectureNo(@Param("multiplechoiceNo") int multiplechoiceNo, @Param("accountId") String accountId);
 }

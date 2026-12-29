@@ -20,8 +20,8 @@
 	<!-- CSS Files -->
 	<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 	<!-- NAVER SmartEditor2 스크립트 -->
-	<script src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script>
 			$(document).ready(function(){	
 				// 파일 추가 버튼
@@ -56,9 +56,6 @@
 						alert('내용을 입력해 주세요.');
 						oEditors.getById["qc"].exec("FOCUS");
 						
-					} else if($('#qnaPassword').val() == '0'){
-						alert('0은 비밀번호로 설정이 불가능합니다.');
-						return;
 					}
 					// 첨부 파일 유효성 검사
 					let submitCk = true;
@@ -79,7 +76,7 @@
 					let fileId = uuid.split('.')[0];
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/student/lecture/qna/deleteQnaFileOne/' + uuid,
-						type:'get',
+						type:'post',
 						success: function(){
 							$('#' + fileId).remove();
 						}
@@ -140,6 +137,7 @@
 					<div class="row align-items-center">
 						<div class="col-12">
 				    		<form id="updateQnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${question.lectureNo}/qna/updateQna/${question.questionNo}">
+				    			<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 				    			<input type="hidden" id="questionNo" name="questionNo" value="${question.questionNo}">   	 
 						    		
 					    		<!-- 내용 -->
@@ -147,19 +145,22 @@
 						    		<tr>
 						    			<th width="20%">제목</th>
 						    			<td width="80%">
-						    				<input id="qnaTitle" type="text" name="questionTitle" value="${question.questionTitle}" class="form-control">
+						    				<input id="qnaTitle" type="text" name="questionTitle" value="${fn:escapeXml(question.questionTitle)}" class="form-control">
 						    			</td>
 						    		</tr>
 						    		<tr>
 						    			<th>비밀번호(선택)</th>
 						    			<td>
-						    				<input id="qnaPassword" type="password" placeholder="비밀글로 설정하실려면 비밀번호를 입력해주세요" name="questionPassword" class="form-control" value="${question.questionPassword}">
+						    				<input id="qnaPassword" type="password" placeholder="${empty question.questionPassword ? '비밀글로 설정하실려면 비밀번호를 입력해주세요' : '비밀번호를 바꿀 때만 입력해주세요 (비워두면 기존 비밀번호 유지)'}" name="questionPassword" class="form-control" autocomplete="new-password">
+						    				<c:if test="${!empty question.questionPassword}">
+						    					<label class="mt-2 mb-0"><input type="checkbox" name="secretOff" value="true"> 비밀글 해제</label>
+						    				</c:if>
 						    			</td>
 						    		</tr>
 						    		<tr>
 						    			<th>내용</th>
 						    			<td>
-						    				<textarea id="questionContent" name="questionContent" style="width:100%;" rows="22px">${question.questionContent}</textarea>
+						    				<textarea id="questionContent" name="questionContent" style="width:100%;" rows="22px">${fn:escapeXml(question.questionContent)}</textarea>
 						    			</td>
 						    		</tr>
 						    		<tr>
@@ -170,10 +171,10 @@
 													<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 				      								<c:set var="uuid">${qf.questionFileUuid}</c:set>
 													
-													<div class="input-group mb-3" id="${fn:split(uuid ,'.')[0]}">
-														<input type="text" class="form-control" value="${qf.questionFileOriginal}" readonly="readonly">
+													<div class="input-group mb-3" id="${fn:escapeXml(fn:split(uuid ,'.')[0])}">
+														<input type="text" class="form-control" value="${fn:escapeXml(qf.questionFileOriginal)}" readonly="readonly">
 														<div class="input-group-append">
-															<button type="button" class="btn btn-sm btn-danger deleteQnaFileOneBtn" value="${qf.questionFileUuid}">파일 삭제</button>
+															<button type="button" class="btn btn-sm btn-danger deleteQnaFileOneBtn" value="${fn:escapeXml(qf.questionFileUuid)}">파일 삭제</button>
 														</div>
 													</div>
 												</c:forEach>
@@ -234,20 +235,11 @@
 		    </div>
 		</div>
 	    <!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-		    window.TrackJS &&
-		      TrackJS.install({
-		        token: "ee6fab19c5a04ac1a32a645abde4613a",
-		        application: "argon-dashboard-free"
-		    });
-  		</script>
 	</body>
 </html>

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -30,18 +31,8 @@
 
 <!-- jQuery library -->
 <script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 
-<!-- Bootstrap 4 Icons -->
-<link rel="stylesheet"
-	href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-	integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-	crossorigin="anonymous">
-
-<!-- jQuery library -->
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-	
 </head>
 <body>
 	<!-- 내비게이션 메인 메뉴 -->
@@ -87,21 +78,21 @@
 								</tr>
 								<tr>
 									<th>강좌명</th>
-									<td>${lct.lecture.lectureName}</td>
+									<td><c:out value="${lct.lecture.lectureName}"/></td>
 									<th>강사명</th>
-									<td>${lct.lecture.teacherName}</td>
+									<td><c:out value="${lct.lecture.teacherName}"/></td>
 								</tr>
 								<tr>
 									<th>교재</th>
-									<td>${lct.textbook.textbookTitle}</td>
+									<td><c:out value="${lct.textbook.textbookTitle}"/></td>
 									<th>강의실</th>
 									<td>${lct.classroom.classroomNumber}호</td>
 								</tr>
 								<tr>
 									<th>개강일</th>
-									<td>${lct.lecture.lectureStartdate}</td>
+									<td><c:out value="${lct.lecture.lectureStartdate}"/></td>
 									<th>종강일</th>
-									<td>${lct.lecture.lectureEnddate}</td>
+									<td><c:out value="${lct.lecture.lectureEnddate}"/></td>
 								</tr>
 							</table>
 						</div>
@@ -114,8 +105,6 @@
 	</div>
 	<!--   Core   -->
 	<script
-		src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-	<script
 		src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 	<!--   Optional JS   -->
 	<script
@@ -125,12 +114,5 @@
 	<!--   Argon JS   -->
 	<script
 		src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-	<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-	<script>
-		window.TrackJS && TrackJS.install({
-			token : "ee6fab19c5a04ac1a32a645abde4613a",
-			application : "argon-dashboard-free"
-		});
-	</script>
 </body>
 </html>

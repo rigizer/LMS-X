@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!-- 상단 Navbar -->
 <nav class="navbar navbar-top navbar-expand-md navbar-dark" id="navbar-main">
 	<div class="container-fluid">
@@ -11,7 +12,7 @@
 					<div class="media align-items-center">
 						<span class="avatar avatar-sm rounded-circle"> 
 							<c:if test="${!empty sessionScope.loginImage}">
-								<img src="${pageContext.request.contextPath}/resource/mypageImage/${sessionScope.loginImage}">
+								<img src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(sessionScope.loginImage)}">
 							</c:if>
 							<c:if test="${empty sessionScope.loginImage}">
 								<img src="${pageContext.request.contextPath}/resource/mypageImage/default.png">
@@ -19,7 +20,7 @@
 						</span>
 						<div class="media-body ml-2 d-none d-lg-block">
 							<span class="mb-0 text-sm  font-weight-bold">
-								${sessionScope.loginName}
+								<c:out value="${sessionScope.loginName}"/>
 							</span>
 						</div>
 					</div>
@@ -34,7 +35,7 @@
 						<span>마이페이지</span>
 					</a>
 					<div class="dropdown-divider"></div>
-					<a href="${pageContext.request.contextPath}/auth/logout" class="dropdown-item">
+					<a href="#" data-post="${pageContext.request.contextPath}/auth/logout" class="dropdown-item">
 						<i class="ni ni-user-run"></i>
 						<span>로그아웃</span>
 					</a>

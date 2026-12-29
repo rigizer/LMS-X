@@ -1,22 +1,23 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerTextbookService;
 import gd.fintech.lms.vo.Textbook;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerTextbookController {
-	@Autowired private ManagerTextbookService managerTextbookService;
+	private final ManagerTextbookService managerTextbookService;
 	
 	@GetMapping("/auth/manager/textbook/textbookList/{currentPage}")
 	public String textbookList(Model model,
@@ -30,9 +31,7 @@ public class ManagerTextbookController {
 		} else {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
-		Map<String, Object> map = new HashMap<>();	// 교재 목록 출력
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);	// 교재 목록 출력
 		List<Textbook> textbookList = managerTextbookService.getTextbookListByPage(map); // 교재 목록
 
 		int navPerPage = 10; 											// 네비에 출력할 페이지 개수
@@ -87,7 +86,7 @@ public class ManagerTextbookController {
 		return "redirect:/auth/manager/textbook/textbookList/1";
 	}
 	
-	@GetMapping("/auth/manager/textbook/deleteTextbook/{textbookIsbn}")
+	@PostMapping("/auth/manager/textbook/deleteTextbook/{textbookIsbn}")
 	public String deleteTextbook(
 			@PathVariable(name = "textbookIsbn") String textbookIsbn) {
 		managerTextbookService.deleteTextbook(textbookIsbn);
@@ -98,7 +97,6 @@ public class ManagerTextbookController {
 	public String updateTextbook(Model model,
 			@PathVariable(name="textbookIsbn") String textbookIsbn) {
 		Textbook textbook = managerTextbookService.getTextbookOne(textbookIsbn);
-		System.out.println(textbook);
 		model.addAttribute("textbook", textbook);
 		return "auth/manager/textbook/updateTextbook";
 	}
@@ -106,7 +104,6 @@ public class ManagerTextbookController {
 	@PostMapping("/auth/manager/textbook/updateTextbook")
 	public String updateTextbook(Textbook textbook) {
 		managerTextbookService.updateTextbook(textbook);
-		System.out.println(textbook);
 		return "redirect:/auth/manager/textbook/textbookOne/"+ textbook.getTextbookIsbn();
 	}
 	

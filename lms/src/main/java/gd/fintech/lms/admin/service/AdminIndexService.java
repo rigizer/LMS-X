@@ -4,21 +4,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.admin.mapper.AdminIndexMapper;
 import gd.fintech.lms.vo.Manager;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class AdminIndexService {
-	@Autowired private AdminIndexMapper adminIndexMapper;
+	private final AdminIndexMapper adminIndexMapper;
 	
 	// 운영자 목록 출력 및 검색
 	public List<Manager> getManagerList(int beginRow, int rowPerPage, Manager manager){
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("managerPosition", manager.getManagerPosition());

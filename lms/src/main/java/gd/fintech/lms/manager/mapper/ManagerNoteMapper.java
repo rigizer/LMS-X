@@ -1,5 +1,6 @@
 package gd.fintech.lms.manager.mapper;
 
+import org.apache.ibatis.annotations.Param;
 import java.util.List;
 import java.util.Map;
 
@@ -25,11 +26,11 @@ public interface ManagerNoteMapper {
 	
 	// 상세보기
 	// 쪽지 고유번호(noteNo) 사용
-	public Note selectNoteOne(int noteNo);
+	public Note selectNoteOne(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 	
 	// 쪽지 읽음 상태로 변경
 	// 쪽지 고유번호(noteNo) 사용
-	public int updateNoteIsRead(int noteNo);
+	public int updateNoteIsRead(@Param("noteNo") int noteNo, @Param("accountId") String accountId);
 	
 	// 쪽지 보내기
 	// Note 객체에 새로운 데이터 저장한다.
@@ -37,12 +38,12 @@ public interface ManagerNoteMapper {
 	
 	// 쪽지 삭제 상태 확인
 	// Note 객체에 있는 데이터를 확인
-	public String selectNoteDelete(Note note);
+	public String selectNoteDelete(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 	
 	// 쪽지 나에게만 삭제
 	// Note 객체 있는 데이터를 삭제한다
-	public int updateNoteDelete(Note note);
+	public int updateNoteDelete(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 	
 	// 양쪽 다 해당 쪽지 삭제시 완전삭제
-	public int deleteNote(Note note);
+	public int deleteNote(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 }

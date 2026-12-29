@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -30,18 +31,8 @@
 		
 		<!-- jQuery library -->
 		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet"
-			href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-			integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-			crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-			
 		<script>
 			$(document).ready(function() {
 				$('#updateBtn').click(function() {
@@ -87,6 +78,7 @@
 							<form method="post"
 								action="${pageContext.request.contextPath}/auth/manager/lecture/updateLecture/${lectureNo}"
 								id="updateLectureForm">
+								<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 								<div class="card-header bg-white border-0">
 									<div class="row align-items-center">
 										<br>
@@ -108,17 +100,17 @@
 										<tr>
 											<th width="10%">강좌명</th>
 											<td width="40%">
-												<input type="text" class="form-control" name="lectureName" id="lectureNametext" value="${lct.lecture.lectureName}">
+												<input type="text" class="form-control" name="lectureName" id="lectureNametext" value="${fn:escapeXml(lct.lecture.lectureName)}">
 											</td>
 											<th width="10%">강사 계정</th>
 											<td width="40%">
 												<select class="form-control" name="accountId">
 													<c:forEach var="t" items="${teacherList}">
 														<c:if test="${t.teacherId == lct.lecture.accountId}">
-															<option value="${t.teacherId}" selected="selected">${t.teacherId}(${t.teacherName})</option>
+															<option value="${fn:escapeXml(t.teacherId)}" selected="selected"><c:out value="${t.teacherId}"/>(<c:out value="${t.teacherName}"/>)</option>
 														</c:if>
 														<c:if test="${t.teacherId != lct.lecture.accountId}">
-															<option value="${t.teacherId}">${t.teacherId}(${t.teacherName})</option>
+															<option value="${fn:escapeXml(t.teacherId)}"><c:out value="${t.teacherId}"/>(<c:out value="${t.teacherName}"/>)</option>
 														</c:if>
 													</c:forEach>
 												</select>
@@ -130,10 +122,10 @@
 												<select class="form-control" name="subjectNo">
 													<c:forEach var="s" items="${subjectList}">
 														<c:if test="${s.subjectNo == lct.lecture.subjectNo}">
-															<option value="${s.subjectNo}" selected="selected">${s.subjectName}</option>
+															<option value="${s.subjectNo}" selected="selected"><c:out value="${s.subjectName}"/></option>
 														</c:if>
 														<c:if test="${s.subjectNo != lct.lecture.subjectNo}">
-															<option value="${s.subjectNo}">${s.subjectName}</option>
+															<option value="${s.subjectNo}"><c:out value="${s.subjectName}"/></option>
 														</c:if>
 													</c:forEach>
 												</select>
@@ -149,10 +141,10 @@
 												<select class="form-control" name="textbookIsbn">
 													<c:forEach var="t" items="${textbookList}">
 														<c:if test="${t.textbookIsbn == lct.textbook.textbookIsbn}">
-															<option value="${t.textbookIsbn}" selected="selected">${t.textbookTitle}:${t.textbookIsbn}</option>
+															<option value="${fn:escapeXml(t.textbookIsbn)}" selected="selected"><c:out value="${t.textbookTitle}"/>:<c:out value="${t.textbookIsbn}"/></option>
 														</c:if>
 														<c:if test="${t.textbookIsbn != lct.textbook.textbookIsbn}">
-															<option value="${t.textbookIsbn}">${t.textbookTitle}:${t.textbookIsbn}</option>
+															<option value="${fn:escapeXml(t.textbookIsbn)}"><c:out value="${t.textbookTitle}"/>:<c:out value="${t.textbookIsbn}"/></option>
 														</c:if>
 													</c:forEach>
 												</select>
@@ -174,11 +166,11 @@
 										<tr>
 											<th>개강일</th>
 											<td>
-												<input type="date" class="form-control" name="lectureStartdate" id="lectureStartdate" value="${lct.lecture.lectureStartdate}">
+												<input type="date" class="form-control" name="lectureStartdate" id="lectureStartdate" value="${fn:escapeXml(lct.lecture.lectureStartdate)}">
 											</td>
 											<th>종강일</th>
 											<td>
-												<input type="date" class="form-control" name="lectureEnddate" id="lectureEnddate" value="${lct.lecture.lectureEnddate}">
+												<input type="date" class="form-control" name="lectureEnddate" id="lectureEnddate" value="${fn:escapeXml(lct.lecture.lectureEnddate)}">
 											</td>
 										</tr>
 									</table>
@@ -193,8 +185,6 @@
 		</div>
 		<!--   Core   -->
 		<script
-			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script
@@ -204,12 +194,5 @@
 		<!--   Argon JS   -->
 		<script
 			src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-			window.TrackJS && TrackJS.install({
-				token : "ee6fab19c5a04ac1a32a645abde4613a",
-				application : "argon-dashboard-free"
-			});
-		</script>
 	</body>
 </html>

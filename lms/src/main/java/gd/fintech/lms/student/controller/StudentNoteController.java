@@ -4,11 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletRequest;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,12 +15,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.student.service.StudentNoteService;
 import gd.fintech.lms.vo.Note;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentNoteController {
-	@Autowired StudentNoteService studentNoteService;
+	private final StudentNoteService studentNoteService;
 	
 	// 쪽지 수신 목록
 	@GetMapping("auth/student/note/noteReceiveList/{currentPage}")
@@ -36,7 +38,7 @@ public class StudentNoteController {
 		String accountId = (String)session.getAttribute("loginId");		
 		
 		// 쪽지 수신 목록 가져오기
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("accountId", accountId);
@@ -109,7 +111,7 @@ public class StudentNoteController {
 		String accountId = (String)session.getAttribute("loginId");		
 		
 		// 쪽지 수신 목록 가져오기
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("accountId", accountId);
@@ -173,10 +175,10 @@ public class StudentNoteController {
 	
 	// 쪽지 상세보기 - 수신함에서 
 	@GetMapping("auth/student/note/noteReceiveOne/{noteNo}")
-	public String noteReceiveOne(Model model,
+	public String noteReceiveOne(Model model, HttpSession session,
 			@PathVariable(name="noteNo") int noteNo) {
 		
-		Note note = studentNoteService.selectNoteReceiveOne(noteNo);
+		Note note = studentNoteService.selectNoteReceiveOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("receiver");
 		
 		model.addAttribute("note", note);
@@ -186,10 +188,10 @@ public class StudentNoteController {
 	
 	// 쪽지 상세보기 - 발신함에서 
 	@GetMapping("auth/student/note/noteDispatchOne/{noteNo}")
-	public String noteDispatchOne(Model model,
+	public String noteDispatchOne(Model model, HttpSession session,
 			@PathVariable(name="noteNo") int noteNo) {
 		
-		Note note = studentNoteService.selectNoteDispatchOne(noteNo);
+		Note note = studentNoteService.selectNoteDispatchOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("dispatcher");
 		
 		model.addAttribute("note", note);
@@ -228,12 +230,14 @@ public class StudentNoteController {
 	}
 	
 	// 쪽지 삭제하기
-	@GetMapping("auth/student/note/deleteNote/{noteNo}/{noteDelete}")
-	public String deleteNote(Note note) {
+	@PostMapping("auth/student/note/deleteNote/{noteNo}/{noteDelete}")
+	public String deleteNote(HttpSession session,
+			@PathVariable(name="noteNo") int noteNo,
+			@PathVariable(name="noteDelete") String noteDelete) {
 		// 쪽지 삭제하기
-		studentNoteService.deleteNote(note);
+		studentNoteService.deleteNote(noteNo, (String)session.getAttribute("loginId"), noteDelete);
 		// 발신목록에서 왔을경우 다시 발신 목록으로 redirect
-		if (note.getNoteDelete().equals("dispatcher")) {
+		if (noteDelete.equals("dispatcher")) {
 			return "redirect:/auth/student/note/noteDispatchList/1";
 		// 수신 목록에서 왔을경우 다시 수신목록으로 refirect
 		} else {

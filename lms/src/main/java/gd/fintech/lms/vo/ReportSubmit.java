@@ -4,6 +4,8 @@ import java.util.List;
 
 import lombok.Data;
 
+import gd.fintech.lms.common.HtmlSanitizer;
+
 // 과제 제출 Vo
 // 학생들이 과제를 제출한 것을 기록한다.
 
@@ -21,4 +23,9 @@ public class ReportSubmit {
 	private String	reportSubmitCreatedate;					// 과제 제출 생성 일시 (학생 과제 제출일)
 	private String	reportSubmitUpdatedate;					// 과제 제출 업데이트 일시
 	private List<ReportSubmitFile> reportSubmitFileList;	// 과제 제출 파일 
+	
+	// 에디터 본문은 허용한 태그와 서식만 보관
+	public void setReportSubmitContent(String reportSubmitContent) {
+		this.reportSubmitContent = HtmlSanitizer.clean(reportSubmitContent);
+	}
 }

@@ -6,10 +6,12 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherTestMapper;
 import gd.fintech.lms.vo.Answersheet;
 import gd.fintech.lms.vo.Multiplechoice;
@@ -19,8 +21,9 @@ import gd.fintech.lms.vo.Test;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherTestService {
-	@Autowired private TeacherTestMapper teacherTestMapper;
+	private final TeacherTestMapper teacherTestMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(getClass());
@@ -48,7 +51,7 @@ public class TeacherTestService {
 		// [Logger] 평가(test)
 		logger.trace("test[" + test + "]");
 		
-		teacherTestMapper.updateTest(test);
+		Access.changed(teacherTestMapper.updateTest(test));
 	}
 	
 	// 평가 답안지 학생 목록
@@ -61,10 +64,10 @@ public class TeacherTestService {
 	// 객관식 문제 목록
 	// 강좌 고유 번호(lectureNo), 시작 데이터 번호(beginRow), 페이지당 표시 데이터 수(rowPerPage)
 	public List<Multiplechoice> selectMultiplechoiceList(int lectureNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);		// 강좌 고유번호
-		map.put("beginRow", beginRow);			// 시작 데이터
-		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	// 강좌 고유번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지당 표시할 데이터 수
 		
 		List<Multiplechoice> multiplechoiceList = teacherTestMapper.selectMultiplechoiceList(map);
 		
@@ -83,7 +86,7 @@ public class TeacherTestService {
 	// 평가 학생 답안지 조회
 	// 강좌 고유번호(lectureNo), 학생 아이디(accountId)
 	public List<Multiplechoice> selectMultiplechoiceOne(int lectureNo, String accountId) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);		// 강좌 고유번호
 		map.put("accountId", accountId);		// 학생 아이디
 		
@@ -96,8 +99,8 @@ public class TeacherTestService {
 	}
 	
 	// 객관식 문제 보기
-	public Multiplechoice selectMultiplechoiceExampleList(int multiplechoiceNo){
-		return teacherTestMapper.selectMultiplechoiceExampleList(multiplechoiceNo);
+	public Multiplechoice selectMultiplechoiceExampleList(int multiplechoiceNo, int lectureNo){
+		return Access.found(teacherTestMapper.selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo));
 	}
 	
 	// 객관식 문제 수정
@@ -110,10 +113,13 @@ public class TeacherTestService {
 		multiplechoice.setMultiplechoiceAnswer(multiplechoiceForm.getMultiplechoiceAnswer());
 		multiplechoice.setMultiplechoiceScore(multiplechoiceForm.getMultiplechoiceScore());
 		
-		teacherTestMapper.updateMultiplechoice(multiplechoice);
+		multiplechoice.setLectureNo(multiplechoiceForm.getLectureNo());
+		
+		// 해당 강좌의 문제가 아니면 중단
+		Access.changed(teacherTestMapper.updateMultiplechoice(multiplechoice));
 		
 		// 객관식 문제 보기 수정
-		multiplechoiceExample.setMultiplechoiceNo(multiplechoiceExample.getMultiplechoiceNo());
+		multiplechoiceExample.setMultiplechoiceNo(multiplechoiceForm.getMultiplechoiceNo());
 		for(int i = 0; i < 5; i++) {
 			multiplechoiceExample.setMultiplechoiceExampleId(multiplechoiceForm.getMultiplechoiceExampleId().get(i));
 			multiplechoiceExample.setMultiplechoiceExampleContent(multiplechoiceForm.getMultiplechoiceExampleContent().get(i));
@@ -150,6 +156,9 @@ public class TeacherTestService {
 	
 	// 객관식 문제 삭제
 	public void deleteMultiplechoice(int multiplechoiceNo, int lectureNo) {
+		// 해당 강좌의 문제가 아니면 중단
+		selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo);
+		
 		teacherTestMapper.deleteAnswersheetList(multiplechoiceNo);
 		teacherTestMapper.deleteMultiplechoiceExample(multiplechoiceNo);
 		teacherTestMapper.deleteMultiplechoice(multiplechoiceNo);
@@ -161,11 +170,10 @@ public class TeacherTestService {
 		int newId = 0;	// 새로운 id
 		for(int oldId : multiplechoiceIdList) {
 			newId++;
-			Map<String, Object> map = new HashMap<String, Object>();
-			
-			map.put("oldId", oldId);	// 이전 id
-			map.put("newId", newId);	// 새로운 id
-			map.put("lectureNo", lectureNo);
+			Map<String, Object> map = Map.of(
+					"oldId", oldId,	// 이전 id
+					"newId", newId,	// 새로운 id
+					"lectureNo", lectureNo);
 			
 			teacherTestMapper.updateMultiplechoiceId(map);
 		}

@@ -2,24 +2,26 @@ package gd.fintech.lms.teacher.controller;
 
 import java.util.List;
 
-import javax.servlet.ServletRequest;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.teacher.service.TeacherLectureService;
 import gd.fintech.lms.vo.Lecture;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherIndexController {
-	@Autowired TeacherLectureService teacherLectureService;
+	private final TeacherLectureService teacherLectureService;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -34,9 +36,7 @@ public class TeacherIndexController {
 		// 세션에 있는 아이디를 가져온다 (강사)
 		String teacherId = (String)session.getAttribute("loginId");
 		
-		// [Logger] 세션에 있는 teacherId 확인
-		logger.trace("nowSessionId[" + teacherId + "]");
-		
+
 		// 한 페이지에 표시할 데이터 수
 		int rowPerPage = 10;
 		

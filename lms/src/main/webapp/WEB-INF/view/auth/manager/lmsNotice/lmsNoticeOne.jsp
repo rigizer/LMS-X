@@ -30,21 +30,11 @@
 		
 		<!-- jQuery library -->
 		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet"
-			href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-			integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-			crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<!-- textArea자동조절 라이브러리 -->
 		<script
-			src="https://rawgit.com/jackmoore/autosize/master/dist/autosize.min.js"></script>
+			src="${pageContext.request.contextPath}/assets/js/plugins/autosize/dist/autosize.min.js"></script>
 		<script>
 			$(document).ready(function() {
 				//textarea 크기 자동 조정
@@ -109,7 +99,7 @@
 								
 												<div class="modal-footer">
 													<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/lmsNotice/deleteLmsNoticeOne/${lmsNotice.lmsNoticeNo}'">삭제</button>
+													<button type="button" class="btn btn-link text-white ml-auto" data-post="${pageContext.request.contextPath}/auth/manager/lmsNotice/deleteLmsNoticeOne/${lmsNotice.lmsNoticeNo}">삭제</button>
 												</div>
 											</div>
 										</div>
@@ -122,20 +112,20 @@
 									
 									<tr>
 										<th width="10%">작성자</th>
-										<td width="40%">${lmsNotice.lmsNoticeWriter}</td>
+										<td width="40%"><c:out value="${lmsNotice.lmsNoticeWriter}"/></td>
 										<th width="10%">조회수</th>
 										<td width="40%">${lmsNotice.lmsNoticeCount}</td>
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lmsNotice.lmsNoticeCreatedate}</td>
+										<td><c:out value="${lmsNotice.lmsNoticeCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lmsNotice.lmsNoticeUpdatedate}</td>
+										<td><c:out value="${lmsNotice.lmsNoticeUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
 										<td colspan="3">
-											${lmsNotice.lmsNoticeTitle}
+											<c:out value="${lmsNotice.lmsNoticeTitle}"/>
 										</td>
 									</tr>
 									<tr>
@@ -155,8 +145,6 @@
 		</div>
 		<!--   Core   -->
 		<script
-			src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
 		<script
@@ -166,12 +154,5 @@
 		<!--   Argon JS   -->
 		<script
 			src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-			window.TrackJS && TrackJS.install({
-				token : "ee6fab19c5a04ac1a32a645abde4613a",
-				application : "argon-dashboard-free"
-			});
-		</script>
 	</body>
 </html>

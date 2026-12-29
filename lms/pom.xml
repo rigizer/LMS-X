@@ -5,38 +5,26 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.3.7.RELEASE</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>gd.fintech</groupId>
 	<artifactId>lms</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<packaging>war</packaging>
+	<packaging>jar</packaging>
 	<name>lms</name>
 	<description>Demo project for Spring Boot</description>
 
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>25</java.version>
 	</properties>
 
 	<dependencies>
 		<!-- websocket -->
-		<!-- 프론트단에서 사용하는 sockjs 라이브러리 -->
-		<!-- https://mvnrepository.com/artifact/org.webjars/sockjs-client -->
-		<dependency>
-		    <groupId>org.webjars</groupId>
-		    <artifactId>sockjs-client</artifactId>
-		    <version>1.1.2</version>
-		</dependency>
-
 		<dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
-		<dependency>
-	        <groupId>com.fasterxml.jackson.core</groupId>
-	        <artifactId>jackson-databind</artifactId>
-    	</dependency>
 		<!-- https://mvnrepository.com/artifact/org.apache.tomcat.embed/tomcat-embed-jasper -->
 		<!-- TOMCAT과 JSP를 사용할 수 있는 Dependency -->
 		<dependency>
@@ -44,32 +32,75 @@
 		    <artifactId>tomcat-embed-jasper</artifactId>
 		</dependency>
 		
-		<!-- https://mvnrepository.com/artifact/javax.servlet/jstl -->
 		<!-- JSTL을 사용하기 위한 Dependency -->
 		<dependency>
-		    <groupId>javax.servlet</groupId>
-		    <artifactId>jstl</artifactId>
+		    <groupId>jakarta.servlet.jsp.jstl</groupId>
+		    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+		    <!-- 톰캣에 포함된 API와 겹치지 않도록 제외 -->
+		    <exclusions>
+		        <exclusion>
+		            <groupId>jakarta.servlet</groupId>
+		            <artifactId>jakarta.servlet-api</artifactId>
+		        </exclusion>
+		        <exclusion>
+		            <groupId>jakarta.el</groupId>
+		            <artifactId>jakarta.el-api</artifactId>
+		        </exclusion>
+		    </exclusions>
+		</dependency>
+		<dependency>
+		    <groupId>org.glassfish.web</groupId>
+		    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+		    <!-- 톰캣에 포함된 API와 겹치지 않도록 제외 -->
+		    <exclusions>
+		        <exclusion>
+		            <groupId>jakarta.servlet</groupId>
+		            <artifactId>jakarta.servlet-api</artifactId>
+		        </exclusion>
+		        <exclusion>
+		            <groupId>jakarta.el</groupId>
+		            <artifactId>jakarta.el-api</artifactId>
+		        </exclusion>
+		    </exclusions>
 		</dependency>
 		
 		<!-- 이메일을 사용하기 위한 Dependency  -->
-		<!-- https://mvnrepository.com/artifact/javax.mail/mail -->
 		<dependency>
-		    <groupId>javax.mail</groupId>
-		    <artifactId>mail</artifactId>
-		    <version>1.4.7</version>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 		<!-- Default Dependency -->
 		<!-- Spring Web -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		
+		<!-- 비밀번호 암호화 (BCrypt) -->
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-crypto</artifactId>
+		</dependency>
+		
+		<!-- 에디터 본문(HTML) 정화 -->
+		<dependency>
+			<groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
+			<artifactId>owasp-java-html-sanitizer</artifactId>
+			<version>20261228.1</version>
+		</dependency>
+		
+		<!-- API 문서 (Swagger UI) -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.3.1</version>
 		</dependency>
 		
 		<!-- MyBatis Framework -->
 		<dependency>
 			<groupId>org.mybatis.spring.boot</groupId>
 			<artifactId>mybatis-spring-boot-starter</artifactId>
-			<version>2.1.4</version>
+			<version>4.1.0</version>
 		</dependency>
 
 		<!-- Spring Framework DevTools -->
@@ -94,29 +125,52 @@
 			<optional>true</optional>
 		</dependency>
 		
-		<!-- Spring Boot Starter -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-tomcat</artifactId>
-			<scope>provided</scope>
-		</dependency>
-		
 		<!-- Spring Boot Starter JUnit -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>org.junit.vintage</groupId>
-					<artifactId>junit-vintage-engine</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 	</dependencies>
 
 	<build>
+		<!-- 실행 산출물 : target/lms.jar (java -jar lms.jar) -->
+		<finalName>lms</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<!-- 내장 톰캣이 jar 안의 JSP와 정적 파일을 찾는 위치(META-INF/resources)에 webapp을 넣음 -->
+			<!-- 예전에 커밋된 업로드 파일은 제외하고 기본 이미지만 포함 -->
+			<resource>
+				<directory>src/main/webapp</directory>
+				<targetPath>META-INF/resources</targetPath>
+				<excludes>
+					<exclude>resource/**</exclude>
+				</excludes>
+			</resource>
+			<resource>
+				<directory>src/main/webapp</directory>
+				<targetPath>META-INF/resources</targetPath>
+				<includes>
+					<include>resource/*/default.png</include>
+				</includes>
+			</resource>
+		</resources>
 		<plugins>
+			<!-- JDK 23부터 어노테이션 프로세서를 명시해야 Lombok이 동작함 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

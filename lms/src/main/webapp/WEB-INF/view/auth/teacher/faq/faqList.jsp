@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -22,13 +23,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		
 		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-		
-		<!-- Bootstrap 4 Icons -->
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-		
-		<!-- jQuery library -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		
 		<style>
 			.table {
@@ -92,12 +87,12 @@
 											<c:forEach var="fl" items="${faqList}">
 												<tr>
 													<td>${fl.faqNo}</td>
-													<td>${fl.faqCategory}</td>
+													<td><c:out value="${fl.faqCategory}"/></td>
 													<td>
-														<a href="${pageContext.request.contextPath}/auth/teacher/faq/faqOne/${fl.faqNo}">${fl.faqTitle}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/faq/faqOne/${fl.faqNo}"><c:out value="${fl.faqTitle}"/></a>
 													</td>
-													<td>${fl.faqWriter}</td>
-													<td>${fl.faqCreatedate}</td>
+													<td><c:out value="${fl.faqWriter}"/></td>
+													<td><c:out value="${fl.faqCreatedate}"/></td>
 													<td>${fl.faqCount}</td>
 												</tr>
 											</c:forEach>
@@ -118,7 +113,7 @@
 									<c:choose>
 										<c:when test="${currentPage > 1}">
 											<li class="page-item">
-												<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/faq/faqList/1?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+												<a class="page-link" href="<c:url value='/auth/teacher/faq/faqList/1'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 													<i class='fas fa-angle-double-left'></i>
 												</a>
 											</li>
@@ -136,7 +131,7 @@
 									<c:choose>
 										<c:when test="${currentPage > 1}">
 											<li class="page-item">
-												<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/faq/faqList/${prePage}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+												<a class="page-link" href="<c:url value='/auth/teacher/faq/faqList/${prePage}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 													<i class='fas fa-angle-left'></i>
 												</a>
 											</li>
@@ -163,7 +158,7 @@
 												<%-- 현재 페이지가 아닌 선택 가능한 페이지 --%>
 												<c:otherwise>
 													<li class="page-item">
-														<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/faq/faqList/${i}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">${i}</a>
+														<a class="page-link" href="<c:url value='/auth/teacher/faq/faqList/${i}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">${i}</a>
 													</li>
 												</c:otherwise>
 											</c:choose>
@@ -174,7 +169,7 @@
 									<c:choose>
 										<c:when test="${currentPage < lastPage}">
 											<li class="page-item">
-												<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/faq/faqList/${nextPage}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+												<a class="page-link" href="<c:url value='/auth/teacher/faq/faqList/${nextPage}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 													<i class='fas fa-angle-right'></i>
 												</a>
 											</li>
@@ -192,7 +187,7 @@
 									<c:choose>
 										<c:when test="${currentPage < lastPage}">
 											<li class="page-item">
-												<a class="page-link" href="${pageContext.request.contextPath}/auth/teacher/faq/faqList/${lastPage}?searchCategory=${searchCategory}&searchOption=${searchOption}&searchText=${searchText}">
+												<a class="page-link" href="<c:url value='/auth/teacher/faq/faqList/${lastPage}'><c:param name='searchCategory' value='${searchCategory}'/><c:param name='searchOption' value='${searchOption}'/><c:param name='searchText' value='${searchText}'/></c:url>">
 													<i class='fas fa-angle-double-right'></i>
 												</a>
 											</li>
@@ -273,7 +268,7 @@
 											</c:if>
 										</select>
 										
-										<input type="text" class="form-control" name="searchText" value="${searchText}">
+										<input type="text" class="form-control" name="searchText" value="${fn:escapeXml(searchText)}">
 										
 										<div class="input-group-append">
 											<button type="submit" class="btn btn-primary">검색</button>
@@ -290,7 +285,6 @@
 			</div>
 		</div>
 		<!--   Core   -->
-		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<script
 			src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 		<!--   Optional JS   -->
@@ -298,13 +292,5 @@
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
 		<!--   Argon JS   -->
 		<script src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-		<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-		<script>
-	    window.TrackJS &&
-	      TrackJS.install({
-	        token: "ee6fab19c5a04ac1a32a645abde4613a",
-	        application: "argon-dashboard-free"
-	      });
-	  </script>
 	</body>
 </html>

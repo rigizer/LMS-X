@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -31,17 +32,7 @@
 
 <!-- jQuery library -->
 <script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-<!-- Bootstrap 4 Icons -->
-<link rel="stylesheet"
-	href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-	integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-	crossorigin="anonymous">
-
-<!-- jQuery library -->
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 
 <style>
 .table {
@@ -100,11 +91,11 @@ th {
 										<c:forEach items="${loginLogList}" var="lll">
 											<tr>
 												<td>${lll.loginLogNo}</td>
-												<td>${lll.accountId}</td>
-												<td>${lll.loginLogDate}</td>
-												<td>${lll.loginLogBrowser}</td>
-												<td>${lll.loginLogIp}</td>
-												<td>${lll.loginLogOs}</td>
+												<td><c:out value="${lll.accountId}"/></td>
+												<td><c:out value="${lll.loginLogDate}"/></td>
+												<td><c:out value="${lll.loginLogBrowser}"/></td>
+												<td><c:out value="${lll.loginLogIp}"/></td>
+												<td><c:out value="${lll.loginLogOs}"/></td>
 											</tr>
 										</c:forEach>
 									</c:if>
@@ -125,7 +116,7 @@ th {
 								<c:choose>
 									<c:when test="${currentPage > 1}">
 										<li class="page-item"><a class="page-link"
-											href="${pageContext.request.contextPath}/auth/manager/access/accessList/1?searchText=${searchText}&searchDate=${searchDate}">
+											href="<c:url value='/auth/manager/access/accessList/1'><c:param name='searchText' value='${searchText}'/><c:param name='searchDate' value='${searchDate}'/></c:url>">
 												<i class='fas fa-angle-double-left'></i>
 										</a></li>
 									</c:when>
@@ -140,7 +131,7 @@ th {
 								<c:choose>
 									<c:when test="${currentPage > 1}">
 										<li class="page-item"><a class="page-link"
-											href="${pageContext.request.contextPath}/auth/manager/access/accessList/${prePage}?searchText=${searchText}&searchDate=${searchDate}">
+											href="<c:url value='/auth/manager/access/accessList/${prePage}'><c:param name='searchText' value='${searchText}'/><c:param name='searchDate' value='${searchDate}'/></c:url>">
 												<i class='fas fa-angle-left'></i>
 										</a></li>
 									</c:when>
@@ -163,7 +154,7 @@ th {
 											<%-- 현재 페이지가 아닌 선택 가능한 페이지 --%>
 											<c:otherwise>
 												<li class="page-item"><a class="page-link"
-													href="${pageContext.request.contextPath}/auth/manager/access/accessList/${i}?searchText=${searchText}&searchDate=${searchDate}">${i}</a>
+													href="<c:url value='/auth/manager/access/accessList/${i}'><c:param name='searchText' value='${searchText}'/><c:param name='searchDate' value='${searchDate}'/></c:url>">${i}</a>
 												</li>
 											</c:otherwise>
 										</c:choose>
@@ -174,7 +165,7 @@ th {
 								<c:choose>
 									<c:when test="${currentPage < lastPage}">
 										<li class="page-item"><a class="page-link"
-											href="${pageContext.request.contextPath}/auth/manager/access/accessList/${nextPage}?searchText=${searchText}&searchDate=${searchDate}">
+											href="<c:url value='/auth/manager/access/accessList/${nextPage}'><c:param name='searchText' value='${searchText}'/><c:param name='searchDate' value='${searchDate}'/></c:url>">
 												<i class='fas fa-angle-right'></i>
 										</a></li>
 									</c:when>
@@ -189,7 +180,7 @@ th {
 								<c:choose>
 									<c:when test="${currentPage < lastPage}">
 										<li class="page-item"><a class="page-link"
-											href="${pageContext.request.contextPath}/auth/manager/access/accessList/${lastPage}?searchText=${searchText}&searchDate=${searchDate}">
+											href="<c:url value='/auth/manager/access/accessList/${lastPage}'><c:param name='searchText' value='${searchText}'/><c:param name='searchDate' value='${searchDate}'/></c:url>">
 												<i class='fas fa-angle-double-right'></i>
 										</a></li>
 									</c:when>
@@ -224,7 +215,7 @@ th {
 									
 									<!-- 계정검색 -->
 									<input type="text" class="form-control" name="searchText"
-										value="${searchText}">
+										value="${fn:escapeXml(searchText)}">
 										
 									<div class="input-group-prepend">
 										<span class="input-group-text">날짜</span>
@@ -232,7 +223,7 @@ th {
 									
 									<!-- 날짜선택 -->
 									<input type="date" class="form-control" name="searchDate"
-										value="${searchDate}">
+										value="${fn:escapeXml(searchDate)}">
 
 									<div class="input-group-append">
 										<button type="submit" class="btn btn-primary">검색</button>
@@ -249,8 +240,6 @@ th {
 	</div>
 	<!--   Core   -->
 	<script
-		src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
-	<script
 		src="${pageContext.request.contextPath}/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 	<!--   Optional JS   -->
 	<script
@@ -260,12 +249,5 @@ th {
 	<!--   Argon JS   -->
 	<script
 		src="${pageContext.request.contextPath}/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
-	<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
-	<script>
-		window.TrackJS && TrackJS.install({
-			token : "ee6fab19c5a04ac1a32a645abde4613a",
-			application : "argon-dashboard-free"
-		});
-	</script>
 </body>
 </html>

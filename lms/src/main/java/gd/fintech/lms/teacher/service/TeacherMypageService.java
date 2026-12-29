@@ -1,18 +1,14 @@
 package gd.fintech.lms.teacher.service;
 
-import java.io.File;
-import java.util.UUID;
-
-import javax.servlet.http.HttpServletRequest;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import gd.fintech.lms.common.PathUtil;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.MemberRules;
 import gd.fintech.lms.teacher.mapper.TeacherMypageMapper;
 import gd.fintech.lms.vo.Career;
 import gd.fintech.lms.vo.License;
@@ -22,10 +18,10 @@ import gd.fintech.lms.vo.TeacherForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherMypageService {
-	@Autowired private TeacherMypageMapper teacherMypageMapper;
-	@Autowired private PathUtil pathUtil;
-	private static final Logger log = LoggerFactory.getLogger(TeacherMypageService.class);
+	private final TeacherMypageMapper teacherMypageMapper;
+	private final FileStore fileStore;
 	
 	
 	// 강사 마이페이지 정보
@@ -41,8 +37,9 @@ public class TeacherMypageService {
 	}
 	
 	// 강사 마이페이지 정보 수정
-	public void updateTeacherMypage(TeacherForm teacherForm, HttpServletRequest request) {
+	public void updateTeacherMypage(TeacherForm teacherForm) {
 		
+		MemberRules.checkName(teacherForm.getTeacherName());
 		Teacher teacher = new Teacher();
 		teacher.setTeacherId(teacherForm.getTeacherId());
 		teacher.setTeacherEmail(teacherForm.getTeacherEmail());
@@ -54,60 +51,29 @@ public class TeacherMypageService {
 		teacher.setTeacherAddressSub(teacherForm.getTeacherAddressSub());
 		teacher.setTeacherInfo(teacherForm.getTeacherInfo());
 		
-		log.debug(teacher.toString());
 		teacherMypageMapper.updateTeacherMypage(teacher);
-		
-		MypageImage mypageImage = new MypageImage();
 		
 		MultipartFile mf = teacherForm.getTeacherImage();
 		
 		// 입력한 첨부파일 이미지가 있다면
-		if(mf.getOriginalFilename().length() > 0) {
+		if (!FileStore.isEmpty(mf)) {
+			String accountId = teacherForm.getTeacherId();
+			FileStore.StoredFile storedFile = fileStore.saveImage("mypageImage", mf);
 			
-			
-			// 이미지 파일 조회
-			MypageImage mi = teacherMypageMapper.selectMypageImage(teacherForm.getTeacherId());
-			
-			// 데이터베이스에 기존에 있던 이미지가 있으면 파일삭제
-			if(mi != null) {
-				// 이미지 경로 + 이미지 이름
-				File file = new File(pathUtil.PATH("mypageImage", request) + mi.getMypageImageUuid());
-				
-				// 이미지가 존재하는 경우
-				if (file.exists()) {
-					// 이미지 삭제
-					file.delete();
-				}
-				
-				// 데이터베이스의 이미지 파일 삭제
-				teacherMypageMapper.deleteMypageImage(teacherForm.getTeacherId());
+			// 기존에 있던 이미지 삭제
+			MypageImage oldImage = teacherMypageMapper.selectMypageImage(accountId);
+			if (oldImage != null) {
+				teacherMypageMapper.deleteMypageImage(accountId);
+				fileStore.delete("mypageImage", oldImage.getMypageImageUuid());
 			}
 			
-			// 확장자 점 위치 확인
-			int p = mf.getOriginalFilename().lastIndexOf(".");
-			// 확장자를 잘라내어 소문자로 저장
-			String ext = mf.getOriginalFilename().substring(p).toLowerCase();
-			// 랜덤한 파일 이름을 생성
-			String imageName = UUID.randomUUID().toString().replace("-", "");
-			mypageImage.setAccountId(teacherForm.getTeacherId());
-			mypageImage.setMypageImageUuid(imageName+ext);
-			mypageImage.setMypageImageSize(mf.getSize());
-			mypageImage.setMypageImageOriginal(mf.getOriginalFilename());
-			mypageImage.setMypageImageType(mf.getContentType());
-			// 서버에 파일 저장
-			try {
-				// 파일을 지정된 경로에 저장
-				mf.transferTo(new File(pathUtil.PATH("mypageImage", request)+imageName+ext));
-			} catch (Exception e) {
-				// 디버깅 코드 출력
-				e.printStackTrace();
-				
-				// 트랜잭션 중단
-				throw new RuntimeException();
-			}
-			
-			log.debug(mypageImage.toString());
 			// 데이터베이스에 이미지정보 추가
+			MypageImage mypageImage = new MypageImage();
+			mypageImage.setAccountId(accountId);
+			mypageImage.setMypageImageUuid(storedFile.uuid());
+			mypageImage.setMypageImageSize(storedFile.size());
+			mypageImage.setMypageImageOriginal(storedFile.original());
+			mypageImage.setMypageImageType(storedFile.type());
 			teacherMypageMapper.insertTeacherMypageImage(mypageImage);
 		}
 	}
@@ -122,7 +88,7 @@ public class TeacherMypageService {
 	// 강사 마이페이지 경력 삭제
 	public void deleteTeacherMypageCareer(int careerNo, String accountId) {
 		
-		teacherMypageMapper.deleteTeacherMypageCareer(careerNo);
+		Access.changed(teacherMypageMapper.deleteTeacherMypageCareer(careerNo, accountId));
 		teacherMypageMapper.updateTeacherUpdatedate(accountId);
 	}
 	
@@ -134,7 +100,7 @@ public class TeacherMypageService {
 	
 	// 강사 마이페이지 자격증 삭제
 	public void deleteTeacherMypageLicense(int licenseNo, String accountId) {
-		teacherMypageMapper.deleteTeacherMypageLicense(licenseNo);
+		Access.changed(teacherMypageMapper.deleteTeacherMypageLicense(licenseNo, accountId));
 		teacherMypageMapper.updateTeacherUpdatedate(accountId);
 	}
 }

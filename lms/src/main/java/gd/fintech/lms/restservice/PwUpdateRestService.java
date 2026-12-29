@@ -1,40 +1,26 @@
 package gd.fintech.lms.restservice;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import gd.fintech.lms.restmapper.PwUpdateRestMapper;
+import lombok.RequiredArgsConstructor;
+
+import gd.fintech.lms.common.MemberRules;
+import gd.fintech.lms.service.LoginService;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class PwUpdateRestService {
-	@Autowired private PwUpdateRestMapper pwUpdateRestMapper;
+	private final LoginService loginService;
 	
-	// 비밀번호로 아이디 찾기 있으면 true 없으면 false
-	public String selectAccount(String accountId,String accountPw) {
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("accountId", accountId);
-		map.put("accountPw", accountPw);
-		String selectAccountId = pwUpdateRestMapper.selectAccount(map);
-		String returnAccountCheck = "false";
+	// 현재 비밀번호가 맞을 때만 새 비밀번호로 변경
+	public boolean updatePassword(String accountId, String nowPw, String nextPw, String ip) {
+		MemberRules.checkPassword(nextPw);
 		
-		if (selectAccountId != null) {
-			returnAccountCheck = "true";
+		if (!loginService.checkPassword(accountId, nowPw, ip)) {
+			return false;
 		}
-		
-		return returnAccountCheck;
-	}
-	
-	// 비밀번호 수정
-	public int updateAccount(String accountId, String accountPw) { 
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("accountId", accountId);
-		map.put("accountPw", accountPw);
-		
-		return pwUpdateRestMapper.updateAccountPw(map);
+		return loginService.updatePassword(accountId, nextPw) == 1;
 	}
 }

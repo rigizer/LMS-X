@@ -1,25 +1,22 @@
 package gd.fintech.lms.student.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.student.service.StudentLectureArchiveService;
-import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubject;
 import gd.fintech.lms.vo.LectureArchive;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentLectureArchiveController {
-	@Autowired StudentLectureArchiveService studentLectureArchiveService;
+	private final StudentLectureArchiveService studentLectureArchiveService;
 	
 	// 강좌 자료실 목록
 	@GetMapping("auth/student/lecture/{lectureNo}/archive/archiveList/{currentPage}")
@@ -46,10 +43,7 @@ public class StudentLectureArchiveController {
 		}
 		
 		// 자료실 목록 가져오기
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
-		map.put("lectureNo", lectureNo);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage, "lectureNo", lectureNo);
 		List<LectureArchive> archiveList = studentLectureArchiveService.selectLectureArchiveListByPage(map);
 
 		
@@ -96,8 +90,7 @@ public class StudentLectureArchiveController {
 	public String archiveOne(Model model,
 			@PathVariable(name="lectureNo") int lectureNo,
 			@PathVariable(name="lectureArchiveNo") int lectureArchiveNo) {
-		System.out.println(lectureArchiveNo);
-		LectureArchive archive = studentLectureArchiveService.selectLectureArchiveOne(lectureArchiveNo);
+		LectureArchive archive = studentLectureArchiveService.selectLectureArchiveOne(lectureArchiveNo, lectureNo);
 		
 		model.addAttribute("archive", archive);
 		return "/auth/student/lecture/archive/archiveOne";

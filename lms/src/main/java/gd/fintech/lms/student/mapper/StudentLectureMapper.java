@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.ClassRegistrationCancel;
@@ -32,7 +33,7 @@ public interface StudentLectureMapper {
 	
 	
 	// 수강 신청 테이블 - 수강 신청 상태를 취소로 변경
-	public int updateClassRegistrationState(int classRegistrationNo);
+	public int updateClassRegistrationState(@Param("classRegistrationNo") int classRegistrationNo, @Param("accountId") String accountId);
 	// 수강 신청 취소 테이블 - 수강 신청 취소 내용 입력
 	public int insertClassRegistrationCancel(ClassRegistrationCancel classRegistrationCancel);
 }
