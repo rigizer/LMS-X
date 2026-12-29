@@ -45,7 +45,7 @@ DENIED = {
     "학생": re.compile(r"/auth/student/lecture/(3/|syllabus/syllabus/3$)"),
     "강사": re.compile(r"/auth/teacher/lecture/3(/|$)"),
 }
-# 업그레이드 전부터 있던 문제. 실패로 세지 않고 따로 표시한다
+# 알려진 문제. 실패로 세지 않고 따로 표시한다
 KNOWN = []
 
 results = []   # (구분, 메소드, URL, 상태, 문제)

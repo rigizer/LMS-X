@@ -113,7 +113,7 @@
 		}
 	});
 	
-	// 주소로 바로 이동하던 버튼과 링크를 폼 전송으로 처리
+	// 값을 바꾸는 버튼과 링크의 주소를 폼 전송(POST)으로 처리
 	window.submitPost = function(url) {
 		const form = document.createElement('form');
 		form.method = 'post';
