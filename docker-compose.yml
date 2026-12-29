@@ -1,0 +1,74 @@
+name: lms
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  app:
+    build: ./lms
+    image: lms-app:local
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-Asia/Seoul}
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-lms}
+      DB_USERNAME: ${DB_USERNAME:-lms}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD 값이 필요합니다}
+      APP_CONTEXT_PATH: ${APP_CONTEXT_PATH:-/lms}
+      APP_FORWARD_HEADERS: ${APP_FORWARD_HEADERS:-none}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_LOG_LEVEL: ${APP_LOG_LEVEL:-info}
+      UPLOAD_MAX_FILE_SIZE: ${UPLOAD_MAX_FILE_SIZE:-10MB}
+      UPLOAD_MAX_REQUEST_SIZE: ${UPLOAD_MAX_REQUEST_SIZE:-50MB}
+      LMS_MAIL_HOST: ${LMS_MAIL_HOST:-smtp.gmail.com}
+      LMS_MAIL_PORT: ${LMS_MAIL_PORT:-587}
+      LMS_MAIL_USERNAME: ${LMS_MAIL_USERNAME:-}
+      LMS_MAIL_PASSWORD: ${LMS_MAIL_PASSWORD:-}
+      LMS_MAIL_FROM: ${LMS_MAIL_FROM:-${LMS_MAIL_USERNAME:-}}
+      LMS_MAIL_FROM_NAME: ${LMS_MAIL_FROM_NAME:-LMSX관리자}
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8080}:8080"
+    volumes:
+      - uploads:/data/uploads
+    restart: unless-stopped
+    logging: *logging
+
+  mariadb:
+    build: ./docker/db
+    image: lms-mariadb:local
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --character-set-collations=utf8mb4=utf8mb4_general_ci
+      - --default-time-zone=+9:00
+    environment:
+      TZ: ${TZ:-Asia/Seoul}
+      MARIADB_DATABASE: ${DB_NAME:-lms}
+      MARIADB_USER: ${DB_USERNAME:-lms}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD 값이 필요합니다}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD 값이 필요합니다}
+      ADMIN_ID: ${ADMIN_ID:?ADMIN_ID 값이 필요합니다}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD 값이 필요합니다}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PHONE: ${ADMIN_PHONE:-}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  db:
+  uploads:
