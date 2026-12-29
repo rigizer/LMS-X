@@ -4,9 +4,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,7 +11,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import gd.fintech.lms.student.service.StudentLectureArchiveService;
-import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubject;
 import gd.fintech.lms.vo.LectureArchive;
 
 @Controller
@@ -96,8 +92,7 @@ public class StudentLectureArchiveController {
 	public String archiveOne(Model model,
 			@PathVariable(name="lectureNo") int lectureNo,
 			@PathVariable(name="lectureArchiveNo") int lectureArchiveNo) {
-		System.out.println(lectureArchiveNo);
-		LectureArchive archive = studentLectureArchiveService.selectLectureArchiveOne(lectureArchiveNo);
+		LectureArchive archive = studentLectureArchiveService.selectLectureArchiveOne(lectureArchiveNo, lectureNo);
 		
 		model.addAttribute("archive", archive);
 		return "/auth/student/lecture/archive/archiveOne";

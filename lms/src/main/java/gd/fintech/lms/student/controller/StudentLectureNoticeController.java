@@ -96,8 +96,8 @@ public class StudentLectureNoticeController {
 	public String lectureNoticeOne(Model model,
 			@PathVariable(value = "lectureNo") int lectureNo,
 			@PathVariable(value = "lectureNotcieNo") int lectureNoticeNo) {
-		studentLectureNoticeService.getStudentLectureNoticeCountUp(lectureNoticeNo);
-		LectureNotice lectureNotice = studentLectureNoticeService.getStudentLectureNoticeOne(lectureNoticeNo);
+		studentLectureNoticeService.getStudentLectureNoticeCountUp(lectureNoticeNo, lectureNo);
+		LectureNotice lectureNotice = studentLectureNoticeService.getStudentLectureNoticeOne(lectureNoticeNo, lectureNo);
 		
 		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);

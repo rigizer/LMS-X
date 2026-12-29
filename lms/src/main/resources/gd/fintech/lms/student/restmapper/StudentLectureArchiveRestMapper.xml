@@ -2,13 +2,22 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.student.restmapper.StudentLectureArchiveRestMapper">
 	<!-- 강좌 첨부파일 다운 횟수 증가 -->
-	<update id="updateLectureArchiveFileCount" parameterType="String">
+	<update id="updateLectureArchiveFileCount">
 		UPDATE 
 			lecture_archive_file
 		SET
 			lecture_archive_file_count = lecture_archive_file_count + 1
 		WHERE 
-			lecture_archive_file_uuid = #{uuid}
+			lecture_archive_file_uuid = #{uuid} AND
+			lecture_archive_no IN (
+				SELECT la.lecture_archive_no
+				FROM lecture_archive la
+				JOIN class_registration cr ON
+					cr.lecture_no = la.lecture_no
+				WHERE
+					cr.account_id = #{accountId} AND
+					cr.class_registration_state IN ('수강중', '수료', '과락')
+			)
 	</update>
 	
 	<!-- 과제 제출 첨부파일 다운로드 횟수 가져오기 -->

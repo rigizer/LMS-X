@@ -20,7 +20,7 @@
 	</select>
 	
 	<!--강의 공지사항 상세보기 : 학생-->
-	<select id="selectStudentLectureNoticeOne" resultType="gd.fintech.lms.vo.LectureNotice" parameterType="int">
+	<select id="selectStudentLectureNoticeOne" resultType="gd.fintech.lms.vo.LectureNotice">
 		SELECT
 			lecture_no lectureNo,
 			lecture_notice_no lectureNoticeNo,
@@ -32,16 +32,18 @@
 		FROM 
 			lecture_notice
 		WHERE 
-			lecture_notice_no = #{lectureNoticeNo}
+			lecture_notice_no = #{lectureNoticeNo} AND
+			lecture_no = #{lectureNo}
 	</select>
 	<!--강의 공지사항 조회수 증가-->
-	<update id="updateStudentLectureNoticeCountUp" parameterType="gd.fintech.lms.vo.LectureNotice">
+	<update id="updateStudentLectureNoticeCountUp">
 		UPDATE 
 			lecture_notice
 		SET
 			lecture_notice_count = lecture_notice_count + 1
 		WHERE
-			lecture_notice_no = #{lectureNoticeNo}
+			lecture_notice_no = #{lectureNoticeNo} AND
+			lecture_no = #{lectureNo}
 	</update>
 	<!-- 공지사항 개수 -->
 	<select id="selectLectureNoticeCount" parameterType="int" resultType="int">

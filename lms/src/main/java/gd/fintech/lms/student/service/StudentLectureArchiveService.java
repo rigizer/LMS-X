@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.student.mapper.StudentLectureArchiveMapper;
 import gd.fintech.lms.vo.LectureArchive;
 
@@ -26,8 +27,8 @@ public class StudentLectureArchiveService {
 	}
 	
 	// 자료실 상세보기
-	public LectureArchive selectLectureArchiveOne(int lectureArchiveNo) {
-		studentLectureArchiveMapper.updateLectureArchiveCount(lectureArchiveNo);
-		return studentLectureArchiveMapper.selectLectureArchiveOne(lectureArchiveNo);
+	public LectureArchive selectLectureArchiveOne(int lectureArchiveNo, int lectureNo) {
+		Access.changed(studentLectureArchiveMapper.updateLectureArchiveCount(lectureArchiveNo, lectureNo));
+		return Access.found(studentLectureArchiveMapper.selectLectureArchiveOne(lectureArchiveNo, lectureNo));
 	}
 }

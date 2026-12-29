@@ -52,7 +52,7 @@
         	<result property="lectureArchiveFileCount" column="lecture_archive_file_count" />
 		</collection>
 	</resultMap>
-	<select id="selectLectureArchiveOne" parameterType="int" resultMap="selectLectureArchiveOneResult">
+	<select id="selectLectureArchiveOne" resultMap="selectLectureArchiveOneResult">
 		SELECT 
 			la.lecture_archive_no,
 			la.lecture_no,
@@ -74,16 +74,18 @@
 			lecture_archive_file laf ON 
 			la.lecture_archive_no = laf.lecture_archive_no
 		WHERE 
-			la.lecture_archive_no = #{lectureArchiveNo}
+			la.lecture_archive_no = #{lectureArchiveNo} AND
+			la.lecture_no = #{lectureNo}
 	</select>
 	
 	<!-- 강의 자료실 조회수 증가 -->
-	<update id="updateLectureArchiveCount" parameterType="int">
+	<update id="updateLectureArchiveCount">
 		UPDATE 
 			lecture_archive
 		SET
 			lecture_archive_count = lecture_archive_count + 1
 		WHERE
-			lecture_archive_no = #{lectureArchiveNo}
+			lecture_archive_no = #{lectureArchiveNo} AND
+			lecture_no = #{lectureNo}
 	</update>
 </mapper>

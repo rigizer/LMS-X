@@ -2,13 +2,20 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.student.restmapper.StudentSyllabusRestMapper">
 	<!--강의 계획서 첨부파일 다운로드 횟수 증가-->
-	<update id="updateStudentSyllabusFileCount" parameterType="String">
+	<update id="updateStudentSyllabusFileCount">
 		UPDATE
 			syllabus
 		SET
 			syllabus_file_count = syllabus_file_count + 1
 		WHERE
-			syllabus_file_uuid = #{syllabusFileUuid}
+			syllabus_file_uuid = #{syllabusFileUuid} AND
+			lecture_no IN (
+				SELECT cr.lecture_no
+				FROM class_registration cr
+				WHERE
+					cr.account_id = #{accountId} AND
+					cr.class_registration_state IN ('수강중', '수료', '과락')
+			)
 	</update>
 	
 	<!--강의 계획서 첨부파일 다운로드 횟수 가져오기-->

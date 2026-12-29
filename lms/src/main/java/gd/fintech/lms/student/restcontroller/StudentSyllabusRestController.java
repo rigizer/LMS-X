@@ -1,5 +1,7 @@
 package gd.fintech.lms.student.restcontroller;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,8 +15,8 @@ public class StudentSyllabusRestController {
 	
 	// 강의 계획서 첨부파일 다운로드 횟수 증가
 	@PostMapping("/auth/student/lecture/syllabus/studentSyllabusFileCount/{syllabusFileUuid}")
-	public int studentSyllabusFileCount(@PathVariable(name = "syllabusFileUuid") String syllabusFileUuid) {
-		return studentSyllabusRestService.updateSyllabusFileCount(syllabusFileUuid);
+	public int studentSyllabusFileCount(HttpSession session, @PathVariable(name = "syllabusFileUuid") String syllabusFileUuid) {
+		return studentSyllabusRestService.updateSyllabusFileCount(syllabusFileUuid, (String)session.getAttribute("loginId"));
 	}
 
 }

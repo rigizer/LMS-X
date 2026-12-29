@@ -1,5 +1,7 @@
 package gd.fintech.lms.student.restcontroller;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,7 +14,7 @@ public class StudentLectureArchiveRestController {
 	@Autowired StudentLectureArchiveRestService studentLectureArchiveRestService;
 	// 강좌 자료실 첨부파일 다운 횟수 증가
 	@PostMapping("auth/student/lecture/archive/archiveFileCount/{uuid}")
-	public int archiveFileCount(@PathVariable(name="uuid") String uuid) {	
-		return studentLectureArchiveRestService.updateLectureArchiveFileCount(uuid);
+	public int archiveFileCount(HttpSession session, @PathVariable(name="uuid") String uuid) {	
+		return studentLectureArchiveRestService.updateLectureArchiveFileCount(uuid, (String)session.getAttribute("loginId"));
 	}
 }

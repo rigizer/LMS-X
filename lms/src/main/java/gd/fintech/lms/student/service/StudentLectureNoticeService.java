@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.student.mapper.StudentLectureNoticeMapper;
 import gd.fintech.lms.vo.LectureNotice;
 
@@ -28,12 +29,12 @@ public class StudentLectureNoticeService {
 	}
 	
 	// 학생이 강의 공지사항을 상세보기
-	public LectureNotice getStudentLectureNoticeOne(int lectureNoticeNo) {
-		return studentLectureNoticeMapper.selectStudentLectureNoticeOne(lectureNoticeNo);
+	public LectureNotice getStudentLectureNoticeOne(int lectureNoticeNo, int lectureNo) {
+		return Access.found(studentLectureNoticeMapper.selectStudentLectureNoticeOne(lectureNoticeNo, lectureNo));
 	}
 	
 	// 상세보기시 조회수 증가
-	public int getStudentLectureNoticeCountUp(int lectureNoticeNo) {
-		return studentLectureNoticeMapper.updateStudentLectureNoticeCountUp(lectureNoticeNo);
+	public void getStudentLectureNoticeCountUp(int lectureNoticeNo, int lectureNo) {
+		Access.changed(studentLectureNoticeMapper.updateStudentLectureNoticeCountUp(lectureNoticeNo, lectureNo));
 	}
 }
