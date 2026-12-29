@@ -76,7 +76,7 @@
 						
 						if (isJobPassword($('#nextPw1').val()) == false) {
 							$('#studentPw1').focus();
-							$('#pwCheck').html('<span style="font-size:12px;" class="text-danger">8자 이상 영문,숫자 조합으로 입력해주세요.</span>');
+							$('#pwCheck').html('<span style="font-size:12px;" class="text-danger">영문과 숫자를 포함해 8~18자로 입력해주세요.</span>');
 							return;
 						} else if ($('#nextPw1').val() != $('#nextPw2').val()) {
 							$('#nextPw1').focus();

@@ -111,6 +111,8 @@ class Client:
                     problem = "본문에 오류 내용"
                 elif re.search(r"<html", text, re.I) and not re.search(r"</html>", text, re.I):
                     problem = "화면이 중간에 끊김"
+                elif re.search(r"\d{2}:\d{2}:\d{2}\.\d", text):
+                    problem = "시각에 소수점 초 표시"
             location = res.getheader("Location")
             if location and res.status in (301, 302, 303, 307, 308):
                 target = urllib.parse.urlsplit(urllib.parse.urljoin(CTX + path, location))
@@ -177,7 +179,7 @@ def cells(page, row=""):
 
 
 def score(page):
-    """학생 평가 화면의 점수 칸. 등록 시각의 초(30.0)를 점수로 읽지 않도록 칸을 지정해 읽는다."""
+    """학생 평가 화면의 점수 칸. 등록 시각 등 다른 숫자를 점수로 읽지 않도록 칸을 지정해 읽는다."""
     found = re.search(r'<td id="totalScore"[^>]*>(.*?)</td>', page, re.S)
     return found and " ".join(re.sub(r"<[^>]+>", " ", found[1]).split())
 
