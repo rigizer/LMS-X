@@ -58,7 +58,7 @@
 							$('#reportList').empty();
 							
 							$(data).each(function(key, value) {
-								$('#reportList').append('<option value="' + value.reportNo + '">' + value.reportTitle + "</option>");
+								$('#reportList').append($('<option>').val(value.reportNo).text(value.reportTitle));
 							});
 							
 							// 차트 생성
@@ -169,7 +169,7 @@
 													</div>
 													<select class="form-control" name="lectureList" id="lectureList">
 														<c:forEach var="l" items="${lectureList}">
-															<option value="${l.lectureNo}">${l.lectureName}</option>
+															<option value="${l.lectureNo}"><c:out value="${l.lectureName}"/></option>
 														</c:forEach>
 													</select>
 													

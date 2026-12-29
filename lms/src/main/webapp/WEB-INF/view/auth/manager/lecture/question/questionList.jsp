@@ -102,9 +102,9 @@
 											<c:forEach items="${managerQuestionList}" var="q">
 												<tr>
 													<td>${q.questionNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/question/questionOne/${q.questionNo}/1">${q.questionTitle}</a></td>
-													<td>${q.questionWriter}</td>
-													<td>${q.questionCreatedate}</td>
+													<td><a href="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/question/questionOne/${q.questionNo}/1"><c:out value="${q.questionTitle}"/></a></td>
+													<td><c:out value="${q.questionWriter}"/></td>
+													<td><c:out value="${q.questionCreatedate}"/></td>
 													<td>${q.questionCount}</td>
 												</tr>
 											</c:forEach>

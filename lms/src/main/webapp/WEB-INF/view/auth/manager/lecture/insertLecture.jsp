@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -112,7 +113,7 @@
 											<td width="40%">
 												<select class="form-control" name="accountId">
 													<c:forEach var="t" items="${teacherList}">
-														<option value="${t.teacherId}">${t.teacherId}(${t.teacherName})</option>
+														<option value="${fn:escapeXml(t.teacherId)}"><c:out value="${t.teacherId}"/>(<c:out value="${t.teacherName}"/>)</option>
 													</c:forEach>
 												</select>
 											</td>
@@ -123,7 +124,7 @@
 											<td width="40%">
 												<select class="form-control" name="subjectNo">
 													<c:forEach var="s" items="${subjectList}">
-														<option value="${s.subjectNo}">${s.subjectName}</option>
+														<option value="${s.subjectNo}"><c:out value="${s.subjectName}"/></option>
 													</c:forEach>
 												</select>
 											</td>
@@ -137,7 +138,7 @@
 											<td>
 												<select class="form-control" name="textbookIsbn">
 													<c:forEach var="t" items="${textbookList}">
-														<option value="${t.textbookIsbn}">${t.textbookTitle}:${t.textbookIsbn}</option>
+														<option value="${fn:escapeXml(t.textbookIsbn)}"><c:out value="${t.textbookTitle}"/>:<c:out value="${t.textbookIsbn}"/></option>
 													</c:forEach>
 												</select>
 											</td>

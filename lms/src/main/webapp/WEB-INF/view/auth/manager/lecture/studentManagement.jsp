@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -150,9 +151,9 @@
 										<c:if test="${!empty studentList}">
 											<c:forEach var="sl" items="${studentList}">
 												<tr>
-													<td>${sl.accountId}</td>
-													<td>${sl.classRegistrationState}</td>
-													<td>${sl.classRegistrationUpdatedate}</td>
+													<td><c:out value="${sl.accountId}"/></td>
+													<td><c:out value="${sl.classRegistrationState}"/></td>
+													<td><c:out value="${sl.classRegistrationUpdatedate}"/></td>
 												</tr>
 											</c:forEach>
 										</c:if>
@@ -187,15 +188,15 @@
 										<c:if test="${!empty studentListByState}">
 											<c:forEach var="sls" items="${studentListByState}">
 												<tr>
-													<td>${sls.accountId}</td>
-													<td>${sls.classRegistrationState}</td>
-													<td>${sls.classRegistrationUpdatedate}</td>
+													<td><c:out value="${sls.accountId}"/></td>
+													<td><c:out value="${sls.classRegistrationState}"/></td>
+													<td><c:out value="${sls.classRegistrationUpdatedate}"/></td>
 													<td>
-														<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${sls.accountId}">승인</button>
+														<button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal-default-${fn:escapeXml(sls.accountId)}">승인</button>
 														
 														<div id="parentModal"></div>
 														
-														<div class="modal fade" id="modal-default-${sls.accountId}" tabindex="-1"
+														<div class="modal fade" id="modal-default-${fn:escapeXml(sls.accountId)}" tabindex="-1"
 															role="dialog" aria-labelledby="modal-default" aria-hidden="true">
 															<div class="modal-dialog modal- modal-dialog-centered modal-"
 																role="document">
@@ -214,23 +215,23 @@
 																		<div class="py-3 text-center">
 																			<i class="ni ni-bell-55 ni-3x"></i>
 																			<h4 class="heading mt-4">승인 확인</h4>
-																			<p>${sls.accountId} 학생의 수강신청을 승인하시겠습니까?</p>
+																			<p><c:out value="${sls.accountId}"/> 학생의 수강신청을 승인하시겠습니까?</p>
 																		</div>
 													
 																	</div>
 													
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-																		<button type="button" class="btn btn-primary ml-auto" id="studnetAccessBtn" value="${sls.accountId}" data-dismiss="modal">승인</button>
+																		<button type="button" class="btn btn-primary ml-auto" id="studnetAccessBtn" value="${fn:escapeXml(sls.accountId)}" data-dismiss="modal">승인</button>
 																	</div>
 																</div>
 															</div>
 														</div>
 													</td>
 													<td>
-														<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${sls.accountId}">거절</button>
+														<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification-${fn:escapeXml(sls.accountId)}">거절</button>
 														
-														<div class="modal fade" id="modal-notification-${sls.accountId}" tabindex="-1"
+														<div class="modal fade" id="modal-notification-${fn:escapeXml(sls.accountId)}" tabindex="-1"
 															role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
 															<div class="modal-dialog modal-danger modal-dialog-centered modal-"
 																role="document">
@@ -249,14 +250,14 @@
 																		<div class="py-3 text-center">
 																			<i class="ni ni-bell-55 ni-3x"></i>
 																			<h4 class="heading mt-4">거절 확인</h4>
-																			<p>${sls.accountId} 학생의 수강신청을 거절하시겠습니까?</p>
+																			<p><c:out value="${sls.accountId}"/> 학생의 수강신청을 거절하시겠습니까?</p>
 																		</div>
 													
 																	</div>
 													
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																		<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/updateStudentClassState/${sls.accountId}/취소'">거절</button>
+																		<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/updateStudentClassState/${fn:escapeXml(sls.accountId)}/취소" onclick="location.href=this.dataset.href">거절</button>
 																	</div>
 																</div>
 															</div>

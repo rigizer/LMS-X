@@ -57,7 +57,7 @@
 							success : function(data) {
 								console.log(data);
 								let html = '다운로드 횟수 : ' + data + '회';
-								$('#fileCount' + fileId).html(html);
+								$('#fileCount' + fileId).text(html);
 							}
 						});
 			}
@@ -134,17 +134,17 @@
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lectureArchive.lectureArchiveCreatedate}</td>
+										<td><c:out value="${lectureArchive.lectureArchiveCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lectureArchive.lectureArchiveUpdatedate}</td>
+										<td><c:out value="${lectureArchive.lectureArchiveUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>작성자</th>
-										<td colspan="3">${lectureArchive.lectureArchiveWriter}</td>
+										<td colspan="3"><c:out value="${lectureArchive.lectureArchiveWriter}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${lectureArchive.lectureArchiveTitle}</td>
+										<td colspan="3"><c:out value="${lectureArchive.lectureArchiveTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -160,13 +160,13 @@
 												<c:if test="${lectureArchive.lectureArchiveFileList[0].lectureArchiveFileOriginal != null}">
 													<div>
 														<a
-															onclick="fileDownloadCount('${laf.lectureArchiveFileUuid}')"
-															href="${pageContext.request.contextPath}/resource/archiveFile/${laf.lectureArchiveFileUuid}"
-															download="${laf.lectureArchiveFileOriginal}">
-															${laf.lectureArchiveFileOriginal} </a>
-														&nbsp;(${laf.lectureArchiveFileType},
+															data-uuid="${fn:escapeXml(laf.lectureArchiveFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid)"
+															href="${pageContext.request.contextPath}/resource/archiveFile/${fn:escapeXml(laf.lectureArchiveFileUuid)}"
+															download="${fn:escapeXml(laf.lectureArchiveFileOriginal)}">
+															<c:out value="${laf.lectureArchiveFileOriginal}"/> </a>
+														&nbsp;(<c:out value="${laf.lectureArchiveFileType}"/>,
 														${laf.lectureArchiveFileSize}KByte,
-														<div id="fileCount${fn:split(uuid, '.')[0]}"
+														<div id="fileCount${fn:escapeXml(fn:split(uuid, '.')[0])}"
 															style="display: inline;">다운로드 횟수 :
 															${laf.lectureArchiveFileCount}회</div>)
 													</div>

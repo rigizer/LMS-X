@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -43,7 +44,7 @@
 								</div>
 								<div class="col-4 text-right">
 									<button type="button" class="btn btn-sm btn-dark"  onclick="location.href='${pageContext.request.contextPath}/auth/manager/textbook/textbookList/1'">목록</button>
-									<button type="button" class="btn btn-sm btn-primary" onclick="location.href='${pageContext.request.contextPath}/auth/manager/textbook/updateTextbook/${textbook.textbookIsbn}'">수정</button>
+									<button type="button" class="btn btn-sm btn-primary" data-href="${pageContext.request.contextPath}/auth/manager/textbook/updateTextbook/${fn:escapeXml(textbook.textbookIsbn)}" onclick="location.href=this.dataset.href">수정</button>
 									<button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modal-notification">삭제</button>
 								</div>
 								<div class="modal fade" id="modal-notification" tabindex="-1"
@@ -72,7 +73,7 @@
 							
 											<div class="modal-footer">
 												<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-												<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/textbook/deleteTextbook/${textbook.textbookIsbn}'">삭제</button>
+												<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/textbook/deleteTextbook/${fn:escapeXml(textbook.textbookIsbn)}" onclick="location.href=this.dataset.href">삭제</button>
 											</div>
 										</div>
 									</div>
@@ -83,25 +84,25 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">교재 번호</th>
-										<td width="40%">${textbook.textbookIsbn}</td>
+										<td width="40%"><c:out value="${textbook.textbookIsbn}"/></td>
 										<th width="10%">교재 출판사</th>
-										<td width="40%">${textbook.textbookPublisher}</td>
+										<td width="40%"><c:out value="${textbook.textbookPublisher}"/></td>
 									</tr>
 									<tr>
 										<th>교재 이름</th>
-										<td>${textbook.textbookTitle}</td>
+										<td><c:out value="${textbook.textbookTitle}"/></td>
 										<th>교재 저자</th>
-										<td>${textbook.textbookWriter}</td>
+										<td><c:out value="${textbook.textbookWriter}"/></td>
 									</tr>
 									<tr>
 										<th>교재 출판일</th>
-										<td>${textbook.textbookPublishdate}</td>
+										<td><c:out value="${textbook.textbookPublishdate}"/></td>
 										<th>교재 가격</th>
 										<td>${textbook.textbookPrice}원</td>
 									</tr>
 									<tr>
 										<th>교재 정보</th>
-										<td colspan="3">${textbook.textbookInfo}</td>
+										<td colspan="3"><c:out value="${textbook.textbookInfo}"/></td>
 									</tr>
 								</table>
 							</div>

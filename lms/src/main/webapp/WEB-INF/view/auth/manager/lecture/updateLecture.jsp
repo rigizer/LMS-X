@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -108,17 +109,17 @@
 										<tr>
 											<th width="10%">강좌명</th>
 											<td width="40%">
-												<input type="text" class="form-control" name="lectureName" id="lectureNametext" value="${lct.lecture.lectureName}">
+												<input type="text" class="form-control" name="lectureName" id="lectureNametext" value="${fn:escapeXml(lct.lecture.lectureName)}">
 											</td>
 											<th width="10%">강사 계정</th>
 											<td width="40%">
 												<select class="form-control" name="accountId">
 													<c:forEach var="t" items="${teacherList}">
 														<c:if test="${t.teacherId == lct.lecture.accountId}">
-															<option value="${t.teacherId}" selected="selected">${t.teacherId}(${t.teacherName})</option>
+															<option value="${fn:escapeXml(t.teacherId)}" selected="selected"><c:out value="${t.teacherId}"/>(<c:out value="${t.teacherName}"/>)</option>
 														</c:if>
 														<c:if test="${t.teacherId != lct.lecture.accountId}">
-															<option value="${t.teacherId}">${t.teacherId}(${t.teacherName})</option>
+															<option value="${fn:escapeXml(t.teacherId)}"><c:out value="${t.teacherId}"/>(<c:out value="${t.teacherName}"/>)</option>
 														</c:if>
 													</c:forEach>
 												</select>
@@ -130,10 +131,10 @@
 												<select class="form-control" name="subjectNo">
 													<c:forEach var="s" items="${subjectList}">
 														<c:if test="${s.subjectNo == lct.lecture.subjectNo}">
-															<option value="${s.subjectNo}" selected="selected">${s.subjectName}</option>
+															<option value="${s.subjectNo}" selected="selected"><c:out value="${s.subjectName}"/></option>
 														</c:if>
 														<c:if test="${s.subjectNo != lct.lecture.subjectNo}">
-															<option value="${s.subjectNo}">${s.subjectName}</option>
+															<option value="${s.subjectNo}"><c:out value="${s.subjectName}"/></option>
 														</c:if>
 													</c:forEach>
 												</select>
@@ -149,10 +150,10 @@
 												<select class="form-control" name="textbookIsbn">
 													<c:forEach var="t" items="${textbookList}">
 														<c:if test="${t.textbookIsbn == lct.textbook.textbookIsbn}">
-															<option value="${t.textbookIsbn}" selected="selected">${t.textbookTitle}:${t.textbookIsbn}</option>
+															<option value="${fn:escapeXml(t.textbookIsbn)}" selected="selected"><c:out value="${t.textbookTitle}"/>:<c:out value="${t.textbookIsbn}"/></option>
 														</c:if>
 														<c:if test="${t.textbookIsbn != lct.textbook.textbookIsbn}">
-															<option value="${t.textbookIsbn}">${t.textbookTitle}:${t.textbookIsbn}</option>
+															<option value="${fn:escapeXml(t.textbookIsbn)}"><c:out value="${t.textbookTitle}"/>:<c:out value="${t.textbookIsbn}"/></option>
 														</c:if>
 													</c:forEach>
 												</select>
@@ -174,11 +175,11 @@
 										<tr>
 											<th>개강일</th>
 											<td>
-												<input type="date" class="form-control" name="lectureStartdate" id="lectureStartdate" value="${lct.lecture.lectureStartdate}">
+												<input type="date" class="form-control" name="lectureStartdate" id="lectureStartdate" value="${fn:escapeXml(lct.lecture.lectureStartdate)}">
 											</td>
 											<th>종강일</th>
 											<td>
-												<input type="date" class="form-control" name="lectureEnddate" id="lectureEnddate" value="${lct.lecture.lectureEnddate}">
+												<input type="date" class="form-control" name="lectureEnddate" id="lectureEnddate" value="${fn:escapeXml(lct.lecture.lectureEnddate)}">
 											</td>
 										</tr>
 									</table>
