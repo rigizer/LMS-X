@@ -32,8 +32,6 @@ import tools.jackson.databind.json.JsonMapper;
 class SwaggerDocumentTest extends SwaggerTestSupport {
 	private static final Set<String> GROUPS = Set.of("common", "student", "teacher", "manager", "admin");
 	private static final Pattern SENSITIVE = Pattern.compile("(?i).*(password|passwd|pw)$");
-	// 요청 방식을 변경하는 중이라 아직 설명을 작성하지 않은 API
-	private static final Set<String> PENDING = Set.of("LoginRestController", "PwUpdateRestController", "StudentQnaRestController", "SignupRestController", "ForgotRestController");
 	
 	@Autowired @Qualifier("requestMappingHandlerMapping") RequestMappingHandlerMapping mapping;
 	
@@ -86,13 +84,11 @@ class SwaggerDocumentTest extends SwaggerTestSupport {
 	
 	@Test
 	void 설명과_응답_작성_여부() throws Exception {
-		Map<String, HandlerMethod> rest = mappings(true);
 		for (String group : GROUPS) {
 			operations(document("/v3/api-docs/" + group)).forEach((key, operation) -> {
-				if (PENDING.contains(rest.get(key).getBeanType().getSimpleName())) {
-					return;
-				}
 				boolean login = key.contains(" /auth/");
+				// 로그아웃은 계정 상태를 확인하지 않아 이동하지 않음
+				boolean redirect = login && !key.equals("POST /auth/Restlogout");
 				boolean csrf = !key.startsWith("GET ");
 				assertAll(key,
 						() -> assertFalse(operation.path("summary").asString("").isBlank(), "summary"),
@@ -100,7 +96,7 @@ class SwaggerDocumentTest extends SwaggerTestSupport {
 						() -> operation.path("parameters").forEach(parameter -> assertFalse(parameter.path("description").asString("").isBlank(), parameter.path("name").asString())),
 						() -> operation.path("responses").properties().forEach(response -> assertFalse(response.getValue().path("description").asString("").isBlank(), response.getKey())),
 						() -> operation.path("requestBody").path("content").forEach(content -> assertFalse(content.path("schema").path("required").isEmpty(), "required")),
-						() -> assertEquals(login, operation.path("responses").has("302")),
+						() -> assertEquals(redirect, operation.path("responses").has("302")),
 						() -> assertEquals(login, operation.path("security").path(0).has("session")),
 						() -> assertEquals(csrf, operation.path("security").path(0).has("csrf")),
 						() -> assertTrue(!csrf || operation.path("responses").has("403")));
@@ -114,6 +110,27 @@ class SwaggerDocumentTest extends SwaggerTestSupport {
 		assertFalse(schemas.isEmpty());
 		schemas.properties().forEach(schema -> schema.getValue().path("properties").propertyNames()
 				.forEach(name -> assertFalse(SENSITIVE.matcher(name).matches(), schema.getKey() + "." + name)));
+	}
+	
+	// 비밀번호는 요청 본문으로만 받고, 주소에 넣는 값이나 예시로 표시하지 않음
+	@Test
+	void 비밀번호_입력_형식() throws Exception {
+		int count = 0;
+		for (JsonNode operation : operations(document("/v3/api-docs")).values()) {
+			operation.path("parameters").forEach(parameter -> assertFalse(SENSITIVE.matcher(parameter.path("name").asString()).matches(), parameter.toString()));
+			for (JsonNode content : operation.path("requestBody").path("content")) {
+				for (var property : content.path("schema").path("properties").properties()) {
+					if (SENSITIVE.matcher(property.getKey()).matches()) {
+						count++;
+						JsonNode schema = property.getValue();
+						assertTrue(schema.path("writeOnly").asBoolean(false), property.toString());
+						assertEquals("password", schema.path("format").asString(""));
+						assertFalse(schema.has("example"));
+					}
+				}
+			}
+		}
+		assertEquals(4, count);
 	}
 	
 	@Test
