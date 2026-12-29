@@ -1,8 +1,10 @@
+-- 운영 DB 구조 기준 (데이터 없음)
+
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- account
-CREATE TABLE IF NOT EXISTS `account` (
+CREATE TABLE `account` (
   `account_id` varchar(50) NOT NULL,
   `account_pw` varchar(50) NOT NULL,
   `account_state` enum('대기','활성화','휴면','탈퇴') NOT NULL COMMENT '계정 활성화 여부',
@@ -13,61 +15,47 @@ CREATE TABLE IF NOT EXISTS `account` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- address
-CREATE TABLE IF NOT EXISTS `address` (
+CREATE TABLE `address` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `zip_code` char(5) NOT NULL DEFAULT '' COMMENT '우편번호',
   `province` varchar(30) NOT NULL DEFAULT '' COMMENT '시도',
-  `province_eng` varchar(30) NOT NULL DEFAULT '' COMMENT '시도영문',
   `city` varchar(30) NOT NULL DEFAULT '' COMMENT '시군구',
-  `city_eng` varchar(30) NOT NULL DEFAULT '' COMMENT '시군구영문',
   `town` varchar(30) NOT NULL DEFAULT '' COMMENT '읍면',
-  `town_eng` varchar(30) NOT NULL DEFAULT '' COMMENT '읍면영문',
-  `street_code` varchar(12) NOT NULL DEFAULT '' COMMENT '도로명코드',
   `street` varchar(50) NOT NULL DEFAULT '' COMMENT '도로명',
-  `street_eng` varchar(50) NOT NULL DEFAULT '' COMMENT '도로명영문',
-  `basement` char(1) NOT NULL DEFAULT '' COMMENT '지하여부',
   `building1` varchar(5) NOT NULL DEFAULT '' COMMENT '건물번호본번',
   `building2` varchar(5) NOT NULL DEFAULT '' COMMENT '건물번호부번',
-  `building_manage` varchar(25) NOT NULL DEFAULT '' COMMENT '건물관리번호',
-  `building_city` varchar(75) NOT NULL DEFAULT '' COMMENT '시군구용건물명',
-  `dong_code` varchar(10) NOT NULL DEFAULT '' COMMENT '법정동코드',
-  `dong` varchar(30) NOT NULL DEFAULT '' COMMENT '법정동명',
-  `ri` varchar(30) NOT NULL DEFAULT '' COMMENT '리명',
-  `dong_admin` varchar(30) NOT NULL DEFAULT '' COMMENT '행정동명',
-  `mountain` varchar(4) NOT NULL DEFAULT '' COMMENT '산여부',
-  `lotnum1` varchar(4) NOT NULL DEFAULT '' COMMENT '지번본번',
-  `serial` varchar(2) NOT NULL DEFAULT '' COMMENT '읍면동일련번호',
-  `lotnum2` varchar(4) NOT NULL DEFAULT '' COMMENT '지번부번',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  PRIMARY KEY (`id`),
+  KEY `street_index` (`street`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- admin
-CREATE TABLE IF NOT EXISTS `admin` (
+CREATE TABLE `admin` (
   `admin_id` varchar(50) NOT NULL,
   `admin_email` varchar(200) NOT NULL,
   `admin_phone` varchar(200) NOT NULL,
   `admin_name` varchar(200) NOT NULL,
   PRIMARY KEY (`admin_id`),
-  UNIQUE KEY `admin_email` (`admin_email`)
+  UNIQUE KEY `admin_email` (`admin_email`),
+  CONSTRAINT `FK_admin_account` FOREIGN KEY (`admin_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- answersheet
-CREATE TABLE IF NOT EXISTS `answersheet` (
+CREATE TABLE `answersheet` (
   `multiplechoice_no` int(11) NOT NULL,
-  `account_id` varchar(50) NOT NULL COMMENT '학생아이디',
-  `lecture_no` int(11) NOT NULL,
-  `answer_select` enum('1','2','3','4','5') NOT NULL COMMENT '선택한 번호',
+  `account_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '학생아이디',
+  `lecture_no` int(11) DEFAULT NULL,
+  `answer_select` enum('1','2','3','4','5') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '선택한 번호',
   `answer_score` int(11) NOT NULL COMMENT '점수',
-  PRIMARY KEY (`multiplechoice_no`,`account_id`) USING BTREE,
+  PRIMARY KEY (`multiplechoice_no`,`account_id`),
   KEY `FK_answersheet_account` (`account_id`),
   KEY `FK_answersheet_lecture` (`lecture_no`),
-  CONSTRAINT `FK_answersheet_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`),
   CONSTRAINT `FK_answersheet_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
+  CONSTRAINT `FK_answersheet_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`),
   CONSTRAINT `FK_answersheet_multiplechoice` FOREIGN KEY (`multiplechoice_no`) REFERENCES `multiplechoice` (`multiplechoice_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- attendance
-CREATE TABLE IF NOT EXISTS `attendance` (
+CREATE TABLE `attendance` (
   `lecture_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
   `attendance_day` date NOT NULL,
@@ -79,10 +67,10 @@ CREATE TABLE IF NOT EXISTS `attendance` (
   KEY `FK_attendance_account` (`account_id`),
   CONSTRAINT `FK_attendance_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_attendance_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- career
-CREATE TABLE IF NOT EXISTS `career` (
+CREATE TABLE `career` (
   `career_no` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` varchar(50) NOT NULL,
   `career_content` varchar(200) NOT NULL,
@@ -93,17 +81,34 @@ CREATE TABLE IF NOT EXISTS `career` (
   CONSTRAINT `FK_career_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- classroom
-CREATE TABLE IF NOT EXISTS `classroom` (
-  `classroom_no` int(11) NOT NULL AUTO_INCREMENT,
-  `classroom_number` int(11) NOT NULL,
-  `classroom_size` int(11) NOT NULL,
-  `classroom_total` int(11) NOT NULL,
-  PRIMARY KEY (`classroom_no`)
+-- chat_list
+CREATE TABLE `chat_list` (
+  `chat_no` int(11) NOT NULL AUTO_INCREMENT,
+  `chatroom_uuid` varchar(200) NOT NULL,
+  `chat_send_id` varchar(50) NOT NULL,
+  `chat_send_name` varchar(50) NOT NULL,
+  `chat_receive_id` varchar(50) NOT NULL,
+  `chat_receive_name` varchar(50) NOT NULL,
+  `chat_text` text NOT NULL,
+  `chat_senddate` datetime NOT NULL,
+  PRIMARY KEY (`chat_no`),
+  KEY `FK_chat_list_chatroom_list` (`chatroom_uuid`),
+  CONSTRAINT `FK_chat_list_chatroom_list` FOREIGN KEY (`chatroom_uuid`) REFERENCES `chatroom_list` (`chatroom_uuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- chatroom_list
+CREATE TABLE `chatroom_list` (
+  `chatroom_uuid` varchar(200) NOT NULL,
+  `chatroom_person1_id` varchar(50) NOT NULL,
+  `chatroom_person1_name` varchar(50) NOT NULL,
+  `chatroom_person2_id` varchar(50) NOT NULL,
+  `chatroom_person2_name` varchar(50) NOT NULL,
+  PRIMARY KEY (`chatroom_uuid`),
+  UNIQUE KEY `chatroom_uuid` (`chatroom_uuid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- class_registration
-CREATE TABLE IF NOT EXISTS `class_registration` (
+CREATE TABLE `class_registration` (
   `class_registration_no` int(11) NOT NULL AUTO_INCREMENT COMMENT '학생들 수강신청목록',
   `lecture_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
@@ -120,7 +125,7 @@ CREATE TABLE IF NOT EXISTS `class_registration` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- class_registration_cancel
-CREATE TABLE IF NOT EXISTS `class_registration_cancel` (
+CREATE TABLE `class_registration_cancel` (
   `class_registration_no` int(11) NOT NULL,
   `cancel_createdate` datetime NOT NULL,
   `cancel_content` varchar(200) NOT NULL,
@@ -128,8 +133,17 @@ CREATE TABLE IF NOT EXISTS `class_registration_cancel` (
   CONSTRAINT `FK__class_registration` FOREIGN KEY (`class_registration_no`) REFERENCES `class_registration` (`class_registration_no`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- classroom
+CREATE TABLE `classroom` (
+  `classroom_no` int(11) NOT NULL AUTO_INCREMENT,
+  `classroom_number` int(11) NOT NULL,
+  `classroom_size` int(11) NOT NULL,
+  `classroom_total` int(11) NOT NULL,
+  PRIMARY KEY (`classroom_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- education
-CREATE TABLE IF NOT EXISTS `education` (
+CREATE TABLE `education` (
   `education_no` int(11) NOT NULL AUTO_INCREMENT COMMENT '학력(강사,운영자)',
   `account_Id` varchar(50) NOT NULL,
   `education_school` varchar(50) NOT NULL COMMENT '학교',
@@ -142,7 +156,7 @@ CREATE TABLE IF NOT EXISTS `education` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- faq
-CREATE TABLE IF NOT EXISTS `faq` (
+CREATE TABLE `faq` (
   `faq_no` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` varchar(50) NOT NULL,
   `faq_writer` varchar(50) NOT NULL DEFAULT '0',
@@ -160,19 +174,19 @@ CREATE TABLE IF NOT EXISTS `faq` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- faq_category
-CREATE TABLE IF NOT EXISTS `faq_category` (
+CREATE TABLE `faq_category` (
   `faq_category` varchar(50) NOT NULL,
   PRIMARY KEY (`faq_category`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- lecture
-CREATE TABLE IF NOT EXISTS `lecture` (
+CREATE TABLE `lecture` (
   `lecture_no` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` varchar(50) NOT NULL,
   `subject_no` int(11) NOT NULL,
   `teacher_name` varchar(50) NOT NULL,
   `lecture_name` varchar(50) NOT NULL,
-  `textbook_isbn` varchar(13) NOT NULL,
+  `textbook_isbn` varchar(500) NOT NULL,
   `lecture_startdate` date NOT NULL,
   `lecture_enddate` date NOT NULL,
   `lecture_total` int(11) NOT NULL COMMENT '강좌 정원',
@@ -182,8 +196,8 @@ CREATE TABLE IF NOT EXISTS `lecture` (
   PRIMARY KEY (`lecture_no`),
   KEY `FK_lecture_account` (`account_id`),
   KEY `FK_lecture_subject` (`subject_no`),
-  KEY `FK_lecture_textbook` (`textbook_isbn`),
   KEY `FK_lecture_classroom` (`classroom_no`),
+  KEY `FK_lecture_textbook` (`textbook_isbn`),
   CONSTRAINT `FK_lecture_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_lecture_classroom` FOREIGN KEY (`classroom_no`) REFERENCES `classroom` (`classroom_no`),
   CONSTRAINT `FK_lecture_subject` FOREIGN KEY (`subject_no`) REFERENCES `subject` (`subject_no`),
@@ -191,7 +205,7 @@ CREATE TABLE IF NOT EXISTS `lecture` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- lecture_archive
-CREATE TABLE IF NOT EXISTS `lecture_archive` (
+CREATE TABLE `lecture_archive` (
   `lecture_archive_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
@@ -209,7 +223,7 @@ CREATE TABLE IF NOT EXISTS `lecture_archive` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- lecture_archive_file
-CREATE TABLE IF NOT EXISTS `lecture_archive_file` (
+CREATE TABLE `lecture_archive_file` (
   `lecture_archive_file_uuid` varchar(500) NOT NULL,
   `lecture_archive_file_original` varchar(500) NOT NULL,
   `lecture_archive_no` int(11) NOT NULL,
@@ -223,7 +237,7 @@ CREATE TABLE IF NOT EXISTS `lecture_archive_file` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- lecture_notice
-CREATE TABLE IF NOT EXISTS `lecture_notice` (
+CREATE TABLE `lecture_notice` (
   `lecture_notice_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `lecture_notice_title` varchar(200) NOT NULL,
@@ -237,7 +251,7 @@ CREATE TABLE IF NOT EXISTS `lecture_notice` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- license
-CREATE TABLE IF NOT EXISTS `license` (
+CREATE TABLE `license` (
   `license_no` int(11) NOT NULL AUTO_INCREMENT COMMENT 'auto increment',
   `account_id` varchar(50) NOT NULL,
   `license_number` varchar(200) NOT NULL COMMENT '자격증 번호',
@@ -250,7 +264,7 @@ CREATE TABLE IF NOT EXISTS `license` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- lms_notice
-CREATE TABLE IF NOT EXISTS `lms_notice` (
+CREATE TABLE `lms_notice` (
   `lms_notice_no` int(11) NOT NULL AUTO_INCREMENT COMMENT '게시글 번호',
   `account_id` varchar(50) NOT NULL COMMENT '작성자 아이디',
   `lms_notice_writer` varchar(50) NOT NULL COMMENT '작성자 이름',
@@ -264,8 +278,21 @@ CREATE TABLE IF NOT EXISTS `lms_notice` (
   CONSTRAINT `FK_lms_notice_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- login_log
+CREATE TABLE `login_log` (
+  `login_log_no` int(11) NOT NULL AUTO_INCREMENT,
+  `account_id` varchar(50) NOT NULL,
+  `login_log_date` datetime NOT NULL,
+  `login_log_browser` varchar(50) NOT NULL,
+  `login_log_ip` varchar(50) NOT NULL,
+  `login_log_os` varchar(50) NOT NULL,
+  PRIMARY KEY (`login_log_no`),
+  KEY `FK_login_log_account` (`account_id`),
+  CONSTRAINT `FK_login_log_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- manager
-CREATE TABLE IF NOT EXISTS `manager` (
+CREATE TABLE `manager` (
   `manager_id` varchar(50) NOT NULL,
   `manager_email` varchar(200) NOT NULL,
   `manager_phone` varchar(50) NOT NULL,
@@ -275,15 +302,15 @@ CREATE TABLE IF NOT EXISTS `manager` (
   `manager_position` enum('대리','사원','팀장') DEFAULT NULL,
   `manager_address_main` text NOT NULL,
   `manager_address_sub` text NOT NULL,
-  `manager_image` varchar(200) DEFAULT NULL,
   `manager_accessdate` datetime NOT NULL,
   `manager_updatedate` datetime NOT NULL,
   PRIMARY KEY (`manager_id`),
-  UNIQUE KEY `manager_email` (`manager_email`)
+  UNIQUE KEY `manager_email` (`manager_email`),
+  CONSTRAINT `FK_manager_account` FOREIGN KEY (`manager_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- manager_queue
-CREATE TABLE IF NOT EXISTS `manager_queue` (
+CREATE TABLE `manager_queue` (
   `manager_id` varchar(50) NOT NULL,
   `manager_email` varchar(200) NOT NULL,
   `manager_phone` varchar(50) NOT NULL,
@@ -293,39 +320,72 @@ CREATE TABLE IF NOT EXISTS `manager_queue` (
   `manager_address_main` text NOT NULL,
   `manager_address_sub` text NOT NULL,
   PRIMARY KEY (`manager_id`),
-  UNIQUE KEY `manager_email` (`manager_email`)
+  UNIQUE KEY `manager_email` (`manager_email`),
+  CONSTRAINT `FK_manager_queue_account` FOREIGN KEY (`manager_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- multiplechoice
-CREATE TABLE IF NOT EXISTS `multiplechoice` (
+CREATE TABLE `multiplechoice` (
   `multiplechoice_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `multiplechoice_id` int(11) NOT NULL,
-  `multiplechoice_question` varchar(200) NOT NULL,
-  `multiplechoice_answer` enum('1','2','3','4','5') NOT NULL,
-  `multiplechoice_score` int(11) NOT NULL DEFAULT 0 COMMENT '배점',
+  `multiplechoice_question` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `multiplechoice_answer` enum('1','2','3','4','5') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `multiplechoice_createdate` datetime NOT NULL,
   `multiplechoice_updatedate` datetime NOT NULL,
-  PRIMARY KEY (`multiplechoice_no`),
-  KEY `FK_multiplechoice_lecture` (`lecture_no`),
+  `multiplechoice_score` int(11) NOT NULL,
+  PRIMARY KEY (`multiplechoice_no`) USING BTREE,
+  KEY `FK_multiplechoice_test` (`lecture_no`) USING BTREE,
   CONSTRAINT `FK_multiplechoice_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- multiplechoice_example
-CREATE TABLE IF NOT EXISTS `multiplechoice_example` (
+CREATE TABLE `multiplechoice_example` (
   `multiplechoice_example_no` int(11) NOT NULL AUTO_INCREMENT,
   `multiplechoice_no` int(11) NOT NULL,
-  `multiplechoice_example_id` enum('1','2','3','4','5') NOT NULL,
-  `multiplechoice_example_content` text NOT NULL,
+  `multiplechoice_example_id` enum('1','2','3','4','5') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `multiplechoice_example_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `multiplechoice_example_createdate` datetime NOT NULL,
   `multiplechoice_example_updatedate` datetime NOT NULL,
-  PRIMARY KEY (`multiplechoice_example_no`,`multiplechoice_no`,`multiplechoice_example_id`) USING BTREE,
-  KEY `FK_multiplechoice_example_multiplechoice` (`multiplechoice_no`) USING BTREE,
+  PRIMARY KEY (`multiplechoice_example_no`) USING BTREE,
+  KEY `FK_multiplechoice_example_multiplechoice` (`multiplechoice_no`),
   CONSTRAINT `FK_multiplechoice_example_multiplechoice` FOREIGN KEY (`multiplechoice_no`) REFERENCES `multiplechoice` (`multiplechoice_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- mypage_image
+CREATE TABLE `mypage_image` (
+  `mypage_image_uuid` varchar(500) NOT NULL,
+  `mypage_image_original` varchar(500) NOT NULL,
+  `account_id` varchar(50) NOT NULL,
+  `mypage_image_size` int(11) NOT NULL,
+  `mypage_image_type` varchar(200) NOT NULL,
+  `mypage_image_createdate` datetime NOT NULL,
+  PRIMARY KEY (`mypage_image_uuid`),
+  KEY `FK_mypage_image_account` (`account_id`) USING BTREE,
+  CONSTRAINT `FK_mypage_image_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- note
+CREATE TABLE `note` (
+  `note_no` int(11) NOT NULL AUTO_INCREMENT,
+  `note_title` varchar(50) NOT NULL,
+  `note_content` text NOT NULL,
+  `note_dispatcher_id` varchar(50) NOT NULL COMMENT '발신자 id',
+  `note_dispatcher_name` varchar(200) NOT NULL COMMENT '발신자 이름',
+  `note_receiver_id` varchar(50) NOT NULL COMMENT '수신자 id',
+  `note_receiver_name` varchar(200) NOT NULL COMMENT '수신자 이름',
+  `note_send_date` datetime NOT NULL,
+  `note_is_read` enum('Y','N') NOT NULL COMMENT 'Y = 읽음, N = 안읽음',
+  `note_delete` enum('none','dispatcher','receiver') NOT NULL COMMENT 'none = 미삭제, \r\ndispatcher = 발신자쪽만 삭제,\r\nreceiver = 수신자쪽만 삭제',
+  PRIMARY KEY (`note_no`),
+  KEY `FK_note_account` (`note_dispatcher_id`),
+  KEY `FK_note_account_2` (`note_receiver_id`),
+  CONSTRAINT `FK_note_account` FOREIGN KEY (`note_dispatcher_id`) REFERENCES `account` (`account_id`),
+  CONSTRAINT `FK_note_account_2` FOREIGN KEY (`note_receiver_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- question
-CREATE TABLE IF NOT EXISTS `question` (
+CREATE TABLE `question` (
   `question_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
@@ -344,7 +404,7 @@ CREATE TABLE IF NOT EXISTS `question` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- question_comment
-CREATE TABLE IF NOT EXISTS `question_comment` (
+CREATE TABLE `question_comment` (
   `question_comment_no` int(11) NOT NULL AUTO_INCREMENT,
   `question_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
@@ -360,7 +420,7 @@ CREATE TABLE IF NOT EXISTS `question_comment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- question_file
-CREATE TABLE IF NOT EXISTS `question_file` (
+CREATE TABLE `question_file` (
   `question_file_uuid` varchar(500) NOT NULL,
   `question_file_original` varchar(500) NOT NULL,
   `question_no` int(11) NOT NULL,
@@ -371,10 +431,10 @@ CREATE TABLE IF NOT EXISTS `question_file` (
   PRIMARY KEY (`question_file_uuid`) USING BTREE,
   KEY `FK_question_file_question` (`question_no`),
   CONSTRAINT `FK_question_file_question` FOREIGN KEY (`question_no`) REFERENCES `question` (`question_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- report
-CREATE TABLE IF NOT EXISTS `report` (
+CREATE TABLE `report` (
   `report_no` int(11) NOT NULL AUTO_INCREMENT,
   `lecture_no` int(11) NOT NULL,
   `report_title` varchar(200) NOT NULL,
@@ -384,31 +444,31 @@ CREATE TABLE IF NOT EXISTS `report` (
   `report_startdate` datetime NOT NULL,
   `report_enddate` datetime NOT NULL,
   PRIMARY KEY (`report_no`),
-  KEY `FK__lecture` (`lecture_no`),
-  CONSTRAINT `FK__lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
+  KEY `FK_report_lecture` (`lecture_no`),
+  CONSTRAINT `FK_report_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- report_submit
-CREATE TABLE IF NOT EXISTS `report_submit` (
+CREATE TABLE `report_submit` (
   `report_submit_no` int(11) NOT NULL AUTO_INCREMENT,
   `report_no` int(11) NOT NULL,
   `account_id` varchar(50) NOT NULL,
-  `report_submit_writer` varchar(50) NOT NULL,
-  `report_submit_title` varchar(200) NOT NULL,
-  `report_submit_content` text NOT NULL,
-  `report_submit_point` int(11) NOT NULL DEFAULT 0,
-  `report_submit_feedback` text DEFAULT NULL,
+  `report_submit_writer` varchar(50) NOT NULL COMMENT '과제제출 작성자',
   `report_submit_createdate` datetime NOT NULL,
   `report_submit_updatedate` datetime NOT NULL,
+  `report_submit_title` varchar(200) NOT NULL,
+  `report_submit_content` text NOT NULL,
+  `report_submit_point` int(11) NOT NULL DEFAULT -1 COMMENT '-1 일 경우 채점을 안한 상태',
+  `report_submit_feedback` text DEFAULT NULL,
   PRIMARY KEY (`report_submit_no`),
-  KEY `FK_report_submit_report` (`report_no`),
   KEY `FK_report_submit_account` (`account_id`),
+  KEY `FK_report_submit_report` (`report_no`),
   CONSTRAINT `FK_report_submit_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
   CONSTRAINT `FK_report_submit_report` FOREIGN KEY (`report_no`) REFERENCES `report` (`report_no`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- report_submit_file
-CREATE TABLE IF NOT EXISTS `report_submit_file` (
+CREATE TABLE `report_submit_file` (
   `report_submit_file_uuid` varchar(500) NOT NULL,
   `report_submit_file_original` varchar(500) NOT NULL,
   `report_submit_no` int(11) NOT NULL,
@@ -422,7 +482,7 @@ CREATE TABLE IF NOT EXISTS `report_submit_file` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- student
-CREATE TABLE IF NOT EXISTS `student` (
+CREATE TABLE `student` (
   `student_id` varchar(50) NOT NULL,
   `student_email` varchar(200) NOT NULL,
   `student_name` varchar(50) NOT NULL,
@@ -431,18 +491,18 @@ CREATE TABLE IF NOT EXISTS `student` (
   `student_birth` date NOT NULL,
   `student_address_main` text NOT NULL,
   `student_address_sub` text NOT NULL,
-  `student_image` varchar(200) DEFAULT NULL,
   `student_accessdate` datetime NOT NULL,
   `student_updatedate` datetime NOT NULL,
   `manager_id_access` varchar(50) NOT NULL,
   PRIMARY KEY (`student_id`),
   UNIQUE KEY `student_email` (`student_email`),
   KEY `FK_student_account` (`manager_id_access`),
-  CONSTRAINT `FK_student_account` FOREIGN KEY (`manager_id_access`) REFERENCES `account` (`account_id`)
+  CONSTRAINT `FK_student_account` FOREIGN KEY (`manager_id_access`) REFERENCES `account` (`account_id`),
+  CONSTRAINT `FK_student_account_2` FOREIGN KEY (`student_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- student_queue
-CREATE TABLE IF NOT EXISTS `student_queue` (
+CREATE TABLE `student_queue` (
   `student_id` varchar(50) NOT NULL,
   `student_email` varchar(200) NOT NULL,
   `student_name` varchar(50) NOT NULL,
@@ -452,11 +512,12 @@ CREATE TABLE IF NOT EXISTS `student_queue` (
   `student_address_main` text NOT NULL,
   `student_address_sub` text NOT NULL,
   PRIMARY KEY (`student_id`) USING BTREE,
-  UNIQUE KEY `student_email` (`student_email`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  UNIQUE KEY `student_email` (`student_email`) USING BTREE,
+  CONSTRAINT `FK_student_queue_account` FOREIGN KEY (`student_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- subject
-CREATE TABLE IF NOT EXISTS `subject` (
+CREATE TABLE `subject` (
   `subject_no` int(11) NOT NULL AUTO_INCREMENT,
   `subject_name` varchar(50) NOT NULL COMMENT '과목 이름',
   `subject_createdate` datetime NOT NULL,
@@ -467,7 +528,7 @@ CREATE TABLE IF NOT EXISTS `subject` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- syllabus
-CREATE TABLE IF NOT EXISTS `syllabus` (
+CREATE TABLE `syllabus` (
   `syllabus_file_uuid` varchar(500) NOT NULL,
   `syllabus_file_original` varchar(500) NOT NULL,
   `lecture_no` int(11) NOT NULL,
@@ -481,16 +542,15 @@ CREATE TABLE IF NOT EXISTS `syllabus` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- teacher
-CREATE TABLE IF NOT EXISTS `teacher` (
+CREATE TABLE `teacher` (
   `teacher_id` varchar(50) NOT NULL,
   `teacher_email` varchar(200) NOT NULL,
-  `teacher_phone` varchar(50) NOT NULL,
   `teacher_name` varchar(50) NOT NULL,
+  `teacher_phone` varchar(50) NOT NULL,
   `teacher_gender` enum('남','여') NOT NULL,
   `teacher_birth` date NOT NULL,
   `teacher_address_main` text NOT NULL,
   `teacher_address_sub` text NOT NULL,
-  `teacher_image` varchar(200) DEFAULT NULL,
   `teacher_accessdate` datetime NOT NULL,
   `teacher_updatedate` datetime NOT NULL,
   `manager_id_access` varchar(50) NOT NULL,
@@ -498,15 +558,16 @@ CREATE TABLE IF NOT EXISTS `teacher` (
   PRIMARY KEY (`teacher_id`),
   UNIQUE KEY `teacher_email` (`teacher_email`),
   KEY `FK_teacher_account` (`manager_id_access`),
-  CONSTRAINT `FK_teacher_account` FOREIGN KEY (`manager_id_access`) REFERENCES `account` (`account_id`)
+  CONSTRAINT `FK_teacher_account` FOREIGN KEY (`manager_id_access`) REFERENCES `account` (`account_id`),
+  CONSTRAINT `FK_teacher_account_2` FOREIGN KEY (`teacher_id`) REFERENCES `account` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- teacher_queue
-CREATE TABLE IF NOT EXISTS `teacher_queue` (
+CREATE TABLE `teacher_queue` (
   `teacher_id` varchar(50) NOT NULL,
   `teacher_email` varchar(200) NOT NULL,
-  `teacher_phone` varchar(50) NOT NULL,
   `teacher_name` varchar(50) NOT NULL,
+  `teacher_phone` varchar(50) NOT NULL,
   `teacher_gender` enum('남','여') NOT NULL,
   `teacher_birth` date NOT NULL,
   `teacher_address_main` text NOT NULL,
@@ -517,22 +578,21 @@ CREATE TABLE IF NOT EXISTS `teacher_queue` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- test
-CREATE TABLE IF NOT EXISTS `test` (
-  `test_no` int(11) NOT NULL AUTO_INCREMENT,
+CREATE TABLE `test` (
   `lecture_no` int(11) NOT NULL,
   `test_startdate` datetime NOT NULL COMMENT '시험 시작일',
   `test_enddate` datetime NOT NULL COMMENT '시험 종료일',
-  `test_content` text NOT NULL COMMENT '시험내용',
+  `test_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '시험내용',
   `test_createdate` datetime NOT NULL,
   `test_updatedate` datetime NOT NULL,
-  PRIMARY KEY (`test_no`,`lecture_no`),
+  PRIMARY KEY (`lecture_no`) USING BTREE,
   KEY `FK_test_lecture` (`lecture_no`),
   CONSTRAINT `FK_test_lecture` FOREIGN KEY (`lecture_no`) REFERENCES `lecture` (`lecture_no`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- textbook
-CREATE TABLE IF NOT EXISTS `textbook` (
-  `textbook_isbn` varchar(13) NOT NULL,
+CREATE TABLE `textbook` (
+  `textbook_isbn` varchar(500) NOT NULL,
   `textbook_title` varchar(200) NOT NULL COMMENT '교재 이름',
   `textbook_writer` varchar(200) NOT NULL COMMENT '교재 저자',
   `textbook_publisher` varchar(200) NOT NULL COMMENT '교재 출판사',
@@ -542,85 +602,65 @@ CREATE TABLE IF NOT EXISTS `textbook` (
   PRIMARY KEY (`textbook_isbn`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- note
-CREATE TABLE IF NOT EXISTS `note` (
-  `note_no` int(11) NOT NULL AUTO_INCREMENT,
-  `note_title` varchar(200) NOT NULL,
-  `note_content` text NOT NULL,
-  `note_dispatcher_id` varchar(50) NOT NULL COMMENT '발신자',
-  `note_dispatcher_name` varchar(50) NOT NULL,
-  `note_receiver_id` varchar(50) NOT NULL COMMENT '수신자',
-  `note_receiver_name` varchar(50) NOT NULL,
-  `note_send_date` datetime NOT NULL,
-  `note_is_read` enum('Y','N') NOT NULL DEFAULT 'N',
-  `note_delete` enum('none','dispatcher','receiver') NOT NULL DEFAULT 'none' COMMENT '한쪽만 삭제한 상태',
-  PRIMARY KEY (`note_no`),
-  KEY `note_dispatcher_id` (`note_dispatcher_id`),
-  KEY `note_receiver_id` (`note_receiver_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- chatroom_list
-CREATE TABLE IF NOT EXISTS `chatroom_list` (
-  `chatroom_uuid` varchar(50) NOT NULL,
-  `chatroom_person1_id` varchar(50) NOT NULL,
-  `chatroom_person1_name` varchar(50) NOT NULL,
-  `chatroom_person2_id` varchar(50) NOT NULL,
-  `chatroom_person2_name` varchar(50) NOT NULL,
-  PRIMARY KEY (`chatroom_uuid`),
-  KEY `chatroom_person1_id` (`chatroom_person1_id`),
-  KEY `chatroom_person2_id` (`chatroom_person2_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- chat_list
-CREATE TABLE IF NOT EXISTS `chat_list` (
-  `chat_no` int(11) NOT NULL AUTO_INCREMENT,
-  `chatroom_uuid` varchar(50) NOT NULL,
-  `chat_send_id` varchar(50) NOT NULL,
-  `chat_send_name` varchar(50) NOT NULL,
-  `chat_receive_id` varchar(50) NOT NULL,
-  `chat_receive_name` varchar(50) NOT NULL,
-  `chat_text` text NOT NULL,
-  `chat_senddate` datetime NOT NULL,
-  PRIMARY KEY (`chat_no`),
-  KEY `FK_chat_list_chatroom_list` (`chatroom_uuid`),
-  CONSTRAINT `FK_chat_list_chatroom_list` FOREIGN KEY (`chatroom_uuid`) REFERENCES `chatroom_list` (`chatroom_uuid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- login_log
-CREATE TABLE IF NOT EXISTS `login_log` (
-  `login_log_no` int(11) NOT NULL AUTO_INCREMENT,
-  `account_id` varchar(50) NOT NULL,
-  `login_log_date` datetime NOT NULL,
-  `login_log_browser` varchar(50) NOT NULL,
-  `login_log_ip` varchar(50) NOT NULL,
-  `login_log_os` varchar(50) NOT NULL,
-  PRIMARY KEY (`login_log_no`),
-  KEY `FK_login_log_account` (`account_id`),
-  CONSTRAINT `FK_login_log_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- mypage_image
-CREATE TABLE IF NOT EXISTS `mypage_image` (
-  `mypage_image_uuid` varchar(200) NOT NULL,
-  `mypage_image_original` varchar(500) NOT NULL,
-  `account_id` varchar(50) NOT NULL,
-  `mypage_image_size` int(11) NOT NULL,
-  `mypage_image_type` varchar(200) NOT NULL,
-  `mypage_image_createdate` datetime NOT NULL,
-  PRIMARY KEY (`mypage_image_uuid`),
-  UNIQUE KEY `account_id` (`account_id`),
-  CONSTRAINT `FK_mypage_image_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 -- 객관식 답안 채점 : 정답이면 문제 배점, 오답이면 0점
-DELIMITER //
-CREATE PROCEDURE `update_answer_score`(IN p_multiplechoice_no INT, IN p_account_id VARCHAR(50))
+DELIMITER ;;
+CREATE PROCEDURE `update_answer_score`(
+	IN `param_multiplechoice_no` INT,
+	IN `param_account_id` VARCHAR(50)
+)
 BEGIN
-  UPDATE answersheet a
-  INNER JOIN multiplechoice m ON a.multiplechoice_no = m.multiplechoice_no
-  SET a.answer_score = IF(a.answer_select = m.multiplechoice_answer, m.multiplechoice_score, 0)
-  WHERE a.multiplechoice_no = p_multiplechoice_no AND a.account_id = p_account_id;
-END//
+	DECLARE score INT;
+	DECLARE student_answer INT;
+	DECLARE answer INT;
+
+	SET score = (
+		SELECT
+			multiplechoice_score
+		FROM
+			multiplechoice
+		WHERE
+			multiplechoice_no = param_multiplechoice_no
+	);
+
+	SET student_answer = (
+		SELECT
+			answer_select
+		FROM
+			answersheet
+		WHERE
+			multiplechoice_no = param_multiplechoice_no AND
+			account_id = param_account_id
+	);
+
+	SET answer = (
+		SELECT
+			multiplechoice_answer
+		FROM
+			multiplechoice
+		WHERE
+			multiplechoice_no = param_multiplechoice_no
+	);
+
+	if (student_answer = answer) THEN
+
+		UPDATE
+			answersheet
+		SET
+			answer_score = score
+		WHERE
+			multiplechoice_no = param_multiplechoice_no AND
+			account_id = param_account_id;
+	ELSE
+
+		UPDATE
+			answersheet
+		SET
+			answer_score = 0
+		WHERE
+			multiplechoice_no = param_multiplechoice_no AND
+			account_id = param_account_id;
+	END IF;
+END;;
 DELIMITER ;
 
 SET FOREIGN_KEY_CHECKS = 1;
