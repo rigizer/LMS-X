@@ -59,7 +59,7 @@
 		
 		<script>
 			$(document).ready(function(){
-				$('#studnetAccessBtn').on('click', function(){
+				$('.studentAccessBtn').on('click', function(){
 					let paramId = $(this).val();
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/manager/lecture/${lectureNo}/isLectureTotalFull/${studentListCount}',
@@ -222,7 +222,7 @@
 													
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-																		<button type="button" class="btn btn-primary ml-auto" id="studnetAccessBtn" value="${fn:escapeXml(sls.accountId)}" data-dismiss="modal">승인</button>
+																		<button type="button" class="btn btn-primary ml-auto studentAccessBtn" value="${fn:escapeXml(sls.accountId)}" data-dismiss="modal">승인</button>
 																	</div>
 																</div>
 															</div>
