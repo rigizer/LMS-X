@@ -1,5 +1,6 @@
 package gd.fintech.lms.restcontroller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,11 +16,11 @@ public class PwUpdateRestController {
 	
 	// 비밀번호로 계정 찾기
 	@GetMapping("/auth/pwUpdate/selectPw/{accountPw}") 
-	public String selectAccount(HttpSession session,@PathVariable(name="accountPw") String accountPw) {
+	public String selectAccount(HttpSession session, HttpServletRequest request, @PathVariable(name="accountPw") String accountPw) {
 		
 		String accountId = (String)session.getAttribute("loginId");
 		
-		return pwUpdateRestService.selectAccount(accountId, accountPw);
+		return pwUpdateRestService.selectAccount(accountId, accountPw, request.getRemoteAddr());
 	}
 	
 	@GetMapping("/auth/pwUpdate/updatePw/{accountPw}")

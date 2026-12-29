@@ -12,14 +12,14 @@ import gd.fintech.lms.vo.Account;
 public class LoginRestService {
 	@Autowired private LoginService loginService;
 	
-	public String CheckAccountState(String accountId ,String accountPw, int accountLevel) {
+	public String CheckAccountState(String accountId ,String accountPw, int accountLevel, String ip) {
 		Account account = new Account();
 		account.setAccountId(accountId);
 		account.setAccountPw(accountPw);
 		account.setAccountLevel(accountLevel);
 		
 		// 로그인 정보가 없으면 none
-		Account loginAccount = loginService.getLoginCheck(account);
+		Account loginAccount = loginService.getLoginCheck(account, ip);
 		String accountStateCheck = loginAccount == null ? "none" : loginAccount.getAccountState();
 		
 		// 상태가 대기인 경우

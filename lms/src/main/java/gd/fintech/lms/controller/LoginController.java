@@ -52,7 +52,7 @@ public class LoginController {
 	public String login(Account account, HttpSession session, HttpServletRequest req) {
 		
 		// 아이디, 비밀번호, 권한 확인
-		Account loginAccount = loginService.getLoginCheck(account); 
+		Account loginAccount = loginService.getLoginCheck(account, req.getRemoteAddr()); 
 		
 		// 로그인 실패 (승인 대기, 휴면, 탈퇴 계정 포함)
 		if ( loginAccount == null || !"활성화".equals(loginAccount.getAccountState()) ) {

@@ -1,5 +1,6 @@
 package gd.fintech.lms.restcontroller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,8 +16,9 @@ public class LoginRestController {
 	@GetMapping("/login/stateCheck/{accountId}/{accountPw}/{accountLevel}")
 	public String loginStateCheck(@PathVariable(name="accountId") String accountId,
 								  @PathVariable(name="accountPw") String accountPw,
-								  @PathVariable(name="accountLevel") int accountLevel) {
-		return loginRestService.CheckAccountState(accountId, accountPw, accountLevel);
+								  @PathVariable(name="accountLevel") int accountLevel,
+								  HttpServletRequest request) {
+		return loginRestService.CheckAccountState(accountId, accountPw, accountLevel, request.getRemoteAddr());
 	}
 
 	//로그아웃

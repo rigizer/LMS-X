@@ -12,8 +12,8 @@ public class PwUpdateRestService {
 	@Autowired private LoginService loginService;
 	
 	// 현재 비밀번호 확인, 맞으면 true 아니면 false
-	public String selectAccount(String accountId, String accountPw) {
-		return loginService.checkPassword(accountId, accountPw) ? "true" : "false";
+	public String selectAccount(String accountId, String accountPw, String ip) {
+		return loginService.checkPassword(accountId, accountPw, ip) ? "true" : "false";
 	}
 	
 	// 비밀번호 수정
