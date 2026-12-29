@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import gd.fintech.lms.LoginSessions;
 import gd.fintech.lms.service.ForgotService;
 import gd.fintech.lms.vo.Manager;
 import gd.fintech.lms.vo.Student;
@@ -31,6 +32,7 @@ import gd.fintech.lms.vo.Teacher;
 @Controller
 public class ForgotController {
 	@Autowired private ForgotService forgotService;
+	@Autowired private LoginSessions loginSessions;
 	private static final Logger log = LoggerFactory.getLogger(ForgotController.class);
 	private static final SecureRandom RANDOM = new SecureRandom();
 	private static final int PASSWORD_LENGTH = 12;
@@ -150,6 +152,7 @@ public class ForgotController {
 		String pw = createPassword();
 		if (sendPasswordMail(email, accountId, accountName, pw)) {
 			forgotService.updateAccountPassword(accountId, pw);
+			loginSessions.closeOthers(accountId, null);
 		}
 		
 		return "redirect:/";

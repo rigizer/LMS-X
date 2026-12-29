@@ -91,45 +91,41 @@
 							$('#pwCheck').html('');
 						}
 						
+						// 현재 비밀번호와 새 비밀번호를 함께 보내 서버에서 확인
 						$.ajax({
-							url : '${pageContext.request.contextPath}/auth/pwUpdate/selectPw/'+$('#nowPw').val(),
-							type : 'get',
-							success : function(data){
-								if (data == 'false') {
+							url : '${pageContext.request.contextPath}/auth/pwUpdate/updatePw',
+							type : 'post',
+							data : { nowPw : $('#nowPw').val(), nextPw : $('#nextPw1').val() },
+							success : function(data) {
+								if (!data) {
 									$('#nowPw').focus();
 									$('#pwCheck').html('<span class="text-danger">현재 비밀번호를 확인해주세요</span>')
-								} else {
-									$.ajax({
-										url : '${pageContext.request.contextPath}/auth/pwUpdate/updatePw/'+$('#nextPw1').val(),
-										type : 'get',
-										success : function(data) {
-											$('#insertUpdatePW').html(`
-												<div>
-													<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
-														<div class="modal-dialog modal-dialog-centered" role="document">
-															<div class="modal-content">
-																<div class="modal-header">
-																	<h5 class="modal-title" id="infoModalLabel">정보</h5>
-																	<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-																		<span aria-hidden="true">&times;</span>
-																	</button>
-																</div>
-																<div class="modal-body">비밀번호가 정상적으로 변경되었습니다.</div>
-																<div class="modal-footer">
-																	<button type="button" class="btn btn-secondary" data-dismiss="modal">닫기</button>
-																</div>
-															</div>
-														</div>
+									return;
+								}
+								$('#insertUpdatePW').html(`
+									<div>
+										<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+											<div class="modal-dialog modal-dialog-centered" role="document">
+												<div class="modal-content">
+													<div class="modal-header">
+														<h5 class="modal-title" id="infoModalLabel">정보</h5>
+														<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+															<span aria-hidden="true">&times;</span>
+														</button>
+													</div>
+													<div class="modal-body">비밀번호가 정상적으로 변경되었습니다.</div>
+													<div class="modal-footer">
+														<button type="button" class="btn btn-secondary" data-dismiss="modal">닫기</button>
 													</div>
 												</div>
-											`);
-											$("#infoModal").modal("show");
-											$('#pwBtn').html(`
-												<button type="button" class="btn btn-sm btn-primary" id="insertUpdatePwBtn">비밀번호 수정</button>
-											`);
-										}
-									});
-								}
+											</div>
+										</div>
+									</div>
+								`);
+								$("#infoModal").modal("show");
+								$('#pwBtn').html(`
+									<button type="button" class="btn btn-sm btn-primary" id="insertUpdatePwBtn">비밀번호 수정</button>
+								`);
 							}
 						});
 					});

@@ -45,6 +45,7 @@ public class SignupService {
 	// 계정 추가 (권한과 상태는 요청 값이 아니라 서버에서 정함)
 	private void insertAccount(Account signupAccount, int accountLevel) {
 		MemberRules.checkAccountId(signupAccount.getAccountId());
+		MemberRules.checkPassword(signupAccount.getAccountPw());
 		
 		Account account = new Account();
 		account.setAccountId(signupAccount.getAccountId());

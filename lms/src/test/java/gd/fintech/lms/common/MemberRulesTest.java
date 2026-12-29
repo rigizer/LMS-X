@@ -35,6 +35,19 @@ class MemberRulesTest {
 		assertThatThrownBy(() -> MemberRules.checkName(name)).isInstanceOf(NoticeException.class);
 	}
 	
+	@ParameterizedTest
+	@ValueSource(strings = { "abcd1234", "1234567a", "Abcdefgh1234567890" })
+	void 비밀번호_허용(String password) {
+		assertThatCode(() -> MemberRules.checkPassword(password)).doesNotThrowAnyException();
+	}
+	
+	@ParameterizedTest
+	@NullAndEmptySource
+	@ValueSource(strings = { "abc1234", "abcdefgh", "12345678", "Abcdefgh12345678901", "abcd1234!", "abcd 1234", "abcd1234\n" })
+	void 비밀번호_거부(String password) {
+		assertThatThrownBy(() -> MemberRules.checkPassword(password)).isInstanceOf(NoticeException.class);
+	}
+	
 	@Test
 	void 긴_이름은_거부() {
 		assertThatThrownBy(() -> MemberRules.checkName("가".repeat(51))).isInstanceOf(NoticeException.class);

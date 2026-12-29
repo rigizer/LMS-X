@@ -148,8 +148,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {
 								// 승인 대기 상태 
 								if (data == "wait") {
@@ -269,8 +270,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {
 								// 승인 대기 상태
 								if (data == "wait") {
@@ -392,8 +394,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {
 							
 								// 승인 대기 상태
@@ -504,8 +507,9 @@
 						}
 						// 비동기로 계정 상태 체크
 						$.ajax({
-							url : '${pageContext.request.contextPath}/login/stateCheck/'+$('#accountId').val()+'/'+$('#accountPw').val()+'/'+$('#accountLevel').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/login/stateCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val(), accountPw : $('#accountPw').val(), accountLevel : $('#accountLevel').val() },
 							success : function(data) {	
 											
 								// 정보가 없는 경우
