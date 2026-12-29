@@ -7,6 +7,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -155,7 +156,11 @@ public class TeacherTestService {
 	}
 	
 	// 객관식 문제 삭제
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void deleteMultiplechoice(int multiplechoiceNo, int lectureNo) {
+		// 번호를 다시 매기는 동안 같은 강좌의 다른 삭제가 기다리도록 문제를 모두 잠금
+		teacherTestMapper.selectMultiplechoiceIdList(lectureNo);
+		
 		// 해당 강좌의 문제가 아니면 중단
 		selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo);
 		

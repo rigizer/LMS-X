@@ -1,6 +1,7 @@
 package gd.fintech.lms.student.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -37,6 +38,7 @@ public class StudentMypageService {
 		}
 		
 		// 학생 마이페이지 정보 수정
+		@Transactional(isolation = Isolation.READ_COMMITTED)
 		public void updatestudentMypage(StudentForm studentForm) {
 			
 			MemberRules.checkName(studentForm.getStudentName());

@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ import gd.fintech.lms.student.restmapper.StudentTestRestMapper;
 import gd.fintech.lms.vo.Answersheet;
 
 @Service
-@Transactional
+@Transactional(isolation = Isolation.READ_COMMITTED)
 @RequiredArgsConstructor
 public class StudentTestRestService {
 	private final StudentTestRestMapper studentTestRestMapper;

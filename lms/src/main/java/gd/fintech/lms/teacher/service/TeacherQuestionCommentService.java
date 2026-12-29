@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,8 @@ public class TeacherQuestionCommentService {
 	}
 	
 	// 질문 게시판에 있는 댓글 추가
+	// 확인한 뒤에 조회수가 바뀌어도 저장되도록 READ_COMMITTED로 실행
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public int insertTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
 		// 해당 강좌의 질문이 아니면 중단
 		Access.found(teacherQuestionCommentMapper.selectQuestionNo(questionComment.getQuestionNo(), lectureNo));

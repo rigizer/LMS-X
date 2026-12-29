@@ -1,6 +1,7 @@
 package gd.fintech.lms.manager.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -36,6 +37,7 @@ public class ManagerMypageService {
 	}
 	
 	// 운영자 마이페이지 정보 수정
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void updateManagerMypage(ManagerForm managerForm) {
 		MemberRules.checkName(managerForm.getManagerName());
 		Manager manager = new Manager();

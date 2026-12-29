@@ -277,6 +277,7 @@
 			multiplechoice
 		WHERE
 			lecture_no = #{lectureNo}
+		FOR UPDATE
 	</select>
 	
 	<!-- 객관식 문제 id 변경 -->
