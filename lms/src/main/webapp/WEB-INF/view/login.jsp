@@ -82,7 +82,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="youngi">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -91,7 +91,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 								<div class="text-danger" id="idCheck"></div>
@@ -202,7 +202,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="sunghyun">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -211,7 +211,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 								<div class="text-danger" id="idCheck"></div>
@@ -322,7 +322,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="manager1">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -331,7 +331,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 						
@@ -445,7 +445,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-email-83"></i></span>
 										</div>
-										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디" value="admin">
+										<input type="text" class="form-control" name="accountId" id="accountId" placeholder="아이디">
 									</div>
 								</div>
 								<div class="form-group">
@@ -454,7 +454,7 @@
 											<span class="input-group-text"><i
 												class="ni ni-lock-circle-open"></i></span>
 										</div>
-										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호" value="qwer1234">
+										<input type="password" class="form-control" name="accountPw" id="accountPw" placeholder="비밀번호">
 									</div>
 								</div>
 								<div class="text-danger" id="idCheck"></div>

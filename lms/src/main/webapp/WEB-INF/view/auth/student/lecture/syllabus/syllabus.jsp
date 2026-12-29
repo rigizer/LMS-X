@@ -30,7 +30,7 @@
 					type:'post',
 					success: function(data){
 						let html = data + '회';
-						$('#fileCount' + fileId).html(html)
+						$('#fileCount' + fileId).text(html)
 					}
 				});
 			}
@@ -75,13 +75,13 @@
 						<c:if test="${!empty syllabus}">
 							<tr>
 								<th width="10%">업로드 날짜</th>
-								<td width="40%">${syllabus.syllabusFileCreatedate}</td>
+								<td width="40%"><c:out value="${syllabus.syllabusFileCreatedate}"/></td>
 								<th width="10%">다운로드</th>
-								<td width="40%" id="fileCount${fn:split(uuid ,'.')[0]}">${syllabus.syllabusFileCount}회</td>
+								<td width="40%" id="fileCount${fn:escapeXml(fn:split(uuid ,'.')[0])}">${syllabus.syllabusFileCount}회</td>
 							</tr>
 							<tr>
 								<th>파일 이름</th>
-								<td><a onclick="fileDownloadCount('${syllabus.syllabusFileUuid}','${syllabus.syllabusFileCount}')" download="${syllabus.syllabusFileOriginal}" href="${pageContext.request.contextPath}/resource/syllabusFile/${syllabus.syllabusFileUuid}">${syllabus.syllabusFileOriginal}</a></td>
+								<td><a data-uuid="${fn:escapeXml(syllabus.syllabusFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${syllabus.syllabusFileCount}')" download="${fn:escapeXml(syllabus.syllabusFileOriginal)}" href="${pageContext.request.contextPath}/resource/syllabusFile/${fn:escapeXml(syllabus.syllabusFileUuid)}"><c:out value="${syllabus.syllabusFileOriginal}"/></a></td>
 								<th>크기</th>
 								<!-- 크기 -->
 								<td>

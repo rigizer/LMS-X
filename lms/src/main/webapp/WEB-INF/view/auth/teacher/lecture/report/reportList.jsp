@@ -92,10 +92,10 @@
 												<tr>
 													<td>${trl.reportNo}</td>
 													<td>
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/report/reportOne/${trl.reportNo}">${trl.reportTitle}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lectureNo}/report/reportOne/${trl.reportNo}"><c:out value="${trl.reportTitle}"/></a>
 													</td>
-													<td>${trl.reportStartdate}</td>
-													<td>${trl.reportEnddate}</td>
+													<td><c:out value="${trl.reportStartdate}"/></td>
+													<td><c:out value="${trl.reportEnddate}"/></td>
 												</tr>
 											</c:forEach>
 										</c:if>

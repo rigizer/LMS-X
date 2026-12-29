@@ -142,11 +142,11 @@
 							<table class="table">
 					    		<tr>
 					    			<th width="20%">제목</th>
-					    			<td>${report.reportTitle}</td>
+					    			<td><c:out value="${report.reportTitle}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>제출 기간</th>
-					    			<td>${report.reportStartdate} ~ ${report.reportEnddate}</td>
+					    			<td><c:out value="${report.reportStartdate}"/> ~ <c:out value="${report.reportEnddate}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>내용</th>

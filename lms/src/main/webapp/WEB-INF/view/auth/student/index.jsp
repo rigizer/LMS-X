@@ -89,23 +89,23 @@
 									</thead>
 									<c:forEach items="${lectureList}" var="l">
 										<tr>
-											<td>${l.lecture.teacherName}</td>
-											<td>${l.subject.subjectName}</td>
+											<td><c:out value="${l.lecture.teacherName}"/></td>
+											<td><c:out value="${l.subject.subjectName}"/></td>
 											<td>
 												<c:choose>
 													<c:when test="${!(l.classRegistration.classRegistrationState == '취소' || l.classRegistration.classRegistrationState == '대기')}">
-														<a href="${pageContext.request.contextPath}/auth/student/lecture/classOne/${l.lecture.lectureNo}">${l.lecture.lectureName}</a>								
+														<a href="${pageContext.request.contextPath}/auth/student/lecture/classOne/${l.lecture.lectureNo}"><c:out value="${l.lecture.lectureName}"/></a>								
 													</c:when>
 													<c:otherwise>
-														${l.lecture.lectureName}
+														<c:out value="${l.lecture.lectureName}"/>
 													</c:otherwise>
 												</c:choose>
 											</td>
 											<td>${l.subject.subjectTotalday}일</td>
-											<td>${l.lecture.lectureStartdate}</td>
-											<td>${l.lecture.lectureEnddate}</td>
+											<td><c:out value="${l.lecture.lectureStartdate}"/></td>
+											<td><c:out value="${l.lecture.lectureEnddate}"/></td>
 											<td>${l.lecture.lectureTotal}명</td>
-											<td>${l.classRegistration.classRegistrationState}</td>
+											<td><c:out value="${l.classRegistration.classRegistrationState}"/></td>
 										</tr>
 									</c:forEach>
 								</table>

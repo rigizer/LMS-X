@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -38,7 +39,8 @@
 						type:'get',
 						success: function(data){									
 							$(data).each(function(key, value) {
-								$('#selectAccount').append('<div><a href="${pageContext.request.contextPath}/auth/room/new/'+ value.accountId + '/' + value.accountName + '/${loginId}/${loginName}" class="btn btn-secondry form-control">' + value.accountName + '(' + value.accountId + ')</a></div>');
+								let href = '${pageContext.request.contextPath}/auth/room/new/' + [value.accountId, value.accountName, $('#selectAccount').attr('data-login-id'), $('#selectAccount').attr('data-login-name')].map(encodeURIComponent).join('/');
+								$('#selectAccount').append($('<div>').append($('<a class="btn btn-secondry form-control">').attr('href', href).text(value.accountName + '(' + value.accountId + ')')));
 							});
 
 							// 계정 한개 선택시
@@ -346,25 +348,25 @@
 									</div>
 								</header>
 								<ul>
-							    	<div id="selectAccount" style="overflow: auto; width: 90%; max-height: 200px;">
+							    	<div id="selectAccount" data-login-id="${fn:escapeXml(loginId)}" data-login-name="${fn:escapeXml(loginName)}" style="overflow: auto; width: 90%; max-height: 200px;">
 									</div>
 									<c:forEach var="cl" items="${chatroomList}">
-										<a href="${pageContext.request.contextPath}/auth/rooms/${cl.chatroomUuid}">
+										<a href="${pageContext.request.contextPath}/auth/rooms/${fn:escapeXml(cl.chatroomUuid)}">
 											<li>
 												<c:if test="${empty cl.chatroomImage}">
 													<img width="30px" src="${pageContext.request.contextPath}/resource/mypageImage/default.png" alt="">												
 												</c:if>
 												<c:if test="${!empty cl.chatroomImage}">
-													<img width="30px" src="${pageContext.request.contextPath}/resource/mypageImage/${cl.chatroomImage}" alt="">												
+													<img width="30px" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(cl.chatroomImage)}" alt="">												
 												</c:if>
 												<div>
 													<h2>
 														<c:choose>
 															<c:when test="${cl.chatroomPerson1Id == loginId}">
-																${cl.chatroomPerson2Name}(${cl.chatroomPerson2Id})
+																<c:out value="${cl.chatroomPerson2Name}"/>(<c:out value="${cl.chatroomPerson2Id}"/>)
 															</c:when>
 															<c:otherwise>
-																${cl.chatroomPerson1Name}(${cl.chatroomPerson1Id})												
+																<c:out value="${cl.chatroomPerson1Name}"/>(<c:out value="${cl.chatroomPerson1Id}"/>)												
 															</c:otherwise>
 														</c:choose>
 													</h2>

@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -120,13 +121,13 @@
 									<tr>
 										<th>제목</th>
 										<td><input type="text" class="form-control" name="faqTitle" id="faqTitle"
-											value="${faq.faqTitle}"></td>
+											value="${fn:escapeXml(faq.faqTitle)}"></td>
 									</tr>
 									<tr>
 										<th>카테고리</th>
 										<td><select name="faqCategory" class="form-control">
 												<c:forEach var="f" items="${faqCategoryList}">
-													<option value="${f.faqCategory}">${f.faqCategory}</option>
+													<option value="${fn:escapeXml(f.faqCategory)}"><c:out value="${f.faqCategory}"/></option>
 												</c:forEach>
 										</select></td>
 									</tr>

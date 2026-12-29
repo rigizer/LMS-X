@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -81,7 +82,7 @@
 										</tr>
 										<tr>
 											<th>과목 이름</th>
-											<td><input type="text" name="subjectName" class="form-control" value="${subject.subjectName}" readonly="readonly"></td>
+											<td><input type="text" name="subjectName" class="form-control" value="${fn:escapeXml(subject.subjectName)}" readonly="readonly"></td>
 										</tr>
 										<tr>
 											<th>과목 총 일수</th>
@@ -89,7 +90,7 @@
 										</tr>
 										<tr>
 											<th>과목 정보</th>
-											<td><input  type="text" id="subjectInfo" name="subjectInfo" class="form-control" value="${subject.subjectInfo}"></td>
+											<td><input  type="text" id="subjectInfo" name="subjectInfo" class="form-control" value="${fn:escapeXml(subject.subjectInfo)}"></td>
 										</tr>
 									</table>
 								</div>

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -67,17 +68,17 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">제출 시간</th>
-										<td width="40%">${reportSubmit[0].reportSubmitCreatedate}</td>
+										<td width="40%"><c:out value="${reportSubmit[0].reportSubmitCreatedate}"/></td>
 										<th width="10%">수정 시간</th>
-										<td width="40%">${reportSubmit[0].reportSubmitUpdatedate}</td>
+										<td width="40%"><c:out value="${reportSubmit[0].reportSubmitUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제출 학생</th>
-										<td colspan="3">${reportSubmit[0].reportSubmitWriter}&#40;${reportSubmit[0].accountId}&#41;</td>
+										<td colspan="3"><c:out value="${reportSubmit[0].reportSubmitWriter}"/>&#40;<c:out value="${reportSubmit[0].accountId}"/>&#41;</td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${reportSubmit[0].reportSubmitTitle}</td>
+										<td colspan="3"><c:out value="${reportSubmit[0].reportSubmitTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -89,8 +90,8 @@
 											<c:forEach var="rsf" items="${reportSubmit[0].reportSubmitFileList}">
 												<div>
 													<c:if test="${reportSubmit[0].reportSubmitFileList[0].reportSubmitFileOriginal != null}">
-														<a href="${pageContext.request.contextPath}/resource/reportSubmitFile/${rsf.reportSubmitFileUuid}" download="${rsf.reportSubmitFileOriginal}">${rsf.reportSubmitFileOriginal}</a>
-														&nbsp;(${rsf.reportSubmitFileType}, ${rsf.reportSubmitFileSize}KByte)
+														<a href="${pageContext.request.contextPath}/resource/reportSubmitFile/${fn:escapeXml(rsf.reportSubmitFileUuid)}" download="${fn:escapeXml(rsf.reportSubmitFileOriginal)}"><c:out value="${rsf.reportSubmitFileOriginal}"/></a>
+														&nbsp;(<c:out value="${rsf.reportSubmitFileType}"/>, ${rsf.reportSubmitFileSize}KByte)
 													</c:if>
 													<c:if test="${reportSubmit[0].reportSubmitFileList[0].reportSubmitFileOriginal == null}">
 														(첨부파일이 없습니다)	
@@ -149,7 +150,7 @@
 										</c:if>
 										<!-- 평가 내용 입력이 되어 있는 경우 -->
 										<c:if test="${reportSubmit[0].reportSubmitFeedback != null}">
-											<td>${reportSubmit[0].reportSubmitFeedback}</td>
+											<td><c:out value="${reportSubmit[0].reportSubmitFeedback}"/></td>
 										</c:if>
 									</tr>
 								</table>

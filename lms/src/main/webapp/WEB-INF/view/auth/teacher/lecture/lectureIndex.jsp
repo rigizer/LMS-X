@@ -87,11 +87,11 @@
 									</thead>
 									<tbody>
 										<tr>
-											<td>${lecture.subject.subjectName}</td>
-											<td>${lecture.lectureName}</td>
-											<td>${lecture.teacherName}</td>
-											<td>${lecture.lectureStartdate}</td>
-											<td>${lecture.lectureEnddate}</td>
+											<td><c:out value="${lecture.subject.subjectName}"/></td>
+											<td><c:out value="${lecture.lectureName}"/></td>
+											<td><c:out value="${lecture.teacherName}"/></td>
+											<td><c:out value="${lecture.lectureStartdate}"/></td>
+											<td><c:out value="${lecture.lectureEnddate}"/></td>
 										</tr>
 									</tbody>
 								</table>
@@ -133,9 +133,9 @@
 												<tr>
 													<td width="15%">${lnl.lectureNoticeNo}</td>
 													<td width="45%">
-														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lnl.lectureNo}/notice/noticeOne/${lnl.lectureNoticeNo}">${lnl.lectureNoticeTitle}</a>
+														<a href="${pageContext.request.contextPath}/auth/teacher/lecture/${lnl.lectureNo}/notice/noticeOne/${lnl.lectureNoticeNo}"><c:out value="${lnl.lectureNoticeTitle}"/></a>
 													</td>
-													<td width="20%">${lnl.lectureNoticeCreatedate}</td>
+													<td width="20%"><c:out value="${lnl.lectureNoticeCreatedate}"/></td>
 													<td width="20%">${lnl.lectureNoticeCount}</td>
 												</tr>
 											</c:forEach>

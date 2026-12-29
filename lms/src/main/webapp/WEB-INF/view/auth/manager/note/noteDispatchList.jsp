@@ -100,9 +100,9 @@ th {
 									<c:if test="${!empty noteList[0].noteNo}">
 										<c:forEach var="nl" items="${noteList}">
 											<tr>
-												<td>${nl.noteReceiverName}(${nl.noteReceiverId})</td>
+												<td><c:out value="${nl.noteReceiverName}"/>(<c:out value="${nl.noteReceiverId}"/>)</td>
 												<td>
-													<a href="${pageContext.request.contextPath}/auth/manager/note/noteDispatchOne/${nl.noteNo}">${nl.noteTitle}</a>
+													<a href="${pageContext.request.contextPath}/auth/manager/note/noteDispatchOne/${nl.noteNo}"><c:out value="${nl.noteTitle}"/></a>
 												</td>
 												<td>
 													<c:if test="${nl.noteIsRead == 'Y'}">
@@ -112,7 +112,7 @@ th {
 														!
 													</c:if>
 												</td>
-												<td>${nl.noteSendDate}</td>
+												<td><c:out value="${nl.noteSendDate}"/></td>
 											</tr>
 										</c:forEach>
 									</c:if>

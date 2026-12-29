@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -78,17 +79,17 @@
 								<c:if test="${!empty studentList}">
 									<c:forEach var="s" items="${studentList}" >
 										<tr>
-											<td style="font-size: 13px;"><a href="${pageContext.request.contextPath}/auth/manager/student/studentOne/${s.studentId}">${s.studentId}</a></td>
-											<td style="font-size: 13px;">${s.studentName}</td>
-											<td style="font-size: 13px;">${s.studentGender}</td>
-											<td style="font-size: 13px;">${s.studentBirth}</td>
-											<td style="font-size: 13px;">${s.studentEmail}</td>
-											<td style="font-size: 13px;">${s.studentPhone}</td>
-											<td style="font-size: 13px;">${s.studentAccessdate}</td>
+											<td style="font-size: 13px;"><a href="${pageContext.request.contextPath}/auth/manager/student/studentOne/${fn:escapeXml(s.studentId)}"><c:out value="${s.studentId}"/></a></td>
+											<td style="font-size: 13px;"><c:out value="${s.studentName}"/></td>
+											<td style="font-size: 13px;"><c:out value="${s.studentGender}"/></td>
+											<td style="font-size: 13px;"><c:out value="${s.studentBirth}"/></td>
+											<td style="font-size: 13px;"><c:out value="${s.studentEmail}"/></td>
+											<td style="font-size: 13px;"><c:out value="${s.studentPhone}"/></td>
+											<td style="font-size: 13px;"><c:out value="${s.studentAccessdate}"/></td>
 											<td style="font-size: 13px;">
 												<c:if test="${s.account.accountState == '휴면'}">
-													<button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modal-default-${s.studentId}">휴면 해제</button>
-													<div class="modal fade" id="modal-default-${s.studentId}" tabindex="-1"
+													<button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modal-default-${fn:escapeXml(s.studentId)}">휴면 해제</button>
+													<div class="modal fade" id="modal-default-${fn:escapeXml(s.studentId)}" tabindex="-1"
 														role="dialog" aria-labelledby="modal-default" aria-hidden="true">
 														<div class="modal-dialog modal- modal-dialog-centered modal-"
 															role="document">
@@ -107,14 +108,14 @@
 																	<div class="py-3 text-center">
 																		<i class="ni ni-bell-55 ni-3x"></i>
 																		<h4 class="heading mt-4">휴면해제 확인</h4>
-																		<p>${s.studentId} 학생을 휴면해제하시겠습니까?</p>
+																		<p><c:out value="${s.studentId}"/> 학생을 휴면해제하시겠습니까?</p>
 																	</div>
 												
 																</div>
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-link" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-primary ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/student/dormantStudent/${currentPage}/${s.studentId}'">확인</button>
+																	<button type="button" class="btn btn-primary ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/student/dormantStudent/${currentPage}/${fn:escapeXml(s.studentId)}" onclick="location.href=this.dataset.href">확인</button>
 																</div>
 															</div>
 														</div>
@@ -125,8 +126,8 @@
 												<!-- ALERT -->
 												<div>
 													<button type="button" class="btn btn-sm btn-danger"
-														data-toggle="modal" data-target="#modal-notification-${s.studentId}">탈퇴</button>
-													<div class="modal fade" id="modal-notification-${s.studentId}" tabindex="-1"
+														data-toggle="modal" data-target="#modal-notification-${fn:escapeXml(s.studentId)}">탈퇴</button>
+													<div class="modal fade" id="modal-notification-${fn:escapeXml(s.studentId)}" tabindex="-1"
 														role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
 														<div class="modal-dialog modal-danger modal-dialog-centered modal-"
 															role="document">
@@ -145,14 +146,14 @@
 																	<div class="py-3 text-center">
 																		<i class="ni ni-bell-55 ni-3x"></i>
 																		<h4 class="heading mt-4">탈퇴 처리 확인</h4>
-																		<p>${s.studentId} 학생을 탈퇴처리하시겠습니까?</p>
+																		<p><c:out value="${s.studentId}"/> 학생을 탈퇴처리하시겠습니까?</p>
 																	</div>
 												
 																</div>
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/manager/student/deleteStudent/${currentPage}/${s.studentId}'">탈퇴</button>
+																	<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/manager/student/deleteStudent/${currentPage}/${fn:escapeXml(s.studentId)}" onclick="location.href=this.dataset.href">탈퇴</button>
 																</div>
 															</div>
 														</div>
@@ -289,7 +290,7 @@
 									<span class="input-group-text">아이디</span>
 								</div>
 								<input type="text" class="form-control" name="searchText"
-									value="${searchText}">
+									value="${fn:escapeXml(searchText)}">
 								<div class="input-group-append">
 									<button type="submit" class="btn btn-primary">검색</button>
 								</div>

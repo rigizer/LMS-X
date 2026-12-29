@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -40,7 +41,7 @@
 								<button id="insertLicenseBtnDelete" class="btn btn-sm btn-primary" type="button" >취소</button>
 							</div>
 							<h6 class="heading-small text-muted mb-4">자격증 추가</h6>
-							<input type="text" name="accountId" hidden="hidden" value="${sessionScope.loginId}">
+							<input type="text" name="accountId" hidden="hidden">
 							<div class="row">
 								<div class="col-lg-6">
 									<div class="form-group">
@@ -74,6 +75,7 @@
 					`;
 					
 					$('#insertLicense').html(insertLicenseHtml);
+					$('#insertLicense input[name="accountId"]').val($('#insertLicense').attr('data-account-id'));
 	
 					$('#insertLicenseBtnDelete').click(function(){
 						$('#insertLicense').html('');
@@ -128,7 +130,7 @@
 							<div class="row justify-content-center">
 								<div class="col-lg-3 order-lg-2">
 									<div class="card-profile-image">
-										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${sessionScope.loginImage}">
+										<img id="img" style="width: 200px; height: 200px;" src="${pageContext.request.contextPath}/resource/mypageImage/${fn:escapeXml(sessionScope.loginImage)}">
 									</div>
 								</div>
 							</div>
@@ -141,19 +143,19 @@
 								</div>
 								<div class="text-center">
 									<h3>
-										${student.studentName}<span class="font-weight-light">,	${student.studentGender}</span>
+										<c:out value="${student.studentName}"/><span class="font-weight-light">,	<c:out value="${student.studentGender}"/></span>
 									</h3>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${student.studentEmail}
+										<i class="ni location_pin mr-2"></i><c:out value="${student.studentEmail}"/>
 									</div>
 									<div class="h5 font-weight-300">
-										<i class="ni location_pin mr-2"></i>${student.studentPhone}
+										<i class="ni location_pin mr-2"></i><c:out value="${student.studentPhone}"/>
 									</div>
 									<div class="h5 mt-4">
-										<i class="ni business_briefcase-24 mr-2"></i>${student.studentAddressMain}
+										<i class="ni business_briefcase-24 mr-2"></i><c:out value="${student.studentAddressMain}"/>
 									</div>
 									<div>
-										<i class="ni education_hat mr-2"></i>${student.studentAddressSub}
+										<i class="ni education_hat mr-2"></i><c:out value="${student.studentAddressSub}"/>
 									</div>
 									<hr class="my-4" />
 								</div>
@@ -184,13 +186,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >아이디</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentId}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentId)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >생년월일</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentBirth}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentBirth)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -198,13 +200,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >이름</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentName}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentName)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >성별</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentGender}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentGender)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -212,13 +214,13 @@
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >이메일</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentEmail}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentEmail)}" disabled="disabled">
 											</div>
 										</div>
 										<div class="col-lg-6">
 											<div class="form-group">
 												<label class="form-control-label" >전화번호</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentPhone}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentPhone)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -226,7 +228,7 @@
 										<div class="col-lg-12">
 											<div class="form-group">
 												<label class="form-control-label" >주소</label>
-												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${student.studentAddressMain} ${student.studentAddressSub}" disabled="disabled">
+												<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(student.studentAddressMain)} ${fn:escapeXml(student.studentAddressSub)}" disabled="disabled">
 											</div>
 										</div>
 									</div>
@@ -244,22 +246,22 @@
 												<div class="row">
 													<div class="col-lg-2">
 														<div class="form-group">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseNumber}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseNumber)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseName}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseName)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseAgency}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseAgency)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-3">
 														<div class="form-group">
-															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${l.licenseGetdate}" disabled="disabled">
+															<input type="text" class="form-control form-control-alternative" style="background-color: white;" value="${fn:escapeXml(l.licenseGetdate)}" disabled="disabled">
 														</div>
 													</div>
 													<div class="col-lg-1">
@@ -314,7 +316,7 @@
 								</div>
 								<div class="pl-lg-4">
 									<div class="form-group">
-										<div id="insertLicense"></div>
+										<div id="insertLicense" data-account-id="${fn:escapeXml(sessionScope.loginId)}"></div>
 									</div>
 								</div>
 							</div>

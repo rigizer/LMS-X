@@ -88,7 +88,7 @@
 									</tr>
 									<tr>
 										<th>과목 이름</th>
-										<td>${subject.subjectName}</td>
+										<td><c:out value="${subject.subjectName}"/></td>
 									</tr>
 									<tr>
 										<th>과목 총 일수</th>
@@ -96,7 +96,7 @@
 									</tr>
 									<tr>
 										<th>과목 정보</th>
-										<td>${subject.subjectInfo}</td>
+										<td><c:out value="${subject.subjectInfo}"/></td>
 									</tr>
 								</table>
 							</div>

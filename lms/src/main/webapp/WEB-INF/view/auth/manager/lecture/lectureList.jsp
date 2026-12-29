@@ -106,15 +106,15 @@ th {
 									<c:forEach items="${lectureList}" var="l">
 										<tr>
 											<td>${l.lectureNo}</td>
-											<td>${l.teacherName}</td>
+											<td><c:out value="${l.teacherName}"/></td>
 											<td><c:if test="${l.lectureStartdate != '0000-00-00'}">
 													<a
-														href="${pageContext.request.contextPath}/auth/manager/lecture/lectureOne/${l.lectureNo}">${l.lectureName}</a>
+														href="${pageContext.request.contextPath}/auth/manager/lecture/lectureOne/${l.lectureNo}"><c:out value="${l.lectureName}"/></a>
 												</c:if> <c:if test="${l.lectureStartdate == '0000-00-00'}">
-													${l.lectureName}
+													<c:out value="${l.lectureName}"/>
 												</c:if></td>
-											<td>${l.lectureStartdate}</td>
-											<td>${l.lectureEnddate}</td>
+											<td><c:out value="${l.lectureStartdate}"/></td>
+											<td><c:out value="${l.lectureEnddate}"/></td>
 											<td>${l.lectureTotal}</td>
 											<td>
 												<c:if test="${l.lectureStartdate != '0000-00-00'}">
@@ -141,7 +141,7 @@ th {
 																		<div class="py-3 text-center">
 																			<i class="ni ni-bell-55 ni-3x"></i>
 																			<h4 class="heading mt-4">강좌 폐강 확인</h4>
-																			<p>${l.lectureName}<br>강좌를 폐강하시겠습니까?</p>
+																			<p><c:out value="${l.lectureName}"/><br>강좌를 폐강하시겠습니까?</p>
 																		</div>
 													
 																	</div>

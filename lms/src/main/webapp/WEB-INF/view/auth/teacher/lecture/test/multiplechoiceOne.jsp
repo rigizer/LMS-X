@@ -102,19 +102,19 @@
 											<th width="50%">
 												문제
 												<div>
-													<font size="4">${exampleList.multiplechoiceQuestion}</font>
+													<font size="4"><c:out value="${exampleList.multiplechoiceQuestion}"/></font>
 												</div>
 											</th>
 											<th>
 												정답
 												<div>
-													<font size="4">${exampleList.multiplechoiceAnswer}</font>
+													<font size="4"><c:out value="${exampleList.multiplechoiceAnswer}"/></font>
 												</div>
 											</th>
 											<th>
 												점수
 												<div>
-													<font size="4">${exampleList.multiplechoiceScore}</font>
+													<font size="4"><c:out value="${exampleList.multiplechoiceScore}"/></font>
 												</div>
 											</th>
 										</tr>
@@ -122,11 +122,11 @@
 									<c:forEach var="me" items="${exampleList.multiplechoiceExampleList}">
 										<tr>
 											<th>
-												${me.multiplechoiceExampleId}
+												<c:out value="${me.multiplechoiceExampleId}"/>
 											</th>
 											<td colspan="3">
 												<div>
-													<font size="4">${me.multiplechoiceExampleContent}</font>
+													<font size="4"><c:out value="${me.multiplechoiceExampleContent}"/></font>
 												</div>
 											</td>
 										</tr>

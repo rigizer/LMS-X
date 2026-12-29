@@ -138,7 +138,7 @@
 													
 													<select class="form-control" name="lectureList" id="lectureList">
 														<c:forEach var="l" items="${lectureList}">
-															<option value="${l.lectureNo}">${l.lectureName}</option>
+															<option value="${l.lectureNo}"><c:out value="${l.lectureName}"/></option>
 														</c:forEach>
 													</select>
 												</div>

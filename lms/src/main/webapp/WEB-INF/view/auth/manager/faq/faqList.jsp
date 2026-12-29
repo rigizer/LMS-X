@@ -105,10 +105,10 @@ th {
 									<c:forEach items="${faqList}" var="f">
 										<tr>
 											<td>${f.faqNo}</td>
-											<td>${f.faqCategory}</td>
-											<td><a href="${pageContext.request.contextPath}/auth/manager/faq/faqOne/${f.faqNo}">${f.faqTitle}</a></td>
-											<td>${f.faqWriter}</td>
-											<td>${f.faqCreatedate}</td>
+											<td><c:out value="${f.faqCategory}"/></td>
+											<td><a href="${pageContext.request.contextPath}/auth/manager/faq/faqOne/${f.faqNo}"><c:out value="${f.faqTitle}"/></a></td>
+											<td><c:out value="${f.faqWriter}"/></td>
+											<td><c:out value="${f.faqCreatedate}"/></td>
 											<td>${f.faqCount}</td>
 										</tr>
 									</c:forEach>

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -90,10 +91,10 @@
 											<c:forEach var="n" items="${noteDispatchList}">
 												<tr>
 													<!-- &#40; : 왼쪽 괄호, &#41; : 오른쪽 괄호 -->
-													<td>${n.noteReceiverName}&#40;${n.noteReceiverId}&#41;</td>
-													<td><a href="${pageContext.request.contextPath}/auth/teacher/note/noteDispatchOne/${n.noteNo}">${n.noteTitle}</a></td>
-													<td>${n.noteIsRead}</td>
-													<td>${n.noteSendDate}</td>
+													<td><c:out value="${n.noteReceiverName}"/>&#40;<c:out value="${n.noteReceiverId}"/>&#41;</td>
+													<td><a href="${pageContext.request.contextPath}/auth/teacher/note/noteDispatchOne/${n.noteNo}"><c:out value="${n.noteTitle}"/></a></td>
+													<td><c:out value="${n.noteIsRead}"/></td>
+													<td><c:out value="${n.noteSendDate}"/></td>
 												</tr>
 											</c:forEach>
 										</c:if>
@@ -218,7 +219,7 @@
 								<!-- 검색 -->
 								<form method="get" action="${pageContext.request.contextPath}/auth/teacher/note/noteDispatchList/1" class="form-inline">
 									<div class="input-group" style="width: 40%; margin: auto;">										
-										<input type="text" class="form-control" name="searchText" value="${searchText}">
+										<input type="text" class="form-control" name="searchText" value="${fn:escapeXml(searchText)}">
 										
 										<div class="input-group-append">
 											<button type="submit" class="btn btn-primary">검색</button>

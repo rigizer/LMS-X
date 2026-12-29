@@ -93,8 +93,8 @@
 												<tr>
 													<td>${n.lectureNoticeNo}</td>
 													<td><a
-														href="${pageContext.request.contextPath}/auth/teacher/lecture/${n.lectureNo}/notice/noticeOne/${n.lectureNoticeNo}">${n.lectureNoticeTitle}</a></td>
-													<td>${n.lectureNoticeCreatedate}</td>
+														href="${pageContext.request.contextPath}/auth/teacher/lecture/${n.lectureNo}/notice/noticeOne/${n.lectureNoticeNo}"><c:out value="${n.lectureNoticeTitle}"/></a></td>
+													<td><c:out value="${n.lectureNoticeCreatedate}"/></td>
 													<td>${n.lectureNoticeCount}</td>
 												</tr>
 											</c:forEach>

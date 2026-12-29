@@ -91,9 +91,9 @@
 											<c:forEach var="lnl" items="${lmsNoticeList}">
 												<tr>
 													<td>${lnl.lmsNoticeNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/teacher/lmsNotice/lmsNoticeOne/${lnl.lmsNoticeNo}">${lnl.lmsNoticeTitle}</a></td>
-													<td>${lnl.lmsNoticeWriter}</td>
-													<td>${lnl.lmsNoticeCreatedate}</td>
+													<td><a href="${pageContext.request.contextPath}/auth/teacher/lmsNotice/lmsNoticeOne/${lnl.lmsNoticeNo}"><c:out value="${lnl.lmsNoticeTitle}"/></a></td>
+													<td><c:out value="${lnl.lmsNoticeWriter}"/></td>
+													<td><c:out value="${lnl.lmsNoticeCreatedate}"/></td>
 													<td>${lnl.lmsNoticeCount}</td>
 												</tr>
 											</c:forEach>

@@ -149,12 +149,12 @@
 									<c:if test="${!empty lectureList}">
 										<c:forEach items="${lectureList}" var="l">
 											<tr>
-												<td>${l.teacherName}</td>
-												<td>${l.subject.subjectName}</td>
-												<td>${l.lectureName}</td>
+												<td><c:out value="${l.teacherName}"/></td>
+												<td><c:out value="${l.subject.subjectName}"/></td>
+												<td><c:out value="${l.lectureName}"/></td>
 												<td>${l.subject.subjectTotalday}일</td>
-												<td>${l.lectureStartdate}</td>
-												<td>${l.lectureEnddate}</td>
+												<td><c:out value="${l.lectureStartdate}"/></td>
+												<td><c:out value="${l.lectureEnddate}"/></td>
 												<td>${l.studentTotal}/${l.lectureTotal}명</td>
 												<td>
 													<form id="classRegistrationForm${l.lectureNo}" action="${pageContext.request.contextPath}/auth/student/lecture/registrationClass" method="post">

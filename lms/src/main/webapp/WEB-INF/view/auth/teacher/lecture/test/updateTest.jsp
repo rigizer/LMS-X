@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -122,21 +123,21 @@
 										<tr>
 											<th width="20%">시험 시작</th>
 											<td width="80%">
-												<input type="datetime-local" class="form-control" name="testStartdate" id="testStartdate" value="${test.testStartdate}">
+												<input type="datetime-local" class="form-control" name="testStartdate" id="testStartdate" value="${fn:escapeXml(test.testStartdate)}">
 												<div class="msgDiv" id="testStartdateMsg"></div>
 											</td>
 										</tr>
 										<tr>
 											<th>시험 종료</th>
 											<td>
-												<input type="datetime-local" class="form-control" name="testEnddate" id="testEnddate" value="${test.testEnddate}">
+												<input type="datetime-local" class="form-control" name="testEnddate" id="testEnddate" value="${fn:escapeXml(test.testEnddate)}">
 												<div class="msgDiv" id="testEnddateMsg"></div>
 											</td>
 										</tr>
 										<tr>
 											<th>시험 제목</th>
 											<td>
-												<input type="text" class="form-control" name="testContent" id="testContent" value="${test.testContent}">
+												<input type="text" class="form-control" name="testContent" id="testContent" value="${fn:escapeXml(test.testContent)}">
 												<div class="msgDiv" id="testContentMsg"></div>
 											</td>
 										</tr>

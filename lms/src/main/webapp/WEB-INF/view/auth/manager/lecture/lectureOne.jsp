@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -87,21 +88,21 @@
 								</tr>
 								<tr>
 									<th>강좌명</th>
-									<td>${lct.lecture.lectureName}</td>
+									<td><c:out value="${lct.lecture.lectureName}"/></td>
 									<th>강사명</th>
-									<td>${lct.lecture.teacherName}</td>
+									<td><c:out value="${lct.lecture.teacherName}"/></td>
 								</tr>
 								<tr>
 									<th>교재</th>
-									<td>${lct.textbook.textbookTitle}</td>
+									<td><c:out value="${lct.textbook.textbookTitle}"/></td>
 									<th>강의실</th>
 									<td>${lct.classroom.classroomNumber}호</td>
 								</tr>
 								<tr>
 									<th>개강일</th>
-									<td>${lct.lecture.lectureStartdate}</td>
+									<td><c:out value="${lct.lecture.lectureStartdate}"/></td>
 									<th>종강일</th>
-									<td>${lct.lecture.lectureEnddate}</td>
+									<td><c:out value="${lct.lecture.lectureEnddate}"/></td>
 								</tr>
 							</table>
 						</div>

@@ -101,9 +101,9 @@
 											<c:forEach var="a" items="${archiveList}">
 												<tr>
 													<td>${a.lectureArchiveNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/manager/lecture/${a.lectureNo}/archive/archiveOne/${a.lectureArchiveNo}">${a.lectureArchiveTitle}</a></td>
-													<td>${a.lectureArchiveWriter}</td>
-													<td>${a.lectureArchiveCreatedate}</td>
+													<td><a href="${pageContext.request.contextPath}/auth/manager/lecture/${a.lectureNo}/archive/archiveOne/${a.lectureArchiveNo}"><c:out value="${a.lectureArchiveTitle}"/></a></td>
+													<td><c:out value="${a.lectureArchiveWriter}"/></td>
+													<td><c:out value="${a.lectureArchiveCreatedate}"/></td>
 													<td>${a.lectureArchiveCount}</td>
 												</tr>
 											</c:forEach>

@@ -86,11 +86,11 @@
 									</thead>
 									<tbody>
 										<tr>
-											<td>${lecture.subject.subjectName}</td>
-											<td>${lecture.lectureName}</td>
-											<td>${lecture.teacherName}</td>
-											<td>${lecture.lectureStartdate}</td>
-											<td>${lecture.lectureEnddate}</td>
+											<td><c:out value="${lecture.subject.subjectName}"/></td>
+											<td><c:out value="${lecture.lectureName}"/></td>
+											<td><c:out value="${lecture.teacherName}"/></td>
+											<td><c:out value="${lecture.lectureStartdate}"/></td>
+											<td><c:out value="${lecture.lectureEnddate}"/></td>
 										</tr>
 									</tbody>
 								</table>
@@ -125,23 +125,23 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<td width="30%">시험 시작</td>
-										<td width="70%">${test.testStartdate}</td>
+										<td width="70%"><c:out value="${test.testStartdate}"/></td>
 									</tr>
 									<tr>
 										<td>시험 종료</td>
-										<td>${test.testEnddate}</td>
+										<td><c:out value="${test.testEnddate}"/></td>
 									</tr>
 									<tr>
 										<td>시험 제목</td>
-										<td>${test.testContent}</td>
+										<td><c:out value="${test.testContent}"/></td>
 									</tr>
 									<tr>
 										<td>정보 최초 입력</td>
-										<td>${test.testCreatedate}</td>
+										<td><c:out value="${test.testCreatedate}"/></td>
 									</tr>
 									<tr>
 										<td>정보 최종 수정</td>
-										<td>${test.testUpdatedate}</td>
+										<td><c:out value="${test.testUpdatedate}"/></td>
 									</tr>
 								</table>
 							</div>

@@ -70,9 +70,9 @@
 								<c:forEach items="${subjectList}" var="s">
 									<tr>
 										<td>${s.subjectNo}</td>
-										<td><a href="${pageContext.request.contextPath}/auth/manager/subject/subjectOne/${s.subjectNo}">${s.subjectName}</a></td>
-										<td>${s.subjectCreatedate}</td>
-										<td>${s.subjectUpdatedate}</td>
+										<td><a href="${pageContext.request.contextPath}/auth/manager/subject/subjectOne/${s.subjectNo}"><c:out value="${s.subjectName}"/></a></td>
+										<td><c:out value="${s.subjectCreatedate}"/></td>
+										<td><c:out value="${s.subjectUpdatedate}"/></td>
 									</tr>
 								</c:forEach>
 							</tbody>

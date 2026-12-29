@@ -94,8 +94,8 @@
 											<c:forEach var="ln" items="${lectureNotice}">
 												<tr>
 													<td>${ln.lectureNoticeNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${ln.lectureNo}/notice/noticeOne/${ln.lectureNoticeNo}">${ln.lectureNoticeTitle}</a></td>
-													<td>${ln.lectureNoticeCreatedate}</td>
+													<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${ln.lectureNo}/notice/noticeOne/${ln.lectureNoticeNo}"><c:out value="${ln.lectureNoticeTitle}"/></a></td>
+													<td><c:out value="${ln.lectureNoticeCreatedate}"/></td>
 													<td>${ln.lectureNoticeCount}</td>
 												</tr>
 											</c:forEach>

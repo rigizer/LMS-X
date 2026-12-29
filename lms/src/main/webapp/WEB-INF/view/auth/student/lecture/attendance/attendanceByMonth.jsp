@@ -128,9 +128,9 @@
 													</div>
 													<c:forEach var="a" items="${attendanceList}">
 														<c:if test="${(i-(firstDayOfWeek-1)) == (fn:substring(a.attendanceDay,8,10))}">
-															${a.attendanceState} 
+															<c:out value="${a.attendanceState}"/> 
 															<c:if test="${!empty a.attendanceRemark}">
-																: ${a.attendanceRemark}
+																: <c:out value="${a.attendanceRemark}"/>
 															</c:if>
 														</c:if>									
 													</c:forEach>

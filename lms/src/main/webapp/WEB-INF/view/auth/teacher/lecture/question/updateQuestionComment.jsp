@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -79,8 +80,8 @@
 									<table class="table align-items-center table-flush">
 										<tr>
 											<td>
-												<input type="hidden" name="questionCommentWriter" value="${questionComment.questionCommentWriter}">
-												<textarea cols="50" rows="10" class="form-control" id="questionCommentContent" name="questionCommentContent">${questionComment.questionCommentContent}</textarea>
+												<input type="hidden" name="questionCommentWriter" value="${fn:escapeXml(questionComment.questionCommentWriter)}">
+												<textarea cols="50" rows="10" class="form-control" id="questionCommentContent" name="questionCommentContent"><c:out value="${questionComment.questionCommentContent}"/></textarea>
 											</td>
 										</tr>
 									</table>

@@ -40,7 +40,7 @@
 					type:'post',
 					success: function(data){
 						let html = '다운로드 : ' + data + '회';
-						$('#fileCount' + fileId).html(html);
+						$('#fileCount' + fileId).text(html);
 					}
 				});
 			}
@@ -114,19 +114,19 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">작성자</th>
-										<td width="40%">${lectureArchive[0].lectureArchiveWriter}</td>
+										<td width="40%"><c:out value="${lectureArchive[0].lectureArchiveWriter}"/></td>
 										<th width="10%">조회수</th>
 										<td width="40%">${lectureArchive[0].lectureArchiveCount}</td>
 									</tr>
 									<tr>
 										<th>작성일시</th>
-										<td>${lectureArchive[0].lectureArchiveCreatedate}</td>
+										<td><c:out value="${lectureArchive[0].lectureArchiveCreatedate}"/></td>
 										<th>수정일시</th>
-										<td>${lectureArchive[0].lectureArchiveUpdatedate}</td>
+										<td><c:out value="${lectureArchive[0].lectureArchiveUpdatedate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${lectureArchive[0].lectureArchiveTitle}</td>
+										<td colspan="3"><c:out value="${lectureArchive[0].lectureArchiveTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
@@ -141,11 +141,11 @@
 												<c:if test="${lectureArchive[0].lectureArchiveFileList[0].lectureArchiveFileOriginal != null}">
 													<div>
 														<a 
-															onclick="fileDownloadCount('${laf.lectureArchiveFileUuid}','${laf.lectureArchiveFileCount}')"
-															href="${pageContext.request.contextPath}/resource/archiveFile/${laf.lectureArchiveFileUuid}" download="${laf.lectureArchiveFileOriginal}">
-															${laf.lectureArchiveFileOriginal}
+															data-uuid="${fn:escapeXml(laf.lectureArchiveFileUuid)}" onclick="fileDownloadCount(this.dataset.uuid,'${laf.lectureArchiveFileCount}')"
+															href="${pageContext.request.contextPath}/resource/archiveFile/${fn:escapeXml(laf.lectureArchiveFileUuid)}" download="${fn:escapeXml(laf.lectureArchiveFileOriginal)}">
+															<c:out value="${laf.lectureArchiveFileOriginal}"/>
 														</a>
-														&nbsp;(${laf.lectureArchiveFileType}, ${laf.lectureArchiveFileSize}KByte, <div id="fileCount${fn:split(uuid, '.')[0]}" style="display: inline;">다운로드 : ${laf.lectureArchiveFileCount}회</div>)
+														&nbsp;(<c:out value="${laf.lectureArchiveFileType}"/>, ${laf.lectureArchiveFileSize}KByte, <div id="fileCount${fn:escapeXml(fn:split(uuid, '.')[0])}" style="display: inline;">다운로드 : ${laf.lectureArchiveFileCount}회</div>)
 													</div>
 												</c:if>
 												<c:if test="${lectureArchive[0].lectureArchiveFileList[0].lectureArchiveFileOriginal == null}">

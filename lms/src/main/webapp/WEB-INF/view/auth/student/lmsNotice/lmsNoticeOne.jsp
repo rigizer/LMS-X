@@ -62,19 +62,19 @@
 							<table class="table">
 								<tr>
 									<td width="10%">작성자</td>
-									<td width="40%">${lmsNotice.lmsNoticeWriter}</td>
+									<td width="40%"><c:out value="${lmsNotice.lmsNoticeWriter}"/></td>
 									<td width="10%">조회수</td>
 									<td width="40%">${lmsNotice.lmsNoticeCount}</td>
 								</tr>	
 								<tr>
 									<td>작성일시</td>
-									<td>${lmsNotice.lmsNoticeCreatedate}</td>
+									<td><c:out value="${lmsNotice.lmsNoticeCreatedate}"/></td>
 									<td>수정일시</td>
-									<td>${lmsNotice.lmsNoticeUpdatedate}</td>
+									<td><c:out value="${lmsNotice.lmsNoticeUpdatedate}"/></td>
 								</tr>
 								<tr>
 									<td>제목</td>
-									<td colspan="3">${lmsNotice.lmsNoticeTitle}</td>
+									<td colspan="3"><c:out value="${lmsNotice.lmsNoticeTitle}"/></td>
 								</tr>
 								<tr>
 									<td>내용</td>

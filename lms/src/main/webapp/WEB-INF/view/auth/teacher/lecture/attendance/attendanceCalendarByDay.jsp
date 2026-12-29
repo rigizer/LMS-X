@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -89,17 +90,20 @@
 							$('#' + accountId + 'AttendanceStateTable').removeAttr('colspan');
 							
 							// 추가할 내용
-							let html = `
+							let html = $(`
 								<td>
-									<select class="form-control" id="` + accountId + `AttendanceState" name="attendanceState">` + selected + `</select>
+									<select class="form-control" name="attendanceState">` + selected + `</select>
 								</td>
 								<td>
-									<input type="text" class="form-control" id="` + accountId + `AttendanceRemark">
+									<input type="text" class="form-control">
 								</td>
 								<td>
-									<button type="button" class="btn btn-sm btn-dark submitBtn" value="` + accountId + `">변경</button>
+									<button type="button" class="btn btn-sm btn-dark submitBtn">변경</button>
 								</td>
-							`;
+							`);
+							html.find('select').attr('id', accountId + 'AttendanceState');
+							html.find('input').attr('id', accountId + 'AttendanceRemark');
+							html.find('button').val(accountId);
 							
 							// 해당 요소 태그 내부의 내용을 비운다
 							$('#' + accountId + 'AttendanceStateTable').html('');
@@ -212,8 +216,8 @@
 											<c:forEach var="al" items="${attendanceList}">
 												<tr>
 													<td>
-														${al.accountId}
-														<div class="modal fade" id="modal-default-${al.accountId}" tabindex="-1"
+														<c:out value="${al.accountId}"/>
+														<div class="modal fade" id="modal-default-${fn:escapeXml(al.accountId)}" tabindex="-1"
 															role="dialog" aria-labelledby="modal-default" aria-hidden="true">
 															<div class="modal-dialog modal- modal-dialog-centered modal-"
 																role="document">
@@ -232,7 +236,7 @@
 																		<div class="py-3 text-center">
 																			<i class="ni ni-bell-55 ni-3x"></i>
 																			<h4 class="heading mt-4">출석 확인</h4>
-																			<p>${al.accountId} 학생의 출석 상태가 변경되었습니다</p>
+																			<p><c:out value="${al.accountId}"/> 학생의 출석 상태가 변경되었습니다</p>
 																		</div>
 													
 																	</div>
@@ -244,11 +248,11 @@
 															</div>
 														</div>
 													</td>
-													<td>${al.student.studentName}</td>
-													<td>${al.student.studentGender}</td>
+													<td><c:out value="${al.student.studentName}"/></td>
+													<td><c:out value="${al.student.studentGender}"/></td>
 													<c:if test="${al.attendanceState != null}">
 														<td>
-															<select class="form-control" id="${al.accountId}AttendanceState" name="attendanceState">
+															<select class="form-control" id="${fn:escapeXml(al.accountId)}AttendanceState" name="attendanceState">
 																<c:if test="${al.attendanceState == '출석'}">
 																	<option value="출석" selected="selected">출석</option>
 																</c:if>
@@ -282,19 +286,19 @@
 															</select>
 														</td>
 														<td>
-															<input type="text" class="form-control" id="${al.accountId}AttendanceRemark" value="${al.attendanceRemark}">
+															<input type="text" class="form-control" id="${fn:escapeXml(al.accountId)}AttendanceRemark" value="${fn:escapeXml(al.attendanceRemark)}">
 														</td>
 														<td>
-															<button type="button" class="btn btn-sm btn-dark submitBtn" value="${al.accountId}">변경</button>
+															<button type="button" class="btn btn-sm btn-dark submitBtn" value="${fn:escapeXml(al.accountId)}">변경</button>
 														</td>
 													</c:if>
 													<c:if test="${al.attendanceState == null}">
-														<td colspan="3" id="${al.accountId}AttendanceStateTable">
-															<button type="button" class="btn btn-sm btn-primary attendanceBtn" value="${al.accountId}">출석</button>
-															<button type="button" class="btn btn-sm btn-danger attendanceBtn" value="${al.accountId}">결석</button>
-															<button type="button" class="btn btn-sm btn-warning attendanceBtn" value="${al.accountId}">외출</button>
-															<button type="button" class="btn btn-sm btn-info attendanceBtn" value="${al.accountId}">조퇴</button>
-															<button type="button" class="btn btn-sm btn-secondary attendanceBtn" value="${al.accountId}">지각</button>
+														<td colspan="3" id="${fn:escapeXml(al.accountId)}AttendanceStateTable">
+															<button type="button" class="btn btn-sm btn-primary attendanceBtn" value="${fn:escapeXml(al.accountId)}">출석</button>
+															<button type="button" class="btn btn-sm btn-danger attendanceBtn" value="${fn:escapeXml(al.accountId)}">결석</button>
+															<button type="button" class="btn btn-sm btn-warning attendanceBtn" value="${fn:escapeXml(al.accountId)}">외출</button>
+															<button type="button" class="btn btn-sm btn-info attendanceBtn" value="${fn:escapeXml(al.accountId)}">조퇴</button>
+															<button type="button" class="btn btn-sm btn-secondary attendanceBtn" value="${fn:escapeXml(al.accountId)}">지각</button>
 														</td>
 													</c:if>
 												</tr>

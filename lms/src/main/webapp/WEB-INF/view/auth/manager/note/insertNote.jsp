@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -53,7 +54,7 @@
 				type:'get',
 				success: function(data){									
 					$(data).each(function(key, value) {
-						$('#selectAccount').append('<div><button type="button" class="selectAccountBtn form-control" name="selectAccountRadio" id="' + value.accountId + '" value="' + value.accountName + '">'+ value.accountName + '(' + value.accountId + ')' + '</button></div>');
+						$('#selectAccount').append($('<div>').append($('<button type="button" class="selectAccountBtn form-control" name="selectAccountRadio">').attr('id', value.accountId).val(value.accountName).text(value.accountName + '(' + value.accountId + ')')));
 					});
 
 					// 계정 한개 선택시
@@ -126,8 +127,8 @@
 							</div>
 
 							<div class="table-responsive">
-								<input type="hidden" id="noteReceiverId" name="noteReceiverId" value="${accountId}">
- 								<input type="hidden" id="noteReceiverName" name="noteReceiverName" value="${accountName}">
+								<input type="hidden" id="noteReceiverId" name="noteReceiverId" value="${fn:escapeXml(accountId)}">
+ 								<input type="hidden" id="noteReceiverName" name="noteReceiverName" value="${fn:escapeXml(accountName)}">
 								
 								<table class="table align-items-center table-flush">
 									<tr>
@@ -145,7 +146,7 @@
 												<c:if test="${!empty accountId}">
 													<input class="form-control" type="text"
 														id="searchAccountText"
-														value="${accountId}(${accountName})">
+														value="${fn:escapeXml(accountId)}(${fn:escapeXml(accountName)})">
 												</c:if>
 												<div class="input-group-append">
 													<button type="button" id="searchAccountBtn"

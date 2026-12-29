@@ -147,13 +147,13 @@
 						    		<tr>
 						    			<th width="20%">제목</th>
 						    			<td width="80%">
-						    				<input id="qnaTitle" type="text" name="questionTitle" value="${question.questionTitle}" class="form-control">
+						    				<input id="qnaTitle" type="text" name="questionTitle" value="${fn:escapeXml(question.questionTitle)}" class="form-control">
 						    			</td>
 						    		</tr>
 						    		<tr>
 						    			<th>비밀번호(선택)</th>
 						    			<td>
-						    				<input id="qnaPassword" type="password" placeholder="비밀글로 설정하실려면 비밀번호를 입력해주세요" name="questionPassword" class="form-control" value="${question.questionPassword}">
+						    				<input id="qnaPassword" type="password" placeholder="비밀글로 설정하실려면 비밀번호를 입력해주세요" name="questionPassword" class="form-control" value="${fn:escapeXml(question.questionPassword)}">
 						    			</td>
 						    		</tr>
 						    		<tr>
@@ -170,10 +170,10 @@
 													<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 				      								<c:set var="uuid">${qf.questionFileUuid}</c:set>
 													
-													<div class="input-group mb-3" id="${fn:split(uuid ,'.')[0]}">
-														<input type="text" class="form-control" value="${qf.questionFileOriginal}" readonly="readonly">
+													<div class="input-group mb-3" id="${fn:escapeXml(fn:split(uuid ,'.')[0])}">
+														<input type="text" class="form-control" value="${fn:escapeXml(qf.questionFileOriginal)}" readonly="readonly">
 														<div class="input-group-append">
-															<button type="button" class="btn btn-sm btn-danger deleteQnaFileOneBtn" value="${qf.questionFileUuid}">파일 삭제</button>
+															<button type="button" class="btn btn-sm btn-danger deleteQnaFileOneBtn" value="${fn:escapeXml(qf.questionFileUuid)}">파일 삭제</button>
 														</div>
 													</div>
 												</c:forEach>

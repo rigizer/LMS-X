@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -89,10 +90,10 @@
 											<c:forEach items="${LASACR}" var="la">
 												<tr>
 													<td>${la.classRegistration.lectureNo}</td>
-													<td><a href="${pageContext.request.contextPath}/auth/teacher/lecture/${la.lecture.lectureNo}/student/studentOne/${la.student.studentId}/-1/-1">${la.student.studentName}</a></td>
-													<td>${la.student.studentPhone}</td>
-													<td>${la.student.studentGender}</td>
-													<td>${la.student.studentAddressMain}</td>
+													<td><a href="${pageContext.request.contextPath}/auth/teacher/lecture/${la.lecture.lectureNo}/student/studentOne/${fn:escapeXml(la.student.studentId)}/-1/-1"><c:out value="${la.student.studentName}"/></a></td>
+													<td><c:out value="${la.student.studentPhone}"/></td>
+													<td><c:out value="${la.student.studentGender}"/></td>
+													<td><c:out value="${la.student.studentAddressMain}"/></td>
 												</tr>
 											</c:forEach>
 										</c:if>

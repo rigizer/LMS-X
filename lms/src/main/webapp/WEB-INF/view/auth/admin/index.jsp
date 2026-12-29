@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -68,7 +69,7 @@
 												</c:if>
 											</select>
 											
-											<input type="text" class="form-control" name="managerName" placeholder="이름을 검색해주세요." value="${manager.managerName}">
+											<input type="text" class="form-control" name="managerName" placeholder="이름을 검색해주세요." value="${fn:escapeXml(manager.managerName)}">
 											
 											<div class="input-group-append" style="z-index:0;">
 												<button type="submit" class="btn btn-primary">검색</button>
@@ -97,20 +98,20 @@
 								<tbody>
 									<c:forEach var="m" items="${managerList}">
 										<tr>
-											<td><a href="${pageContext.request.contextPath}/auth/admin/managerOne/${m.managerId}">${m.managerId}</a></td>
-											<td>${m.managerPosition}</td>
-											<td>${m.managerName}</td>
-											<td>${m.managerGender}</td>
-											<td>${m.managerBirth}</td>
-											<td>${m.managerEmail}</td>
-											<td>${m.managerPhone}</td>
-											<td>${m.managerAccessdate}</td>
+											<td><a href="${pageContext.request.contextPath}/auth/admin/managerOne/${fn:escapeXml(m.managerId)}"><c:out value="${m.managerId}"/></a></td>
+											<td><c:out value="${m.managerPosition}"/></td>
+											<td><c:out value="${m.managerName}"/></td>
+											<td><c:out value="${m.managerGender}"/></td>
+											<td><c:out value="${m.managerBirth}"/></td>
+											<td><c:out value="${m.managerEmail}"/></td>
+											<td><c:out value="${m.managerPhone}"/></td>
+											<td><c:out value="${m.managerAccessdate}"/></td>
 											<td>
 												<!-- ALERT -->
 												<div>
 													<button type="button" class="btn btn-sm btn-danger"
-														data-toggle="modal" data-target="#modal-notification-${m.managerId}">탈퇴</button>
-													<div class="modal fade" id="modal-notification-${m.managerId}" tabindex="-1"
+														data-toggle="modal" data-target="#modal-notification-${fn:escapeXml(m.managerId)}">탈퇴</button>
+													<div class="modal fade" id="modal-notification-${fn:escapeXml(m.managerId)}" tabindex="-1"
 														role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
 														<div class="modal-dialog modal-danger modal-dialog-centered modal-"
 															role="document">
@@ -129,14 +130,14 @@
 																	<div class="py-3 text-center">
 																		<i class="ni ni-bell-55 ni-3x"></i>
 																		<h4 class="heading mt-4">탈퇴 처리 확인</h4>
-																		<p>${m.managerId} 운영자를 탈퇴처리하시겠습니까?</p>
+																		<p><c:out value="${m.managerId}"/> 운영자를 탈퇴처리하시겠습니까?</p>
 																	</div>
 												
 																</div>
 												
 																<div class="modal-footer">
 																	<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-																	<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/admin/deleteManager/${currentPage}/${m.managerId}?managerPosition=${managerSearch.managerPosition}&managerName=${managerSearch.managerName}'">탈퇴</button>
+																	<button type="button" class="btn btn-link text-white ml-auto" data-href="<c:url value='/auth/admin/deleteManager/${currentPage}/${fn:escapeXml(m.managerId)}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>" onclick="location.href=this.dataset.href">탈퇴</button>
 																</div>
 															</div>
 														</div>
@@ -156,7 +157,7 @@
 								<c:choose>
 									<c:when test="${currentPage > 1}">
 										<li class="page-item">
-											<a class="page-link" href="${pageContext.request.contextPath}/auth/admin/index/1?managerPosition=${managerSearch.managerPosition}&managerName=${managerSearch.managerName}">
+											<a class="page-link" href="<c:url value='/auth/admin/index/1'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>">
 												<i class='fas fa-angle-double-left'></i>
 											</a>
 										</li>
@@ -174,7 +175,7 @@
 								<c:choose>
 									<c:when test="${currentPage > 1}">
 										<li class="page-item">
-											<a class="page-link" href="${pageContext.request.contextPath}/auth/admin/index/${prePage}?managerPosition=${managerSearch.managerPosition}&managerName=${managerSearch.managerName}">
+											<a class="page-link" href="<c:url value='/auth/admin/index/${prePage}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>">
 												<i class='fas fa-angle-left'></i>
 											</a>
 										</li>
@@ -201,7 +202,7 @@
 											<%-- 현재 페이지가 아닌 선택 가능한 페이지 --%>
 											<c:otherwise>
 												<li class="page-item">
-													<a class="page-link" href="${pageContext.request.contextPath}/auth/admin/index/${i}?managerPosition=${managerSearch.managerPosition}&managerName=${managerSearch.managerName}">${i}</a>
+													<a class="page-link" href="<c:url value='/auth/admin/index/${i}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>">${i}</a>
 												</li>
 											</c:otherwise>
 										</c:choose>
@@ -212,7 +213,7 @@
 								<c:choose>
 									<c:when test="${currentPage < lastPage}">
 										<li class="page-item">
-											<a class="page-link" href="${pageContext.request.contextPath}/auth/admin/index/${nextPage}?managerPosition=${managerSearch.managerPosition}&managerName=${managerSearch.managerName}">
+											<a class="page-link" href="<c:url value='/auth/admin/index/${nextPage}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>">
 												<i class='fas fa-angle-right'></i>
 											</a>
 										</li>
@@ -230,7 +231,7 @@
 								<c:choose>
 									<c:when test="${currentPage < lastPage}">
 										<li class="page-item">
-											<a class="page-link" href="${pageContext.request.contextPath}/auth/admin/index/${lastPage}?managerPosition=${managerSearch.managerPosition}&managerName=${managerSearch.managerName}">
+											<a class="page-link" href="<c:url value='/auth/admin/index/${lastPage}'><c:param name='managerPosition' value='${managerSearch.managerPosition}'/><c:param name='managerName' value='${managerSearch.managerName}'/></c:url>">
 												<i class='fas fa-angle-double-right'></i>
 											</a>
 										</li>
