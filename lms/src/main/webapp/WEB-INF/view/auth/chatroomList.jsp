@@ -96,10 +96,6 @@
 				border:none;
 				border-radius:3px;
 				color:#fff;
-				background-image:url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1940306/ico_search.png);
-				background-repeat:no-repeat;
-				background-position:400px;
-				background-size:40px;
 			}
 			aside input::placeholder{
 				color:#fff;
