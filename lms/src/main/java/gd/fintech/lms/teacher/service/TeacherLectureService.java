@@ -26,7 +26,7 @@ public class TeacherLectureService {
 	// 강사가 수업중인 강좌 목록을 출력
 	// 강사 아이디(teacherId)
 	public List<Lecture> getTeacherLectureListByPage(String teacherId, int beginRow, int rowPerPage) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("teacherId", teacherId);		// 강사 아이디
 		map.put("beginRow", beginRow);			// 시작 데이터
 		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수

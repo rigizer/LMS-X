@@ -53,9 +53,7 @@ public class ManagerLectureController {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
 		// 강의 목록 출력
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		// 강의 목록
 		List<Lecture> lectureList = managerLectureService.getLectureListByPage(map);
 		
@@ -204,7 +202,7 @@ public class ManagerLectureController {
 		// 대기중인 신청의 승인, 거절만 가능
 		Access.check("수강중".equals(state) || "취소".equals(state));
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
 		map.put("state", state);

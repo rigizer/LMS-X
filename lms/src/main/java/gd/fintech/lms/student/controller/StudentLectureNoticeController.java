@@ -1,6 +1,5 @@
 package gd.fintech.lms.student.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -44,10 +43,7 @@ public class StudentLectureNoticeController {
 			currentPage = 0;
 		}
 		//공지사항 리스트 가져오기
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 		List<LectureNotice> lectureNotice = studentLectureNoticeService.getStudentLectureNoticeListByPage(map);
 		
 		// 네비에 출력될 페이지 개수
@@ -101,8 +97,7 @@ public class StudentLectureNoticeController {
 		studentLectureNoticeService.getStudentLectureNoticeCountUp(lectureNoticeNo, lectureNo);
 		LectureNotice lectureNotice = studentLectureNoticeService.getStudentLectureNoticeOne(lectureNoticeNo, lectureNo);
 		
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo);
 		
 		model.addAttribute("lectureNo", lectureNo);
 		model.addAttribute("lectureNotice", lectureNotice);

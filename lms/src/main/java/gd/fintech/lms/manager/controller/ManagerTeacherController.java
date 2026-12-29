@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -148,9 +147,7 @@ public class ManagerTeacherController {
 		}
 		
 		// 교재 목록 출력
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		List<TeacherQueue> teacherQueueList = managerTeacherService.getTeacherQueueListByPage(map); // 학생 목록
 		
 		// 내비게이션에 표시할 페이지 수

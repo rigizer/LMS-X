@@ -1,6 +1,5 @@
 package gd.fintech.lms.teacher.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -19,11 +18,11 @@ public class TeacherAttendanceService {
 	private final TeacherAttendanceMapper teacherAttendanceMapper;
 	
 	public List<Attendance> getTeacherAttendanceListByDay(int lectureNo, int currentYear, int currentMonth, int currentDay) {
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("lectureNo", lectureNo);			// 강좌 고유번호
-		map.put("currentYear", currentYear);		// 현재 년도
-		map.put("currentMonth", currentMonth);		// 현재 월
-		map.put("currentDay", currentDay);			// 현재 일
+		Map<String, Object> map = Map.of(
+				"lectureNo", lectureNo,	// 강좌 고유번호
+				"currentYear", currentYear,	// 현재 년도
+				"currentMonth", currentMonth,	// 현재 월
+				"currentDay", currentDay);	// 현재 일
 		
 		List<Attendance> attendanceList = teacherAttendanceMapper.selectTeacherAttendanceListByDay(map);
 		

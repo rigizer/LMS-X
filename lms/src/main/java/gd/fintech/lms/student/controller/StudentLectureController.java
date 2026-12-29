@@ -36,7 +36,7 @@ public class StudentLectureController {
 		HttpSession session = ((HttpServletRequest)request).getSession();	
 		String studentId = (String)session.getAttribute("loginId");
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("studentId", studentId);
 		
@@ -76,9 +76,7 @@ public class StudentLectureController {
 			currentPage = 0;
 		}
 		// 강좌 목록 가져오기
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		List<Lecture> lectureList = studentLectureService.selectStudentLectureListByPage(map);
 
 		

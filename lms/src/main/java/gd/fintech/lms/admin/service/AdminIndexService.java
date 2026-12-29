@@ -20,7 +20,7 @@ public class AdminIndexService {
 	
 	// 운영자 목록 출력 및 검색
 	public List<Manager> getManagerList(int beginRow, int rowPerPage, Manager manager){
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("managerPosition", manager.getManagerPosition());

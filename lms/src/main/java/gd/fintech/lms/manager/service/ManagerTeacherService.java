@@ -32,7 +32,7 @@ public class ManagerTeacherService {
 	
 	// 강사 목록 페이징
 	public List<Teacher> getTeacherListByPage(int beginRow, int rowPerPage, String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);			// 시작 데이터
 		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
 		map.put("searchText", searchText);		// 문자열 검색
@@ -41,7 +41,7 @@ public class ManagerTeacherService {
 	
 	// 강사 목록 페이징 카운트
 	public int getCountTeacher(String searchText) {
-		Map<String,Object> map = new HashMap<String, Object>();
+		Map<String,Object> map = new HashMap<>();
 		map.put("searchText", searchText);	// 문자열 검색
 		return managerTeacherMapper.selectTeacherCount(map);
 	}

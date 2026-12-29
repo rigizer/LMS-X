@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,9 +31,7 @@ public class ManagerTextbookController {
 		} else {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
-		Map<String, Object> map = new HashMap<>();	// 교재 목록 출력
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);	// 교재 목록 출력
 		List<Textbook> textbookList = managerTextbookService.getTextbookListByPage(map); // 교재 목록
 
 		int navPerPage = 10; 											// 네비에 출력할 페이지 개수

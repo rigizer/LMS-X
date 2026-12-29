@@ -55,7 +55,7 @@ public class TeacherAttendanceRestController {
 			throw new NoticeException(HttpStatus.BAD_REQUEST, "날짜가 올바르지 않습니다.");
 		}
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);					// 강좌 고유번호
 		map.put("attendanceDay", attendanceDay);			// 년
 		map.put("accountId", accountId);					// 학생 계정
@@ -86,7 +86,7 @@ public class TeacherAttendanceRestController {
 			@Parameter(description = "학생 아이디", example = "student01") @PathVariable(name = "accountId") String accountId, 										// 학생 계정
 			@Parameter(hidden = true) @RequestParam(value = "attendanceState") String attendanceState, 							// 출석 상태
 			@Parameter(hidden = true) @RequestParam(value = "attendanceRemark", defaultValue = "") String attendanceRemark) {		// 출석 사유
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);					// 강좌 고유번호
 		map.put("currentYear", currentYear);				// 년
 		map.put("currentMonth", currentMonth);				// 월

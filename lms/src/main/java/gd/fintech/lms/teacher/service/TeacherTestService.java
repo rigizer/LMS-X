@@ -64,10 +64,10 @@ public class TeacherTestService {
 	// 객관식 문제 목록
 	// 강좌 고유 번호(lectureNo), 시작 데이터 번호(beginRow), 페이지당 표시 데이터 수(rowPerPage)
 	public List<Multiplechoice> selectMultiplechoiceList(int lectureNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("lectureNo", lectureNo);		// 강좌 고유번호
-		map.put("beginRow", beginRow);			// 시작 데이터
-		map.put("rowPerPage", rowPerPage);		// 한 페이지당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"lectureNo", lectureNo,	// 강좌 고유번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지당 표시할 데이터 수
 		
 		List<Multiplechoice> multiplechoiceList = teacherTestMapper.selectMultiplechoiceList(map);
 		
@@ -86,7 +86,7 @@ public class TeacherTestService {
 	// 평가 학생 답안지 조회
 	// 강좌 고유번호(lectureNo), 학생 아이디(accountId)
 	public List<Multiplechoice> selectMultiplechoiceOne(int lectureNo, String accountId) {
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);		// 강좌 고유번호
 		map.put("accountId", accountId);		// 학생 아이디
 		
@@ -170,11 +170,10 @@ public class TeacherTestService {
 		int newId = 0;	// 새로운 id
 		for(int oldId : multiplechoiceIdList) {
 			newId++;
-			Map<String, Object> map = new HashMap<String, Object>();
-			
-			map.put("oldId", oldId);	// 이전 id
-			map.put("newId", newId);	// 새로운 id
-			map.put("lectureNo", lectureNo);
+			Map<String, Object> map = Map.of(
+					"oldId", oldId,	// 이전 id
+					"newId", newId,	// 새로운 id
+					"lectureNo", lectureNo);
 			
 			teacherTestMapper.updateMultiplechoiceId(map);
 		}

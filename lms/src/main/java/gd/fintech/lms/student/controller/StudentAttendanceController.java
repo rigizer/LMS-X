@@ -44,7 +44,7 @@ public class StudentAttendanceController {
 		int lastDay = month.lengthOfMonth();
 		int firstDayOfWeek = month.atDay(1).getDayOfWeek().getValue() % 7 + 1; // 1일의 요일 (1: 일요일 ~ 7: 토요일)
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
 		map.put("currentYear", month.getYear());

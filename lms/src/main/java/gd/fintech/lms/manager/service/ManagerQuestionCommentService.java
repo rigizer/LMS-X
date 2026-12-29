@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,10 +19,7 @@ public class ManagerQuestionCommentService {
 	
 	// 댓글 리스트 출력
 	public List<QuestionComment> getManagerQuestionCommentListByPage(int questionNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("questionNo", questionNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Integer> map = Map.of("questionNo", questionNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 		
 		List<QuestionComment> managerQuestionCommentList = managerQuestionCommentMapper.selectManagerQuestionCommentListByPage(map);
 		

@@ -1,6 +1,5 @@
 package gd.fintech.lms.student.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -52,10 +51,7 @@ public class StudentReportController {
 			currentPage = 0;
 		}
 		// 맵에 페이지 정보 추가
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 		
 		// 과제 목록 가져오기
 		List<Report> reportList = studentReportService.selectReportListByPage(map);

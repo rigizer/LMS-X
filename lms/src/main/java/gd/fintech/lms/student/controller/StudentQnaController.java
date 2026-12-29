@@ -1,6 +1,5 @@
 package gd.fintech.lms.student.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -55,10 +54,7 @@ public class StudentQnaController {
 		}
 		
 		// 질문게시판 게시글 리스트 가져오기
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 		List<Question> question = studentQnaService.getStudenQnaListByPage(map);
 		
 		// 네비에 출력될 페이지 개수
@@ -141,11 +137,7 @@ public class StudentQnaController {
 		studentQnaService.updateStudentQnaCountUp(questionNo);
 
 		// Map
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
-		map.put("questionNo", questionNo);
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo, "questionNo", questionNo, "beginRow", beginRow, "rowPerPage", rowPerPage);
 
 		List<QuestionComment> questionComment = studentQnaCommentService.getQnaCommentListByPage(map);
 		
@@ -243,8 +235,7 @@ public class StudentQnaController {
 		Question question = studentQnaService.getMyQnaOne(questionNo, lectureNo, (String)session.getAttribute("loginId"));
 		
 		// Map 안에 강좌번호 넣기
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
+		Map<String, Object> map = Map.of("lectureNo", lectureNo);
 		
 		model.addAttribute("lectrueNo", lectureNo);
 		model.addAttribute("question", question);

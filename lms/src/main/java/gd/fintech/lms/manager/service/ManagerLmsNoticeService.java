@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,9 +21,7 @@ public class ManagerLmsNoticeService {
 	// 공지사항 목록 출력
 	public List<LmsNotice> getLmsNoticeList(int beginRow, int rowPerPage){
 	
-	Map<String,Object> map = new HashMap<String, Object>();
-	map.put("beginRow", beginRow);
-	map.put("rowPerPage", rowPerPage);
+	Map<String,Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 	
 	return managerLmsNoticeMapper.selectLmsNoticeList(map);
 	}

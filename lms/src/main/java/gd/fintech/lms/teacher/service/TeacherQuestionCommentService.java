@@ -1,6 +1,5 @@
 package gd.fintech.lms.teacher.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,10 +21,10 @@ public class TeacherQuestionCommentService {
 	// 댓글 리스트 출력
 	// 질문 고유 번호(questionNo)
 	public List<QuestionComment> getTeacherQuestionCommentListByPage(int questionNo, int beginRow, int rowPerPage) {
-		Map<String, Integer> map = new HashMap<String, Integer>();
-		map.put("questionNo", questionNo);	// 질문 고유 번호
-		map.put("beginRow", beginRow);		// 시작 데이터
-		map.put("rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
+		Map<String, Integer> map = Map.of(
+				"questionNo", questionNo,	// 질문 고유 번호
+				"beginRow", beginRow,	// 시작 데이터
+				"rowPerPage", rowPerPage);	// 한 페이지 당 표시할 데이터 수
 		
 		List<QuestionComment> teacherQuestionCommentList = teacherQuestionCommentMapper.selectTeacherQuestionCommentListByPage(map);
 		

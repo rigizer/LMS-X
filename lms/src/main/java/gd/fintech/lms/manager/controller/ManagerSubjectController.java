@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,9 +31,7 @@ public class ManagerSubjectController {
 		} else {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
-		Map<String, Object> map = new HashMap<>();	// 질문 목록 출력
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);	// 질문 목록 출력
 		List<Subject> subjectList = managerSubjectService.getSubjectListByPage(map); // 과목 목록
 
 		int navPerPage = 10; 											// 네비에 출력할 페이지 개수

@@ -32,7 +32,7 @@ public class StudentTestController {
 		HttpSession session = ((HttpServletRequest)request).getSession();	
 		String accountId = (String)session.getAttribute("loginId");		
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("lectureNo", lectureNo);
 		map.put("accountId", accountId);
 		// 평가 목록 가져오기
@@ -66,7 +66,7 @@ public class StudentTestController {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
 		
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("rowPerPage", rowPerPage * 5); // 한문제당 보기가 5개 있어서 5를 곱해줌
 		map.put("beginRow", beginRow);
 		map.put("accountId", accountId);

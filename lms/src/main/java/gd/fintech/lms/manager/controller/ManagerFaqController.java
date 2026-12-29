@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -39,9 +38,7 @@ public class ManagerFaqController {
 		} else {
 			lastPage = totalCount / rowPerPage + 1;			
 		}
-		Map<String, Object> map = new HashMap<>();	// FAQ 목록 출력
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);	// FAQ 목록 출력
 		List<Faq> faqList = managerFaqService.getFaqListByPage(map); // FAQ 목록
 
 		int navPerPage = 10; 											// 네비에 출력할 페이지 개수

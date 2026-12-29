@@ -28,8 +28,7 @@ public class TeacherLectureStudentController {
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "currentPage") int currentPage) {
 		
-		Map<String, Object> map2 = new HashMap<>();
-		map2.put("lectureNo", lectureNo);
+		Map<String, Object> map2 = Map.of("lectureNo", lectureNo);
 		
 		int rowPerPage = 10; // 한페이지에 출력할 개수
 		int totalCount = teacherLectureStudentService.getTeacherLectureStudentCount(map2);
@@ -49,10 +48,7 @@ public class TeacherLectureStudentController {
 		}
 		
 		
-		Map<String, Object> map = new HashMap<>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
-		map.put("lectureNo", lectureNo);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage, "lectureNo", lectureNo);
 		
 		List<LectureAndStudentAndClassRegistration> LASACR = teacherLectureStudentService.selectTeacherLecutreStudentListByPage(map);
 		

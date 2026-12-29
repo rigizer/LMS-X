@@ -52,7 +52,7 @@ public class ManagerNoteController {
 		}
 		
 		// 쪽지 수신 목록 가져오기
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("accountId", accountId);
@@ -133,7 +133,7 @@ public class ManagerNoteController {
 		}
 
 		// 쪽지 수신 목록 가져오기
-		Map<String, Object> map = new HashMap<String, Object>();
+		Map<String, Object> map = new HashMap<>();
 		map.put("beginRow", beginRow);
 		map.put("rowPerPage", rowPerPage);
 		map.put("accountId", accountId);

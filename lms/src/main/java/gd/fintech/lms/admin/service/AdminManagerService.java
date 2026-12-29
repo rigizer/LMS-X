@@ -1,6 +1,5 @@
 package gd.fintech.lms.admin.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -27,9 +26,7 @@ public class AdminManagerService {
 	// 운영자 승인 대기 목록
 	public List<ManagerQueue> getManagerQueueList(int beginRow, int rowPerPage){
 		
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("beginRow", beginRow);
-		map.put("rowPerPage", rowPerPage);
+		Map<String, Object> map = Map.of("beginRow", beginRow, "rowPerPage", rowPerPage);
 		
 		return adminManagerMapper.selectManagerQueueList(map);
 	}

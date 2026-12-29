@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.restservice;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -47,9 +46,7 @@ public class ManagerChartRestService {
 	}
 	// 학생별 과제 점수
 	public List<Map<String, Object>> selectReportCountByStudent(int reportNo, int lectureNo){
-		Map<String,Integer> map = new HashMap<String, Integer>();
-		map.put("reportNo",reportNo);
-		map.put("lectureNo",lectureNo);
+		Map<String,Integer> map = Map.of("reportNo", reportNo, "lectureNo", lectureNo);
 		return managerChartRestMapper.selectReportCountByStudent(map);
 	}
 	// 강좌별 과제 제출률
@@ -58,9 +55,7 @@ public class ManagerChartRestService {
 	}
 	// 월별 로그인 횟수
 	public List<Map<String, Object>> selectLoginCountByMonth(int year, int month){
-		Map<String,Integer> map = new HashMap<String, Integer>();
-		map.put("year", year);
-		map.put("month", month);
+		Map<String,Integer> map = Map.of("year", year, "month", month);
 		return managerChartRestMapper.selectLoginCountByMonth(map);
 	}
 	// 강의별 과제 점수 평균
