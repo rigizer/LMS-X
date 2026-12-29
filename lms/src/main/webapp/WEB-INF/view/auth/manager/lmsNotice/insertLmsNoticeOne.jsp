@@ -72,18 +72,6 @@
 	$(document).ready(function() {
 		//textarea 크기 자동 조정
 		autosize($("textArea"));
-
-		$('#insertBtn').click(function() {
-			if ($('#lmsNoticeTitle').val() == "") {
-				$('#lmsNoticeTitle').focus();
-				return;
-			}
-			if ($('#lmsNoticeContent').val() == "") {
-				$('#lmsNoticeContent').focus();
-				return;
-			}
-			$('#insertForm').submit();
-		});
 	});
 </script>
 </head>
