@@ -8,19 +8,21 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.student.service.StudentTestService;
 import gd.fintech.lms.vo.Multiplechoice;
 import gd.fintech.lms.vo.Test;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentTestController {
-	@Autowired StudentTestService studentTestService;
+	private final StudentTestService studentTestService;
 	
 	// 평가 목록
 	@GetMapping("auth/student/lecture/{lectureNo}/test/testList")

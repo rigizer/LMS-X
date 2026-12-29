@@ -4,18 +4,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.student.service.StudentLectureNoticeService;
 import gd.fintech.lms.vo.LectureNotice;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentLectureNoticeController {
-	@Autowired private StudentLectureNoticeService studentLectureNoticeService;
+	private final StudentLectureNoticeService studentLectureNoticeService;
 	
 	// 학생이 강의 공지사항 리스트를 확인
 	@GetMapping("/auth/student/lecture/{lectureNo}/notice/noticeList/{currentPage}")

@@ -3,9 +3,10 @@ package gd.fintech.lms.student.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.student.mapper.StudentLectureArchiveMapper;
@@ -13,8 +14,9 @@ import gd.fintech.lms.vo.LectureArchive;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentLectureArchiveService {
-	@Autowired StudentLectureArchiveMapper studentLectureArchiveMapper;
+	private final StudentLectureArchiveMapper studentLectureArchiveMapper;
 	
 	// 자료실 목록 가져오기
 	public List<LectureArchive> selectLectureArchiveListByPage(Map<String, Object> map){

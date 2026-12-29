@@ -1,6 +1,5 @@
 package gd.fintech.lms.student.restcontroller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,11 +16,13 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "학생 질문", description = "질문 첨부파일과 비밀글 확인")
 @RestController
+@RequiredArgsConstructor
 public class StudentQnaRestController {
-	@Autowired StudentQnaRestService studentQnaRestService;
+	private final StudentQnaRestService studentQnaRestService;
 	
 	// 질문 게시판 첨부파일 다운로드 횟수 증가
 	@Operation(summary = "질문 첨부파일 다운로드 횟수 증가")

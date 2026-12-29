@@ -9,18 +9,20 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.student.service.StudentAttendanceService;
 import gd.fintech.lms.vo.Attendance;
 
 @Controller
+@RequiredArgsConstructor
 public class StudentAttendanceController {
-	@Autowired StudentAttendanceService studentAttendanceService;
+	private final StudentAttendanceService studentAttendanceService;
 
 	@GetMapping(value="auth/student/lecture/{lectureNo}/attendance/attendanceByMonth/{currentYear}/{currentMonth}")
 	public String cashbookByMonth(Model model, ServletRequest request,

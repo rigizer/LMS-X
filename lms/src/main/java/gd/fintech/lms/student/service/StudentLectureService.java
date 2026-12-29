@@ -3,10 +3,11 @@ package gd.fintech.lms.student.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.NoticeException;
@@ -20,8 +21,9 @@ import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubjectAndTextbookAndClas
 // 학생 강좌 서비스
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StudentLectureService {
-	@Autowired StudentLectureMapper studentLectureMapper;
+	private final StudentLectureMapper studentLectureMapper;
 	
 	// 학생 : 자신이 수강중인 강좌 목록
 	public List<LectureAndClassRegistrationAndSubject> selectStudentClassListByPage(Map<String, Object> map){
