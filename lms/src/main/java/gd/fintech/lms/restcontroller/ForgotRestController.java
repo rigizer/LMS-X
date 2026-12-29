@@ -1,6 +1,5 @@
 package gd.fintech.lms.restcontroller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,12 +16,14 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "비밀번호 찾기", description = "비밀번호를 찾기 전 회원 정보 확인")
 @RestController
+@RequiredArgsConstructor
 public class ForgotRestController {
-	@Autowired private ForgotRestService forgotRestService;
-	@Autowired private RequestLimiter requestLimiter;
+	private final ForgotRestService forgotRestService;
+	private final RequestLimiter requestLimiter;
 	
 	// 학생 정보 찾기
 	@Operation(summary = "학생 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"email", "name", "phone"}), schemaProperties = {

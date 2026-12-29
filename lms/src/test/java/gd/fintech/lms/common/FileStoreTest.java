@@ -15,17 +15,16 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.util.ReflectionTestUtils;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class FileStoreTest {
 	@TempDir Path uploadDir;
-	private final FileStore fileStore = new FileStore();
+	private FileStore fileStore;
 	
 	@BeforeEach
 	void setUp() {
-		ReflectionTestUtils.setField(fileStore, "pathUtil", new PathUtil(uploadDir.toString()));
+		fileStore = new FileStore(new PathUtil(uploadDir.toString()));
 	}
 	
 	private static MockMultipartFile file(String name, byte[] content) {

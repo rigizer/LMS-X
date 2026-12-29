@@ -1,8 +1,9 @@
 package gd.fintech.lms.restservice;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.restmapper.ForgotRestMapper;
 import gd.fintech.lms.vo.Manager;
@@ -11,8 +12,9 @@ import gd.fintech.lms.vo.Teacher;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ForgotRestService {
-	@Autowired private ForgotRestMapper forgotRestMapper;
+	private final ForgotRestMapper forgotRestMapper;
 	
 	// 학생 정보 찾기 있으면 true , 없으면 false
 	public String selectStudent(String email, String name, String phone) {

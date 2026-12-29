@@ -1,6 +1,5 @@
 package gd.fintech.lms.restcontroller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,12 +17,14 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "비밀번호 변경", description = "로그인한 계정의 비밀번호 변경")
 @RestController
+@RequiredArgsConstructor
 public class PwUpdateRestController {
-	@Autowired private PwUpdateRestService pwUpdateRestService;
-	@Autowired private LoginSessions loginSessions;
+	private final PwUpdateRestService pwUpdateRestService;
+	private final LoginSessions loginSessions;
 	
 	// 비밀번호 변경 (현재 비밀번호가 다르면 false)
 	@Operation(summary = "비밀번호 변경", description = "변경하면 같은 계정의 다른 로그인은 모두 해제됩니다. 실패가 반복되면(10분 동안 같은 계정과 IP 10번 또는 같은 IP 100번) 현재 비밀번호가 맞아도 false로 응답합니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"nowPw", "nextPw"}), schemaProperties = {

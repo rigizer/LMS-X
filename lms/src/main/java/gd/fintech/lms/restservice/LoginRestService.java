@@ -1,16 +1,18 @@
 package gd.fintech.lms.restservice;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.service.LoginService;
 import gd.fintech.lms.vo.Account;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class LoginRestService {
-	@Autowired private LoginService loginService;
+	private final LoginService loginService;
 	
 	public String CheckAccountState(String accountId ,String accountPw, int accountLevel, String ip) {
 		Account account = new Account();

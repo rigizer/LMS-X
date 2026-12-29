@@ -2,17 +2,19 @@ package gd.fintech.lms.restservice;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.restmapper.SignupRestMapper;
 import gd.fintech.lms.vo.Address;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class SignupRestService {
-	@Autowired private SignupRestMapper signupRestMapper;
+	private final SignupRestMapper signupRestMapper;
 	
 	// 아이디 중복검사
 	public String checkAccountId(String accountId) {

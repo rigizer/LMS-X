@@ -3,10 +3,11 @@ package gd.fintech.lms.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.RequestLimiter;
 import gd.fintech.lms.service.SignupService;
@@ -16,9 +17,10 @@ import gd.fintech.lms.vo.StudentQueue;
 import gd.fintech.lms.vo.TeacherQueue;
 
 @Controller
+@RequiredArgsConstructor
 public class SignupController {
-	@Autowired private SignupService signupService;
-	@Autowired private RequestLimiter requestLimiter;
+	private final SignupService signupService;
+	private final RequestLimiter requestLimiter;
 	// 학생 회원가입
 	@GetMapping("/student/signup")
 	public String studentSignup(HttpSession session) {

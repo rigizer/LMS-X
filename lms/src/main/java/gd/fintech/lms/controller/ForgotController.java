@@ -17,12 +17,13 @@ import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.LoginSessions;
 import gd.fintech.lms.common.RequestLimiter;
@@ -32,10 +33,11 @@ import gd.fintech.lms.vo.Student;
 import gd.fintech.lms.vo.Teacher;
 
 @Controller
+@RequiredArgsConstructor
 public class ForgotController {
-	@Autowired private ForgotService forgotService;
-	@Autowired private LoginSessions loginSessions;
-	@Autowired private RequestLimiter requestLimiter;
+	private final ForgotService forgotService;
+	private final LoginSessions loginSessions;
+	private final RequestLimiter requestLimiter;
 	private static final Logger log = LoggerFactory.getLogger(ForgotController.class);
 	private static final SecureRandom RANDOM = new SecureRandom();
 	private static final int PASSWORD_LENGTH = 12;

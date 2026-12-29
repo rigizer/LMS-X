@@ -1,6 +1,5 @@
 package gd.fintech.lms;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.filter.UrlHandlerFilter;
@@ -8,15 +7,18 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.common.PathUtil;
 
 @Configuration
+@RequiredArgsConstructor
 public class WebMvcConfiguration implements WebMvcConfigurer {
 	
-	@Autowired AccessInterceptor accessInterceptor;
-	@Autowired DownloadInterceptor downloadInterceptor;
-	@Autowired UserIntercepter userIntercepter;
-	@Autowired PathUtil pathUtil;
+	private final AccessInterceptor accessInterceptor;
+	private final DownloadInterceptor downloadInterceptor;
+	private final UserIntercepter userIntercepter;
+	private final PathUtil pathUtil;
 	
 	@Override
 	public void addInterceptors (InterceptorRegistry registry) {
