@@ -3,9 +3,10 @@ package gd.fintech.lms.manager.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.mapper.ManagerFaqMapper;
 import gd.fintech.lms.vo.Faq;
@@ -13,8 +14,9 @@ import gd.fintech.lms.vo.FaqCategory;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerFaqService {
-	@Autowired ManagerFaqMapper managerFaqMapper;
+	private final ManagerFaqMapper managerFaqMapper;
 	
 	public List<Faq> getFaqListByPage(Map<String, Object> map) {
 		return managerFaqMapper.selectFaqListByPage(map);

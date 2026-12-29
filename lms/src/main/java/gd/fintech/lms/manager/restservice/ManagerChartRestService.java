@@ -4,15 +4,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.restmapper.ManagerChartRestMapper;
 import gd.fintech.lms.vo.Report;
 
 @Service
+@RequiredArgsConstructor
 public class ManagerChartRestService {
-	@Autowired ManagerChartRestMapper managerChartRestMapper;
+	private final ManagerChartRestMapper managerChartRestMapper;
 	
 	// 해당 강좌의 과제 리스트 가져오기
 	public List<Report> selectReportListByLectureNo(int lectureNo){

@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.manager.mapper.ManagerLmsNoticeMapper;
@@ -14,8 +15,9 @@ import gd.fintech.lms.vo.LmsNotice;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerLmsNoticeService {
-	@Autowired private ManagerLmsNoticeMapper managerLmsNoticeMapper;
+	private final ManagerLmsNoticeMapper managerLmsNoticeMapper;
 	
 	// 공지사항 목록 출력
 	public List<LmsNotice> getLmsNoticeList(int beginRow, int rowPerPage){

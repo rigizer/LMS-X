@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -18,9 +19,10 @@ import gd.fintech.lms.vo.StudentQueue;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerStudentService {
-	@Autowired ManagerStudentMapper managerStudentMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerStudentMapper managerStudentMapper;
+	private final FileStore fileStore;
 	
 	// 학생 목록 페이징
 	public List<Student> getStudentListByPage(int beginRow, int rowPerPage, String searchText) {

@@ -2,17 +2,19 @@ package gd.fintech.lms.manager.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.service.ManagerChartService;
 import gd.fintech.lms.vo.Lecture;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerChartController {
-	@Autowired private ManagerChartService managerChartService;
+	private final ManagerChartService managerChartService;
 	// 통계 Index
 	@GetMapping("/auth/manager/chart/chartIndex")
 	public String chartIndex(Model model) {

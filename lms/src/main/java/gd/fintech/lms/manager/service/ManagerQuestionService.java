@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -16,10 +17,11 @@ import gd.fintech.lms.vo.Question;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ManagerQuestionService {
-	@Autowired private ManagerQuestionMapper managerQuestionMapper;
-	@Autowired private ManagerQuestionFileMapper managerQuestionFileMapper;
-	@Autowired private FileStore fileStore;
+	private final ManagerQuestionMapper managerQuestionMapper;
+	private final ManagerQuestionFileMapper managerQuestionFileMapper;
+	private final FileStore fileStore;
 	
 	// 강의에 대한 질문 게시판 목록
 	public List<Question> getManagerQuestionListByPage(int lectureNo, int beginRow, int rowPerPage) {

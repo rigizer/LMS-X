@@ -3,8 +3,9 @@ package gd.fintech.lms.manager.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.mapper.ManagerLectureMapper;
 import gd.fintech.lms.vo.ClassRegistration;
@@ -12,8 +13,9 @@ import gd.fintech.lms.vo.Lecture;
 import gd.fintech.lms.vo.LectureAndClassAndTextbook;
 
 @Service
+@RequiredArgsConstructor
 public class ManagerLectureService {
-	@Autowired private ManagerLectureMapper managerLectureMapper;
+	private final ManagerLectureMapper managerLectureMapper;
 	
 	//현재 추가 되어 있는 강의 목록 출력
 	public List<Lecture> getLectureListByPage(Map<String, Object> map){

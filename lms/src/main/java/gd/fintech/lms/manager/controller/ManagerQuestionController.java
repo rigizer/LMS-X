@@ -2,12 +2,13 @@ package gd.fintech.lms.manager.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.manager.service.ManagerQuestionCommentService;
 import gd.fintech.lms.manager.service.ManagerQuestionService;
@@ -15,9 +16,10 @@ import gd.fintech.lms.vo.Question;
 import gd.fintech.lms.vo.QuestionComment;
 
 @Controller
+@RequiredArgsConstructor
 public class ManagerQuestionController {
-	@Autowired private ManagerQuestionService managerQuestionService;
-	@Autowired private ManagerQuestionCommentService managerQuestionCommentService;
+	private final ManagerQuestionService managerQuestionService;
+	private final ManagerQuestionCommentService managerQuestionCommentService;
 	
 	// 강의에 대한 질문 게시판 목록
 	@GetMapping("/auth/manager/lecture/{lectureNo}/question/questionList/{currentPage}")

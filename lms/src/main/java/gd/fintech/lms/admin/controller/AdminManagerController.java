@@ -4,12 +4,13 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.admin.service.AdminManagerService;
 import gd.fintech.lms.vo.Manager;
@@ -17,8 +18,9 @@ import gd.fintech.lms.vo.ManagerQueue;
 import gd.fintech.lms.vo.MypageImage;
 
 @Controller
+@RequiredArgsConstructor
 public class AdminManagerController {
-	@Autowired private AdminManagerService adminManagerService;
+	private final AdminManagerService adminManagerService;
 		
 	private static final Logger log = LoggerFactory.getLogger(AdminManagerController.class);
 
