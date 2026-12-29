@@ -41,9 +41,9 @@ public class ManagerNoteService {
 	// 수신함 쪽지 상세보기 
 	// 쪽지 고유 번호(noteNo) 사용
 	public Note selectNoteReceiveOne(int noteNo, String accountId) {
-		Note note = Access.found(managerNoteMapper.selectNoteOne(noteNo, accountId, "receiver"));
+		// 먼저 조회하면 동시 요청에서 갱신이 거부되므로 갱신부터 실행 (볼 수 없는 쪽지이면 404로 함께 취소)
 		managerNoteMapper.updateNoteIsRead(noteNo, accountId); 	// 읽음 상태로 변경
-		return note;
+		return Access.found(managerNoteMapper.selectNoteOne(noteNo, accountId, "receiver"));
 	}
 	
 	// 발신함 쪽지 상세보기

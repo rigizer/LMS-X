@@ -33,11 +33,8 @@ public class ManagerLmsNoticeService {
 	}
 	
 	// 공지사항 조회수 증가 (삭제된 공지이면 404)
-	public int updateLmsNoticeOneCount(int lmsNoticeNo) {
-		
-		LmsNotice lmsNotice = getLmsNoitceOne(lmsNoticeNo);
-		
-		return managerLmsNoticeMapper.updateLmsNoticeOneCount(lmsNotice);
+	public void updateLmsNoticeOneCount(int lmsNoticeNo) {
+		Access.changed(managerLmsNoticeMapper.updateLmsNoticeOneCount(lmsNoticeNo));
 	}
 	
 	// 공지사항 상세보기
