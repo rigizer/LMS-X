@@ -26,7 +26,7 @@ public class PwUpdateRestController {
 	@Autowired private LoginSessions loginSessions;
 	
 	// 비밀번호 변경 (현재 비밀번호가 다르면 false)
-	@Operation(summary = "비밀번호 변경", description = "변경하면 같은 계정의 다른 로그인은 모두 해제됩니다. 실패가 반복되면(10분 동안 같은 계정과 IP 10번 또는 같은 IP 100번) 현재 비밀번호가 맞아도 false로 응답합니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"nowPw", "nextPw"}), schemaProperties = {
+	@Operation(summary = "비밀번호 변경", description = "변경하면 같은 계정의 다른 로그인은 모두 해제됩니다. 실패가 반복되면(10분 동안 같은 계정과 IP 10번 또는 같은 IP 100번) 현재 비밀번호가 맞아도 false로 응답합니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"nowPw", "nextPw"}), schemaProperties = {
 			@SchemaProperty(name = "nowPw", schema = @Schema(type = "string", format = "password", description = "현재 비밀번호", accessMode = Schema.AccessMode.WRITE_ONLY)),
 			@SchemaProperty(name = "nextPw", schema = @Schema(type = "string", format = "password", description = "새 비밀번호 (영문과 숫자를 포함한 8~18자)", accessMode = Schema.AccessMode.WRITE_ONLY))})))
 	@ApiResponse(responseCode = "200", description = "변경했으면 true, 현재 비밀번호가 맞지 않으면 false", useReturnTypeSchema = true)

@@ -43,7 +43,7 @@ public class StudentQnaRestController {
 	}
 	
 	// 질문 비밀글 비밀번호 확인 (맞으면 세션에 기록하여 열람 허용)
-	@Operation(summary = "비밀글 비밀번호 확인", description = "맞으면 세션에 기록되어 로그인하는 동안 질문을 열람할 수 있습니다. 이미 확인한 글은 비밀번호와 관계없이 true로 응답합니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"questionPassword"}), schemaProperties = {
+	@Operation(summary = "비밀글 비밀번호 확인", description = "맞으면 세션에 기록되어 로그인하는 동안 질문을 열람할 수 있습니다. 이미 확인한 글은 비밀번호와 관계없이 true로 응답합니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"questionPassword"}), schemaProperties = {
 			@SchemaProperty(name = "questionPassword", schema = @Schema(type = "string", format = "password", description = "비밀글 비밀번호", accessMode = Schema.AccessMode.WRITE_ONLY))})))
 	@ApiResponse(responseCode = "200", description = "비밀번호가 맞으면 true, 아니면 false", useReturnTypeSchema = true)
 	@ApiResponse(responseCode = "400", description = "질문 고유번호가 숫자가 아님", content = @Content)

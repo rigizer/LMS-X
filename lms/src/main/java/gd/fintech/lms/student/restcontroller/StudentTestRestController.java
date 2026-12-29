@@ -29,7 +29,7 @@ public class StudentTestRestController {
 	@Autowired StudentTestRestService studentTestRestService;
 	
 	// 이미 해당 문제의 답안을 제출 했는지
-	@Operation(summary = "답안 제출 여부 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"multiplechoiceNo"}), schemaProperties = {
+	@Operation(summary = "답안 제출 여부 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"multiplechoiceNo"}), schemaProperties = {
 			@SchemaProperty(name = "multiplechoiceNo", schema = @Schema(type = "integer", description = "객관식 문제 고유번호", example = "1"))})))
 	@ApiResponse(responseCode = "200", description = "이미 답안을 제출한 문제이면 true, 아니면 false", useReturnTypeSchema = true)
 	@ApiResponse(responseCode = "400", description = "문제 고유번호가 숫자가 아님", content = @Content)
@@ -51,7 +51,7 @@ public class StudentTestRestController {
 	}
 	
 	// 해당 문제의 답안을 제출함
-	@Operation(summary = "답안 제출", description = "정답 여부에 따라 점수도 함께 반영됩니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"multiplechoiceNo", "answerSelect"}), schemaProperties = {
+	@Operation(summary = "답안 제출", description = "정답 여부에 따라 점수도 함께 반영됩니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"multiplechoiceNo", "answerSelect"}), schemaProperties = {
 			@SchemaProperty(name = "multiplechoiceNo", schema = @Schema(type = "integer", description = "객관식 문제 고유번호", example = "1")),
 			@SchemaProperty(name = "answerSelect", schema = @Schema(type = "string", description = "선택한 보기 번호", allowableValues = {"1", "2", "3", "4", "5"}, example = "1"))})))
 	@ApiResponse(responseCode = "200", description = "제출 완료 (본문 없음)", useReturnTypeSchema = true)
@@ -71,7 +71,7 @@ public class StudentTestRestController {
 	}
 	
 	// 해당 문제의 답안을 수정함
-	@Operation(summary = "답안 수정", description = "정답 여부에 따라 점수도 함께 반영됩니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"multiplechoiceNo", "answerSelect"}), schemaProperties = {
+	@Operation(summary = "답안 수정", description = "정답 여부에 따라 점수도 함께 반영됩니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"multiplechoiceNo", "answerSelect"}), schemaProperties = {
 			@SchemaProperty(name = "multiplechoiceNo", schema = @Schema(type = "integer", description = "객관식 문제 고유번호", example = "1")),
 			@SchemaProperty(name = "answerSelect", schema = @Schema(type = "string", description = "선택한 보기 번호", allowableValues = {"1", "2", "3", "4", "5"}, example = "1"))})))
 	@ApiResponse(responseCode = "200", description = "수정 완료 (본문 없음)", useReturnTypeSchema = true)

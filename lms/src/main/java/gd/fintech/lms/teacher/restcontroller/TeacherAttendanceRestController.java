@@ -28,7 +28,7 @@ public class TeacherAttendanceRestController {
 	@Autowired TeacherAttendanceRestService teacherAttendanceRestService;
 	
 	// 학생 출석 상태 입력
-	@Operation(summary = "출석 상태 입력", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"attendanceState"}), schemaProperties = {
+	@Operation(summary = "출석 상태 입력", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"attendanceState"}), schemaProperties = {
 			@SchemaProperty(name = "attendanceState", schema = @Schema(type = "string", description = "출석 상태", allowableValues = {"출석", "결석", "외출", "조퇴", "지각"}, example = "출석")),
 			@SchemaProperty(name = "attendanceRemark", schema = @Schema(type = "string", description = "사유 (비우면 사유 없음)", example = "병원 진료"))})))
 	@ApiResponse(responseCode = "200", description = "입력 완료 (본문 없음)", useReturnTypeSchema = true)
@@ -60,7 +60,7 @@ public class TeacherAttendanceRestController {
 	}
 	
 	// 학생 출석 상태 변경
-	@Operation(summary = "출석 상태 변경", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"attendanceState"}), schemaProperties = {
+	@Operation(summary = "출석 상태 변경", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"attendanceState"}), schemaProperties = {
 			@SchemaProperty(name = "attendanceState", schema = @Schema(type = "string", description = "출석 상태", allowableValues = {"출석", "결석", "외출", "조퇴", "지각"}, example = "출석")),
 			@SchemaProperty(name = "attendanceRemark", schema = @Schema(type = "string", description = "사유 (비우면 사유 없음)", example = "병원 진료"))})))
 	@ApiResponse(responseCode = "200", description = "변경 완료 (본문 없음)", useReturnTypeSchema = true)

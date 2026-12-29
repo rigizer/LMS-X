@@ -96,6 +96,7 @@ class SwaggerDocumentTest extends SwaggerTestSupport {
 						() -> operation.path("parameters").forEach(parameter -> assertFalse(parameter.path("description").asString("").isBlank(), parameter.path("name").asString())),
 						() -> operation.path("responses").properties().forEach(response -> assertFalse(response.getValue().path("description").asString("").isBlank(), response.getKey())),
 						() -> operation.path("requestBody").path("content").forEach(content -> assertFalse(content.path("schema").path("required").isEmpty(), "required")),
+						() -> operation.path("requestBody").path("content").forEach(content -> assertEquals("object", content.path("schema").path("type").asString(""))),
 						() -> assertEquals(redirect, operation.path("responses").has("302")),
 						() -> assertEquals(login, operation.path("security").path(0).has("session")),
 						() -> assertEquals(csrf, operation.path("security").path(0).has("csrf")),

@@ -37,7 +37,7 @@ public class ChatRestController {
 		return chatRestService.selectAccountList(searchAccount);
 	}
 	// 채팅 내용 추가
-	@Operation(summary = "채팅 메세지 저장", description = "보낸 사람과 받는 사람은 로그인 정보와 채팅방으로 정해집니다. 저장만 하고 상대방에게 전송하지는 않습니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"chatroomUuid", "chatText"}), schemaProperties = {
+	@Operation(summary = "채팅 메세지 저장", description = "보낸 사람과 받는 사람은 로그인 정보와 채팅방으로 정해집니다. 저장만 하고 상대방에게 전송하지는 않습니다.", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"chatroomUuid", "chatText"}), schemaProperties = {
 			@SchemaProperty(name = "chatroomUuid", schema = @Schema(type = "string", description = "채팅방 고유번호")),
 			@SchemaProperty(name = "chatText", schema = @Schema(type = "string", description = "메세지 내용", example = "안녕하세요"))})))
 	@ApiResponse(responseCode = "200", description = "저장 완료 (본문 없음)", useReturnTypeSchema = true)

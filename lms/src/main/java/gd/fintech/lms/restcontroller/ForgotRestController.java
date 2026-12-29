@@ -25,7 +25,7 @@ public class ForgotRestController {
 	@Autowired private RequestLimiter requestLimiter;
 	
 	// 학생 정보 찾기
-	@Operation(summary = "학생 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"email", "name", "phone"}), schemaProperties = {
+	@Operation(summary = "학생 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"email", "name", "phone"}), schemaProperties = {
 			@SchemaProperty(name = "email", schema = @Schema(type = "string", description = "이메일", example = "student01@example.com")),
 			@SchemaProperty(name = "name", schema = @Schema(type = "string", description = "이름", example = "홍길동")),
 			@SchemaProperty(name = "phone", schema = @Schema(type = "string", description = "연락처", example = "010-0000-0000"))})))
@@ -41,7 +41,7 @@ public class ForgotRestController {
 		return forgotRestService.selectStudent(email, name, phone);
 	}
 	// 강사 정보 찾기
-	@Operation(summary = "강사 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"email", "name", "phone"}), schemaProperties = {
+	@Operation(summary = "강사 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"email", "name", "phone"}), schemaProperties = {
 			@SchemaProperty(name = "email", schema = @Schema(type = "string", description = "이메일", example = "teacher01@example.com")),
 			@SchemaProperty(name = "name", schema = @Schema(type = "string", description = "이름", example = "홍길동")),
 			@SchemaProperty(name = "phone", schema = @Schema(type = "string", description = "연락처", example = "010-0000-0000"))})))
@@ -57,7 +57,7 @@ public class ForgotRestController {
 		return forgotRestService.selectTeacher(email, name, phone);
 	}
 	// 운영자 정보 찾기
-	@Operation(summary = "운영자 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"email", "name", "phone"}), schemaProperties = {
+	@Operation(summary = "운영자 정보 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"email", "name", "phone"}), schemaProperties = {
 			@SchemaProperty(name = "email", schema = @Schema(type = "string", description = "이메일", example = "manager01@example.com")),
 			@SchemaProperty(name = "name", schema = @Schema(type = "string", description = "이름", example = "홍길동")),
 			@SchemaProperty(name = "phone", schema = @Schema(type = "string", description = "연락처", example = "010-0000-0000"))})))

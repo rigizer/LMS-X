@@ -27,7 +27,7 @@ public class StudentLectureRestController {
 	@Autowired StudentLectureRestService studentLectureRestService;
 	
 	// 해당 강좌가 이미 수강신청이 되어있는지 체크
-	@Operation(summary = "수강신청 가능 여부 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(requiredProperties = {"lectureNo"}), schemaProperties = {
+	@Operation(summary = "수강신청 가능 여부 확인", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"lectureNo"}), schemaProperties = {
 			@SchemaProperty(name = "lectureNo", schema = @Schema(type = "integer", description = "강좌 고유번호", example = "1"))})))
 	@ApiResponse(responseCode = "200", description = "신청 내역이 없으면 true, 이미 신청한 강좌이면 false (취소, 과락 포함)", useReturnTypeSchema = true)
 	@ApiResponse(responseCode = "400", description = "강좌 고유번호가 숫자가 아님", content = @Content)
