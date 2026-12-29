@@ -11,7 +11,7 @@
 	<groupId>gd.fintech</groupId>
 	<artifactId>lms</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<packaging>war</packaging>
+	<packaging>jar</packaging>
 	<name>lms</name>
 	<description>Demo project for Spring Boot</description>
 
@@ -30,7 +30,6 @@
 		<dependency>
 		    <groupId>org.apache.tomcat.embed</groupId>
 		    <artifactId>tomcat-embed-jasper</artifactId>
-		    <scope>provided</scope>
 		</dependency>
 		
 		<!-- JSTL을 사용하기 위한 Dependency -->
@@ -106,13 +105,6 @@
 			<optional>true</optional>
 		</dependency>
 		
-		<!-- Spring Boot Starter -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-tomcat-runtime</artifactId>
-			<scope>provided</scope>
-		</dependency>
-		
 		<!-- Spring Boot Starter JUnit -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -122,8 +114,18 @@
 	</dependencies>
 
 	<build>
-		<!-- 실행 산출물 : target/lms.war (java -jar lms.war) -->
+		<!-- 실행 산출물 : target/lms.jar (java -jar lms.jar) -->
 		<finalName>lms</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<!-- 내장 톰캣이 jar 안의 JSP와 정적 파일을 찾는 위치(META-INF/resources)에 webapp을 넣음 -->
+			<resource>
+				<directory>src/main/webapp</directory>
+				<targetPath>META-INF/resources</targetPath>
+			</resource>
+		</resources>
 		<plugins>
 			<!-- JDK 23부터 어노테이션 프로세서를 명시해야 Lombok이 동작함 -->
 			<plugin>
