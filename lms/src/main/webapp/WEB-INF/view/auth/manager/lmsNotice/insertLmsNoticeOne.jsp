@@ -66,7 +66,7 @@
 </script>
 <!-- textArea자동조절 라이브러리 -->
 <script
-	src="https://rawgit.com/jackmoore/autosize/master/dist/autosize.min.js"></script>
+	src="${pageContext.request.contextPath}/assets/js/plugins/autosize/dist/autosize.min.js"></script>
 
 <script>
 	$(document).ready(function() {

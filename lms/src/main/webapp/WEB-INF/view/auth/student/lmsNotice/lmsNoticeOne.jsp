@@ -20,7 +20,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<!-- textArea자동조절 라이브러리 -->
-		<script src="https://rawgit.com/jackmoore/autosize/master/dist/autosize.min.js"></script>
+		<script src="${pageContext.request.contextPath}/assets/js/plugins/autosize/dist/autosize.min.js"></script>
 		<script>
 			$(document).ready(function(){
 				//textarea 크기 자동 조정
