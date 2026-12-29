@@ -36,11 +36,11 @@ public final class ResponseSchema {
 			@Schema(description = "로그인 횟수", example = "12") long cnt) {
 	}
 	
-	@Schema(name = "AvgGradeItem", description = "강좌별 답안 점수 평균")
+	@Schema(name = "AvgGradeItem", description = "강좌별 최종평가 평균 성적")
 	public record AvgGradeItem(
 			@JsonProperty("lecture_no") @Schema(description = "강좌 고유번호", example = "1") int lectureNo,
 			@JsonProperty("lecture_name") @Schema(description = "강좌 이름", example = "자바 기초") String lectureName,
-			@Schema(description = "답안 한 개의 평균 점수", example = "7.5000") double avg) {
+			@Schema(description = "답안을 제출한 학생의 총점 평균", example = "75.0000") double avg) {
 	}
 	
 	@Schema(name = "MinMaxGradeItem", description = "강좌별 최저, 최고 성적")

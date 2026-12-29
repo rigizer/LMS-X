@@ -569,6 +569,9 @@ def write_flow(clients, admin_id, password, state):
         check("강사", "채점 결과 20점", "20" in graded(), "점수 표시 없음")
         taker.post(f"{x}/updateAnswersheet", {"multiplechoiceNo": nums[1], "lectureNo": lec, "answerSelect": 3})
         check("강사", "답안 수정 후 30점", "30" in graded(), "점수 표시 없음")
+        _, averages = manager.get("/auth/manager/chart/avgGradeByLecture")
+        average = [a["avg"] for a in json.loads(averages) if a["lecture_no"] == lec]
+        check("운영자", "강좌 평균 성적 30점", average == [30], str(average))
         check("학생", "평가 중 점수 비공개", score_hidden(taker.text(f"/auth/student/lecture/{lec}/test/testList"), 30), "점수가 표시됨")
         _, done = taker.post(f"{x}/selectCheckTestFinish/{lec}")
         check("학생", "응시 완료", done == b"true", done.decode("utf-8", "replace")[:50])
