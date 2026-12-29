@@ -4,6 +4,8 @@ LMS-X는 교육기관의 강좌 운영을 위한 웹 기반 학습 관리 시스
 학생, 강사, 운영자, 관리자가 각자의 화면에서 수강 신청, 출석, 과제, 평가, 공지, 통계 업무를 처리합니다.
 6명이 진행한 팀 프로젝트이며, 2026년 12월에 실행 환경과 라이브러리를 개편했습니다.
 
+![운영자 대시보드. 최근 10일간 접속 트래픽과 접속자 현황](docs/images/manager-dashboard.png)
+
 ## 목차
 
 - [주요 기능](#주요-기능)
@@ -32,6 +34,12 @@ LMS-X는 교육기관의 강좌 운영을 위한 웹 기반 학습 관리 시스
 - 쪽지, 접속자 현황, 1:1 실시간 채팅 (학생, 강사, 운영자)
 - 6개월 이상 로그인하지 않은 학생과 강사 계정을 매월 1일에 휴면 전환
 
+| 로그인 | 회원가입 |
+| --- | --- |
+| ![역할을 고르고 아이디와 비밀번호를 입력하는 로그인 화면](docs/images/login.png) | ![학생 회원가입 입력 화면](docs/images/signup.png) |
+
+![실시간 채팅에서 학생과 강사가 대화하는 화면](docs/images/chat.png)
+
 ### 학생
 
 - 강좌 목록 조회, 수강 신청과 취소, 수강 후기와 별점 작성
@@ -42,16 +50,30 @@ LMS-X는 교육기관의 강좌 운영을 위한 웹 기반 학습 관리 시스
 - 질문게시판 글과 댓글 작성, 비밀글
 - LMS 공지사항, 시스템 FAQ 조회
 
+| 내 강좌 | 수강 신청 |
+| --- | --- |
+| ![학생이 수강 중인 강좌 목록](docs/images/student-lectures.png) | ![신청할 수 있는 강좌 목록](docs/images/student-registration.png) |
+
+| 과제 결과 | 최종평가 응시 |
+| --- | --- |
+| ![제출한 과제의 점수와 강사 피드백](docs/images/student-report.png) | ![객관식 최종평가 문제를 푸는 화면](docs/images/student-test.png) |
+
 ### 강사
 
 - 담당 강좌와 수강 학생 조회
 - 강의계획서, 강좌 공지사항, 자료실 관리
 - 과제 출제, 제출물 확인, 점수와 피드백 입력
 - 평가 일정, 객관식 문제와 보기 관리, 학생 답안지 조회
-- 일별 출석 입력과 월별 출석부 조회
+- 월별 출석부에서 날짜를 골라 출석 입력
 - 질문게시판 답변 댓글 작성
 - 마이페이지에서 경력 관리
 - LMS 공지사항, 시스템 FAQ 조회
+
+| 강좌 홈 | 월별 출석부 |
+| --- | --- |
+| ![강좌 정보와 최근 공지사항이 있는 강사의 강좌 홈](docs/images/teacher-lecture.png) | ![날짜를 골라 출석을 입력하는 월별 출석부 달력](docs/images/teacher-attendance.png) |
+
+![학생별 과제 제출 현황과 점수](docs/images/teacher-report.png)
 
 ### 운영자
 
@@ -63,12 +85,18 @@ LMS-X는 교육기관의 강좌 운영을 위한 웹 기반 학습 관리 시스
 - 로그인 기록 조회, 최근 10일간 접속 트래픽 확인
 - 성적, 과제, 출석률, 별점에 대한 통계 차트 10종
 
+| 수강 승인 | 통계 차트 |
+| --- | --- |
+| ![강좌별 수강 신청 승인과 거절 화면](docs/images/manager-approval.png) | ![강좌를 골라 학생별 과제 점수 평균을 비교하는 막대 차트](docs/images/manager-chart.png) |
+
 ### 관리자
 
 - 운영자 목록과 상세 정보 조회
 - 운영자 가입 승인/거절
 - 운영자 직급 수정, 탈퇴 처리
 - API 문서 조회 (사용하도록 설정한 경우)
+
+![가입을 신청한 운영자를 승인하거나 거절하는 화면](docs/images/admin-approval.png)
 
 ## 서비스 구성
 
@@ -138,6 +166,7 @@ LMS-X
 │   ├── init                  스키마, 초기 데이터, 관리자 계정 생성
 │   ├── migration             기존 DB 변경 SQL
 │   └── demo                  데모 데이터와 적재 스크립트
+├── docs/images               README 화면 이미지
 ├── scripts
 │   ├── smoke.py              화면과 주요 기능 점검
 │   └── security_check.py     권한과 요청 제한 점검
@@ -432,6 +461,8 @@ DB만 `lms-db-local` 컨테이너로 실행했다면 `docker compose exec` 부�
 2. 로그인 화면에서 관리자로 로그인합니다.
 3. <http://localhost:8080/lms/swagger-ui.html>로 접속하고 오른쪽 위에서 역할별 문서를 고릅니다.
 
+![Swagger UI의 학생 API 목록](docs/images/swagger.png)
+
 `Try it out`으로 보낸 요청은 실제 데이터를 바꿉니다. 운영 DB에서는 실행하지 마세요.
 학생, 강사, 운영자 API를 실행하려면 해당 역할로 로그인해야 합니다. 이때 문서도 계속 보려면 로컬 개발 환경에서만 `APP_SWAGGER_ADMIN_ONLY=false`로 설정합니다. 이 설정에서는 로그인하지 않아도 문서를 볼 수 있습니다.
 
@@ -446,13 +477,13 @@ DB만 `lms-db-local` 컨테이너로 실행했다면 `docker compose exec` 부�
 
 ```bash
 # 조회 화면과 접근 제한 점검
-(set -a; . ./.env; set +a; python3 scripts/smoke.py)
+(set -a; . ./.env; set +a; TZ=Asia/Seoul python3 scripts/smoke.py)
 
 # 등록, 수정, 삭제, 업로드, 채점, 채팅까지 점검
-(set -a; . ./.env; set +a; python3 scripts/smoke.py --write)
+(set -a; . ./.env; set +a; TZ=Asia/Seoul python3 scripts/smoke.py --write)
 
 # 권한과 요청 제한 점검
-(set -a; . ./.env; set +a; python3 scripts/security_check.py)
+(set -a; . ./.env; set +a; TZ=Asia/Seoul python3 scripts/security_check.py)
 ```
 
 `smoke.py --write`와 `security_check.py`는 데이터를 변경하므로 점검용 DB에서만 사용하세요.
