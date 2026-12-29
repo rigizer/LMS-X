@@ -12,7 +12,7 @@
 			account_updatedate
 		) VALUES (
 			#{accountId},
-			PASSWORD(#{accountPw}),
+			#{accountPw},
 			#{accountState},
 			#{accountLevel},
 			now(),

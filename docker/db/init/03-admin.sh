@@ -1,5 +1,6 @@
 #!/bin/bash
 # 최초 기동시 .env의 ADMIN_* 값으로 관리자 계정을 생성
+# (비밀번호는 PASSWORD() 형식으로 넣고, 첫 로그인 때 앱이 BCrypt로 바꿈)
 set -eu
 
 : "${ADMIN_ID:?ADMIN_ID 값이 필요합니다}"

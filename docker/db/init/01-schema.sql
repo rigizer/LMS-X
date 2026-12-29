@@ -6,7 +6,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- account
 CREATE TABLE `account` (
   `account_id` varchar(50) NOT NULL,
-  `account_pw` varchar(50) NOT NULL,
+  `account_pw` varchar(100) NOT NULL,
   `account_state` enum('대기','활성화','휴면','탈퇴') NOT NULL COMMENT '계정 활성화 여부',
   `account_level` int(11) NOT NULL COMMENT '계정 권한',
   `account_createdate` datetime NOT NULL,

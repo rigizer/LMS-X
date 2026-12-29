@@ -1,5 +1,6 @@
 package gd.fintech.lms.service;
 
+import gd.fintech.lms.common.PasswordHasher;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +15,7 @@ import gd.fintech.lms.vo.TeacherQueue;
 @Transactional
 public class SignupService {
 	@Autowired private SignupMapper signupMapper;
+	@Autowired private PasswordHasher passwordHasher;
 	
 	// 학생 회원가입
 	public void insertStudentAccount(Account account, StudentQueue studentQueue) {
@@ -40,7 +42,7 @@ public class SignupService {
 	private void insertAccount(Account signupAccount, int accountLevel) {
 		Account account = new Account();
 		account.setAccountId(signupAccount.getAccountId());
-		account.setAccountPw(signupAccount.getAccountPw());
+		account.setAccountPw(passwordHasher.encode(signupAccount.getAccountPw()));
 		account.setAccountLevel(accountLevel);
 		account.setAccountState("대기");
 		signupMapper.insertAccount(account);

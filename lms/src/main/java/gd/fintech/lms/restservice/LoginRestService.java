@@ -4,13 +4,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import gd.fintech.lms.restmapper.LoginRestMapper;
+import gd.fintech.lms.service.LoginService;
 import gd.fintech.lms.vo.Account;
 
 @Service
 @Transactional
 public class LoginRestService {
-	@Autowired private LoginRestMapper loginRestMapper;
+	@Autowired private LoginService loginService;
 	
 	public String CheckAccountState(String accountId ,String accountPw, int accountLevel) {
 		Account account = new Account();
@@ -18,11 +18,9 @@ public class LoginRestService {
 		account.setAccountPw(accountPw);
 		account.setAccountLevel(accountLevel);
 		
-		String accountStateCheck = "none"; 
-		// 로그인 정보가 있으면 값 넣어주기  없으면 null
-		if (loginRestMapper.selectAccountState(account) != null) {
-			accountStateCheck = loginRestMapper.selectAccountState(account);
-		}
+		// 로그인 정보가 없으면 none
+		Account loginAccount = loginService.getLoginCheck(account);
+		String accountStateCheck = loginAccount == null ? "none" : loginAccount.getAccountState();
 		
 		// 상태가 대기인 경우
 		if (accountStateCheck.equals("대기")) {

@@ -48,7 +48,7 @@
 		UPDATE 
 			account
 		SET
-			account_pw = PASSWORD(#{accountPw})
+			account_pw = #{accountPw}
 		WHERE
 			account_id = #{accountId}
 	</update>

@@ -51,63 +51,67 @@ public class LoginController {
 	@PostMapping("/login")
 	public String login(Account account, HttpSession session, HttpServletRequest req) {
 		
-		//db에 있는지 확인
-	
+		// 아이디, 비밀번호, 권한 확인
 		Account loginAccount = loginService.getLoginCheck(account); 
-		//로그인실패
-		if ( loginAccount==null ) {
+		
+		// 로그인 실패 (승인 대기, 휴면, 탈퇴 계정 포함)
+		if ( loginAccount == null || !"활성화".equals(loginAccount.getAccountState()) ) {
 			return "redirect:/login";
 		}
-		String loginImage = loginService.getLoginImage(loginAccount.getAccountId());
-	
-		//로그인 성공
-		session.setAttribute("loginId", loginAccount.getAccountId());
-		session.setAttribute("loginLevel", loginAccount.getAccountLevel());
-		session.setAttribute("loginImage", loginImage);
+		String accountId = loginAccount.getAccountId();
+		int accountLevel = loginAccount.getAccountLevel();
 		
-		if (session.getAttribute("loginImage")==null) {
-			session.setAttribute("loginImage", "default.png");
+		// 이름과 이미지까지 모두 조회한 뒤에 세션에 저장
+		String loginName = getLoginName(accountId, accountLevel);
+		if ( loginName == null ) {
+			return "redirect:/login";
 		}
-		System.out.println(session.getAttribute("loginImage"));
+		String loginImage = loginService.getLoginImage(accountId);
+		
 		// 로그인 기록 생성
 		LoginLog loginLog = new LoginLog();
-		loginLog.setAccountId(loginAccount.getAccountId());
+		loginLog.setAccountId(accountId);
 		loginLog.setLoginLogBrowser(LoginLogUtil.getClientBrowser(req));
 		loginLog.setLoginLogIp(LoginLogUtil.getClientIp(req));
 		loginLog.setLoginLogOs(LoginLogUtil.getClientOs(req));
-		
 		loginService.insertLoginLog(loginLog);
 		
-		if ( session.getAttribute("loginLevel").equals(1) ) {
-			
-			// session에 이름 추가
-			Student student = loginService.getStudentName(loginAccount.getAccountId());
-			
-			session.setAttribute("loginName", student.getStudentName());
-			
-			return "redirect:/auth/student/index/1";
-		} else if ( session.getAttribute("loginLevel").equals(2) ) {
-			
-			// session에 이름 추가
-			Teacher teacher = loginService.getTeacherName(loginAccount.getAccountId());
-			session.setAttribute("loginName", teacher.getTeacherName());
-			
-			return "redirect:/auth/teacher/index/1";
-		} else if ( session.getAttribute("loginLevel").equals(3) ) {
-			
-			// session에 이름 추가
-			Manager manager = loginService.getManagerName(loginAccount.getAccountId());
-			session.setAttribute("loginName", manager.getManagerName());
-			
-			return "redirect:/auth/manager/index";
+		// 로그인 전에 쓰던 세션 번호는 다시 사용하지 않음
+		if ( session.getAttribute("loginId") != null ) {
+			session.invalidate();
+			session = req.getSession(true);
 		} else {
-			
-			// session에 이름 추가
-			Admin admin = loginService.getAdminName(loginAccount.getAccountId());
-			session.setAttribute("loginName", admin.getAdminName());
-			return "redirect:/auth/admin/index/1";
+			req.changeSessionId();
 		}
+		session.setAttribute("loginLevel", accountLevel);
+		session.setAttribute("loginName", loginName);
+		session.setAttribute("loginImage", loginImage == null ? "default.png" : loginImage);
+		session.setAttribute("loginId", accountId);
+		
+		return login(session);
 	}
+	
+	// 권한에 맞는 이름 조회
+	private String getLoginName(String accountId, int accountLevel) {
+		if ( accountLevel == 1 ) {
+			Student student = loginService.getStudentName(accountId);
+			return student == null ? null : student.getStudentName();
+		}
+		if ( accountLevel == 2 ) {
+			Teacher teacher = loginService.getTeacherName(accountId);
+			return teacher == null ? null : teacher.getTeacherName();
+		}
+		if ( accountLevel == 3 ) {
+			Manager manager = loginService.getManagerName(accountId);
+			return manager == null ? null : manager.getManagerName();
+		}
+		if ( accountLevel == 4 ) {
+			Admin admin = loginService.getAdminName(accountId);
+			return admin == null ? null : admin.getAdminName();
+		}
+		return null;
+	}
+	
 	//로그아웃
 	@GetMapping("/auth/logout")
 	public String logout(HttpSession session) {
