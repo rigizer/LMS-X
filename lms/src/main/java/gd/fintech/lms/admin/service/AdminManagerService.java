@@ -108,7 +108,7 @@ public class AdminManagerService {
 			}
 			
 			// 데이터베이스의 이미지 파일 삭제
-			adminManagerMapper.selectManagerImage(managerId);
+			adminManagerMapper.deleteManagerImage(managerId);
 		}
 		// 운영자 계정(탈퇴) 업데이트
 		adminManagerMapper.updateManagerAccount(account);

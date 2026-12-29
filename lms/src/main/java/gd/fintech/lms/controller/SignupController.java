@@ -32,7 +32,7 @@ public class SignupController {
 				return "redirect:/auth/manager/index";
 			}
 			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index";
+				return "redirect:/auth/admin/index/1";
 			}
 		}
 		return "studentSignup";
@@ -63,7 +63,7 @@ public class SignupController {
 				return "redirect:/auth/manager/index";
 			}
 			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index";
+				return "redirect:/auth/admin/index/1";
 			}
 		}
 		return "teacherSignup";
@@ -94,7 +94,7 @@ public class SignupController {
 				return "redirect:/auth/manager/index";
 			}
 			if ( session.getAttribute("loginLevel").equals(4) ) {
-				return "redirect:/auth/admin/index";
+				return "redirect:/auth/admin/index/1";
 			}
 		}
 		return "managerSignup";

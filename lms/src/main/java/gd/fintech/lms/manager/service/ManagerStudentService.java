@@ -111,7 +111,7 @@ public class ManagerStudentService {
 				file.delete();
 			}
 			// 데이터베이스의 이미지 파일 삭제
-			managerStudentMapper.selectStudentImage(studentId);
+			managerStudentMapper.deleteStudentImage(studentId);
 		}
 		// 학생 계정(탈퇴) 업데이트
 		managerStudentMapper.updateStudentAccount(account);

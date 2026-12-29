@@ -267,7 +267,7 @@
 	
 	<!-- 강사 이미지 삭제 -->
 	<delete id="deleteTeacherImage" parameterType="String">
-		DELTE FROM
+		DELETE FROM
 			mypage_image
 		WHERE
 			account_id = #{accountId}
