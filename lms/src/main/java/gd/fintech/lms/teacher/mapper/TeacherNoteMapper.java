@@ -1,5 +1,6 @@
 package gd.fintech.lms.teacher.mapper;
 
+import org.apache.ibatis.annotations.Param;
 import java.util.List;
 import java.util.Map;
 
@@ -26,20 +27,20 @@ public interface TeacherNoteMapper {
 	int selectTeacherNoteDispatchCount(Map<String, Object> map);
 
 	// 쪽지 상세보기
-	public Note selectNoteOne(int noteNo);
+	public Note selectNoteOne(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 	
 	// 쪽지 읽음 상태로 변경
-	int updateNoteIsRead(int noteNo);
+	int updateNoteIsRead(@Param("noteNo") int noteNo, @Param("accountId") String accountId);
 	
 	// 쪽지 보내기
 	int insertNote(Note note);
 	
 	// 쪽지 삭제 상태 확인
-	String selectNoteDelete(Note note);
+	String selectNoteDelete(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 	
 	// 쪽지 나에게만 삭제
-	int updateNoteDelete(Note note);
+	int updateNoteDelete(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 	
 	// 양쪽 다 해당 쪽지 삭제시 : 완전 삭제
-	int deleteNote(Note note);
+	int deleteNote(@Param("noteNo") int noteNo, @Param("accountId") String accountId, @Param("noteDelete") String noteDelete);
 }

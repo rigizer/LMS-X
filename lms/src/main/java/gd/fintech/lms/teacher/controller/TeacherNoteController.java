@@ -202,9 +202,9 @@ public class TeacherNoteController {
 	
 	// 쪽지 수신 내용
 	@GetMapping("/auth/teacher/note/noteReceiveOne/{noteNo}")
-	public String noteReceiveOne(Model model, 
+	public String noteReceiveOne(Model model, HttpSession session,
 			@PathVariable(value = "noteNo") int noteNo) {
-		Note note = teacherNoteService.selectNoteReceiveOne(noteNo);
+		Note note = teacherNoteService.selectNoteReceiveOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("receiver");
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
@@ -216,9 +216,9 @@ public class TeacherNoteController {
 	
 	// 쪽지 발신 내용
 	@GetMapping("/auth/teacher/note/noteDispatchOne/{noteNo}")
-	public String noteDispatchOne(Model model, 
+	public String noteDispatchOne(Model model, HttpSession session,
 			@PathVariable(value = "noteNo") int noteNo) {
-		Note note = teacherNoteService.selectNoteDispatchOne(noteNo);
+		Note note = teacherNoteService.selectNoteDispatchOne(noteNo, (String)session.getAttribute("loginId"));
 		note.setNoteDelete("dispatcher");
 		
 		// model을 통해 View에 다음과 같은 정보들을 보내준다
@@ -260,11 +260,13 @@ public class TeacherNoteController {
 	
 	// 쪽지 삭제하기
 	@GetMapping("auth/teacher/note/deleteNote/{noteNo}/{noteDelete}")
-	public String deleteNote(Note note) {
+	public String deleteNote(HttpSession session,
+			@PathVariable(name="noteNo") int noteNo,
+			@PathVariable(name="noteDelete") String noteDelete) {
 		// 쪽지 삭제하기
-		teacherNoteService.deleteNote(note);
+		teacherNoteService.deleteNote(noteNo, (String)session.getAttribute("loginId"), noteDelete);
 		// 발신목록에서 왔을경우 다시 발신 목록으로 redirect
-		if (note.getNoteDelete().equals("dispatcher")) {
+		if (noteDelete.equals("dispatcher")) {
 			return "redirect:/auth/teacher/note/noteDispatchList/1";
 		// 수신 목록에서 왔을경우 다시 수신목록으로 refirect
 		} else {

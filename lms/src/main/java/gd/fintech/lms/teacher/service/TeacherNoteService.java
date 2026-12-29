@@ -1,5 +1,6 @@
 package gd.fintech.lms.teacher.service;
 
+import gd.fintech.lms.common.Access;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,14 +71,15 @@ public class TeacherNoteService {
 	}
 
 	// 쪽지 상세보기 - 수신함에서
-	public Note selectNoteReceiveOne(int noteNo) {
-		teacherNoteMapper.updateNoteIsRead(noteNo); 	// 읽음 상태로 변경
-		return teacherNoteMapper.selectNoteOne(noteNo);
+	public Note selectNoteReceiveOne(int noteNo, String accountId) {
+		Note note = Access.found(teacherNoteMapper.selectNoteOne(noteNo, accountId, "receiver"));
+		teacherNoteMapper.updateNoteIsRead(noteNo, accountId); 	// 읽음 상태로 변경
+		return note;
 	}
 	
 	// 쪽지 상세보기 - 발신함에서
-	public Note selectNoteDispatchOne(int noteNo) {
-		return teacherNoteMapper.selectNoteOne(noteNo);
+	public Note selectNoteDispatchOne(int noteNo, String accountId) {
+		return Access.found(teacherNoteMapper.selectNoteOne(noteNo, accountId, "dispatcher"));
 	}
 
 	// 쪽지 보내기
@@ -86,15 +88,15 @@ public class TeacherNoteService {
 	}
 	
 	// 쪽지 삭제하기
-	public void deleteNote(Note note) {
-		// 해당 쪽지의 삭제 상태 가져오기
-		String noteDeleteState = teacherNoteMapper.selectNoteDelete(note);
+	public void deleteNote(int noteNo, String accountId, String noteDelete) {
+		// 해당 쪽지의 삭제 상태 가져오기 (본인의 쪽지가 아니면 중단)
+		String noteDeleteState = Access.found(teacherNoteMapper.selectNoteDelete(noteNo, accountId, noteDelete));
 		// 미삭제 상태라면
 		if (noteDeleteState.equals("none")) {
-			teacherNoteMapper.updateNoteDelete(note);
-		// 한쪽에서 이미 삭제 상태라면
+			teacherNoteMapper.updateNoteDelete(noteNo, accountId, noteDelete);
+		// 상대방이 이미 삭제한 상태라면
 		} else {
-			teacherNoteMapper.deleteNote(note);
+			teacherNoteMapper.deleteNote(noteNo, accountId, noteDelete);
 		}
 	}
 	
