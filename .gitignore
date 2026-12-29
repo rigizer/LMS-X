@@ -1,0 +1,8 @@
+### 비밀 값 ###
+.env
+.env.*
+!.env.example
+
+### 로컬 업로드 폴더 ###
+/uploads/
+/lms/uploads/
