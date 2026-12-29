@@ -78,8 +78,8 @@
 									<c:forEach items="${reportList}" var="r">
 										<tr>
 											<td>${r.reportNo}</td>
-											<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${r.lectureNo}/report/reportOne/${r.reportNo}">${r.reportTitle}</a></td>
-											<td>${r.reportStartdate} ~ ${r.reportEnddate}</td>
+											<td><a href="${pageContext.request.contextPath}/auth/student/lecture/${r.lectureNo}/report/reportOne/${r.reportNo}"><c:out value="${r.reportTitle}"/></a></td>
+											<td><c:out value="${r.reportStartdate}"/> ~ <c:out value="${r.reportEnddate}"/></td>
 										</tr>	
 									</c:forEach>
 								</c:if>

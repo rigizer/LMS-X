@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -39,7 +40,7 @@
 					success: function(data){
 						// 제출기간이 아닐경우
 						if(!data){
-							$('#testContent').html('${test.testContent}');
+							$('#testContent').text($('#testContent').attr('data-test-content'));
 							return;
 						}
 					}
@@ -107,10 +108,10 @@
 								<tbody>
 									<c:if test="${!empty test}">
 										<tr>
-											<td id="testContent"><a href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/test/testOne/1">${test.testContent}</a></td>
-											<td>${test.testCreatedate}</td>
-											<td>${test.testStartdate}</td>
-											<td>${test.testEnddate}</td>
+											<td id="testContent" data-test-content="${fn:escapeXml(test.testContent)}"><a href="${pageContext.request.contextPath}/auth/student/lecture/${lectureNo}/test/testOne/1"><c:out value="${test.testContent}"/></a></td>
+											<td><c:out value="${test.testCreatedate}"/></td>
+											<td><c:out value="${test.testStartdate}"/></td>
+											<td><c:out value="${test.testEnddate}"/></td>
 											<td id="totalScore">				
 												${test.totalScore}
 											</td>

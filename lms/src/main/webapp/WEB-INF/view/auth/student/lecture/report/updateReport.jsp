@@ -159,11 +159,11 @@
 							<table class="table">
 					    		<tr>
 					    			<th width="20%">제목</th>
-					    			<td>${report.reportTitle}</td>
+					    			<td><c:out value="${report.reportTitle}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>제출 기간</th>
-					    			<td>${report.reportStartdate} ~ ${report.reportEnddate}</td>
+					    			<td><c:out value="${report.reportStartdate}"/> ~ <c:out value="${report.reportEnddate}"/></td>
 					    		</tr>
 					    		<tr>
 					    			<th>내용</th>
@@ -199,7 +199,7 @@
 							    	<table class="table">
 							    		<tr>
 							    			<th width="20%">제목</th>
-							    			<td><input class="form-control" id="reportSubmitTitle" type="text" name="reportSubmitTitle" value="${reportSubmit.reportSubmitTitle}"></td>
+							    			<td><input class="form-control" id="reportSubmitTitle" type="text" name="reportSubmitTitle" value="${fn:escapeXml(reportSubmit.reportSubmitTitle)}"></td>
 							    		</tr>
 							    		<tr>
 							    			<th>내용</th>
@@ -218,8 +218,8 @@
 									    		<c:forEach items="${reportSubmit.reportSubmitFileList}" var="rsf">
 									    			<!-- 태그 id에 . 이 있으면 안되므로 uuid에서 확장자를 제외한 이름만 id로 지정해줌 -->
 						      						<c:set var="uuid">${rsf.reportSubmitFileUuid}</c:set>
-									    			<tr id="${fn:split(uuid ,'.')[0]}">
-									    				<td>${rsf.reportSubmitFileOriginal}</td>
+									    			<tr id="${fn:escapeXml(fn:split(uuid ,'.')[0])}">
+									    				<td><c:out value="${rsf.reportSubmitFileOriginal}"/></td>
 									    				<!-- 파일 사이즈 -->
 									    				<td>
 									    					<c:choose>
@@ -235,7 +235,7 @@
 									    					</c:choose>
 									    				</td>
 									    				<td id="fileCount">다운 횟수 : ${rsf.reportSubmitFileCount}회</td>
-									    				<td><button class="deleteReportSubmitFileOneBtn btn btn-outline-danger" value="${rsf.reportSubmitFileUuid}" type="button">X</button></td>
+									    				<td><button class="deleteReportSubmitFileOneBtn btn btn-outline-danger" value="${fn:escapeXml(rsf.reportSubmitFileUuid)}" type="button">X</button></td>
 									    			</tr>
 									    		</c:forEach>
 								    		</c:if>
