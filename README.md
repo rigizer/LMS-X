@@ -510,14 +510,40 @@ DB만 `lms-db-local` 컨테이너로 실행했다면 `docker compose exec` 부�
 
 ## 팀원과 담당 역할
 
-| 이름 | 담당 역할 |
-| --- | --- |
-| 한재용([@rigizer](https://github.com/rigizer)) | 프로젝트 초기 구성, DB 스키마, 강사 기능(강좌, 과제, 출석부, 자료실, 시험, 쪽지, FAQ), Argon 템플릿 도입, 휴면계정, 회원가입 reCAPTCHA |
-| 조성현([@ccb8306](https://github.com/ccb8306)) | 학생 기능(수강, 과제 제출, 평가 응시, 자료실, 출석, FAQ), 쪽지, 접속 현황과 로그인 기록, 실시간 채팅, 객관식 문제 관리, 수강 승인 |
-| 김덕인([@kdi0905](https://github.com/kdi0905)) | 로그인과 권한 필터, 회원가입, 아이디/비밀번호 찾기, 마이페이지, 관리자의 운영자 승인, LMS 공지사항, 로그인 실패 시 reCAPTCHA |
-| 김주성([@jooseongkim](https://github.com/jooseongkim)) | 학생 질문게시판, 강좌 공지사항, 강의계획서, 강사의 수강 학생 관리, 통계 메인, 학생/운영자 화면 CSS |
-| 최형철([@pad0108](https://github.com/pad0108)) | 운영자의 강좌 개설과 관리, 강사의 강좌 공지사항, 강의계획서, 질문게시판과 댓글, 운영자 쪽지, 통계 백엔드 |
-| 장지운([@jgw0704](https://github.com/jgw0704)) | 운영자의 학생/강사 관리와 승인, 강의실, 과목, 교재, FAQ, 질문게시판, 자료실, 로그인 기록 조회 |
+<table>
+  <thead>
+    <tr>
+      <th nowrap>이름</th>
+      <th>담당 역할</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td nowrap>한재용(<a href="https://github.com/rigizer">@rigizer</a>)</td>
+      <td>프로젝트 초기 구성, DB 스키마, 강사 기능(강좌, 과제, 출석부, 자료실, 시험, 쪽지, FAQ), Argon 템플릿 도입, 휴면계정, 회원가입 reCAPTCHA</td>
+    </tr>
+    <tr>
+      <td nowrap>조성현(<a href="https://github.com/ccb8306">@ccb8306</a>)</td>
+      <td>학생 기능(수강, 과제 제출, 평가 응시, 자료실, 출석, FAQ), 쪽지, 접속 현황과 로그인 기록, 실시간 채팅, 객관식 문제 관리, 수강 승인</td>
+    </tr>
+    <tr>
+      <td nowrap>김덕인(<a href="https://github.com/kdi0905">@kdi0905</a>)</td>
+      <td>로그인과 권한 필터, 회원가입, 아이디/비밀번호 찾기, 마이페이지, 관리자의 운영자 승인, LMS 공지사항, 로그인 실패 시 reCAPTCHA</td>
+    </tr>
+    <tr>
+      <td nowrap>김주성(<a href="https://github.com/jooseongkim">@jooseongkim</a>)</td>
+      <td>학생 질문게시판, 강좌 공지사항, 강의계획서, 강사의 수강 학생 관리, 통계 메인, 학생/운영자 화면 CSS</td>
+    </tr>
+    <tr>
+      <td nowrap>최형철(<a href="https://github.com/pad0108">@pad0108</a>)</td>
+      <td>운영자의 강좌 개설과 관리, 강사의 강좌 공지사항, 강의계획서, 질문게시판과 댓글, 운영자 쪽지, 통계 백엔드</td>
+    </tr>
+    <tr>
+      <td nowrap>장지운(<a href="https://github.com/jgw0704">@jgw0704</a>)</td>
+      <td>운영자의 학생/강사 관리와 승인, 강의실, 과목, 교재, FAQ, 질문게시판, 자료실, 로그인 기록 조회</td>
+    </tr>
+  </tbody>
+</table>
 
 통계, 화면 CSS, 유효성 검사는 팀원이 함께 작업했습니다.
 
