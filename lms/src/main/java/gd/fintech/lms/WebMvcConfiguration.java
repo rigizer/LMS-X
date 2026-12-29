@@ -22,7 +22,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
 	public void addInterceptors (InterceptorRegistry registry) {
 		registry.addInterceptor(accessInterceptor).addPathPatterns("/auth/**").excludePathPatterns("/auth/logout", "/auth/Restlogout");
 		registry.addInterceptor(downloadInterceptor).addPathPatterns("/resource/**");
-		registry.addInterceptor(userIntercepter).excludePathPatterns("/auth/*", "/csrfToken");
+		registry.addInterceptor(userIntercepter).excludePathPatterns("/auth/*", "/csrfToken", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs*/**");
 	}
 	
 	// 주소가 /로 끝나도 같은 화면으로 연결 (Spring 6부터 기본 지원이 없어짐)
