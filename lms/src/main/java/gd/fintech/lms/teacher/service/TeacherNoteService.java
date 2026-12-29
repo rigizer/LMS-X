@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherNoteMapper;
@@ -14,8 +15,9 @@ import gd.fintech.lms.vo.Note;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherNoteService {
-	@Autowired private TeacherNoteMapper teacherNoteMapper;
+	private final TeacherNoteMapper teacherNoteMapper;
 	
 	// 쪽지 수신함
 	public List<Note> selectNoteReceiveListByPage(String teacherId, int beginRow, int rowPerPage, String searchText) {

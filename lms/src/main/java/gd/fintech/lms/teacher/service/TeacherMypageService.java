@@ -1,9 +1,10 @@
 package gd.fintech.lms.teacher.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -17,9 +18,10 @@ import gd.fintech.lms.vo.TeacherForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherMypageService {
-	@Autowired private TeacherMypageMapper teacherMypageMapper;
-	@Autowired private FileStore fileStore;
+	private final TeacherMypageMapper teacherMypageMapper;
+	private final FileStore fileStore;
 	
 	
 	// 강사 마이페이지 정보

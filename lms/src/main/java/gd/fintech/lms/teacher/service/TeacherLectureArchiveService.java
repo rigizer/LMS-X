@@ -6,10 +6,11 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
@@ -21,10 +22,11 @@ import gd.fintech.lms.vo.LectureArchiveForm;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureArchiveService {
-	@Autowired private TeacherLectureArchiveMapper teacherLectureArchiveMapper;
-	@Autowired private TeacherLectureArchiveFileMapper teacherLectureArchiveFileMapper;
-	@Autowired private FileStore fileStore;
+	private final TeacherLectureArchiveMapper teacherLectureArchiveMapper;
+	private final TeacherLectureArchiveFileMapper teacherLectureArchiveFileMapper;
+	private final FileStore fileStore;
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 	

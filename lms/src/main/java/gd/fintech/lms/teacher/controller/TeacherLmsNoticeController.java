@@ -6,18 +6,20 @@ import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import lombok.RequiredArgsConstructor;
+
 import gd.fintech.lms.manager.service.ManagerLmsNoticeService;
 import gd.fintech.lms.vo.LmsNotice;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherLmsNoticeController {
-	@Autowired private ManagerLmsNoticeService managerLmsNoticeService;
+	private final ManagerLmsNoticeService managerLmsNoticeService;
 	
 	private static final Logger log = LoggerFactory.getLogger(TeacherLmsNoticeController.class);
 

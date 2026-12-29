@@ -6,9 +6,10 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherLectureNoticeMapper;
@@ -16,8 +17,9 @@ import gd.fintech.lms.vo.LectureNotice;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherLectureNoticeService {
-	@Autowired private TeacherLectureNoticeMapper teacherLectureNoticeMapper;
+	private final TeacherLectureNoticeMapper teacherLectureNoticeMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());

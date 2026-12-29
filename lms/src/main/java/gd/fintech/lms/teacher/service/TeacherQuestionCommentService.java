@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherQuestionCommentMapper;
@@ -14,8 +15,9 @@ import gd.fintech.lms.vo.QuestionComment;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherQuestionCommentService {
-	@Autowired private TeacherQuestionCommentMapper teacherQuestionCommentMapper;
+	private final TeacherQuestionCommentMapper teacherQuestionCommentMapper;
 	
 	// 댓글 리스트 출력
 	// 질문 고유 번호(questionNo)

@@ -6,17 +6,19 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.teacher.mapper.TeacherFaqMapper;
 import gd.fintech.lms.vo.Faq;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TeacherFaqService {
-	@Autowired private TeacherFaqMapper teacherFaqMapper;
+	private final TeacherFaqMapper teacherFaqMapper;
 	
 	// Logger 사용
 	private final Logger logger = LoggerFactory.getLogger(getClass());

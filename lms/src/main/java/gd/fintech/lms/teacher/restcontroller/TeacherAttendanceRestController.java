@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,11 +23,13 @@ import io.swagger.v3.oas.annotations.media.SchemaProperty;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 
 @Tag(name = "강사 출석", description = "담당 강좌의 학생 출석")
 @RestController
+@RequiredArgsConstructor
 public class TeacherAttendanceRestController {
-	@Autowired TeacherAttendanceRestService teacherAttendanceRestService;
+	private final TeacherAttendanceRestService teacherAttendanceRestService;
 	
 	// 학생 출석 상태 입력
 	@Operation(summary = "출석 상태 입력", requestBody = @RequestBody(required = true, content = @Content(mediaType = MediaType.APPLICATION_FORM_URLENCODED_VALUE, schema = @Schema(type = "object", requiredProperties = {"attendanceState"}), schemaProperties = {

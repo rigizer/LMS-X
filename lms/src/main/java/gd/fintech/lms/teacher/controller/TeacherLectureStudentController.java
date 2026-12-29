@@ -5,11 +5,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.teacher.service.TeacherLectureStudentService;
 import gd.fintech.lms.vo.Attendance;
@@ -17,8 +18,9 @@ import gd.fintech.lms.vo.LectureAndStudentAndClassRegistration;
 import gd.fintech.lms.vo.License;
 
 @Controller
+@RequiredArgsConstructor
 public class TeacherLectureStudentController {
-	@Autowired TeacherLectureStudentService teacherLectureStudentService;
+	private final TeacherLectureStudentService teacherLectureStudentService;
 	
 	// 강의를 듣는 학생 리스트
 	@GetMapping("/auth/teacher/lecture/{lectureNo}/student/studentList/{currentPage}")
