@@ -22,7 +22,8 @@
 			</if>
 		</where>
 		ORDER BY
-			login_log_date DESC
+			login_log_date DESC,
+			login_log_no DESC
 		LIMIT 
 			#{beginRow}, #{rowPerPage}
 	</select>
