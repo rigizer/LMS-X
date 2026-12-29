@@ -1,0 +1,52 @@
+# 이미 실행 중인 MariaDB에 앱만 연결하는 구성 (DB 컨테이너와 초기 데이터는 만들지 않음)
+# 사용법 : docker compose -f docker-compose.external-db.yml up -d --build
+name: lms
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  app:
+    build: ./lms
+    image: lms-app:local
+    environment:
+      TZ: ${TZ:-Asia/Seoul}
+      DB_HOST: ${DB_HOST:?DB_HOST 값이 필요합니다}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-lms}
+      DB_USERNAME: ${DB_USERNAME:-lms}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD 값이 필요합니다}
+      APP_CONTEXT_PATH: ${APP_CONTEXT_PATH:-/lms}
+      APP_FORWARD_HEADERS: ${APP_FORWARD_HEADERS:-none}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
+      APP_SWAGGER_ENABLED: ${APP_SWAGGER_ENABLED:-false}
+      APP_SWAGGER_ADMIN_ONLY: ${APP_SWAGGER_ADMIN_ONLY:-true}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_LOG_LEVEL: ${APP_LOG_LEVEL:-info}
+      UPLOAD_MAX_FILE_SIZE: ${UPLOAD_MAX_FILE_SIZE:-10MB}
+      UPLOAD_MAX_REQUEST_SIZE: ${UPLOAD_MAX_REQUEST_SIZE:-50MB}
+      LMS_MAIL_HOST: ${LMS_MAIL_HOST:-smtp.gmail.com}
+      LMS_MAIL_PORT: ${LMS_MAIL_PORT:-587}
+      LMS_MAIL_USERNAME: ${LMS_MAIL_USERNAME:-}
+      LMS_MAIL_PASSWORD: ${LMS_MAIL_PASSWORD:-}
+      LMS_MAIL_FROM: ${LMS_MAIL_FROM:-${LMS_MAIL_USERNAME:-}}
+      LMS_MAIL_FROM_NAME: ${LMS_MAIL_FROM_NAME:-LMSX관리자}
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8080}:8080"
+    volumes:
+      - uploads:/data/uploads
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      - db
+
+networks:
+  db:
+    name: ${DB_NETWORK:?DB_NETWORK 값이 필요합니다}
+    external: true
+
+volumes:
+  uploads:
