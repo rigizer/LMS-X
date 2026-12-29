@@ -43,6 +43,8 @@ jobs:
         run: |
           for name in DB_PASSWORD DB_ROOT_PASSWORD ADMIN_PASSWORD DEMO_PASSWORD; do
             value=$(openssl rand -hex 16)
+            # 데모 계정은 가입 규칙(영문과 숫자를 포함한 8~18자)에 맞춤
+            if [ "$name" = DEMO_PASSWORD ]; then value="Demo1${value:0:12}"; fi
             echo "::add-mask::$value"
             echo "$name=$value" >> "$GITHUB_ENV"
           done
