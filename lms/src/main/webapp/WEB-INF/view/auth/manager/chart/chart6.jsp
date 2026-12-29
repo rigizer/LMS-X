@@ -24,8 +24,6 @@
 		<!-- Bootstrap 4 Icons -->
 		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
 		
-		<script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
-		
 		<script>
 			$(document).ready(function() {	
 				// 차트 생성 함수
