@@ -85,6 +85,15 @@ public class AdminManagerService {
 		account.setAccountId(managerId);
 		account.setAccountState("탈퇴");
 		
+		// 운영자 계정(탈퇴) 업데이트 (중복 요청이 기다리도록 조회보다 먼저 실행)
+		Access.changed(adminManagerMapper.updateManagerAccount(account));
+		// 운영자 정보 삭제
+		adminManagerMapper.deleteManagerOne(managerId);
+		// 운영자 경력 삭제
+		adminManagerMapper.deleteManagerCareer(managerId);
+		// 운영자 자격증 삭제
+		adminManagerMapper.deleteManagerLicense(managerId);
+		
 		// 이미지 파일 조회
 		MypageImage mi = adminManagerMapper.selectManagerImage(managerId);
 		
@@ -93,14 +102,6 @@ public class AdminManagerService {
 			adminManagerMapper.deleteManagerImage(managerId);
 			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
-		// 운영자 계정(탈퇴) 업데이트
-		Access.changed(adminManagerMapper.updateManagerAccount(account));
-		// 운영자 정보 삭제
-		adminManagerMapper.deleteManagerOne(managerId);
-		// 운영자 경력 삭제
-		adminManagerMapper.deleteManagerCareer(managerId);
-		// 운영자 자격증 삭제
-		adminManagerMapper.deleteManagerLicense(managerId);
 		
 	}
 }

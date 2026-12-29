@@ -154,6 +154,7 @@
 			student_queue
 		WHERE
 			student_id = #{accountId}
+		FOR UPDATE
 	</select>
 	
 	<!-- 학생 테이블 추가 -->

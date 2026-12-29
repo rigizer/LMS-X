@@ -96,6 +96,13 @@ public class ManagerStudentService {
 		account.setAccountId(studentId);
 		account.setAccountState("탈퇴");
 		
+		// 학생 계정(탈퇴) 업데이트 (중복 요청이 기다리도록 조회보다 먼저 실행)
+		Access.changed(managerStudentMapper.updateStudentAccount(account));
+		// 학생 정보 삭제
+		managerStudentMapper.deleteStudentOne(studentId);
+		// 학생 자격증 삭제
+		managerStudentMapper.deleteStudentLicense(studentId);
+		
 		// 이미지 파일 조회
 		MypageImage mi = managerStudentMapper.selectStudentImage(studentId);
 		
@@ -104,11 +111,5 @@ public class ManagerStudentService {
 			managerStudentMapper.deleteStudentImage(studentId);
 			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
-		// 학생 계정(탈퇴) 업데이트
-		Access.changed(managerStudentMapper.updateStudentAccount(account));
-		// 학생 정보 삭제
-		managerStudentMapper.deleteStudentOne(studentId);
-		// 학생 자격증 삭제
-		managerStudentMapper.deleteStudentLicense(studentId);
 	}
 }
