@@ -42,7 +42,7 @@ public class ChatRestController {
 			@SchemaProperty(name = "chatText", schema = @Schema(type = "string", description = "메세지 내용", example = "안녕하세요"))})))
 	@ApiResponse(responseCode = "200", description = "저장 완료 (본문 없음)", useReturnTypeSchema = true)
 	@ApiResponse(responseCode = "404", description = "채팅방이 없거나 참여자가 아님", content = @Content)
-	@ApiResponse(responseCode = "500", description = "메세지 내용이 없음", content = @Content)
+	@ApiResponse(responseCode = "400", description = "메세지 내용이 없음", content = @Content(mediaType = "text/plain", schema = @Schema(type = "string", example = "메세지를 입력해 주세요.")))
 	@PostMapping("/auth/chat/insertChatList")
 	public void insertChatList(@Parameter(hidden = true) ChatList chatList, HttpSession session) {
 		chatRestService.insertChatList(chatList, (String)session.getAttribute("loginId"), (String)session.getAttribute("loginName"));

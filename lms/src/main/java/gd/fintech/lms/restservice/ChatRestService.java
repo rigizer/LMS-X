@@ -4,9 +4,11 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.NoticeException;
 import gd.fintech.lms.restmapper.ChatRestMapper;
 import gd.fintech.lms.service.ChatService;
 import gd.fintech.lms.vo.ChatList;
@@ -26,6 +28,10 @@ public class ChatRestService {
 	public int insertChatList(ChatList chatList, String loginId, String loginName) {
 		// 채팅방 참여자가 아니면 중단
 		ChatroomList chatroomList = Access.found(chatService.selectChatroomList(chatList.getChatroomUuid(), loginId));
+		
+		if (chatList.getChatText() == null || chatList.getChatText().isBlank()) {
+			throw new NoticeException(HttpStatus.BAD_REQUEST, "메세지를 입력해 주세요.");
+		}
 		
 		// chatReceive는 작성한 사람, chatSend는 상대방
 		boolean isPerson1 = loginId.equals(chatroomList.getChatroomPerson1Id());

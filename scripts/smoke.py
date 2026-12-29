@@ -359,6 +359,12 @@ def write_flow(clients, admin_id, password, state):
     def shown(client, name, path, text):
         return check(client.role, name, text in client.text(path), "등록한 내용이 화면에 없음")
 
+    def rejected(client, name, method, path, status, fields=None):
+        """잘못된 요청에 서버 오류(500)가 아니라 맞는 상태 코드로 응답하는지 확인한다."""
+        body = None if fields is None else urllib.parse.urlencode({**fields, "_csrf": client.token()})
+        res, _ = client.raw(method, CTX + urllib.parse.quote(path), body, {"Content-Type": "application/x-www-form-urlencoded"} if body else None)
+        check(client.role, f"{name} {status}", res.status == status, str(res.status))
+
     print("회원가입과 승인")
     guest = Client("비로그인")
     for level, role in ((1, "student"), (2, "teacher"), (3, "manager")):
@@ -457,6 +463,13 @@ def write_flow(clients, admin_id, password, state):
     day = f"{today.year}/{today.month}/{today.day}/{acc}sa"
     teacher.post(f"{t}/attendance/insertAttendance/{day}", {"attendanceState": "출석"})
     teacher.post(f"{t}/attendance/updateAttendance/{day}", {"attendanceState": "지각", "attendanceRemark": "비고" + tag})
+    attend = f"{t}/attendance/insertAttendance"
+    rejected(teacher, "중복 출석", "POST", f"{attend}/{day}", 409, {"attendanceState": "출석"})
+    rejected(teacher, "없는 날짜 출석", "POST", f"{attend}/2024/2/30/{acc}sa", 400, {"attendanceState": "출석"})
+    rejected(teacher, "없는 출석 상태 입력", "POST", f"{attend}/2024/2/1/{acc}sa", 400, {"attendanceState": "없음"})
+    rejected(teacher, "없는 출석 상태 변경", "POST", f"{t}/attendance/updateAttendance/{day}", 400, {"attendanceState": "없음"})
+    rejected(manager, "없는 첨부파일", "POST", f"/auth/manager/lecture/{lec}/archive/archiveFileCount/{'0' * 32}.txt", 404, {})
+    rejected(manager, "없는 강좌 정원", "GET", "/auth/manager/lecture/999999/isLectureTotalFull/1", 404)
     shown(teacher, "출석 등록과 수정", f"{t}/attendance/attendanceCalendarByDay/today/{today.year}/{today.month}/{today.day}", "비고" + tag)
 
     print("질문")
@@ -527,6 +540,9 @@ def write_flow(clients, admin_id, password, state):
         for no, pick in ((nums[0], 2), (nums[1], 1)):
             taker.post(f"{x}/selectCheckAnswersheet", {"multiplechoiceNo": no})
             taker.post(f"{x}/insertAnswersheet", {"multiplechoiceNo": no, "lectureNo": lec, "answerSelect": pick})
+        rejected(taker, "중복 답안", "POST", f"{x}/insertAnswersheet", 409, {"multiplechoiceNo": nums[0], "answerSelect": 2})
+        rejected(taker, "없는 보기 제출", "POST", f"{x}/insertAnswersheet", 400, {"multiplechoiceNo": nums[0], "answerSelect": 9})
+        rejected(taker, "없는 보기 수정", "POST", f"{x}/updateAnswersheet", 400, {"multiplechoiceNo": nums[0]})
         plain = lambda client, path: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", client.text(path)))
         # 평가 중에는 학생에게 점수를 보여주지 않으므로 채점 결과는 강사 화면에서 확인하고, 학생 화면은 평가를 끝낸 뒤 확인한다
         has = lambda text, point: re.search(rf"\b{point}\b(?!\s*[-:0-9])", text) is not None
@@ -594,6 +610,7 @@ def write_flow(clients, admin_id, password, state):
     except (OSError, ValueError, IndexError) as err:
         check("채팅", "WebSocket 연결", False, repr(err))
     student.post("/auth/chat/insertChatList", {"chatroomUuid": "demo-chatroom-01", "chatSendId": "teacher01", "chatSendName": "강예시", "chatReceiveId": "student01", "chatReceiveName": "김샘플", "chatText": tag})
+    rejected(student, "빈 채팅", "POST", "/auth/chat/insertChatList", 400, {"chatroomUuid": "demo-chatroom-01"})
     shown(teacher, "채팅 내용 저장", "/auth/rooms/demo-chatroom-01", tag)
 
     print("삭제와 탈퇴")

@@ -21,7 +21,7 @@ public class ManagerLectureRestController {
 	@Operation(summary = "강좌 정원 여유 확인")
 	@ApiResponse(responseCode = "200", description = "학생을 더 받을 수 있으면 true, 정원이 찼으면 false", useReturnTypeSchema = true)
 	@ApiResponse(responseCode = "400", description = "학생 수가 숫자가 아님", content = @Content)
-	@ApiResponse(responseCode = "500", description = "없는 강좌", content = @Content)
+	@ApiResponse(responseCode = "404", description = "없는 강좌", content = @Content)
 	@GetMapping("auth/manager/lecture/{lectureNo}/isLectureTotalFull/{studentCnt}")
 	public boolean isLectureTotalFull(@Parameter(description = "강좌 고유번호", example = "1") @PathVariable(name="lectureNo") int lectureNo,
 			@Parameter(description = "현재 학생 수", example = "3") @PathVariable(name="studentCnt") int studentCnt) {

@@ -109,7 +109,11 @@
 							// 대상 요소를 감싸고 있는 부모요소 삭제 및 부모 요소의 내용은 유지
 							$('#' + accountId + 'AttendanceStateTable').contents().unwrap();
 						}, 
-						error: function() {
+						error: function(xhr) {
+							// 서버의 안내 문구는 공통 스크립트에서 표시
+							if (xhr.getResponseHeader('X-Notice')) {
+								return;
+							}
 							alert('데이터베이스 접근에 실패하였습니다.\n인터넷 연결을 다시 한 번 확인해주세요.');
 						}
 					});
@@ -133,7 +137,11 @@
 						success: function() {
 							$("#modal-default-" + accountId).modal("show");
 						}, 
-						error: function() {
+						error: function(xhr) {
+							// 서버의 안내 문구는 공통 스크립트에서 표시
+							if (xhr.getResponseHeader('X-Notice')) {
+								return;
+							}
 							alert('데이터베이스 접근에 실패하였습니다.\n인터넷 연결을 다시 한 번 확인해주세요.');
 						}
 					});

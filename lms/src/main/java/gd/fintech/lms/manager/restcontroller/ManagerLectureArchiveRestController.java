@@ -20,7 +20,7 @@ public class ManagerLectureArchiveRestController {
 	// 강좌 자료실 첨부파일 다운로드 횟수 증가
 	@Operation(summary = "자료실 첨부파일 다운로드 횟수 증가", description = "첨부파일이 강좌의 자료인지는 확인하지 않습니다.")
 	@ApiResponse(responseCode = "200", description = "증가한 뒤의 다운로드 횟수", useReturnTypeSchema = true)
-	@ApiResponse(responseCode = "500", description = "첨부파일이 없음", content = @Content)
+	@ApiResponse(responseCode = "404", description = "첨부파일이 없음", content = @Content)
 	@PostMapping("/auth/manager/lecture/{lectureNo}/archive/archiveFileCount/{lectureArchiveFileUuid}")
 	public int archiveFileCount(
 			@Parameter(description = "강좌 고유번호", example = "1") @PathVariable(name = "lectureNo") int lectureNo, 	// 강좌 고유번호
