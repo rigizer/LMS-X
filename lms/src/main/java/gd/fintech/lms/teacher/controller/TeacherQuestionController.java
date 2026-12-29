@@ -109,10 +109,10 @@ public class TeacherQuestionController {
 		int beginRow = (currentPage - 1) * rowPerPage;
 		
 		// 질문 조회수 증가
-		teacherQuestionService.updateQuestionCountUp(questionNo);
+		teacherQuestionService.updateQuestionCountUp(questionNo, lectureNo);
 		
 		// 질문 조회
-		List<Question> question = teacherQuestionService.selecteTeacherQuestionOne(questionNo);
+		List<Question> question = teacherQuestionService.selecteTeacherQuestionOne(questionNo, lectureNo);
 		
 		// 댓글 목록
 		List<QuestionComment> questionComment = teacherQuestionCommentService.getTeacherQuestionCommentListByPage(questionNo, beginRow, rowPerPage);

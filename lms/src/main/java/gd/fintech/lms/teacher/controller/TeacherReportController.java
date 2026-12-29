@@ -107,7 +107,7 @@ public class TeacherReportController {
 			@PathVariable(value = "lectureNo") int lectureNo, 
 			@PathVariable(value = "reportNo") int reportNo) {
 		// 과제 고유번호(reportNo)에 해당하는 과제의 정보를 데이터베이스에서 가져온다
-		Report report = teacherReportService.getTeacherReportOne(reportNo);
+		Report report = teacherReportService.getTeacherReportOne(reportNo, lectureNo);
 		
 		// [Logger] 과제(report) 확인
 		logger.trace("report[" + report + "]");
@@ -135,7 +135,8 @@ public class TeacherReportController {
 	
 	// 과제 작성 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/report/insertReport")
-	public String insertReport(Report report) {
+	public String insertReport(Report report, @PathVariable(value = "lectureNo") int lectureNo) {
+		report.setLectureNo(lectureNo);
 		Report returnReport = teacherReportService.insertTeacherReport(report);
 		
 		// [Logger] 과제(report) 확인
@@ -151,7 +152,7 @@ public class TeacherReportController {
 			@PathVariable(value = "lectureNo") int lectureNo, 
 			@PathVariable(value = "reportNo") int reportNo) {
 		// 과제 고유번호(reportNo)에 해당하는 과제의 정보를 데이터베이스에서 가져온다
-		Report report = teacherReportService.getTeacherReportOne(reportNo);
+		Report report = teacherReportService.getTeacherReportOne(reportNo, lectureNo);
 		
 		// reportStartDate의 String 형태를 yyyy-MM-ddThh:mm 형식으로 변환한다
 		report.setReportStartdate(report.getReportStartdate().replace(" ", "T"));
@@ -171,7 +172,11 @@ public class TeacherReportController {
 	
 	// 과제 수정 Action
 	@PostMapping("/auth/teacher/lecture/{lectureNo}/report/updateReport/{reportNo}")
-	public String updateReport(Report report) {
+	public String updateReport(Report report, 
+			@PathVariable(value = "lectureNo") int lectureNo, 
+			@PathVariable(value = "reportNo") int reportNo) {
+		report.setLectureNo(lectureNo);
+		report.setReportNo(reportNo);
 		teacherReportService.updateTeacherReport(report);
 		
 		// [Logger] 과제(report) 확인
@@ -188,7 +193,7 @@ public class TeacherReportController {
 			@PathVariable(value = "reportNo") int reportNo, 
 			@PathVariable(value = "reportSubmitNo") int reportSubmitNo) {
 		// 과제 제출 고유번호(reportSubmitNo)에 해당하는 과제의 정보를 데이터베이스에서 가져온다
-		List<ReportSubmit> reportSubmit = teacherReportService.selectTeacherReportSubmitOne(reportSubmitNo);
+		List<ReportSubmit> reportSubmit = teacherReportService.selectTeacherReportSubmitOne(reportSubmitNo, lectureNo);
 		
 		// [Logger] 과제 제출(reportSubmit) 확인
 		logger.trace("reportSubmit[" + reportSubmit + "]");
@@ -220,7 +225,7 @@ public class TeacherReportController {
 		// [Logger] 과제 제출(reportSubmit) 확인
 		logger.trace("reportSubmit[" + reportSubmit + "]");
 		
-		teacherReportService.insertTeacherReportSubmit(reportSubmit, reportSubmitNo);
+		teacherReportService.insertTeacherReportSubmit(reportSubmit, reportSubmitNo, lectureNo);
 		
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/report/reportOne/" + reportNo + "/reportSubmitOne/" + reportSubmitNo;
 	}
@@ -232,7 +237,7 @@ public class TeacherReportController {
 			@PathVariable(value = "reportNo") int reportNo, 
 			@PathVariable(value = "reportSubmitNo") int reportSubmitNo) {
 		// 과제 제출 고유번호(reportSubmitNo)에 해당하는 과제의 정보를 데이터베이스에서 가져온다
-		List<ReportSubmit> reportSubmit = teacherReportService.selectTeacherReportSubmitOne(reportSubmitNo);
+		List<ReportSubmit> reportSubmit = teacherReportService.selectTeacherReportSubmitOne(reportSubmitNo, lectureNo);
 		
 		// [Logger] 과제 제출(reportSubmit) 확인
 		logger.trace("reportSubmit[" + reportSubmit + "]");
@@ -253,7 +258,7 @@ public class TeacherReportController {
 		// [Logger] 과제 제출(reportSubmit) 확인
 		logger.trace("reportSubmit[" + reportSubmit + "]");
 		
-		teacherReportService.updateTeacherReportSubmit(reportSubmit, reportSubmitNo);
+		teacherReportService.updateTeacherReportSubmit(reportSubmit, reportSubmitNo, lectureNo);
 		
 		return "redirect:/auth/teacher/lecture/" + lectureNo + "/report/reportOne/" + reportNo + "/reportSubmitOne/" + reportSubmitNo;
 	}

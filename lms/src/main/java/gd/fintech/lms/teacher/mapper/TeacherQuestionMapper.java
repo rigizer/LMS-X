@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.Question;
 
@@ -19,9 +20,9 @@ public interface TeacherQuestionMapper {
 	
 	// 질문 상세보기
 	// 강좌 질문 번호 사용
-	List<Question> selecteTeacherQuestionOne(int questionNo);
+	List<Question> selecteTeacherQuestionOne(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
 	
 	// 질문 게시판 조회수 증가
 	// 강좌 질문 번호(questionNo) 사용
-	int updateTeacherQuestionCountUp(int questionNo);
+	int updateTeacherQuestionCountUp(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
 }

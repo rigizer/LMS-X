@@ -49,7 +49,7 @@
 		</collection>
 	</resultMap>
 	<!-- 질문 게시판 상세보기 -->
-	<select id="selecteTeacherQuestionOne" parameterType="Integer" resultMap="selectTeacherQuestionOneResult">
+	<select id="selecteTeacherQuestionOne" resultMap="selectTeacherQuestionOneResult">
 		SELECT
 			q.lecture_no,
 			q.question_no,
@@ -69,16 +69,18 @@
 			question_file AS qf ON
 			q.question_no = qf.question_no
 		WHERE 
-			q.question_no = #{questionNo}
+			q.question_no = #{questionNo} AND
+			q.lecture_no = #{lectureNo}
 	</select>
 	
 	<!-- 질문 고유 번호에 해당하는 게시글의 조회수를 1 증가 시킨다. -->
-	<update id="updateTeacherQuestionCountUp" parameterType="gd.fintech.lms.vo.Question">
+	<update id="updateTeacherQuestionCountUp">
 		UPDATE
 			question
 		SET
 			question_count = question_count + 1
 		WHERE
-			question_no = #{questionNo}
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo}
 	</update>
 </mapper>

@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherQuestionMapper;
 import gd.fintech.lms.vo.Question;
 
@@ -45,15 +46,15 @@ public class TeacherQuestionService {
 	
 	// 질문 게시판 상세보기
 	// 질문 고유 번호(questionNo)
-	public List<Question> selecteTeacherQuestionOne(int questionNo) {
-		List<Question> questionOne = teacherQuestionMapper.selecteTeacherQuestionOne(questionNo);
+	public List<Question> selecteTeacherQuestionOne(int questionNo, int lectureNo) {
+		List<Question> questionOne = teacherQuestionMapper.selecteTeacherQuestionOne(questionNo, lectureNo);
 		
-		return questionOne;
+		return Access.found(questionOne.isEmpty() ? null : questionOne);
 	}
 	
 	// 질문 게시판 상세보기 조회수 증가
 	// 질문 고유 번호(questionNo)
-	public int updateQuestionCountUp(int questionNo) {
-		return teacherQuestionMapper.updateTeacherQuestionCountUp(questionNo);
+	public void updateQuestionCountUp(int questionNo, int lectureNo) {
+		Access.changed(teacherQuestionMapper.updateTeacherQuestionCountUp(questionNo, lectureNo));
 	}
 }

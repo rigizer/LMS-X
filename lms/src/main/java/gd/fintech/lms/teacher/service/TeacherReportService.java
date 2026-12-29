@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherReportMapper;
 import gd.fintech.lms.vo.Report;
 import gd.fintech.lms.vo.ReportSubmit;
@@ -46,8 +47,8 @@ public class TeacherReportService {
 	
 	// 강사가 출제한 과제에 대한 정보
 	// 과제 고유번호(reportNo)
-	public Report getTeacherReportOne(int reportNo) {
-		return teacherReportMapper.selectTeacherReportOne(reportNo);
+	public Report getTeacherReportOne(int reportNo, int lectureNo) {
+		return Access.found(teacherReportMapper.selectTeacherReportOne(reportNo, lectureNo));
 	}
 	
 	public Report insertTeacherReport(Report report) {
@@ -62,7 +63,7 @@ public class TeacherReportService {
 	}
 	
 	public void updateTeacherReport(Report report) {
-		teacherReportMapper.updateTeacherReport(report);
+		Access.changed(teacherReportMapper.updateTeacherReport(report));
 	}
 	
 	// 학생들이 제출한 과제에 대한 목록
@@ -78,31 +79,33 @@ public class TeacherReportService {
 	
 	// 학생 과제 제출 조회
 	// 과제 제출 고유번호(reportSubmitNo)를 이용
-	public List<ReportSubmit> selectTeacherReportSubmitOne(int reportSubmitNo) {
-		List<ReportSubmit> reportSubmit = teacherReportMapper.selectTeacherReportSubmitOne(reportSubmitNo);
+	public List<ReportSubmit> selectTeacherReportSubmitOne(int reportSubmitNo, int lectureNo) {
+		List<ReportSubmit> reportSubmit = teacherReportMapper.selectTeacherReportSubmitOne(reportSubmitNo, lectureNo);
 		
-		return reportSubmit;
+		return Access.found(reportSubmit.isEmpty() ? null : reportSubmit);
 	}
 	
 	// 학생 과제 평가 입력
 	// 과제 제출 고유번호(reportSubmitNo)
-	public void insertTeacherReportSubmit(ReportSubmit reportSubmit, int reportSubmitNo) {
+	public void insertTeacherReportSubmit(ReportSubmit reportSubmit, int reportSubmitNo, int lectureNo) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		map.put("reportSubmitPoint", reportSubmit.getReportSubmitPoint());
 		map.put("reportSubmitFeedback", reportSubmit.getReportSubmitFeedback());
 		map.put("reportSubmitNo", reportSubmitNo);
+		map.put("lectureNo", lectureNo);
 		
-		teacherReportMapper.insertTeacherReportSubmit(map);
+		Access.changed(teacherReportMapper.insertTeacherReportSubmit(map));
 	}
 	
 	// 학생 과제 평가 수정
 	// 과제 제출 고유번호(reportSubmitNo)
-	public void updateTeacherReportSubmit(ReportSubmit reportSubmit, int reportSubmitNo) {
+	public void updateTeacherReportSubmit(ReportSubmit reportSubmit, int reportSubmitNo, int lectureNo) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		map.put("reportSubmitPoint", reportSubmit.getReportSubmitPoint());
 		map.put("reportSubmitFeedback", reportSubmit.getReportSubmitFeedback());
 		map.put("reportSubmitNo", reportSubmitNo);
+		map.put("lectureNo", lectureNo);
 		
-		teacherReportMapper.updateTeacherReportSubmit(map);
+		Access.changed(teacherReportMapper.updateTeacherReportSubmit(map));
 	}
 }

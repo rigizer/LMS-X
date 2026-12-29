@@ -64,7 +64,7 @@
   	</select>
   	
   	<!-- 강사가 과제(report) 테이블에서 과제 고유번호(reportNo)에 해당하는 데이터를 가져온다 -->
-  	<select id="selectTeacherReportOne" parameterType="Integer" resultType="gd.fintech.lms.vo.Report">
+  	<select id="selectTeacherReportOne" resultType="gd.fintech.lms.vo.Report">
   		SELECT
   			report_no reportNo, 
   			lecture_no lectureNo, 
@@ -77,7 +77,8 @@
   		FROM
   			report
   		WHERE
-  			report_no = #{reportNo}
+  			report_no = #{reportNo} AND
+  			lecture_no = #{lectureNo}
   	</select>
   	
   	<!-- 각 과제 고유번호(reportNo)에 해당하는 페이지일 경우 학생들의 과제 제출 목록을 출력한다 -->
@@ -141,11 +142,12 @@
   			report_startdate = #{reportStartdate}, 
   			report_enddate = #{reportEnddate}
   		WHERE
-  			report_no = #{reportNo}
+  			report_no = #{reportNo} AND
+  			lecture_no = #{lectureNo}
   	</update>
   	
   	<!-- 학생 과제 제출 조회 -->
-  	<select id="selectTeacherReportSubmitOne" parameterType="Integer" resultMap="selectTeacherReportSubmitOneResult">
+  	<select id="selectTeacherReportSubmitOne" resultMap="selectTeacherReportSubmitOneResult">
   		SELECT
   			rs.report_submit_no, 
   			rs.report_no, 
@@ -168,28 +170,31 @@
   			report_submit_file rsf ON
   			rs.report_submit_no = rsf.report_submit_no
   		WHERE
-  			rs.report_submit_no = #{reportSubmitNo}
+  			rs.report_submit_no = #{reportSubmitNo} AND
+  			rs.report_no IN (SELECT report_no FROM report WHERE lecture_no = #{lectureNo})
   	</select>
   	
   	<!-- 학생 과제 평가 입력 -->
-  	<update id="insertTeacherReportSubmit" parameterType="java.util.Map">
+  	<update id="insertTeacherReportSubmit">
   		UPDATE
   			report_submit
   		SET
 			report_submit_point = #{reportSubmitPoint}, 
 			report_submit_feedback = #{reportSubmitFeedback}
 		WHERE
-			report_submit_no = #{reportSubmitNo}
+			report_submit_no = #{reportSubmitNo} AND
+  			report_no IN (SELECT report_no FROM report WHERE lecture_no = #{lectureNo})
   	</update>
   	
   	<!-- 학생 과제 평가 수정 -->
- 	<update id="updateTeacherReportSubmit" parameterType="java.util.Map">
+ 	<update id="updateTeacherReportSubmit">
   		UPDATE
   			report_submit
   		SET
 			report_submit_point = #{reportSubmitPoint}, 
 			report_submit_feedback = #{reportSubmitFeedback}
 		WHERE
-			report_submit_no = #{reportSubmitNo}
+			report_submit_no = #{reportSubmitNo} AND
+  			report_no IN (SELECT report_no FROM report WHERE lecture_no = #{lectureNo})
   	</update>
 </mapper>

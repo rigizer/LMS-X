@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.teacher.mapper.TeacherQuestionCommentMapper;
 import gd.fintech.lms.vo.QuestionComment;
 
@@ -44,25 +45,27 @@ public class TeacherQuestionCommentService {
 	}
 	
 	// 질문 게시판에 있는 댓글 추가
-	public int insertTeacherQuestionComment(QuestionComment questionComment) {
+	public int insertTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
+		// 해당 강좌의 질문이 아니면 중단
+		Access.found(teacherQuestionCommentMapper.selectQuestionNo(questionComment.getQuestionNo(), lectureNo));
 		return teacherQuestionCommentMapper.insertQuestionComment(questionComment);
 	}
 	
 	// 질문 게시판에 있는 댓글 삭제
 	// 댓글 고유 번호(questionCommentNo) 사용
-	public int deleteTeacherQuestionComment(int questionCommentNo) {
-		return teacherQuestionCommentMapper.deleteQuestionComment(questionCommentNo);
+	public void deleteTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
+		Access.changed(teacherQuestionCommentMapper.deleteQuestionComment(questionComment, lectureNo));
 	}
 	
 	// 댓글 수정
 	// QuestionComment 객체에 담긴 데이터 수정
-	public void updateTeacherQuestionComment(QuestionComment questionComment) {
-		teacherQuestionCommentMapper.updateTeacherQuestionComment(questionComment);
+	public void updateTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
+		Access.changed(teacherQuestionCommentMapper.updateTeacherQuestionComment(questionComment, lectureNo));
 	}
 	
 	// 댓글 상세보기
 	// 댓글 고유 번호(questionCommentNo) 사용
-	public QuestionComment getTeacherQuestionCommentOne(int questionCommentNo) {
-		return teacherQuestionCommentMapper.selecteTeacherQuestionCommentOne(questionCommentNo);
+	public QuestionComment getTeacherQuestionCommentOne(QuestionComment questionComment, int lectureNo) {
+		return Access.found(teacherQuestionCommentMapper.selecteTeacherQuestionCommentOne(questionComment, lectureNo));
 	}
 }
