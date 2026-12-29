@@ -21,7 +21,7 @@
 		<link href="${pageContext.request.contextPath}/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
 		<script src="${pageContext.request.contextPath}/assets/js/plugins/jquery/dist/jquery.min.js"></script>
 		<!-- NAVER SmartEditor2 스크립트 -->
-		<script src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
+		<script src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
 		<script>
 			$(document).ready(function(){	
 				// 과제가 제출기간이 맞는지 확인

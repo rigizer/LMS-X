@@ -32,7 +32,7 @@
 		</style>
 		
 		<!-- NAVER SmartEditor2 스크립트 -->
-		<script src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
+		<script src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
 		
 		<!-- jQuery를 이용하여 유효성 검사 -->
 		<script>

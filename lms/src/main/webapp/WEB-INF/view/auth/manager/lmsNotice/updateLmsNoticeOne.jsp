@@ -34,7 +34,7 @@
 
 <!-- NAVER SmartEditor2 스크립트 -->
 <script 
-	src="${pageContext.request.contextPath}/smarteditor2/js/HuskyEZCreator.js"></script>
+	src="${pageContext.request.contextPath}/smarteditor2/js/service/HuskyEZCreator.js"></script>
 <script>
 	$(document).ready(function(){
 		$('#updateBtn').click(function() {
