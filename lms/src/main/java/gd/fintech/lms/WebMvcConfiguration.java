@@ -14,12 +14,14 @@ import gd.fintech.lms.common.PathUtil;
 public class WebMvcConfiguration implements WebMvcConfigurer {
 	
 	@Autowired AccessInterceptor accessInterceptor;
+	@Autowired DownloadInterceptor downloadInterceptor;
 	@Autowired UserIntercepter userIntercepter;
 	@Autowired PathUtil pathUtil;
 	
 	@Override
 	public void addInterceptors (InterceptorRegistry registry) {
 		registry.addInterceptor(accessInterceptor).addPathPatterns("/auth/**").excludePathPatterns("/auth/logout", "/auth/Restlogout");
+		registry.addInterceptor(downloadInterceptor).addPathPatterns("/resource/**");
 		registry.addInterceptor(userIntercepter).excludePathPatterns("/auth/*");
 	}
 	

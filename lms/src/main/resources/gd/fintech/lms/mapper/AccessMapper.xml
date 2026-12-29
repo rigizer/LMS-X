@@ -35,4 +35,62 @@
 				class_registration_state IN ('수강중', '수료', '과락')
 		)
 	</select>
+	
+	<!-- 첨부파일의 강좌, 작성자, 비밀글 여부 -->
+	<select id="selectDownloadFile" resultType="gd.fintech.lms.vo.DownloadFile">
+		<choose>
+			<when test="folder == 'questionFile'">
+				SELECT
+					qf.question_file_original original,
+					q.lecture_no lectureNo,
+					q.account_id ownerId,
+					q.question_no questionNo,
+					IFNULL(q.question_password, '') != '' secret
+				FROM
+					question_file qf
+				JOIN
+					question q ON
+					qf.question_no = q.question_no
+				WHERE
+					qf.question_file_uuid = #{uuid}
+			</when>
+			<when test="folder == 'reportSubmitFile'">
+				SELECT
+					rsf.report_submit_file_original original,
+					r.lecture_no lectureNo,
+					rs.account_id ownerId
+				FROM
+					report_submit_file rsf
+				JOIN
+					report_submit rs ON
+					rsf.report_submit_no = rs.report_submit_no
+				JOIN
+					report r ON
+					rs.report_no = r.report_no
+				WHERE
+					rsf.report_submit_file_uuid = #{uuid}
+			</when>
+			<when test="folder == 'archiveFile'">
+				SELECT
+					laf.lecture_archive_file_original original,
+					la.lecture_no lectureNo
+				FROM
+					lecture_archive_file laf
+				JOIN
+					lecture_archive la ON
+					laf.lecture_archive_no = la.lecture_archive_no
+				WHERE
+					laf.lecture_archive_file_uuid = #{uuid}
+			</when>
+			<otherwise>
+				SELECT
+					syllabus_file_original original,
+					lecture_no lectureNo
+				FROM
+					syllabus
+				WHERE
+					syllabus_file_uuid = #{uuid}
+			</otherwise>
+		</choose>
+	</select>
 </mapper>

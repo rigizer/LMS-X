@@ -3,6 +3,8 @@ package gd.fintech.lms.mapper;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import gd.fintech.lms.vo.DownloadFile;
+
 // 접근 권한 확인
 @Mapper
 public interface AccessMapper {
@@ -14,4 +16,7 @@ public interface AccessMapper {
 	
 	// 강좌의 수강이 승인된 학생인지 확인
 	boolean isLectureStudent(@Param("lectureNo") int lectureNo, @Param("accountId") String accountId);
+	
+	// 첨부파일의 강좌, 작성자, 비밀글 여부 (등록된 파일이 아니면 null)
+	DownloadFile selectDownloadFile(@Param("folder") String folder, @Param("uuid") String uuid);
 }

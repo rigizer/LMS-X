@@ -242,9 +242,10 @@ def read_only(clients, admin_id):
                  "/student/forgotCheck/student01@example.com/김샘플/010-0000-1001",
                  "/teacher/forgotCheck/teacher01@example.com/강예시/010-0000-2001",
                  "/manager/forgotCheck/manager01@example.com/한가상/010-0000-3001",
-                 "/resource/mypageImage/default.png", "/assets/css/argon-dashboard.css"]:
+                 "/assets/css/argon-dashboard.css"]:
         guest.get(path)
-    for path in ["/auth/student/index/1", "/auth/admin/index/1"]:
+    # 업로드 파일은 로그인한 사용자만 볼 수 있다
+    for path in ["/auth/student/index/1", "/auth/admin/index/1", "/resource/mypageImage/default.png"]:
         final, _ = guest.get(path, denied_ok=True)
         check("비로그인", f"{path} 접근 차단", final in ("/", "/login"), final)
     final, _ = clients["학생"].get("/auth/manager/index", denied_ok=True)
@@ -608,7 +609,10 @@ def write_flow(clients, admin_id, password, state):
     manager.get("/auth/manager/lecture/lectureList/1")
     student.get("/auth/student/index/1")
     manager.get("/auth/manager/student/dormantStudent/1/student12")
-    manager.get("/auth/manager/teacher/dormantTeacher/1/teacher03")
+    # 휴면이 아닌 계정은 휴면 해제 대상이 아니므로 처리되지 않아야 한다
+    visited.add(("GET", "/auth/manager/teacher/dormantTeacher/1/teacher03"))
+    res, _ = manager.raw("GET", CTX + "/auth/manager/teacher/dormantTeacher/1/teacher03")
+    check("운영자", "활성화 계정 휴면 해제 거부", res.status == 404, str(res.status))
     # 탈퇴한 계정이 접속자 목록에 남지 않도록 먼저 로그아웃한다
     joined["t"].get("/auth/Restlogout")
     joined["s"].get("/auth/logout")
