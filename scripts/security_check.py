@@ -282,7 +282,7 @@ def secrets(s1, s2):
     hidden = lambda client: secret not in Probe(client).get(f"{q}/qnaOne/2/1")[1].decode("utf-8", "replace")
     form = {"questionNo": 2, "questionTitle": secret, "questionContent": secret}
     empty = [("questionFile", "", b"", "application/octet-stream")]
-    refused(s1, "주소에 비밀번호를 넣는 예전 방식", f"{q}/qnaOne/2/1/demo")
+    refused(s1, "주소에 비밀번호를 넣은 요청", f"{q}/qnaOne/2/1/demo")
     refused(s1, "비밀번호를 확인하지 않은 비밀글 댓글", f"{q}/qnaOne/2/insertStduentQuestionComment", {"questionNo": 2, "questionCommentContent": TAG})
     check("학생", "빈 비밀번호와 0 거부", all(answer(s1, pw)[1] == b"false" for pw in ("", "0")) and hidden(s1))
     check("학생", "비밀번호 확인 뒤 열람", answer(s1, "demo")[1] == b"true" and not hidden(s1))
@@ -306,14 +306,14 @@ def secrets(s1, s2):
     check("학생", "다른 학생은 계속 확인 가능", answer(s1b, "demo")[1] == b"true")
 
 
-# 예전 GET 주소와 토큰 확인에 쓰는 실제 데모 데이터 번호
+# GET 요청과 토큰 확인에 쓰는 실제 데모 데이터 번호
 VALUES = {
     "lectureNo": 1, "questionNo": 1, "questionCommentNo": 2, "reportNo": 1, "reportSubmitNo": 1, "faqNo": 1, "lmsNoticeNo": 1,
     "lectureNoticeNo": 1, "noteNo": 1, "noteDelete": "receiver", "classroomNo": 1, "subjectNo": 1, "textbookIsbn": "9790000000011",
     "multiplechoiceNo": 1, "licenseNo": 1, "careerNo": 1, "currentPage": 1, "studentId": "student12", "managerId": "manager02",
     "teacherId": "teacher02", "state": "수강중", "chatroomPerson1Id": "student01", "chatroomPerson1Name": "김태겸",
     "chatroomPerson2Id": "teacher03", "chatroomPerson2Name": "임소영"}
-# GET으로 받던 예전 주소 중 주소 모양까지 바뀐 것
+# 값을 주소에 넣어 GET으로 보내는 요청. 모두 거부해야 한다
 OLD_GET = [
     "/auth/pwUpdate/selectPw/changed1234", "/auth/pwUpdate/updatePw/changed1234", "/login/stateCheck/student01/wrong/1",
     "/student/forgotCheck/student01@example.com/김태겸/010-0000-1001", "/signup/accountIdCheck/student01", "/signup/emailCheck/student01@example.com",
@@ -385,7 +385,7 @@ def csrf(s1, s2, teacher, manager, admin):
         res, _ = Probe(owner(path)).get(path)
         if res.status not in ((400, 404, 405) if path in OLD_GET or any(rx.match(path) for rx in gets) else (405,)):
             bad.append(f"{path} -> {res.status}")
-    check("공통", f"값을 바꾸는 예전 GET 주소 {len(old)}개 거부", len(old) > 70 and not bad, "; ".join(bad))
+    check("공통", f"값을 바꾸는 주소 {len(old)}개의 GET 요청 거부", len(old) > 70 and not bad, "; ".join(bad))
     after = state()
     check("공통", "거부된 요청 이후 데이터 유지", before == after, str([k for k in before if before[k] != after[k]]))
     login("학생", "student01", 1)
