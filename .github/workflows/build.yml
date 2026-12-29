@@ -70,6 +70,11 @@ jobs:
           TZ: Asia/Seoul
         run: python3 scripts/smoke.py --write
 
+      - name: 권한과 요청 제한 점검
+        env:
+          TZ: Asia/Seoul
+        run: python3 scripts/security_check.py
+
       - name: 실패시 컨테이너 로그
         if: failure()
         run: docker compose logs --no-color --tail 300

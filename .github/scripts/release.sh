@@ -90,6 +90,8 @@ JDK ${jdk:-25} 이상과 MariaDB가 필요합니다.
 2. 빈 DB에 \`db/01-schema.sql\`, \`db/02-seed.sql\`을 순서대로 실행하고, \`db/03-admin.sh\`의 INSERT 문을 참고해 관리자 계정을 추가합니다.
 3. \`java -jar $name\` 명령으로 실행하고 <http://localhost:8080/lms>로 접속합니다.
 
+이전 버전에서 올릴 때는 DB를 백업하고 \`db/migration\`의 SQL 중 아직 적용하지 않은 파일을 이름순으로 실행한 뒤 새 버전을 실행합니다. HTTPS로 운영하면 \`.env\`에 \`APP_COOKIE_SECURE=true\`를 지정합니다.
+
 받은 파일은 \`sha256sum -c SHA256SUMS\`로 확인할 수 있습니다. 자세한 설명은 [README]($url/blob/$tag/README.md)를 참고하세요.
 NOTES
 } >"$notes"

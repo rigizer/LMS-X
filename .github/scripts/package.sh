@@ -24,12 +24,13 @@ unzip -tqq "$found" || fail "실행 파일이 손상되었습니다 : $found"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# 설정과 DB 초기화 파일은 목록에 적은 것만 넣음
+# 설정과 DB 초기화 파일은 목록에 적은 것만 넣음 (기존 DB용 변경 파일은 전부)
 [ -z "$(grep -vE '^[[:space:]]*(#|$)|^[A-Za-z0-9_]+=$' .env.example || true)" ] ||
 	fail ".env.example에 값이 들어 있습니다."
-mkdir -p "$work/setup/db"
+mkdir -p "$work/setup/db/migration"
 cp .env.example "$work/setup/"
 cp docker/db/init/01-schema.sql docker/db/init/02-seed.sql docker/db/init/03-admin.sh "$work/setup/db/"
+cp docker/db/migration/*.sql "$work/setup/db/migration/"
 
 rm -rf "$dist"
 mkdir -p "$dist"
