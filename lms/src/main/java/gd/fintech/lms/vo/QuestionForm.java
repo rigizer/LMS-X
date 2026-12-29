@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.ToString;
 
@@ -21,6 +22,7 @@ public class QuestionForm {
 	private String	questionUpdatedate;				// 질문 업데이트 일시
 	private int		questionCount;					// 질문 조회수
 	@ToString.Exclude
+	@Schema(hidden = true)
 	private String	questionPassword;				// 질문 비밀번호 (비밀글 설정시 필요)
 	private boolean	secretOff;						// 비밀글 해제 여부 (수정 화면)
 	private List<MultipartFile> questionFile;		// MultipartFile 클래스를 사용한 File 업로드

@@ -2,6 +2,7 @@ package gd.fintech.lms.vo;
 
 import java.util.List;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.ToString;
 
@@ -22,6 +23,7 @@ public class Question {
 	private String	questionUpdatedate;				// 질문 업데이트 일시
 	private int		questionCount;					// 질문 조회수
 	@ToString.Exclude
+	@Schema(hidden = true)
 	private String	questionPassword;				// 질문 비밀번호 (비밀글 설정시 필요)
 	private List<QuestionFile> questionFileList;	// 질문게시판 파일 리스트
 	
