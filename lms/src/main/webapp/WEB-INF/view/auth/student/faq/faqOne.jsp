@@ -48,7 +48,7 @@
 						</div>
 					</div>
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 							<table class="table">
 					    		<tr>
 					    			<th width="20%">제목</th>

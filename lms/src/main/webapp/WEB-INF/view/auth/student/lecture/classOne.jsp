@@ -106,7 +106,7 @@
 						</div>
 					</div>
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 							<table class="table align-items-center">
 								<tr>
 									<th width="10%">강좌 번호</th>

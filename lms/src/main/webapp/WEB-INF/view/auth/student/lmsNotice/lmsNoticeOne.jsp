@@ -54,7 +54,7 @@
 						</div>
 					</div>
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 							<table class="table">
 								<tr>
 									<td width="10%">작성자</td>

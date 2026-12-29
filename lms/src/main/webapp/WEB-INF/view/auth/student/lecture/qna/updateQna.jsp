@@ -132,7 +132,7 @@
 		    	
 			    	<!-- 질문 수정 폼 -->
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 				    		<form id="updateQnaForm" enctype="multipart/form-data" method="post" action="${pageContext.request.contextPath}/auth/student/lecture/${question.lectureNo}/qna/updateQna/${question.questionNo}">
 				    			<input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
 				    			<input type="hidden" id="questionNo" name="questionNo" value="${question.questionNo}">   	 

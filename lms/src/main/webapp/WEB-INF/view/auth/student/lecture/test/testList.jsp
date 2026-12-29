@@ -90,7 +90,7 @@
 					</div>
 					
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 						    <!-- 평가 내용 -->
 							<table class="table">	
 								<thead class="thead-light">

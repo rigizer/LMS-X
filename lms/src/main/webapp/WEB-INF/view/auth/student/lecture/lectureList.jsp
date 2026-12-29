@@ -127,7 +127,7 @@
 						</div>
 					</div>
 					<div class="row align-items-center">
-						<div class="col-12">
+						<div class="col-12 table-responsive">
 							<table class="table align-items-center table-flush">
 								<thead class="thead-light">
 									<tr>
