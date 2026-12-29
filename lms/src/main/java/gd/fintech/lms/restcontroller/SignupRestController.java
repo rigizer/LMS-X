@@ -2,8 +2,6 @@ package gd.fintech.lms.restcontroller;
 
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,16 +13,12 @@ import gd.fintech.lms.vo.Address;
 @RestController
 public class SignupRestController {
 	@Autowired SignupRestService signupRestService;
-	 
-	private static final Logger log = LoggerFactory.getLogger(SignupRestController.class);
 
 	// 도로명으로 주소찾기
 	@GetMapping("/signup/address/{street}/{building1}/{building2}")
 	public List<Address> selectAddress(@PathVariable(name="street") String street,
 									   @PathVariable(name="building1") String building1,
 									   @PathVariable(name="building2") String building2){
-		log.debug(street);
-		log.debug(building2);
 		
 		Address address = new Address();
 		address.setStreet(street);
