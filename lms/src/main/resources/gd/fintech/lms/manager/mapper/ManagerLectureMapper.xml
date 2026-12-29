@@ -183,7 +183,7 @@
 			class_registration_state = '대기' 
 	</select>
 	<!-- 학생 수강 상태 변경 -->
-	<update id="updateClassRegistrationState" parameterType="java.util.Map">
+	<update id="updateClassRegistrationState">
 		UPDATE
 			class_registration
 		SET 
@@ -191,6 +191,7 @@
 			class_registration_updatedate = NOW()
 		WHERE 
 			lecture_no = #{lectureNo} AND
-			account_id = #{accountId}
+			account_id = #{accountId} AND
+			class_registration_state = '대기'
 	</update>
 </mapper>

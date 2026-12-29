@@ -1,17 +1,15 @@
 package gd.fintech.lms.manager.service;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import gd.fintech.lms.common.PathUtil;
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.manager.mapper.ManagerQuestionFileMapper;
 import gd.fintech.lms.manager.mapper.ManagerQuestionMapper;
 import gd.fintech.lms.vo.Question;
@@ -21,7 +19,7 @@ import gd.fintech.lms.vo.Question;
 public class ManagerQuestionService {
 	@Autowired private ManagerQuestionMapper managerQuestionMapper;
 	@Autowired private ManagerQuestionFileMapper managerQuestionFileMapper;
-	@Autowired private PathUtil pathUtil;
+	@Autowired private FileStore fileStore;
 	
 	// 강의에 대한 질문 게시판 목록
 	public List<Question> getManagerQuestionListByPage(int lectureNo, int beginRow, int rowPerPage) {
@@ -41,21 +39,18 @@ public class ManagerQuestionService {
 	}
 	
 	// 질문 게시판 삭제
-	public void deleteManagerQuestion(int questionNo, HttpServletRequest request) {
+	public void deleteManagerQuestion(int questionNo) {
 		
 		List<String> questionFileList = managerQuestionFileMapper.selectManagerQuestionFileNameList(questionNo);
 		
-		// 실제 파일 삭제
-		for(String fn : questionFileList) {
-			File f = new File(pathUtil.PATH("questionFile", request) + fn);
-			f.delete();
-		}
-		
 		managerQuestionFileMapper.deleteManagerQuestionFile(questionNo);
 		
-		managerQuestionMapper.deleteManagerQuestion(questionNo);
+		Access.changed(managerQuestionMapper.deleteManagerQuestion(questionNo));
 		
-		return;
+		// 실제 파일 삭제
+		for(String fn : questionFileList) {
+			fileStore.delete("questionFile", fn);
+		}
 	}
 	
 	// 질문 게시판 상세보기

@@ -1,10 +1,6 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
-import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -98,10 +94,10 @@ public class ManagerQuestionController {
 	
 	// 질문 삭제
 	@GetMapping("/auth/manager/lecture/{lectureNo}/question/deleteQuestion/{questionNo}")
-	public String deleteQuestion(HttpServletRequest request,
+	public String deleteQuestion(
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo) {
-		managerQuestionService.deleteManagerQuestion(questionNo, request);
+		managerQuestionService.deleteManagerQuestion(questionNo);
 		return "redirect:/auth/manager/lecture/" + lectureNo + "/question/questionList/1";
 	}
 	
@@ -119,25 +115,18 @@ public class ManagerQuestionController {
 		// 시작 페이지 계산
 		int beginRow = (currentPage - 1) * rowPerPage;
 		
-		System.out.println("조회수증가 실행");
 		// 조회수 증가
 		managerQuestionService.updateManagerQuestionCountUp(questionNo);
-		System.out.println("조회수증가 종료");
 		
-		System.out.println("질문조회 실행");
 		// 질문 조회
 		Question question = managerQuestionService.getManagerQuestionOne(questionNo);
-		System.out.println("질문조회 종료");
 		
-		System.out.println("댓글목록 실행");
 		// 댓글 목록
 		List<QuestionComment> questionComment = managerQuestionCommentService.getManagerQuestionCommentListByPage(questionNo, beginRow, rowPerPage);
-		System.out.println("댓글목록 종료");
 		
 		// 페이징 코드
 		// 현재 페이지 수
 		int totalCount = managerQuestionCommentService.getManagerCountQuestionComment(questionNo);
-		System.out.println(totalCount);
 		
 		// 마지막 페이지
 		int lastPage = totalCount / rowPerPage;

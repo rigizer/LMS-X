@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import gd.fintech.lms.manager.restservice.ManagerLectureArchiveRestService;
 
-
 @RestController
 public class ManagerLectureArchiveRestController {
 	@Autowired ManagerLectureArchiveRestService managerLectureArchiveRestService;
@@ -17,8 +16,6 @@ public class ManagerLectureArchiveRestController {
 	public int archiveFileCount(
 			@PathVariable(name = "lectureNo") int lectureNo, 	// 강좌 고유번호
 			@PathVariable(name = "lectureArchiveFileUuid") String lectureArchiveFileUuid) {			// 첨부파일 UUID
-		System.out.println(lectureNo);
-		System.out.println(lectureArchiveFileUuid);
 		return managerLectureArchiveRestService.updateLectureArchiveFileCount(lectureArchiveFileUuid);
 	}
 }
