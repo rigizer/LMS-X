@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -83,7 +84,7 @@
 								
 												<div class="modal-footer">
 													<button type="button" class="btn btn-white" data-dismiss="modal">취소</button>
-													<button type="button" class="btn btn-link text-white ml-auto" onclick="location.href='${pageContext.request.contextPath}/auth/teacher/note/deleteNote/${note.noteNo}/${note.noteDelete}'">삭제</button>
+													<button type="button" class="btn btn-link text-white ml-auto" data-href="${pageContext.request.contextPath}/auth/teacher/note/deleteNote/${note.noteNo}/${fn:escapeXml(note.noteDelete)}" onclick="location.href=this.dataset.href">삭제</button>
 												</div>
 											</div>
 										</div>
@@ -97,21 +98,21 @@
 								<table class="table align-items-center table-flush">
 									<tr>
 										<th width="10%">보낸사람</th>
-										<td width="40%">${note.noteDispatcherName}</td>
+										<td width="40%"><c:out value="${note.noteDispatcherName}"/></td>
 										<th width="10%">받는사람</th>
-										<td width="40%">${note.noteReceiverName}</td>
+										<td width="40%"><c:out value="${note.noteReceiverName}"/></td>
 									</tr>
 									<tr>
 										<th width="10%">날짜</th>
-										<td width="40%" colspan="3">${note.noteSendDate}</td>
+										<td width="40%" colspan="3"><c:out value="${note.noteSendDate}"/></td>
 									</tr>
 									<tr>
 										<th>제목</th>
-										<td colspan="3">${note.noteTitle}</td>
+										<td colspan="3"><c:out value="${note.noteTitle}"/></td>
 									</tr>
 									<tr>
 										<th>내용</th>
-										<td colspan="3">${note.noteContent}</td>
+										<td colspan="3" style="white-space: pre-wrap;"><c:out value="${note.noteContent}"/></td>
 									</tr>
 								</table>
 							</div>

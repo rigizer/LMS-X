@@ -80,8 +80,8 @@
 									<tbody>
 										<c:forEach var="nl" items="${noteList}">
 											<tr>
-												<td>${nl.noteDispatcherName}(${nl.noteDispatcherId})</td>
-												<td><a href="${pageContext.request.contextPath}/auth/student/note/noteReceiveOne/${nl.noteNo}">${nl.noteTitle}</a></td>
+												<td><c:out value="${nl.noteDispatcherName}"/>(<c:out value="${nl.noteDispatcherId}"/>)</td>
+												<td><a href="${pageContext.request.contextPath}/auth/student/note/noteReceiveOne/${nl.noteNo}"><c:out value="${nl.noteTitle}"/></a></td>
 												<td>
 													<c:if test="${nl.noteIsRead == 'Y'}">
 														읽음
@@ -90,7 +90,7 @@
 														!
 													</c:if>
 												</td>
-												<td>${nl.noteSendDate}</td>
+												<td><c:out value="${nl.noteSendDate}"/></td>
 											</tr>
 										</c:forEach>
 									</tbody>
