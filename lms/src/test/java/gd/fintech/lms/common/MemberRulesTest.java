@@ -1,9 +1,15 @@
 package gd.fintech.lms.common;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.regex.Pattern;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -51,5 +57,14 @@ class MemberRulesTest {
 	@Test
 	void 긴_이름은_거부() {
 		assertThatThrownBy(() -> MemberRules.checkName("가".repeat(51))).isInstanceOf(NoticeException.class);
+	}
+	
+	// 화면의 안내 문구와 검사가 서버 규칙(8~18자)과 어긋나지 않는지 확인
+	@ParameterizedTest
+	@ValueSource(strings = { "studentSignup", "teacherSignup", "managerSignup", "auth/student/mypage/mypageOne", "auth/teacher/mypage/mypageOne", "auth/manager/mypage/mypageOne" })
+	void 비밀번호_화면_안내(String view) throws IOException {
+		String jsp = Files.readString(Path.of("src/main/webapp/WEB-INF/view", view + ".jsp"));
+		assertThat(Pattern.compile("\\d+~\\d+자").matcher(jsp).results().map(r -> r.group())).isNotEmpty().containsOnly("8~18자");
+		assertThat(jsp).contains("[0-9a-zA-Z]{8,18}$/");
 	}
 }
