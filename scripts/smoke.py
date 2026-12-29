@@ -42,9 +42,7 @@ SKIP = re.compile(
 LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"'#]+)["']|location(?:\.href)?\s*=\s*["']([^"']+)["']""")
 PATTERN_LIMIT = 6
 # 업그레이드 전부터 있던 문제. 실패로 세지 않고 따로 표시한다
-KNOWN = [
-    (re.compile(r"/auth/manager/teacher/deleteTeacher/"), "프로필 사진이 있는 강사 탈퇴 : ManagerTeacherMapper.xml의 DELTE 오타"),
-]
+KNOWN = []
 
 results = []   # (구분, 메소드, URL, 상태, 문제)
 known_hits = []
