@@ -30,8 +30,9 @@
 				$('#idCheck').click(function() {
 					if ($('#accountId').val().replace(/(\s*)/g, "") != "") {
 						$.ajax({
-							url : '${pageContext.request.contextPath}/signup/accountIdCheck/'+$('#accountId').val(),
-							type : 'get',
+							url : '${pageContext.request.contextPath}/signup/accountIdCheck',
+							type : 'post',
+							data : { accountId : $('#accountId').val() },
 							success : function(data) {
 								if ($('#accountId').val().length < 4 || $('#accountId').val().length > 12) {
 									$('#accountId').focus();
@@ -68,8 +69,9 @@
 						} else {
 							
 							$.ajax({
-								url : '${pageContext.request.contextPath}/signup/emailCheck/'+$('#teacherEmail').val(),
-								type : 'get',
+								url : '${pageContext.request.contextPath}/signup/emailCheck',
+								type : 'post',
+								data : { email : $('#teacherEmail').val() },
 								success : function(data) {
 									$('#teacherEmailCheck').html('');
 									if ( data == "true" ) {

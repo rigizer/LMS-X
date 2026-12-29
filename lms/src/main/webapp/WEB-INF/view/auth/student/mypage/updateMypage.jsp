@@ -46,8 +46,9 @@
 						} else {
 							if ($('#studentEmail').val() != $('#originalStudentEmail').val()) {
 								$.ajax({
-									url : '${pageContext.request.contextPath}/signup/emailCheck/'+$('#studentEmail').val(),
-									type : 'get',
+									url : '${pageContext.request.contextPath}/signup/emailCheck',
+									type : 'post',
+									data : { email : $('#studentEmail').val() },
 									success : function(data) {
 										$('#studentEmailCheck').html('');
 										if ( data == "true" ) {

@@ -130,8 +130,9 @@
 				$('#phoneCheck').html('');
 			}
 			$.ajax({
-				url : '${pageContext.request.contextPath}/manager/forgotCheck/'+$('#email').val()+'/'+$('#name').val()+'/'+$('#phone').val(), 
-				type : 'get',
+				url : '${pageContext.request.contextPath}/manager/forgotCheck',
+				type : 'post',
+				data : { email : $('#email').val(), name : $('#name').val(), phone : $('#phone').val() },
 				success : function(data) {
 					if (data == "false" ){
 						$('#check').html('<span class="text-danger">입력한 정보가 없습니다. <br> 다시 확인해주세요.<span>');

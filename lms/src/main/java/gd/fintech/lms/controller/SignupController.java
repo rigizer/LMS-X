@@ -1,5 +1,6 @@
 package gd.fintech.lms.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import gd.fintech.lms.common.RequestLimiter;
 import gd.fintech.lms.service.SignupService;
 import gd.fintech.lms.vo.Account;
 import gd.fintech.lms.vo.ManagerQueue;
@@ -16,6 +18,7 @@ import gd.fintech.lms.vo.TeacherQueue;
 @Controller
 public class SignupController {
 	@Autowired private SignupService signupService;
+	@Autowired private RequestLimiter requestLimiter;
 	// 학생 회원가입
 	@GetMapping("/student/signup")
 	public String studentSignup(HttpSession session) {
@@ -38,7 +41,9 @@ public class SignupController {
 		return "studentSignup";
 	}
 	@PostMapping("/student/signup")
-	public String studentSignup(Account account, StudentQueue studentQueue) {
+	public String studentSignup(Account account, StudentQueue studentQueue, HttpServletRequest request) {
+		requestLimiter.checkSignup(request.getRemoteAddr());
+		
 		// 학생 회원가입 
 		// accountId를 가져와 studentQueue에 studentId에 값을 넣는다
 		studentQueue.setStudentId(account.getAccountId()); 
@@ -69,7 +74,9 @@ public class SignupController {
 		return "teacherSignup";
 	}
 	@PostMapping("/teacher/signup")
-	public String teacherSignUp(Account account, TeacherQueue teacherQueue) {
+	public String teacherSignUp(Account account, TeacherQueue teacherQueue, HttpServletRequest request) {
+		requestLimiter.checkSignup(request.getRemoteAddr());
+		
 		// 강사 회원가입
 		// accountId를 가져와 TeacherQueue에 teacherId에 값을 넣는다
 		teacherQueue.setTeacherId(account.getAccountId());
@@ -100,7 +107,9 @@ public class SignupController {
 		return "managerSignup";
 	}
 	@PostMapping("/manager/signup")
-	public String managerSignup(Account account, ManagerQueue managerQueue) {
+	public String managerSignup(Account account, ManagerQueue managerQueue, HttpServletRequest request) {
+		requestLimiter.checkSignup(request.getRemoteAddr());
+		
 		// 운영자 회원가입
 		// accountId를 가져와 managerQueue에 managerId에 값을 넣는다.
 		managerQueue.setManagerId(account.getAccountId());

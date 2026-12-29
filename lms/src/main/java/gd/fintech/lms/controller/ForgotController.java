@@ -12,6 +12,7 @@ import jakarta.mail.Session;
 import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import gd.fintech.lms.LoginSessions;
+import gd.fintech.lms.common.RequestLimiter;
 import gd.fintech.lms.service.ForgotService;
 import gd.fintech.lms.vo.Manager;
 import gd.fintech.lms.vo.Student;
@@ -33,6 +35,7 @@ import gd.fintech.lms.vo.Teacher;
 public class ForgotController {
 	@Autowired private ForgotService forgotService;
 	@Autowired private LoginSessions loginSessions;
+	@Autowired private RequestLimiter requestLimiter;
 	private static final Logger log = LoggerFactory.getLogger(ForgotController.class);
 	private static final SecureRandom RANDOM = new SecureRandom();
 	private static final int PASSWORD_LENGTH = 12;
@@ -113,7 +116,9 @@ public class ForgotController {
 	public String accountMailSend(@RequestParam(name="name") String name,
 								  @RequestParam(name="email") String email,
 								  @RequestParam(name="phone") String phone,
-								  @RequestParam(name="level") int level) {
+								  @RequestParam(name="level") int level,
+								  HttpServletRequest request) {
+		requestLimiter.checkForgotMail(request.getRemoteAddr());
 		
 		String accountId = null;
 		String accountName = null;
@@ -147,6 +152,8 @@ public class ForgotController {
 		if (accountId == null) {
 			return "redirect:/";
 		}
+		
+		requestLimiter.checkForgotAccount(accountId);
 		
 		// 메일을 보낸 뒤에만 비밀번호 변경
 		String pw = createPassword();

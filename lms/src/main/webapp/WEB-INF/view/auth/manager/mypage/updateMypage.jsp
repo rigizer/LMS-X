@@ -33,8 +33,9 @@
 					} else {
 						if ($('#managerEmail').val() != $('#originalManagerEmail').val()) {
 							$.ajax({
-								url : '${pageContext.request.contextPath}/signup/emailCheck/'+$('#managerEmail').val(),
-								type : 'get',
+								url : '${pageContext.request.contextPath}/signup/emailCheck',
+								type : 'post',
+								data : { email : $('#managerEmail').val() },
 								success : function(data) {
 									$('#managerEmailCheck').html("");
 									if ( data == "true" ) {

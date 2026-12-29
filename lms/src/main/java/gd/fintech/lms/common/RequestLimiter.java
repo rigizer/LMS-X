@@ -53,6 +53,31 @@ public class RequestLimiter {
 		entries.remove(key);
 	}
 	
+	// 비밀번호 찾기의 회원 정보 확인
+	public void checkForgot(String ip) {
+		check("forgotCheck:" + ip, 20, Duration.ofMinutes(10));
+	}
+	
+	// 비밀번호 찾기 요청
+	public void checkForgotMail(String ip) {
+		check("forgotMail:" + ip, 20, Duration.ofHours(1));
+	}
+	
+	// 같은 계정의 임시 비밀번호 발급
+	public void checkForgotAccount(String accountId) {
+		check("forgotAccount:" + accountId, 5, Duration.ofHours(1));
+	}
+	
+	// 아이디, 이메일 중복 확인 (강의실처럼 여러 명이 같은 IP를 쓰는 경우를 고려)
+	public void checkDuplicate(String ip) {
+		check("duplicate:" + ip, 100, Duration.ofMinutes(10));
+	}
+	
+	// 회원가입
+	public void checkSignup(String ip) {
+		check("signup:" + ip, 50, Duration.ofMinutes(10));
+	}
+	
 	// 횟수를 먼저 더하고, 제한을 넘으면 중단
 	public synchronized void check(String key, int max, Duration window) {
 		if (count(key) >= max) {
