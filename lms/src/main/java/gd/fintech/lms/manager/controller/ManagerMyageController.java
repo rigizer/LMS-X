@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.controller;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
@@ -53,11 +52,11 @@ public class ManagerMyageController {
 		return "auth/manager/mypage/updateMypage";
 	}
 	@PostMapping("/auth/manager/mypage/updateMypage")
-	public String updateMypage(ManagerForm managerForm, HttpSession session, HttpServletRequest request) {
+	public String updateMypage(ManagerForm managerForm, HttpSession session) {
 		// 수정 대상은 요청 값이 아니라 로그인한 계정
 		managerForm.setManagerId((String)session.getAttribute("loginId"));
 		
-		managerMypageService.updateManagerMypage(managerForm, request);
+		managerMypageService.updateManagerMypage(managerForm);
 		return "redirect:/auth/manager/mypage/mypageOne";
 	}
 	

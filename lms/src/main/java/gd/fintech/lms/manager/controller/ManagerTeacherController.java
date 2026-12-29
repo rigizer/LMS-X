@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -227,11 +226,11 @@ public class ManagerTeacherController {
 	
 	// 강사 탈퇴
 	@GetMapping("/auth/manager/teacher/deleteTeacher/{currentPage}/{accountId}")
-	public String deleteTeacherAll(HttpServletRequest request,
+	public String deleteTeacherAll(
 			@PathVariable(name="currentPage") int currentPage,
 			@PathVariable(name="accountId") String accountId) {
 		
-		managerTeacherService.deleteTeacherOneAll(accountId, request);
+		managerTeacherService.deleteTeacherOneAll(accountId);
 		
 		return "redirect:/auth/manager/teacher/teacherList/"+currentPage;
 	}

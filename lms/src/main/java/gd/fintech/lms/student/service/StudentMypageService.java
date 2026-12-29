@@ -1,11 +1,5 @@
 package gd.fintech.lms.student.service;
 
-import gd.fintech.lms.common.Access;
-import java.io.File;
-import java.util.UUID;
-
-import jakarta.servlet.http.HttpServletRequest;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import gd.fintech.lms.common.PathUtil;
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.student.mapper.StudentMypageMapper;
 import gd.fintech.lms.vo.License;
 import gd.fintech.lms.vo.MypageImage;
@@ -24,7 +19,7 @@ import gd.fintech.lms.vo.StudentForm;
 @Transactional
 public class StudentMypageService {
 	@Autowired StudentMypageMapper studentMypageMapper;
-	@Autowired private PathUtil pathUtil;
+	@Autowired private FileStore fileStore;
 	
 	private static final Logger log = LoggerFactory.getLogger(StudentMypageService.class);
 
@@ -42,7 +37,7 @@ public class StudentMypageService {
 		}
 		
 		// 학생 마이페이지 정보 수정
-		public void updatestudentMypage(StudentForm studentForm, HttpServletRequest request) {
+		public void updatestudentMypage(StudentForm studentForm) {
 			
 			Student student = new Student();
 			student.setStudentId(studentForm.getStudentId());
@@ -57,57 +52,27 @@ public class StudentMypageService {
 			log.debug(student.toString());
 			studentMypageMapper.updateStudentMypage(student);
 			
-			MypageImage mypageImage = new MypageImage();
-			
 			MultipartFile mf = studentForm.getStudentImage();
 			
 			// 입력한 첨부파일 이미지가 있다면
-			if(mf.getOriginalFilename().length() > 0) {
+			if (!FileStore.isEmpty(mf)) {
+				String accountId = studentForm.getStudentId();
+				FileStore.StoredFile storedFile = fileStore.saveImage("mypageImage", mf);
 				
-				
-				// 이미지 파일 조회
-				MypageImage mi = studentMypageMapper.selectMypageImage(studentForm.getStudentId());
-				
-				// 데이터베이스에 기존에 있던 이미지가 있으면 파일삭제
-				if(mi != null) {
-					// 이미지 경로 + 이미지 이름
-					File file = new File(pathUtil.PATH("mypageImage", request) + mi.getMypageImageUuid());
-					
-					// 이미지가 존재하는 경우
-					if (file.exists()) {
-						// 이미지 삭제
-						file.delete();
-					}
-					
-					// 데이터베이스의 이미지 파일 삭제
-					studentMypageMapper.deleteMypageImage(studentForm.getStudentId());
+				// 기존에 있던 이미지 삭제
+				MypageImage oldImage = studentMypageMapper.selectMypageImage(accountId);
+				if (oldImage != null) {
+					studentMypageMapper.deleteMypageImage(accountId);
+					fileStore.delete("mypageImage", oldImage.getMypageImageUuid());
 				}
 				
-				// 확장자 점 위치 확인
-				int p = mf.getOriginalFilename().lastIndexOf(".");
-				// 확장자를 잘라내어 소문자로 저장
-				String ext = mf.getOriginalFilename().substring(p).toLowerCase();
-				// 랜덤한 파일 이름을 생성
-				String imageName = UUID.randomUUID().toString().replace("-", "");
-				mypageImage.setAccountId(studentForm.getStudentId());
-				mypageImage.setMypageImageUuid(imageName+ext);
-				mypageImage.setMypageImageSize(mf.getSize());
-				mypageImage.setMypageImageOriginal(mf.getOriginalFilename());
-				mypageImage.setMypageImageType(mf.getContentType());
-				// 서버에 파일 저장
-				try {
-					// 파일을 지정된 경로에 저장
-					mf.transferTo(new File(pathUtil.PATH("mypageImage", request)+imageName+ext));
-				} catch (Exception e) {
-					// 디버깅 코드 출력
-					e.printStackTrace();
-					
-					// 트랜잭션 중단
-					throw new RuntimeException();
-				}
-				
-				log.debug(mypageImage.toString());
 				// 데이터베이스에 이미지정보 추가
+				MypageImage mypageImage = new MypageImage();
+				mypageImage.setAccountId(accountId);
+				mypageImage.setMypageImageUuid(storedFile.uuid());
+				mypageImage.setMypageImageSize(storedFile.size());
+				mypageImage.setMypageImageOriginal(storedFile.original());
+				mypageImage.setMypageImageType(storedFile.type());
 				studentMypageMapper.insertStudentMypageImage(mypageImage);
 			}
 		}

@@ -1,11 +1,8 @@
 package gd.fintech.lms.admin.service;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,7 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import gd.fintech.lms.admin.mapper.AdminManagerMapper;
-import gd.fintech.lms.common.PathUtil;
+import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.vo.Account;
 import gd.fintech.lms.vo.Manager;
 import gd.fintech.lms.vo.ManagerQueue;
@@ -24,7 +21,7 @@ import gd.fintech.lms.vo.MypageImage;
 @Transactional
 public class AdminManagerService {
 	@Autowired private AdminManagerMapper adminManagerMapper;
-	@Autowired private PathUtil pathUtil;
+	@Autowired private FileStore fileStore;
 	
 	private static final Logger log = LoggerFactory.getLogger(AdminManagerService.class);
 
@@ -87,7 +84,7 @@ public class AdminManagerService {
 	}
 	
 	// 계정 탈퇴
-	public void deleteManagerAll(String managerId, HttpServletRequest request) {
+	public void deleteManagerAll(String managerId) {
 			
 		Account account = new Account();
 		account.setAccountId(managerId);
@@ -98,17 +95,8 @@ public class AdminManagerService {
 		
 		// 데이터베이스에 기존에 있던 이미지가 있으면 파일삭제
 		if(mi != null) {
-			// 이미지 경로 + 이미지 이름
-			File file = new File(pathUtil.PATH("mypageImage", request) + mi.getMypageImageUuid());
-			
-			// 이미지가 존재하는 경우
-			if (file.exists()) {
-				// 이미지 삭제
-				file.delete();
-			}
-			
-			// 데이터베이스의 이미지 파일 삭제
 			adminManagerMapper.deleteManagerImage(managerId);
+			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
 		// 운영자 계정(탈퇴) 업데이트
 		adminManagerMapper.updateManagerAccount(account);

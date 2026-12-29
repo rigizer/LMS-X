@@ -1,17 +1,14 @@
 package gd.fintech.lms.manager.service;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import gd.fintech.lms.common.PathUtil;
+import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.manager.mapper.ManagerStudentMapper;
 import gd.fintech.lms.vo.Account;
 import gd.fintech.lms.vo.MypageImage;
@@ -22,7 +19,7 @@ import gd.fintech.lms.vo.StudentQueue;
 @Transactional
 public class ManagerStudentService {
 	@Autowired ManagerStudentMapper managerStudentMapper;
-	@Autowired private PathUtil pathUtil;
+	@Autowired private FileStore fileStore;
 	
 	// 학생 목록 페이징
 	public List<Student> getStudentListByPage(int beginRow, int rowPerPage, String searchText) {
@@ -91,7 +88,7 @@ public class ManagerStudentService {
 	}
 
 	// 학생 계정 탈퇴
-	public void deleteStudentAll(String studentId, HttpServletRequest request) {
+	public void deleteStudentAll(String studentId) {
 			
 		Account account = new Account();
 		account.setAccountId(studentId);
@@ -102,16 +99,8 @@ public class ManagerStudentService {
 		
 		// 데이터베이스에 기존에 있던 이미지가 있으면 파일삭제
 		if(mi != null) {
-			// 이미지 경로 + 이미지 이름
-			File file = new File(pathUtil.PATH("mypageImage", request) + mi.getMypageImageUuid());
-			
-			// 이미지가 존재하는 경우
-			if (file.exists()) {
-				// 이미지 삭제
-				file.delete();
-			}
-			// 데이터베이스의 이미지 파일 삭제
 			managerStudentMapper.deleteStudentImage(studentId);
+			fileStore.delete("mypageImage", mi.getMypageImageUuid());
 		}
 		// 학생 계정(탈퇴) 업데이트
 		managerStudentMapper.updateStudentAccount(account);

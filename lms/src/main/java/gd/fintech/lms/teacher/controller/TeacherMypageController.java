@@ -1,6 +1,5 @@
 package gd.fintech.lms.teacher.controller;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
@@ -53,13 +52,13 @@ public class TeacherMypageController {
 		return "auth/teacher/mypage/updateMypage";
 	}
 	@PostMapping("/auth/teacher/mypage/updateMypage")
-	public String updateMypage(TeacherForm teacherForm, HttpSession session, HttpServletRequest request) {
+	public String updateMypage(TeacherForm teacherForm, HttpSession session) {
 		// 수정 대상은 요청 값이 아니라 로그인한 계정
 		teacherForm.setTeacherId((String)session.getAttribute("loginId"));
 		
 		log.debug(teacherForm.toString());
 		
-		teacherMypageService.updateTeacherMypage(teacherForm, request);
+		teacherMypageService.updateTeacherMypage(teacherForm);
 		return "redirect:/auth/teacher/mypage/mypageOne";
 	}
 	
