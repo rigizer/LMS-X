@@ -461,6 +461,7 @@ CREATE TABLE `report_submit` (
   `report_submit_point` int(11) NOT NULL DEFAULT -1 COMMENT '-1 일 경우 채점을 안한 상태',
   `report_submit_feedback` text DEFAULT NULL,
   PRIMARY KEY (`report_submit_no`),
+  UNIQUE KEY `UK_report_submit_report_account` (`report_no`,`account_id`),
   KEY `FK_report_submit_account` (`account_id`),
   KEY `FK_report_submit_report` (`report_no`),
   CONSTRAINT `FK_report_submit_account` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),

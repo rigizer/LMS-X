@@ -205,6 +205,23 @@ def submits(student, teacher):
     student.post(x, {"multiplechoiceNo": 1, "lectureNo": 1, "answerSelect": 1})
 
 
+def first_submits(student):
+    print("과제 첫 제출")
+    s, codes, wrong = "/auth/student/lecture/1/report", [], False
+    form = {"lectureNo": 1, "reportNo": 2, "reportSubmitTitle": TAG, "reportSubmitContent": "점검"}
+    for _ in range(ROUNDS):
+        found = together([upload(student, f"{s}/insertReport", form, "reportSubmitFileList")] * (THREADS // 2))
+        files = set(re.findall(r"/resource/reportSubmitFile/([0-9a-f]{32}\.\w+)", student.text(f"{s}/reportOne/2")))
+        codes += found
+        if found.count(302) != 1 or found.count(409) != len(found) - 1 or len(files) != 1:
+            wrong = True
+            break
+        no = re.search(r'name="reportSubmitNo"[^>]*value="(\d+)"', student.text(f"{s}/updateReport/2"))[1]
+        student.post(f"{s}/2/deleteReport/{no}")
+    report("과제 첫 제출", codes)
+    check("동시", "과제는 한 번만 제출", not wrong, "응답이나 첨부파일이 한 건이 아님")
+
+
 def deletes(s1, s2, teacher, manager):
     """글과 첨부파일을 함께 잠그는 요청이 겹쳐도 교착 상태가 되지 않는지 확인한다."""
     print("수정, 내려받기와 삭제")
@@ -319,6 +336,7 @@ def main():
     questions(s1, s2, teacher, manager)
     archives(s1, teacher)
     submits(s2, teacher)
+    first_submits(s1)
     deletes(s1, s2, teacher, manager)
     answers(teacher)
     approvals(manager)

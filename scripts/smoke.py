@@ -544,6 +544,7 @@ def write_flow(clients, admin_id, password, state):
     s = "/auth/student/lecture/1/report"
     student.post(f"/auth/student/lecture/report/checkReportSubmitDate/{rn}")
     student.post(f"{s}/insertReport", {"lectureNo": 1, "reportNo": rn, "reportSubmitTitle": tag, "reportSubmitContent": "점검"}, [("reportSubmitFileList", "과제.zip", sample, "application/zip")])
+    rejected(student, "같은 과제 다시 제출", "POST", f"{s}/insertReport", 409, {"lectureNo": 1, "reportNo": rn, "reportSubmitTitle": tag, "reportSubmitContent": "점검"})
     file4 = download(student, "과제 첨부", f"{s}/reportOne/{rn}", "reportSubmitFile", sample)
     student.post(f"/auth/student/lecture/report/reportSubmitFileCount/{file4}")
     sub = re.search(r'name="reportSubmitNo"[^>]*value="(\d+)"', student.text(f"{s}/updateReport/{rn}"))
