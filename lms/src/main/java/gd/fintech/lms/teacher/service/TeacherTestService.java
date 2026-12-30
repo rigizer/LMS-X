@@ -131,6 +131,7 @@ public class TeacherTestService {
 	}
 	
 	// 객관식 문제 추가
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void insertMultiplechoice(MultiplechoiceForm multiplechoiceForm) {
 		Multiplechoice multiplechoice = new Multiplechoice();
 		MultiplechoiceExample multiplechoiceExample = new MultiplechoiceExample();
@@ -140,8 +141,8 @@ public class TeacherTestService {
 		multiplechoice.setMultiplechoiceAnswer(multiplechoiceForm.getMultiplechoiceAnswer());
 		multiplechoice.setMultiplechoiceScore(multiplechoiceForm.getMultiplechoiceScore());
 		multiplechoice.setLectureNo(multiplechoiceForm.getLectureNo());
-		// 객관식 문제 번호 자동으로 추가
-		multiplechoice.setMultiplechoiceId(teacherTestMapper.selectMultiplechoiceListCount(multiplechoiceForm.getLectureNo()) + 1);
+		// 객관식 문제 번호 자동으로 추가 (삭제하면서 번호를 다시 매기는 동안에는 기다림)
+		multiplechoice.setMultiplechoiceId(teacherTestMapper.selectMultiplechoiceNoList(multiplechoiceForm.getLectureNo()).size() + 1);
 		teacherTestMapper.insertMultiplechoice(multiplechoice);
 		
 		// 객관식 문제 보기 수정
