@@ -43,6 +43,14 @@
 				        },
 						options: {
 							responsive: true,
+							scales: {
+								xAxes: [{
+									// 좁은 화면에서 마지막 점이 잘리지 않게 점 반지름만큼 오른쪽 여백을 둠
+									afterFit: function(scale) {
+										scale.paddingRight = Math.max(scale.paddingRight, 20);
+									}
+								}]
+							},
 							title: {
 								display: true,
 								text: '별점'

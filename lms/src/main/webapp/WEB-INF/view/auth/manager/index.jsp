@@ -54,6 +54,10 @@
 						},
 						options: {
 							responsive: true,
+							// 가장자리 점의 원이 잘리지 않게 여백을 둠
+							layout: {
+								padding: { top: 3, right: 17 }
+							},
 							legend: {
 								position: 'bottom',
 							},

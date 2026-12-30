@@ -512,7 +512,7 @@
 									<!-- 비밀번호 확인 -->
 									<div class="btn-wrapper text-center mt-3">
 										<div class="input-group input-group-alternative">
-											<span class="text-primary" style="margin: auto; width: 80px;">비밀번호 확인</span>
+											<span class="text-primary" style="margin: auto; width: 80px;">비밀번호 <br>확인</span>
 											<input type="password" class="form-control" id="studentPw2" placeholder="  한번 더 비밀번호를 입력하세요">
 										</div>
 										<div id="studentPwCheck"></div>
