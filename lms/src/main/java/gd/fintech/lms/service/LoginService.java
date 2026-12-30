@@ -1,5 +1,7 @@
 package gd.fintech.lms.service;
 
+import java.util.List;
+
 import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.LoginAttemptLimiter;
@@ -117,7 +119,10 @@ public class LoginService {
 	}
 	
 	// 6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환
+	// 로그인 기록을 잠그면 로그인과 교착 상태가 되므로 대상을 잠금 없이 조회한 뒤 계정만 갱신
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public int updateDormantAccount() {
-		return loginMapper.updateDormantAccount();
+		List<String> accountIdList = loginMapper.selectDormantAccountIdList();
+		return accountIdList.isEmpty() ? 0 : loginMapper.updateDormantAccount(accountIdList);
 	}
 }

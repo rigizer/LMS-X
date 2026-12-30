@@ -1,5 +1,7 @@
 package gd.fintech.lms.mapper;
 
+import java.util.List;
+
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -45,6 +47,9 @@ public interface LoginMapper {
 	// 안읽은 수신 쪽지 개수
 	public int selectNoteReceiveCount(String accountId);
 	
-	// 6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환
-	public int updateDormantAccount();
+	// 6개월 이상 로그인 하지 않은 계정 목록
+	public List<String> selectDormantAccountIdList();
+	
+	// 휴면계정 전환
+	public int updateDormantAccount(@Param("accountIdList") List<String> accountIdList);
 }
