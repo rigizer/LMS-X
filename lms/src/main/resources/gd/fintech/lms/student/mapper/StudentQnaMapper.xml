@@ -170,4 +170,15 @@
 			question_no = #{questionNo} AND
 			question_password = #{oldPassword}
 	</update>
+	
+	<!-- 삭제할 질문을 잠그고 조회 -->
+	<select id="selectQuestionNoForUpdate" resultType="Integer">
+		SELECT
+			question_no
+		FROM
+			question
+		WHERE
+			question_no = #{questionNo}
+		FOR UPDATE
+	</select>
 </mapper>

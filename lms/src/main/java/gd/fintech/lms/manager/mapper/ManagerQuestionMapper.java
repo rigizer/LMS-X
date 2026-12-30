@@ -23,4 +23,7 @@ public interface ManagerQuestionMapper {
 	
 	// 질문 게시판 조회수 증가
 	int updateManagerQuestionCount(int questionNo);
+	
+	// 삭제할 질문을 잠그고 조회
+	Integer selectQuestionNoForUpdate(int questionNo);
 }

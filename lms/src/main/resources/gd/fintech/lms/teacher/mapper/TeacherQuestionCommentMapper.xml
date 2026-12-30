@@ -100,4 +100,16 @@
 			question_no = #{questionNo} AND
 			lecture_no = #{lectureNo}
 	</select>
+	
+	<!-- 해당 강좌의 질문을 잠그고 조회 -->
+	<select id="selectQuestionNoForUpdate" resultType="Integer">
+		SELECT
+			question_no
+		FROM
+			question
+		WHERE
+			question_no = #{questionNo} AND
+			lecture_no = #{lectureNo}
+		FOR UPDATE
+	</select>
 </mapper>

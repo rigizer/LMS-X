@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -41,6 +42,8 @@ public class ManagerQuestionService {
 	
 	// 질문 게시판 삭제
 	public void deleteManagerQuestion(int questionNo) {
+		// 삭제하는 동안 첨부파일이 추가되지 않도록 질문을 먼저 잠금
+		Access.found(managerQuestionMapper.selectQuestionNoForUpdate(questionNo));
 		
 		List<String> questionFileList = managerQuestionFileMapper.selectManagerQuestionFileNameList(questionNo);
 		
@@ -66,6 +69,7 @@ public class ManagerQuestionService {
 	}
 	
 	// 질문 첨부파일 다운로드 횟수 증가
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public int updateQuestionFileCount(String uuid, int lectureNo) {
 		Access.changed(managerQuestionFileMapper.updateQuestionFileCount(uuid, lectureNo));
 		return managerQuestionFileMapper.selectQuestionFileCount(uuid);

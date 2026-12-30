@@ -50,12 +50,16 @@ public class TeacherQuestionCommentService {
 	
 	// 질문 게시판에 있는 댓글 삭제
 	// 댓글 고유 번호(questionCommentNo) 사용
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void deleteTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
+		// 질문 삭제와 같은 순서로 질문을 먼저 잠금
+		Access.found(teacherQuestionCommentMapper.selectQuestionNoForUpdate(questionComment.getQuestionNo(), lectureNo));
 		Access.changed(teacherQuestionCommentMapper.deleteQuestionComment(questionComment, lectureNo));
 	}
 	
 	// 댓글 수정
 	// QuestionComment 객체에 담긴 데이터 수정
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void updateTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
 		Access.changed(teacherQuestionCommentMapper.updateTeacherQuestionComment(questionComment, lectureNo));
 	}
