@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="gd.fintech.lms.manager.mapper.ManagerLectureArchiveFileMapper">
-	<!-- 자료 첨부파일 목록 -->
+	<!-- 삭제할 자료 첨부파일 목록 (삭제하는 동안 바뀌지 않도록 잠금) -->
 	<select id="selectManagerLectureArchiveFileList" parameterType="int" resultType="String">
 		SELECT
 			lecture_archive_file_uuid
@@ -9,6 +9,7 @@
 			lecture_archive_file
 		WHERE
 			lecture_archive_no = #{archiveNo}
+		FOR UPDATE
 	</select>
 	
 	<!-- 자료 첨부파일 입력 -->

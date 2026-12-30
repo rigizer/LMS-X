@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -29,6 +30,7 @@ public class StudentReportService {
 	private final FileStore fileStore;
 	
 	// 과제 제출 (입력)
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void insertReportSubmit(ReportSubmitForm reportSubmitForm, int lectureNo) {
 		checkSubmitPeriod(reportSubmitForm.getReportNo(), lectureNo);
 		
@@ -99,6 +101,7 @@ public class StudentReportService {
 	}
 	
 	// 과제 제출 수정
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void updateReportSubmit(ReportSubmitForm reportSubmitForm, int lectureNo) {
 		checkSubmitPeriod(reportSubmitForm.getReportNo(), lectureNo);
 		
@@ -116,6 +119,7 @@ public class StudentReportService {
 	}
 	
 	// 과제 제출 삭제하기
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void deleteReportSubmit(int reportSubmitNo, int reportNo, int lectureNo, String accountId) {
 		checkSubmitPeriod(reportNo, lectureNo);
 		
@@ -124,6 +128,9 @@ public class StudentReportService {
 		reportSubmit.setReportNo(reportNo);
 		reportSubmit.setAccountId(accountId);
 		Access.check(Access.found(selectReportSubmitOne(reportSubmit)).getReportSubmitNo() == reportSubmitNo);
+		
+		// 삭제하는 동안 첨부파일이 추가되지 않도록 잠금
+		Access.found(studentReportMapper.selectReportSubmitNoForUpdate(reportSubmitNo, accountId));
 		
 		// DB 삭제
 		List<String> fileNameList= studentReportFileMapper.selectReportSubmitFileName(reportSubmitNo);

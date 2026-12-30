@@ -1,5 +1,7 @@
 package gd.fintech.lms.mapper;
 
+import java.util.List;
+
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -14,6 +16,9 @@ import gd.fintech.lms.vo.Teacher;
 public interface LoginMapper {
 	// 로그인 계정 조회
 	public Account selectLoginAccount(String accountId);
+	
+	// 로그인 계정을 잠그고 조회
+	public Account selectLoginAccountForUpdate(String accountId);
 	
 	// 기존 방식으로 저장된 비밀번호를 새 방식으로 변경
 	public int updateAccountPwHash(@Param("accountId") String accountId, @Param("oldHash") String oldHash, @Param("newHash") String newHash);
@@ -42,6 +47,9 @@ public interface LoginMapper {
 	// 안읽은 수신 쪽지 개수
 	public int selectNoteReceiveCount(String accountId);
 	
-	// 6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환
-	public int updateDormantAccount();
+	// 6개월 이상 로그인 하지 않은 계정 목록
+	public List<String> selectDormantAccountIdList();
+	
+	// 휴면계정 전환 (그 사이 로그인한 계정은 제외)
+	public int updateDormantAccount(String accountId);
 }

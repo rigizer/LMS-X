@@ -5,6 +5,7 @@ import java.time.Duration;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -17,7 +18,8 @@ import gd.fintech.lms.common.RequestLimiter;
 import gd.fintech.lms.student.restmapper.StudentQnaRestMapper;
 
 @Service
-@Transactional
+// 횟수 증가가 질문 행을 잠그지 않도록 READ_COMMITTED로 실행
+@Transactional(isolation = Isolation.READ_COMMITTED)
 @RequiredArgsConstructor
 public class StudentQnaRestService {
 	private static final Duration WINDOW = Duration.ofMinutes(10);
@@ -29,6 +31,10 @@ public class StudentQnaRestService {
 	
 	// 본인 질문의 첨부파일 한개만 삭제
 	public int deleteStudentQnaFileOne(String questionFileUuid, String accountId) {
+		// 질문 삭제와 같은 순서로 질문을 먼저 잠금
+		// 한 문장으로 합치면 잠금을 기다리는 사이 바뀐 행에서 1020 오류가 나므로 번호를 따로 조회
+		int questionNo = Access.found(studentQnaRestMapper.selectQuestionNoByFile(questionFileUuid));
+		Access.found(studentQnaRestMapper.selectQuestionNoForUpdate(questionNo, accountId));
 		int rows = studentQnaRestMapper.deleteQnaFileOne(questionFileUuid, accountId);
 		Access.changed(rows);
 		fileStore.delete("questionFile", questionFileUuid);

@@ -15,7 +15,7 @@ public interface ManagerLmsNoticeMapper {
 	public int selectLmsNoticeListCount();
 	
 	// 공지사항 조회수 증가
-	public int updateLmsNoticeOneCount(LmsNotice lmsNotice);
+	public int updateLmsNoticeOneCount(int lmsNoticeNo);
 	
 	// 공지사항 상세보기
 	public LmsNotice selectLmsNoticeOne(int lmsNoticeNo);

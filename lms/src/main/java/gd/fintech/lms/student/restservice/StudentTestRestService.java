@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ import gd.fintech.lms.student.restmapper.StudentTestRestMapper;
 import gd.fintech.lms.vo.Answersheet;
 
 @Service
-@Transactional
+@Transactional(isolation = Isolation.READ_COMMITTED)
 @RequiredArgsConstructor
 public class StudentTestRestService {
 	private final StudentTestRestMapper studentTestRestMapper;
@@ -46,6 +47,8 @@ public class StudentTestRestService {
 	
 	// 응시 기간과 수강 여부를 확인하고, 강좌 번호는 요청 값이 아니라 문제의 강좌로 지정
 	private void setAnswerableLecture(Answersheet answersheet) {
+		// 문제 삭제와 같은 순서로 문제를 먼저 잠금 (삭제된 문제이면 아래에서 403)
+		studentTestRestMapper.selectMultiplechoiceNoForShare(answersheet.getMultiplechoiceNo());
 		Integer lectureNo = studentTestRestMapper.selectAnswerableLectureNo(answersheet.getMultiplechoiceNo(), answersheet.getAccountId());
 		if (lectureNo == null) {
 			throw new NoticeException(HttpStatus.FORBIDDEN, "평가 기간이 아닙니다.");

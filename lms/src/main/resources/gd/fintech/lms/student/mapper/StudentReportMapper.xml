@@ -154,4 +154,16 @@
 			report_submit_no = #{reportSubmitNo} AND
 			account_id = #{accountId}
 	</delete>
+	
+	<!-- 삭제할 과제를 잠그고 조회 -->
+	<select id="selectReportSubmitNoForUpdate" resultType="Integer">
+		SELECT
+			report_submit_no
+		FROM
+			report_submit
+		WHERE
+			report_submit_no = #{reportSubmitNo} AND
+			account_id = #{accountId}
+		FOR UPDATE
+	</select>
 </mapper>

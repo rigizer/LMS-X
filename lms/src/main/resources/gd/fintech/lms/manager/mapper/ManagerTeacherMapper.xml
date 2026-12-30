@@ -211,6 +211,7 @@
 			teacher_queue
 		WHERE
 			teacher_id = #{accountId}
+		FOR UPDATE
 	</select>
 	
 	<!-- 강사 테이블 추가 -->

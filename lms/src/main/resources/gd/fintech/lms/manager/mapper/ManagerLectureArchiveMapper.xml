@@ -87,6 +87,16 @@
 			lecture_archive_no = #{lectureArchiveNo}
 	</update>
 	
+	<!-- 삭제할 자료를 잠그고 조회 -->
+	<select id="selectLectureArchiveNoForUpdate" parameterType="int" resultType="Integer">
+		SELECT
+			lecture_archive_no
+		FROM
+			lecture_archive
+		WHERE
+			lecture_archive_no = #{archiveNo}
+		FOR UPDATE
+	</select>
 	<!-- 자료 삭제 -->
   	<delete id="deleteManagerLectureArchive" parameterType="int">
 		DELETE FROM

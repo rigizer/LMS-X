@@ -56,4 +56,26 @@
 					cr.class_registration_state IN ('수강중', '수료', '과락')
 			)
 	</select>
+	
+	<!-- 첨부파일이 있는 질문 번호 -->
+	<select id="selectQuestionNoByFile" parameterType="String" resultType="Integer">
+		SELECT
+			question_no
+		FROM
+			question_file
+		WHERE
+			question_file_uuid = #{questionFileUuid}
+	</select>
+	
+	<!-- 첨부파일이 있는 본인 질문을 잠그고 조회 -->
+	<select id="selectQuestionNoForUpdate" resultType="Integer">
+		SELECT
+			question_no
+		FROM
+			question
+		WHERE
+			question_no = #{questionNo} AND
+			account_id = #{accountId}
+		FOR UPDATE
+	</select>
 </mapper>

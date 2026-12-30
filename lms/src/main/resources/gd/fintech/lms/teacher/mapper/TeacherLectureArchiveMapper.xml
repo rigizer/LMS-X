@@ -134,4 +134,16 @@
 			lecture_archive_no = #{archiveNo} AND
 			lecture_no = #{lectureNo}
 	</delete>
+	
+	<!-- 삭제할 자료를 잠그고 조회 -->
+	<select id="selectLectureArchiveNoForUpdate" resultType="Integer">
+		SELECT
+			lecture_archive_no
+		FROM
+			lecture_archive
+		WHERE
+			lecture_archive_no = #{archiveNo} AND
+			lecture_no = #{lectureNo}
+		FOR UPDATE
+	</select>
 </mapper>
