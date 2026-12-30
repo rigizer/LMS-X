@@ -184,13 +184,13 @@ def submits(student, teacher):
     student.post(x, {"multiplechoiceNo": 1, "lectureNo": 1, "answerSelect": 1})
 
 
-def deletes(s1, s2, teacher):
+def deletes(s1, s2, teacher, manager):
     """글과 첨부파일을 함께 잠그는 요청이 겹쳐도 교착 상태가 되지 않는지 확인한다."""
     print("수정, 내려받기와 삭제")
     files = lambda name: [(name, f"{n}.txt", b"extra", "text/plain") for n in range(3)]
     s, q, t = "/auth/student/lecture/1/report", "/auth/student/lecture/1/qna", "/auth/teacher/lecture/1/archive"
     saved = lambda client, path, folder: sorted(set(re.findall(rf"/resource/{folder}/([0-9a-f]{{32}}\.\w+)", client.text(path))))[:3]
-    codes, left = {"과제": [], "질문": [], "강좌 자료": []}, 0
+    codes, left = {"과제": [], "질문": [], "강좌 자료": [], "운영자의 강좌 자료": []}, 0
 
     def run(name, client, folder, uuids, jobs):
         nonlocal left
@@ -229,6 +229,16 @@ def deletes(s1, s2, teacher):
             + [send(teacher, f"{t}/deleteArchiveFileOne/{uuids[0]}")] * 2
             + [upload(teacher, f"{t}/updateArchive", {**form, "lectureArchiveNo": no}, "lectureArchiveFileList")] * 3
             + [send(teacher, f"{t}/deleteArchive/{no}")])
+
+        teacher.post(f"{t}/insertArchive", form, files("lectureArchiveFileList"))
+        no = teacher.newest(f"{t}/archiveList/1", r"archiveOne/(\d+)")
+        uuids = saved(teacher, f"{t}/archiveOne/{no}", "archiveFile")
+        run("운영자의 강좌 자료", teacher, "archiveFile", uuids,
+            [send(manager, f"/auth/manager/lecture/1/archive/archiveFileCount/{u}") for u in uuids] * 2
+            + [send(teacher, f"{t}/deleteArchiveFileOne/{uuids[0]}")]
+            + [upload(teacher, f"{t}/updateArchive", {**form, "lectureArchiveNo": no}, "lectureArchiveFileList")] * 4
+            + [send(teacher, f"{t}/deleteArchive/{no}")]
+            + [send(manager, f"/auth/manager/lecture/1/archive/archiveOne/deleteArchive/{no}")] * 2)
     for name, found in codes.items():
         report(f"{name} 수정, 내려받기와 삭제", found)
     check("동시", "글을 삭제하면 첨부파일도 삭제", not left, f"파일이 남은 글 {left}건")
@@ -263,7 +273,7 @@ def main():
     questions(s1, s2, teacher, manager)
     archives(s1, teacher)
     submits(s2, teacher)
-    deletes(s1, s2, teacher)
+    deletes(s1, s2, teacher, manager)
     answers(teacher)
 
     failed = [r for r in smoke.results if r[4]]
