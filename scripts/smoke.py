@@ -662,9 +662,15 @@ def write_flow(clients, admin_id, password, state):
     qn = student.newest(f"{q}/qnaList/1", r"qnaOne/(\d+)")
     student.post(f"{q}/qnaOne/{qn}/insertStduentQuestionComment", {"questionNo": qn, "questionCommentContent": tag})
     mq = "/auth/manager/lecture/1/question"
-    for cno in set(re.findall(r"deleteQuestionComment/(\d+)", manager.text(f"{mq}/questionOne/{qn}/1"))):
-        manager.post(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
+    cno = manager.newest(f"{mq}/questionOne/{qn}/1", r"deleteQuestionComment/(\d+)")
+    manager.post(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
+    # 댓글이 달린 질문은 학생이 삭제할 수 없고, 운영자가 삭제하면 댓글과 첨부파일도 함께 삭제된다
+    teacher.post(f"/auth/teacher/lecture/1/question/questionOne/{qn}/insertTeacherQuestionComment", {"questionNo": qn, "questionCommentContent": tag})
+    rejected(student, "댓글이 달린 질문 삭제", "POST", f"{q}/deleteQuestion/{qn}", 409, {})
+    file5 = re.search(r"/resource/questionFile/([0-9a-f]{32}\.\w+)", student.text(f"{q}/qnaOne/{qn}/1"))[1]
     manager.post(f"{mq}/deleteQuestion/{qn}")
+    gone(student, "댓글이 달린 질문", f"{q}/qnaOne/{qn}/1")
+    gone(student, "댓글이 달린 질문의 첨부 파일", f"/resource/questionFile/{file5}")
     teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강은정", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "삭제.txt", b"extra", "text/plain")])
     ar = teacher.newest(f"{t}/archive/archiveList/1", r"archiveOne/(\d+)")
