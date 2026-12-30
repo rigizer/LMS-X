@@ -68,7 +68,7 @@
 															<span aria-hidden="true">&times;</span>
 														</button>
 													</div>
-													<div class="modal-body">정원이 초과된 강좌입니다.</div>
+													<div class="modal-body">정원이 찬 강좌이므로 승인할 수 없습니다.</div>
 													<div class="modal-footer">
 														<button type="button" class="btn btn-secondary" data-dismiss="modal">닫기</button>
 													</div>

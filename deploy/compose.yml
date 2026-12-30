@@ -1,0 +1,58 @@
+# 릴리스의 lms.jar를 실행 중인 MariaDB에 연결하는 구성 (auto-deploy.sh에서 사용)
+name: lms
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  app:
+    image: eclipse-temurin:25.0.5.1_2-jre-noble
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    working_dir: /app
+    entrypoint: ["java", "-jar", "/app/lms.jar"]
+    environment:
+      TZ: ${TZ:-Asia/Seoul}
+      UPLOAD_DIR: /data/uploads
+      DB_HOST: ${DB_HOST:?DB_HOST 값이 필요합니다}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-lms}
+      DB_USERNAME: ${DB_USERNAME:-lms}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD 값이 필요합니다}
+      APP_CONTEXT_PATH: ${APP_CONTEXT_PATH:-/lms}
+      APP_FORWARD_HEADERS: ${APP_FORWARD_HEADERS:-none}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
+      APP_SWAGGER_ENABLED: ${APP_SWAGGER_ENABLED:-false}
+      APP_SWAGGER_ADMIN_ONLY: ${APP_SWAGGER_ADMIN_ONLY:-true}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_LOG_LEVEL: ${APP_LOG_LEVEL:-info}
+      UPLOAD_MAX_FILE_SIZE: ${UPLOAD_MAX_FILE_SIZE:-10MB}
+      UPLOAD_MAX_REQUEST_SIZE: ${UPLOAD_MAX_REQUEST_SIZE:-50MB}
+      LMS_MAIL_HOST: ${LMS_MAIL_HOST:-smtp.gmail.com}
+      LMS_MAIL_PORT: ${LMS_MAIL_PORT:-587}
+      LMS_MAIL_USERNAME: ${LMS_MAIL_USERNAME:-}
+      LMS_MAIL_PASSWORD: ${LMS_MAIL_PASSWORD:-}
+      LMS_MAIL_FROM: ${LMS_MAIL_FROM:-${LMS_MAIL_USERNAME:-}}
+      LMS_MAIL_FROM_NAME: ${LMS_MAIL_FROM_NAME:-LMSX관리자}
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8080}:8080"
+    volumes:
+      - ./releases/${LMS_RELEASE:?LMS_RELEASE 값이 필요합니다}/lms.jar:/app/lms.jar:ro
+      - ./uploads:/data/uploads
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET %s/login HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' \"$$APP_CONTEXT_PATH\" >&3 && head -n 1 <&3 | grep -q ' 200'"]
+      interval: 10s
+      timeout: 5s
+      start_period: 180s
+      retries: 6
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      - db
+
+networks:
+  db:
+    name: ${DB_NETWORK:?DB_NETWORK 값이 필요합니다}
+    external: true

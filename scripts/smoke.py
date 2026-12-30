@@ -287,6 +287,14 @@ def read_only(clients, admin_id):
             ("/student/forgotCheck", {"email": "student01@example.com", "name": "없는사람", "phone": "010-0000-1001"}, b"false")]:
         _, data = guest.post(path, fields)
         check("비로그인", f"{path} 응답", data == answer, data.decode("utf-8", "replace")[:50])
+    # 주소 검색은 두 글자부터 가능하고, 와일드카드나 부번만 지정해도 전체를 조회하지 않는다
+    for street in ["대", "%20대%20", "%25"]:
+        res, data = guest.raw("GET", f"{CTX}/signup/address/{street}/null/null", headers={"X-Requested-With": "XMLHttpRequest"})
+        check("비로그인", f"주소 검색 두 글자 미만 거부 ({urllib.parse.unquote(street)})",
+              res.status == 400 and data.decode("utf-8", "replace") == "도로명을 두 글자 이상 입력해 주세요.", f"{res.status}")
+    for path in ["%25%25/null/null", "__/null/null", "없는도로명/null/1"]:
+        _, data = guest.get(f"/signup/address/{path}")
+        check("비로그인", f"주소 검색 결과 없음 ({urllib.parse.unquote(path)})", data == b"[]", f"{len(data)}바이트")
     # 일치하는 회원이 없으면 메일을 보내지 않고 처음 화면으로 이동
     guest.post("/forgotIdAndPassword", {"email": "none@example.com", "name": "없는사람", "phone": "010-0000-0000", "level": 1})
     # 업로드 파일은 로그인한 사용자만 볼 수 있다
@@ -454,6 +462,14 @@ def write_flow(clients, admin_id, password, state):
     joined["s"].post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
     manager.post(f"/auth/manager/lecture/{lec}/updateStudentClassState/{acc}sa/수강중")
     listed(joined["s"], "수강 승인", f"/auth/student/lecture/classOne/{lec}", "수강중")
+    # 정원이 차면 신청은 대기로 받고 승인은 거부한다
+    manager.post(f"/auth/manager/lecture/updateLecture/{lec}", {**lecture, "lectureNo": lec, "lectureTotal": 1})
+    waiting = Client("학생")
+    waiting.login("student02", password, 1)
+    waiting.post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
+    rejected(manager, "정원이 찬 강좌 승인", "POST", f"/auth/manager/lecture/{lec}/updateStudentClassState/student02/수강중", 409, {})
+    listed(waiting, "정원이 찬 강좌 신청 대기", f"/auth/student/lecture/classOne/{lec}", "대기")
+    manager.post(f"/auth/manager/lecture/updateLecture/{lec}", {**lecture, "lectureNo": lec, "lectureTotal": 12})
     review = re.search(r'name="classRegistrationNo"[^>]*value="(\d+)"', student.text("/auth/student/lecture/classOne/4"))
     if check("학생", "수강 후기 화면", bool(review)):
         student.post("/auth/student/lecture/updateClassReview", {"classRegistrationNo": review[1], "lectureNo": 4, "classRegistrationPoint": 5, "classRegistrationReview": tag})

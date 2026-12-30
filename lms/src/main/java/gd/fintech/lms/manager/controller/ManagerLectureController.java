@@ -1,6 +1,5 @@
 package gd.fintech.lms.manager.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -202,12 +201,11 @@ public class ManagerLectureController {
 		// 대기중인 신청의 승인, 거절만 가능
 		Access.check("수강중".equals(state) || "취소".equals(state));
 		
-		Map<String, Object> map = new HashMap<>();
-		map.put("lectureNo", lectureNo);
-		map.put("accountId", accountId);
-		map.put("state", state);
-		
-		Access.changed(managerLectureService.updateClassRegistrationState(map));
+		if ("수강중".equals(state)) {
+			managerLectureService.approveClassRegistration(lectureNo, accountId);
+		} else {
+			managerLectureService.rejectClassRegistration(lectureNo, accountId);
+		}
 		
 		return "redirect:/auth/manager/lecture/" + lectureNo + "/studentManagement";
 	}
