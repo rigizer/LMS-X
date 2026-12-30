@@ -126,7 +126,7 @@
 				
 				$('#check').click(function() {
 					$('#addressCheck').html("");
-					if ($('#street').val().replace(/(\s*)/g, "").length > 1) {
+					if ($('#street').val().trim().split(/\s+/)[0].length > 1) {
 						$('#addressWait').html("(잠시만 기다려 주세요...)");
 						let street = null;
 						let building1 = null;
@@ -167,14 +167,19 @@
 							street = trimStreet;
 						}
 						$.ajax({
-							url : '${pageContext.request.contextPath}/signup/address/' + street + '/' + building1 + '/' + building2,
+							url : '${pageContext.request.contextPath}/signup/address/' + encodeURIComponent(street) + '/' + encodeURIComponent(building1) + '/' + encodeURIComponent(building2),
 							type :'get',
-							success : function(data) {
+							success : function(data, status, xhr) {
 								$('#selectAddress').html("");
 
 								// 데이터가 없으면
 								if (data.length == 0) {
 									$('#selectAddress').html("등록된 주소가 없습니다.");
+								}
+								
+								// 결과가 많아 일부만 받았으면
+								if (xhr.getResponseHeader('X-Address-More')) {
+									$('#selectAddress').html('<span class="text-danger">결과가 많아 일부만 표시합니다. 도로명을 더 자세히 입력하거나 건물번호를 함께 입력해 주세요. (예: 세종대로 110)</span>');
 								}
 								
 								for (i = 0; i < data.length; i++) {
@@ -198,10 +203,16 @@
 									$('#studentAddressSub').focus();
 								});
 							
+							},
+							error : function(xhr) {
+								$('#addressWait').html('');
+								$('#selectAddress').html($('<span class="text-danger">').text(xhr.getResponseHeader('X-Notice') ? xhr.responseText : '주소를 검색하지 못했습니다. 잠시 후 다시 시도해 주세요.'));
 							}	
 
 						});
 
+					} else {
+						$('#selectAddress').html('<span class="text-danger">도로명을 두 글자 이상 입력해 주세요.</span>');
 					}
 				});
 				

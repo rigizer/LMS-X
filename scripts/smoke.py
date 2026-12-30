@@ -287,6 +287,14 @@ def read_only(clients, admin_id):
             ("/student/forgotCheck", {"email": "student01@example.com", "name": "없는사람", "phone": "010-0000-1001"}, b"false")]:
         _, data = guest.post(path, fields)
         check("비로그인", f"{path} 응답", data == answer, data.decode("utf-8", "replace")[:50])
+    # 주소 검색은 두 글자부터 가능하고, 와일드카드나 부번만 지정해도 전체를 조회하지 않는다
+    for street in ["대", "%20대%20", "%25"]:
+        res, data = guest.raw("GET", f"{CTX}/signup/address/{street}/null/null", headers={"X-Requested-With": "XMLHttpRequest"})
+        check("비로그인", f"주소 검색 두 글자 미만 거부 ({urllib.parse.unquote(street)})",
+              res.status == 400 and data.decode("utf-8", "replace") == "도로명을 두 글자 이상 입력해 주세요.", f"{res.status}")
+    for path in ["%25%25/null/null", "__/null/null", "없는도로명/null/1"]:
+        _, data = guest.get(f"/signup/address/{path}")
+        check("비로그인", f"주소 검색 결과 없음 ({urllib.parse.unquote(path)})", data == b"[]", f"{len(data)}바이트")
     # 일치하는 회원이 없으면 메일을 보내지 않고 처음 화면으로 이동
     guest.post("/forgotIdAndPassword", {"email": "none@example.com", "name": "없는사람", "phone": "010-0000-0000", "level": 1})
     # 업로드 파일은 로그인한 사용자만 볼 수 있다
