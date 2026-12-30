@@ -37,4 +37,7 @@ public interface TeacherLectureArchiveMapper {
 	// 자료 삭제
 	// 자료 고유번호(archiveNo)
 	int deleteTeacherLectureArchive(@Param("archiveNo") int archiveNo, @Param("lectureNo") int lectureNo);
+	
+	// 삭제할 자료를 잠그고 조회
+	Integer selectLectureArchiveNoForUpdate(@Param("archiveNo") int archiveNo, @Param("lectureNo") int lectureNo);
 }

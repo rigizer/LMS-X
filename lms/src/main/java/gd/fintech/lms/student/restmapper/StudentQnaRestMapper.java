@@ -19,4 +19,10 @@ public interface StudentQnaRestMapper {
 	
 	// 질문 비밀글 비밀번호 확인
 	Question selectQnaPassword(@Param("questionNo") int questionNo, @Param("accountId") String accountId);
+	
+	// 첨부파일이 있는 질문 번호
+	public Integer selectQuestionNoByFile(String questionFileUuid);
+	
+	// 첨부파일이 있는 본인 질문을 잠그고 조회
+	public Integer selectQuestionNoForUpdate(@Param("questionNo") int questionNo, @Param("accountId") String accountId);
 }

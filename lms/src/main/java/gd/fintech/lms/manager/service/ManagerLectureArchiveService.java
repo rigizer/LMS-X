@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 
@@ -42,7 +43,11 @@ public class ManagerLectureArchiveService {
 	
 	// 자료 첨부파일 전체 삭제
 	// 자료 고유번호(archiveNo)
+	@Transactional
 	public void deleteManagerLectureArchive(int archiveNo) {
+		// 강사의 수정, 삭제와 같은 순서로 자료를 먼저 잠금
+		Access.found(managerLectureArchiveMapper.selectLectureArchiveNoForUpdate(archiveNo));
+		
 		// 게시물에 속해있는 첨부파일 목록 조회
 		List<String> managerLectureArchiveFileList = managerLectureArchiveFileMapper.selectManagerLectureArchiveFileList(archiveNo);
 		

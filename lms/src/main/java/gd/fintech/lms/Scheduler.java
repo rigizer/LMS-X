@@ -29,7 +29,9 @@ public class Scheduler {
 	// 휴면 계정 처리
 	@Scheduled(cron = "0 0 0 1 1/1 ?")
 	public void dormant() {
-		loginService.updateDormantAccount();
+		for (String accountId : loginService.selectDormantAccountIdList()) {
+			loginService.updateDormantAccount(accountId);
+		}
 		
 		// [Logger] 6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환
 		logger.trace("6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환");

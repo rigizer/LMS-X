@@ -9,6 +9,7 @@
 			question_file
 		WHERE 
 			question_no = #{questionNo}
+		FOR UPDATE
 	</select>
 
 

@@ -72,6 +72,7 @@
 			manager_queue
 		WHERE
 			manager_id = #{accountId}
+		FOR UPDATE
 	</select>
 	
 	<!-- 운영자 테이블 추가  -->

@@ -5,12 +5,14 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.NoticeException;
+import gd.fintech.lms.mapper.LoginMapper;
 import gd.fintech.lms.student.mapper.StudentLectureMapper;
 import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.ClassRegistrationCancel;
@@ -24,6 +26,7 @@ import gd.fintech.lms.vo.LectureAndClassRegistrationAndSubjectAndTextbookAndClas
 @RequiredArgsConstructor
 public class StudentLectureService {
 	private final StudentLectureMapper studentLectureMapper;
+	private final LoginMapper loginMapper;
 	
 	// 학생 : 자신이 수강중인 강좌 목록
 	public List<LectureAndClassRegistrationAndSubject> selectStudentClassListByPage(Map<String, Object> map){
@@ -53,7 +56,11 @@ public class StudentLectureService {
 		return studentLectureMapper.selectStudentLectureListCount();		
 	}
 	// 수강 신청
+	// 강좌의 신청 내역을 범위로 잠그면 다른 학생의 신청과 교착 상태가 되므로 READ_COMMITTED로 실행
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void insertRegistrationClass(ClassRegistration classRegistration) {
+		// 같은 학생의 중복 신청은 계정을 잠가 차례로 처리
+		Access.found(loginMapper.selectLoginAccountForUpdate(classRegistration.getAccountId()));
 		// 신청 기간이 지났거나 이미 신청한 강좌이면 추가되지 않음
 		if (studentLectureMapper.insertClassRegistration(classRegistration) == 0) {
 			throw new NoticeException(HttpStatus.BAD_REQUEST, "신청할 수 없는 강좌입니다.");

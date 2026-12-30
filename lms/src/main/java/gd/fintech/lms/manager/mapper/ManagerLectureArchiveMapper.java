@@ -21,6 +21,9 @@ public interface ManagerLectureArchiveMapper {
 	// 자료실 조회수
 	int updateLectureArchiveCount(int lectureArchiveNo);
 	
+	// 삭제할 자료를 잠그고 조회
+	Integer selectLectureArchiveNoForUpdate(int archiveNo);
+	
 	// 자료 삭제
 	int deleteManagerLectureArchive(int archiveNo);
 }

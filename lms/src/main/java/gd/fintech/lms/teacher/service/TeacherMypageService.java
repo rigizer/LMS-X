@@ -1,6 +1,7 @@
 package gd.fintech.lms.teacher.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -9,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.common.MemberRules;
+import gd.fintech.lms.mapper.LoginMapper;
 import gd.fintech.lms.teacher.mapper.TeacherMypageMapper;
 import gd.fintech.lms.vo.Career;
 import gd.fintech.lms.vo.License;
@@ -21,6 +23,7 @@ import gd.fintech.lms.vo.TeacherForm;
 @RequiredArgsConstructor
 public class TeacherMypageService {
 	private final TeacherMypageMapper teacherMypageMapper;
+	private final LoginMapper loginMapper;
 	private final FileStore fileStore;
 	
 	
@@ -37,9 +40,11 @@ public class TeacherMypageService {
 	}
 	
 	// 강사 마이페이지 정보 수정
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void updateTeacherMypage(TeacherForm teacherForm) {
 		
 		MemberRules.checkName(teacherForm.getTeacherName());
+		lockAccount(teacherForm.getTeacherId());
 		Teacher teacher = new Teacher();
 		teacher.setTeacherId(teacherForm.getTeacherId());
 		teacher.setTeacherEmail(teacherForm.getTeacherEmail());
@@ -51,7 +56,7 @@ public class TeacherMypageService {
 		teacher.setTeacherAddressSub(teacherForm.getTeacherAddressSub());
 		teacher.setTeacherInfo(teacherForm.getTeacherInfo());
 		
-		teacherMypageMapper.updateTeacherMypage(teacher);
+		Access.changed(teacherMypageMapper.updateTeacherMypage(teacher));
 		
 		MultipartFile mf = teacherForm.getTeacherImage();
 		
@@ -80,27 +85,36 @@ public class TeacherMypageService {
 	
 	// 강사 마이페이지 경력 추가
 	public void insertTeacherMypageCareer(Career career) {
+		lockAccount(career.getAccountId());
 		
 		teacherMypageMapper.insertTeacherMypageCareer(career);
-		teacherMypageMapper.updateTeacherUpdatedate(career.getAccountId());
+		Access.changed(teacherMypageMapper.updateTeacherUpdatedate(career.getAccountId()));
 	}
 	
 	// 강사 마이페이지 경력 삭제
 	public void deleteTeacherMypageCareer(int careerNo, String accountId) {
+		lockAccount(accountId);
 		
 		Access.changed(teacherMypageMapper.deleteTeacherMypageCareer(careerNo, accountId));
-		teacherMypageMapper.updateTeacherUpdatedate(accountId);
+		Access.changed(teacherMypageMapper.updateTeacherUpdatedate(accountId));
 	}
 	
 	// 강사 마이페이지 자격증 추가
 	public void insertTeacherMypageLicense(License license) {
+		lockAccount(license.getAccountId());
 		teacherMypageMapper.insertTeacherMypageLicense(license);
-		teacherMypageMapper.updateTeacherUpdatedate(license.getAccountId());
+		Access.changed(teacherMypageMapper.updateTeacherUpdatedate(license.getAccountId()));
 	}
 	
 	// 강사 마이페이지 자격증 삭제
 	public void deleteTeacherMypageLicense(int licenseNo, String accountId) {
+		lockAccount(accountId);
 		Access.changed(teacherMypageMapper.deleteTeacherMypageLicense(licenseNo, accountId));
-		teacherMypageMapper.updateTeacherUpdatedate(accountId);
+		Access.changed(teacherMypageMapper.updateTeacherUpdatedate(accountId));
+	}
+	
+	// 탈퇴 처리와 같은 순서로 계정을 먼저 잠금 (탈퇴한 회원은 이후 갱신에서 404)
+	private void lockAccount(String accountId) {
+		Access.found(loginMapper.selectLoginAccountForUpdate(accountId));
 	}
 }

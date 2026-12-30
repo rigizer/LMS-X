@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -53,6 +54,7 @@ public class TeacherQuestionService {
 	}
 	
 	// 질문 첨부파일 다운로드 횟수 증가
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public int updateQuestionFileCount(String uuid, int lectureNo) {
 		Access.changed(teacherQuestionMapper.updateQuestionFileCount(uuid, lectureNo));
 		return teacherQuestionMapper.selectQuestionFileCount(uuid);

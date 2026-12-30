@@ -88,6 +88,8 @@ public class StudentQnaService {
 	public void deleteStudentQnaByQnaNo(int questionNo, int lectureNo, String accountId) {
 		// 본인이 작성한 질문이 아니면 중단
 		getMyQnaOne(questionNo, lectureNo, accountId);
+		// 삭제하는 동안 첨부파일이 추가되지 않도록 질문을 먼저 잠금
+		Access.found(studentQnaMapper.selectQuestionNoForUpdate(questionNo));
 		
 		List<String> qnaFileList = studentQnaFileMapper.selectStudentQnaFileNameList(questionNo);
 		studentQnaFileMapper.deleteStudentQnaFile(questionNo);

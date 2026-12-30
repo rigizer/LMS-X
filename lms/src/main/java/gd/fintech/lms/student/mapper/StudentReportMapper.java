@@ -25,6 +25,9 @@ public interface StudentReportMapper {
 	// 과제 제출 수정하기
 	public int updateReportSubmit(ReportSubmit reportSubmit);
 	
+	// 삭제할 과제를 잠그고 조회
+	public Integer selectReportSubmitNoForUpdate(@Param("reportSubmitNo") int reportSubmitNo, @Param("accountId") String accountId);
+	
 	// 과제 제출 삭제하기
 	public int deleteReportSubmit(@Param("reportSubmitNo") int reportSubmitNo, @Param("accountId") String accountId);
 	

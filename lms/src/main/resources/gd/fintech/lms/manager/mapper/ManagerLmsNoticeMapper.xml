@@ -28,11 +28,11 @@
 	</select>
 	
 	<!-- 공지사항 조회수 증가 -->
-	<update id="updateLmsNoticeOneCount" parameterType="gd.fintech.lms.vo.LmsNotice">
+	<update id="updateLmsNoticeOneCount" parameterType="int">
 		UPDATE 
 			lms_notice
 		SET
-			lms_notice_count = #{lmsNoticeCount}+1
+			lms_notice_count = lms_notice_count + 1
 		WHERE
 			lms_notice_no = #{lmsNoticeNo}
 	

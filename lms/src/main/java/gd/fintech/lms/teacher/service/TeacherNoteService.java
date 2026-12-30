@@ -65,9 +65,9 @@ public class TeacherNoteService {
 
 	// 쪽지 상세보기 - 수신함에서
 	public Note selectNoteReceiveOne(int noteNo, String accountId) {
-		Note note = Access.found(teacherNoteMapper.selectNoteOne(noteNo, accountId, "receiver"));
+		// 먼저 조회하면 동시 요청에서 갱신이 거부되므로 갱신부터 실행 (볼 수 없는 쪽지이면 404로 함께 취소)
 		teacherNoteMapper.updateNoteIsRead(noteNo, accountId); 	// 읽음 상태로 변경
-		return note;
+		return Access.found(teacherNoteMapper.selectNoteOne(noteNo, accountId, "receiver"));
 	}
 	
 	// 쪽지 상세보기 - 발신함에서

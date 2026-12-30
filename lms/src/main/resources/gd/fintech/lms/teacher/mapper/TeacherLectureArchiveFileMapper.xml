@@ -9,6 +9,7 @@
 			lecture_archive_file
 		WHERE
 			lecture_archive_no = #{archiveNo}
+		FOR UPDATE
 	</select>
 	
 	<!-- 자료 첨부파일 입력 -->

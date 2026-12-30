@@ -37,4 +37,7 @@ public interface StudentQnaMapper {
 	
 	// 비밀글 비밀번호를 암호화된 값으로 변경 (그동안 바뀌지 않은 글만)
 	int updateQnaPasswordHash(@Param("questionNo") int questionNo, @Param("oldPassword") String oldPassword, @Param("newPassword") String newPassword);
+	
+	// 삭제할 질문을 잠그고 조회
+	Integer selectQuestionNoForUpdate(int questionNo);
 }
