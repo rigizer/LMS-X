@@ -82,38 +82,29 @@
 			admin_email = #{email}
 	</select>
 	
-	<!-- 주소검색 -->
-	<select id="selectAddress" parameterType="gd.fintech.lms.vo.Address" resultType="gd.fintech.lms.vo.Address" >
+	<!-- 주소검색 : street_index 순서대로 읽다가 limit에서 멈추도록 DISTINCT나 다른 정렬을 쓰지 않음 -->
+	<select id="selectAddress" resultType="gd.fintech.lms.vo.Address" >
 		SELECT 
-		DISTINCT zip_code zipCode,
-			 	 province,
-				 city,
-			 	 town,
-			 	 street,
-			 	 building1,
-			 	 building2
+			zip_code zipCode,
+			province,
+			city,
+			town,
+			street,
+			building1,
+			building2
 		FROM 
 			address 
-		<where>
-			<!-- 도로명만 있을경우 -->
-			<if test = "street != null and building1 == 'null' and building2 == 'null'">
-					street LIKE CONCAT(#{street},'%')
-				ORDER BY 
-					building1 ASC 
+		WHERE
+			street LIKE CONCAT(#{address.street},'%') ESCAPE '!'
+			<!-- 건물번호가 있을경우 -->
+			<if test = "address.building1 != 'null'">
+				AND building1 = #{address.building1}
 			</if>
-			<!-- 도로명+building1 만 있을경우 -->
-			<if test = "street != null and building1 != 'null' and building2 == 'null'">
-					street LIKE CONCAT(#{street},'%') AND
-					building1 = #{building1}
-				ORDER BY
-					building2 ASC
+			<if test = "address.building2 != 'null'">
+				AND building2 = #{address.building2}
 			</if>
-			<!-- 우편번호 제외 다 있을경우 -->
-			<if test = "street != null and building1 != 'null' and building2 != 'null'">
-					street LIKE CONCAT(#{street},'%') AND 
-					building1 = #{building1} AND
-					building2 = #{building2}
-			</if>
-		</where>
+		ORDER BY
+			street ASC, id ASC
+		LIMIT #{limit}
 	</select>
 </mapper>

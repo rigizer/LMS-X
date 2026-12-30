@@ -42,7 +42,7 @@
 					let paramLectureNo = paramSplit[0];	// 강좌 no
 					let paramStudentTotal = paramSplit[1];	// 강좌 신청 인원
 					let paramLectureTotal = paramSplit[2];	// 강좌 최대 인원
-					// 이미 수강 신청한 강좌인지, 정원초과된 강좌인지
+					// 이미 수강 신청한 강좌인지, 정원이 찬 강좌인지
 					$.ajax({
 						url: '${pageContext.request.contextPath}/auth/student/lecture/checkClassRegistration',
 						type: 'post',
@@ -71,28 +71,8 @@
 								`);
 								$("#infoModal").modal("show");
 								return;
-							} else if(paramStudentTotal == paramLectureTotal){
-								$('#parentModal').html(`
-									<div>
-										<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
-											<div class="modal-dialog modal-dialog-centered" role="document">
-												<div class="modal-content">
-													<div class="modal-header">
-														<h5 class="modal-title" id="infoModalLabel">정보</h5>
-														<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-															<span aria-hidden="true">&times;</span>
-														</button>
-													</div>
-													<div class="modal-body">정원이 초과된 강좌입니다.</div>
-													<div class="modal-footer">
-														<button type="button" class="btn btn-secondary" data-dismiss="modal">닫기</button>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								`);
-								$("#infoModal").modal("show");
+							} else if(Number(paramStudentTotal) >= Number(paramLectureTotal)
+									&& !confirm('정원이 찬 강좌입니다. 신청하면 대기 상태로 등록되고, 자리가 있어야 승인됩니다. 신청하시겠습니까?')){
 								return;
 							} else{
 								$('#classRegistrationForm' + paramLectureNo).submit();

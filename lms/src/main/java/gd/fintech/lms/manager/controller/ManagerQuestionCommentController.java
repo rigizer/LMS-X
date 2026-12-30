@@ -18,7 +18,7 @@ public class ManagerQuestionCommentController {
 			@PathVariable(name = "lectureNo") int lectureNo,
 			@PathVariable(name = "questionNo") int questionNo,
 			@PathVariable(name = "questionCommentNo") int questionCommentNo) {
-		managerQuestionCommentService.deleteManagerQuestionComment(questionCommentNo);
+		managerQuestionCommentService.deleteManagerQuestionComment(questionCommentNo, questionNo);
 		return "redirect:/auth/manager/lecture/" + lectureNo + "/question/questionOne/" + questionNo + "/1";
 	}
 }

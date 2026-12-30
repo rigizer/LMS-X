@@ -3,10 +3,15 @@ package gd.fintech.lms.manager.service;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 
+import gd.fintech.lms.common.Access;
+import gd.fintech.lms.common.NoticeException;
 import gd.fintech.lms.manager.mapper.ManagerLectureMapper;
 import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.Lecture;
@@ -59,8 +64,25 @@ public class ManagerLectureService {
 	public int selectClassRegistrationListByStateCount(int lectureNo) {
 		return managerLectureMapper.selectClassRegistrationListByStateCount(lectureNo);
 	}
-	// 학생 수강 승인
-	public int updateClassRegistrationState(Map<String, Object> map) {
-		return managerLectureMapper.updateClassRegistrationState(map);
+	// 대기중인 신청 거절
+	public void rejectClassRegistration(int lectureNo, String accountId) {
+		updateClassRegistrationState(lectureNo, accountId, "취소");
+	}
+	// 대기중인 신청 승인
+	@Transactional(isolation = Isolation.READ_COMMITTED)
+	public void approveClassRegistration(int lectureNo, String accountId) {
+		// 같은 강좌의 승인은 강좌를 잠가 차례로 처리
+		int lectureTotal = Access.found(managerLectureMapper.selectLectureTotalForUpdate(lectureNo));
+		updateClassRegistrationState(lectureNo, accountId, "수강중");
+		// 승인한 뒤의 인원이 정원을 넘으면 승인도 취소됨
+		if (managerLectureMapper.selectClassRegistrationListCount(lectureNo) > lectureTotal) {
+			throw new NoticeException(HttpStatus.CONFLICT, "정원이 찬 강좌이므로 승인할 수 없습니다.");
+		}
+	}
+	
+	// 저장 중인 다른 신청을 기다리면 교착 상태가 되므로, 번호를 먼저 조회하고 그 행만 변경
+	private void updateClassRegistrationState(int lectureNo, String accountId, String state) {
+		int classRegistrationNo = Access.found(managerLectureMapper.selectWaitingClassRegistrationNo(lectureNo, accountId));
+		Access.changed(managerLectureMapper.updateClassRegistrationState(classRegistrationNo, state));
 	}
 }

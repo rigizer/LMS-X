@@ -287,6 +287,14 @@ def read_only(clients, admin_id):
             ("/student/forgotCheck", {"email": "student01@example.com", "name": "없는사람", "phone": "010-0000-1001"}, b"false")]:
         _, data = guest.post(path, fields)
         check("비로그인", f"{path} 응답", data == answer, data.decode("utf-8", "replace")[:50])
+    # 주소 검색은 두 글자부터 가능하고, 와일드카드나 부번만 지정해도 전체를 조회하지 않는다
+    for street in ["대", "%20대%20", "%25"]:
+        res, data = guest.raw("GET", f"{CTX}/signup/address/{street}/null/null", headers={"X-Requested-With": "XMLHttpRequest"})
+        check("비로그인", f"주소 검색 두 글자 미만 거부 ({urllib.parse.unquote(street)})",
+              res.status == 400 and data.decode("utf-8", "replace") == "도로명을 두 글자 이상 입력해 주세요.", f"{res.status}")
+    for path in ["%25%25/null/null", "__/null/null", "없는도로명/null/1"]:
+        _, data = guest.get(f"/signup/address/{path}")
+        check("비로그인", f"주소 검색 결과 없음 ({urllib.parse.unquote(path)})", data == b"[]", f"{len(data)}바이트")
     # 일치하는 회원이 없으면 메일을 보내지 않고 처음 화면으로 이동
     guest.post("/forgotIdAndPassword", {"email": "none@example.com", "name": "없는사람", "phone": "010-0000-0000", "level": 1})
     # 업로드 파일은 로그인한 사용자만 볼 수 있다
@@ -454,6 +462,14 @@ def write_flow(clients, admin_id, password, state):
     joined["s"].post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
     manager.post(f"/auth/manager/lecture/{lec}/updateStudentClassState/{acc}sa/수강중")
     listed(joined["s"], "수강 승인", f"/auth/student/lecture/classOne/{lec}", "수강중")
+    # 정원이 차면 신청은 대기로 받고 승인은 거부한다
+    manager.post(f"/auth/manager/lecture/updateLecture/{lec}", {**lecture, "lectureNo": lec, "lectureTotal": 1})
+    waiting = Client("학생")
+    waiting.login("student02", password, 1)
+    waiting.post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
+    rejected(manager, "정원이 찬 강좌 승인", "POST", f"/auth/manager/lecture/{lec}/updateStudentClassState/student02/수강중", 409, {})
+    listed(waiting, "정원이 찬 강좌 신청 대기", f"/auth/student/lecture/classOne/{lec}", "대기")
+    manager.post(f"/auth/manager/lecture/updateLecture/{lec}", {**lecture, "lectureNo": lec, "lectureTotal": 12})
     review = re.search(r'name="classRegistrationNo"[^>]*value="(\d+)"', student.text("/auth/student/lecture/classOne/4"))
     if check("학생", "수강 후기 화면", bool(review)):
         student.post("/auth/student/lecture/updateClassReview", {"classRegistrationNo": review[1], "lectureNo": 4, "classRegistrationPoint": 5, "classRegistrationReview": tag})
@@ -663,9 +679,15 @@ def write_flow(clients, admin_id, password, state):
     qn = student.newest(f"{q}/qnaList/1", r"qnaOne/(\d+)")
     student.post(f"{q}/qnaOne/{qn}/insertStduentQuestionComment", {"questionNo": qn, "questionCommentContent": tag})
     mq = "/auth/manager/lecture/1/question"
-    for cno in set(re.findall(r"deleteQuestionComment/(\d+)", manager.text(f"{mq}/questionOne/{qn}/1"))):
-        manager.post(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
+    cno = manager.newest(f"{mq}/questionOne/{qn}/1", r"deleteQuestionComment/(\d+)")
+    manager.post(f"{mq}/questionOne/{qn}/deleteQuestionComment/{cno}")
+    # 댓글이 달린 질문은 학생이 삭제할 수 없고, 운영자가 삭제하면 댓글과 첨부파일도 함께 삭제된다
+    teacher.post(f"/auth/teacher/lecture/1/question/questionOne/{qn}/insertTeacherQuestionComment", {"questionNo": qn, "questionCommentContent": tag})
+    rejected(student, "댓글이 달린 질문 삭제", "POST", f"{q}/deleteQuestion/{qn}", 409, {})
+    file5 = re.search(r"/resource/questionFile/([0-9a-f]{32}\.\w+)", student.text(f"{q}/qnaOne/{qn}/1"))[1]
     manager.post(f"{mq}/deleteQuestion/{qn}")
+    gone(student, "댓글이 달린 질문", f"{q}/qnaOne/{qn}/1")
+    gone(student, "댓글이 달린 질문의 첨부 파일", f"/resource/questionFile/{file5}")
     teacher.post(f"{t}/archive/insertArchive", {"lectureNo": lec, "accountId": "teacher01", "lectureArchiveWriter": "강은정", "lectureArchiveTitle": tag, "lectureArchiveContent": "점검"},
                  [("lectureArchiveFileList", "삭제.txt", b"extra", "text/plain")])
     ar = teacher.newest(f"{t}/archive/archiveList/1", r"archiveOne/(\d+)")

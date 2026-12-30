@@ -163,6 +163,7 @@ LMS-X
 ├── .github                   자동 점검과 릴리스
 ├── docker-compose.yml        앱과 MariaDB 실행 구성
 ├── docker-compose.external-db.yml  실행 중인 MariaDB에 앱만 연결하는 구성
+├── deploy                   릴리스 자동 배포 스크립트와 실행 구성
 ├── docker/db
 │   ├── init                  스키마, 초기 데이터, 관리자 계정 생성
 │   ├── migration             기존 DB 변경 SQL
@@ -517,7 +518,7 @@ DB만 `lms-db-local` 컨테이너로 실행했다면 `docker compose exec` 부�
 - **운영자** `manager01`: 가입 대기 학생과 강사를 승인하고, `웹 화면 만들기`의 수강 신청을 처리합니다. 통계 메뉴에서 차트를 확인합니다.
 - **관리자**: 승인 대기 목록에서 `manager91`을 승인하고 운영자 목록에서 직급을 수정합니다.
 
-회원가입의 주소 검색은 DB의 `address` 테이블을 조회합니다. 초기 데이터와 데모 데이터에는 주소가 없으므로, 새 계정을 가입시키려면 주소 데이터를 먼저 넣어야 합니다.
+회원가입의 주소 검색은 DB의 `address` 테이블을 조회합니다. 초기 데이터와 데모 데이터에는 주소가 없으므로, 새 계정을 가입시키려면 주소 데이터를 먼저 넣어야 합니다. 도로명은 두 글자 이상 입력해야 하고, 한 번에 200건까지 보여 줍니다. 결과가 더 많으면 `세종대로 110`처럼 건물번호를 함께 입력합니다.
 
 ## API 문서
 
@@ -573,6 +574,43 @@ DB만 `lms-db-local` 컨테이너로 실행했다면 `docker compose exec` 부�
 | `lms.jar` | 실행 파일 |
 | `lms-setup.zip` | `.env.example`, 새 DB용 초기화 파일, 기존 DB용 변경 SQL |
 | `SHA256SUMS` | 파일 확인용 체크섬 |
+
+### 서버에 자동 배포
+
+`deploy/auto-deploy.sh`는 서버에서 최신 릴리스를 주기적으로 확인하고 앱 컨테이너만 교체합니다. 서버가 GitHub에 접속하는 방식이라 외부에서 접속할 포트나 GitHub에 등록할 서버 비밀번호가 필요 없습니다.
+
+- 체크섬과 태그의 커밋이 `main`에 있는지 확인합니다. 지금보다 이전 커밋으로는 내려가지 않습니다.
+- 적용하지 않은 `db/migration` SQL이 있으면 멈추고 로그에 남깁니다. DB는 바꾸지 않습니다.
+- 새 버전이 정상적으로 시작되지 않으면 이전 버전으로 복구하고, 실패한 버전은 다시 시도하지 않습니다.
+- 교체하는 동안 접속이 끊기고, 로그인한 사용자는 다시 로그인해야 합니다.
+
+Docker Compose와 Python 3가 있는 Linux 서버, 실행 중인 MariaDB, `docker` 명령을 쓸 수 있는 계정이 필요합니다. 이 계정은 서버의 관리자와 같은 권한을 가지므로 다른 사람과 함께 쓰지 않습니다.
+
+1. `deploy` 폴더의 파일을 서버의 전용 폴더에 복사하고 `.env`를 만듭니다. [실행 중인 DB에 연결하기](#실행-중인-db에-연결하기)의 항목에 `LMS_RELEASE=<릴리스 태그>`를 더하고 권한을 `600`으로 바꿉니다. 바꿀 설정이 있으면 `auto-deploy.conf.example`을 `auto-deploy.conf`로 복사해 고칩니다.
+2. DB에 그 릴리스의 스키마와 변경 SQL이 모두 적용돼 있는지 확인하고 앱을 실행합니다. 계정의 UID와 GID가 1000이 아니면 `.env`에 `APP_UID`와 `APP_GID`를 적습니다.
+
+   ```bash
+   mkdir -p uploads
+   ./auto-deploy.sh init
+   docker compose up -d
+   ./auto-deploy.sh check
+   ```
+
+3. `crontab -e`로 10분마다 확인하도록 등록합니다.
+
+   ```cron
+   */10 * * * * /<전용 폴더>/auto-deploy.sh run >/dev/null 2>&1
+   ```
+
+| 명령 | 동작 |
+| --- | --- |
+| `./auto-deploy.sh status` | 버전과 최근 로그 표시 |
+| `./auto-deploy.sh off`, `on` | 자동 배포 끄기와 켜기. `auto-deploy.off` 파일이 있으면 꺼진 상태 |
+| `./auto-deploy.sh deploy <태그>` | 지정한 버전으로 교체. 실패했던 버전도 다시 시도 |
+| `./auto-deploy.sh previous` | 직전 버전으로 교체. DB는 되돌리지 않음 |
+| `./auto-deploy.sh migrated <파일 이름>` | 직접 실행한 변경 SQL을 기록 |
+
+로그는 `auto-deploy/deploy.log`에 남고 1MB가 넘으면 이전 파일 하나만 보관합니다.
 
 ## 팀원과 담당 역할
 

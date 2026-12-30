@@ -34,9 +34,6 @@ public interface TeacherQuestionCommentMapper {
 	// 댓글 고유 번호 사용
 	QuestionComment selecteTeacherQuestionCommentOne(@Param("comment") QuestionComment comment, @Param("lectureNo") int lectureNo);
 	
-	// 해당 강좌의 질문인지 확인
-	Integer selectQuestionNo(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
-	
 	// 해당 강좌의 질문을 잠그고 조회
 	public Integer selectQuestionNoForUpdate(@Param("questionNo") int questionNo, @Param("lectureNo") int lectureNo);
 }
