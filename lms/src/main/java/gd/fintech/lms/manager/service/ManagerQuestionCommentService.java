@@ -8,7 +8,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 
+import gd.fintech.lms.common.Access;
 import gd.fintech.lms.manager.mapper.ManagerQuestionCommentMapper;
+import gd.fintech.lms.manager.mapper.ManagerQuestionMapper;
 import gd.fintech.lms.vo.QuestionComment;
 
 @Service
@@ -16,6 +18,7 @@ import gd.fintech.lms.vo.QuestionComment;
 @RequiredArgsConstructor
 public class ManagerQuestionCommentService {
 	private final ManagerQuestionCommentMapper managerQuestionCommentMapper;
+	private final ManagerQuestionMapper managerQuestionMapper;
 	
 	// 댓글 리스트 출력
 	public List<QuestionComment> getManagerQuestionCommentListByPage(int questionNo, int beginRow, int rowPerPage) {
@@ -32,8 +35,10 @@ public class ManagerQuestionCommentService {
 	}
 	
 	// 질문 게시판에 있는 댓글 삭제
-	public int deleteManagerQuestionComment(int questionCommentNo) {
-		return managerQuestionCommentMapper.deleteManagerQuestionComment(questionCommentNo);
+	public int deleteManagerQuestionComment(int questionCommentNo, int questionNo) {
+		// 질문 삭제와 같은 순서로 질문을 먼저 잠금
+		Access.found(managerQuestionMapper.selectQuestionNoForUpdate(questionNo));
+		return managerQuestionCommentMapper.deleteManagerQuestionComment(questionCommentNo, questionNo);
 	}
 	
 	// 댓글 상세보기

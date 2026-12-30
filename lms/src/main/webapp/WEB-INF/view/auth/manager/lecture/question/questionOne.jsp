@@ -110,7 +110,7 @@
 													<div class="py-3 text-center">
 														<i class="ni ni-bell-55 ni-3x"></i>
 														<h4 class="heading mt-4">삭제 확인</h4>
-														<p>게시글을 삭제하시겠습니까?</p>
+														<p>게시글을 삭제하시겠습니까?<br>댓글과 첨부파일도 함께 삭제됩니다.</p>
 													</div>
 								
 												</div>

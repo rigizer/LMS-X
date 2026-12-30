@@ -149,6 +149,27 @@ def questions(s1, s2, teacher, manager):
         codes += together([view(s2, f"{q}/qnaOne/{no}/1")] * (THREADS - 1) + [send(manager, f"{mq}/deleteQuestion/{no}")])
         check("동시", "질문 삭제", s1.raw("GET", f"{CTX}{q}/qnaOne/{no}/1")[0].status == 404, "삭제되지 않음")
     report("질문 조회와 삭제", codes)
+    # 학생은 댓글이 없을 때만, 운영자는 댓글이 있어도 삭제할 수 있다
+    for name, client, base in (("학생", s1, q), ("운영자", manager, mq)):
+        codes, wrong = [], 0
+        for n in range(ROUNDS * 2):
+            no = write()
+            reply = [send(teacher, f"{tq}/questionOne/{no}/insertTeacherQuestionComment", {"questionNo": no, "questionCommentContent": TAG}),
+                     send(s2, f"{q}/qnaOne/{no}/insertStduentQuestionComment", {"questionNo": no, "questionCommentContent": TAG})] * 3
+            if client is manager:
+                codes += [reply[0](), reply[1]()]
+                mine, theirs = sorted(int(c) for c in set(re.findall(r"deleteQuestionComment/(\d+)", manager.text(f"{mq}/questionOne/{no}/1"))))
+                reply = reply[:2] + [send(teacher, f"{tq}/questionOne/{no}/updateQuestionComment/{mine}", {"questionCommentNo": mine, "questionNo": no, "questionCommentContent": TAG})] * 3
+                reply += [send(s2, f"{q}/qnaOne/{no}/updateStduentQuestionComment", {"questionCommentNo": theirs, "questionNo": no, "questionCommentContent": TAG})] * 3
+                reply += [send(s2, f"{q}/qnaOne/{no}/deleteQuestionComment/{theirs}"), send(manager, f"{mq}/questionOne/{no}/deleteQuestionComment/{mine}")]
+            jobs = reply + [send(client, f"{base}/deleteQuestion/{no}")]
+            order = random.sample(range(len(jobs)), len(jobs))
+            found = dict(zip(order, together([jobs[i] for i in order])))
+            deleted = s1.raw("GET", f"{CTX}{q}/qnaOne/{no}/1")[0].status == 404
+            wrong += found[len(reply)] != (302 if deleted else 409) or (client is manager and not deleted)
+            codes += found.values()
+        report(f"{name}의 질문 삭제와 댓글 저장", codes)
+        check("동시", f"{name}의 질문 삭제 결과", not wrong, f"응답과 다른 질문 {wrong}건")
 
 
 def archives(s1, teacher):

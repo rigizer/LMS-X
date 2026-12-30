@@ -40,11 +40,10 @@ public class TeacherQuestionCommentService {
 	}
 	
 	// 질문 게시판에 있는 댓글 추가
-	// 확인한 뒤에 조회수가 바뀌어도 저장되도록 READ_COMMITTED로 실행
 	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public int insertTeacherQuestionComment(QuestionComment questionComment, int lectureNo) {
-		// 해당 강좌의 질문이 아니면 중단
-		Access.found(teacherQuestionCommentMapper.selectQuestionNo(questionComment.getQuestionNo(), lectureNo));
+		// 해당 강좌의 질문이 아니면 중단. 댓글을 추가하는 동안 질문이 삭제되지 않도록 잠금
+		Access.found(teacherQuestionCommentMapper.selectQuestionNoForUpdate(questionComment.getQuestionNo(), lectureNo));
 		return teacherQuestionCommentMapper.insertQuestionComment(questionComment);
 	}
 	

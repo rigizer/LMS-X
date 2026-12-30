@@ -90,17 +90,6 @@
 			question_no IN (SELECT question_no FROM question WHERE lecture_no = #{lectureNo})
 	</select>
 	
-	<!-- 해당 강좌의 질문인지 확인 -->
-	<select id="selectQuestionNo" resultType="Integer">
-		SELECT
-			question_no
-		FROM
-			question
-		WHERE
-			question_no = #{questionNo} AND
-			lecture_no = #{lectureNo}
-	</select>
-	
 	<!-- 해당 강좌의 질문을 잠그고 조회 -->
 	<select id="selectQuestionNoForUpdate" resultType="Integer">
 		SELECT

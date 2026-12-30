@@ -5,6 +5,7 @@ import java.util.Map;
 
 import jakarta.servlet.http.HttpSession;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,8 +15,10 @@ import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
+import gd.fintech.lms.common.NoticeException;
 import gd.fintech.lms.common.OpenedQuestions;
 import gd.fintech.lms.common.QuestionPassword;
+import gd.fintech.lms.student.mapper.StudentQnaCommentMapper;
 import gd.fintech.lms.student.mapper.StudentQnaFileMapper;
 import gd.fintech.lms.student.mapper.StudentQnaMapper;
 import gd.fintech.lms.vo.Question;
@@ -30,6 +33,7 @@ public class StudentQnaService {
 	private final QuestionPassword questionPassword;
 	private final StudentQnaMapper studentQnaMapper;
 	private final StudentQnaFileMapper studentQnaFileMapper;
+	private final StudentQnaCommentMapper studentQnaCommentMapper;
 	
 	// 질문 게시판 상세보기 조회수 증가
 	public int updateStudentQnaCountUp(int questionNo) {
@@ -88,8 +92,11 @@ public class StudentQnaService {
 	public void deleteStudentQnaByQnaNo(int questionNo, int lectureNo, String accountId) {
 		// 본인이 작성한 질문이 아니면 중단
 		getMyQnaOne(questionNo, lectureNo, accountId);
-		// 삭제하는 동안 첨부파일이 추가되지 않도록 질문을 먼저 잠금
+		// 삭제하는 동안 댓글이나 첨부파일이 추가되지 않도록 질문을 먼저 잠금
 		Access.found(studentQnaMapper.selectQuestionNoForUpdate(questionNo));
+		if (studentQnaCommentMapper.selectQnaCommentCount(questionNo) > 0) {
+			throw new NoticeException(HttpStatus.CONFLICT, "댓글이 달린 질문은 삭제할 수 없습니다. 삭제가 필요하면 운영자에게 문의해 주세요.");
+		}
 		
 		List<String> qnaFileList = studentQnaFileMapper.selectStudentQnaFileNameList(questionNo);
 		studentQnaFileMapper.deleteStudentQnaFile(questionNo);
