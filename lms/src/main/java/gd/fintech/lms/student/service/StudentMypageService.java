@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.common.MemberRules;
+import gd.fintech.lms.mapper.LoginMapper;
 import gd.fintech.lms.student.mapper.StudentMypageMapper;
 import gd.fintech.lms.vo.License;
 import gd.fintech.lms.vo.MypageImage;
@@ -21,6 +22,7 @@ import gd.fintech.lms.vo.StudentForm;
 @RequiredArgsConstructor
 public class StudentMypageService {
 	private final StudentMypageMapper studentMypageMapper;
+	private final LoginMapper loginMapper;
 	private final FileStore fileStore;
 	
 
@@ -42,6 +44,7 @@ public class StudentMypageService {
 		public void updatestudentMypage(StudentForm studentForm) {
 			
 			MemberRules.checkName(studentForm.getStudentName());
+			lockAccount(studentForm.getStudentId());
 			Student student = new Student();
 			student.setStudentId(studentForm.getStudentId());
 			student.setStudentEmail(studentForm.getStudentEmail());
@@ -52,7 +55,7 @@ public class StudentMypageService {
 			student.setStudentAddressMain(studentForm.getStudentAddressMain());
 			student.setStudentAddressSub(studentForm.getStudentAddressSub());
 			
-			studentMypageMapper.updateStudentMypage(student);
+			Access.changed(studentMypageMapper.updateStudentMypage(student));
 			
 			MultipartFile mf = studentForm.getStudentImage();
 			
@@ -83,13 +86,20 @@ public class StudentMypageService {
 		
 		// 학생 마이페이지 자격증 추가
 		public void insertStudentMypageLicense(License license) {
+			lockAccount(license.getAccountId());
 			studentMypageMapper.insertStudentMypageLicense(license);
-			studentMypageMapper.updateStudentUpdatedate(license.getAccountId());
+			Access.changed(studentMypageMapper.updateStudentUpdatedate(license.getAccountId()));
 		}
 		
 		// 학생 마이페이지 자격증 삭제
 		public void deleteStudentMypageLicense(int licenseNo, String accountId) {
+			lockAccount(accountId);
 			Access.changed(studentMypageMapper.deleteStudentMypageLicense(licenseNo, accountId));
-			studentMypageMapper.updateStudentUpdatedate(accountId);
+			Access.changed(studentMypageMapper.updateStudentUpdatedate(accountId));
+		}
+		
+		// 탈퇴 처리와 같은 순서로 계정을 먼저 잠금 (탈퇴한 회원은 이후 갱신에서 404)
+		private void lockAccount(String accountId) {
+			Access.found(loginMapper.selectLoginAccountForUpdate(accountId));
 		}
 }
