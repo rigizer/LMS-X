@@ -25,6 +25,9 @@ public interface StudentTestRestMapper {
 	// 시험이 제출일인지
 	public int selectCheckTestDate(int lectureNo);
 	
+	// 답안을 저장하는 동안 문제가 삭제되지 않도록 공유 잠금
+	public Integer selectMultiplechoiceNoForShare(int multiplechoiceNo);
+	
 	// 응시할 수 있는 문제의 강좌 번호 (응시 기간이 아니거나 수강생이 아니면 null)
 	public Integer selectAnswerableLectureNo(@Param("multiplechoiceNo") int multiplechoiceNo, @Param("accountId") String accountId);
 }

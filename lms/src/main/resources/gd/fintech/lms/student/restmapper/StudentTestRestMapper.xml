@@ -67,6 +67,17 @@
 		CALL update_answer_score(#{multiplechoiceNo}, #{accountId})
 	</update>
 	
+	<!-- 답안을 저장하는 동안 문제가 삭제되지 않도록 공유 잠금 -->
+	<select id="selectMultiplechoiceNoForShare" parameterType="int" resultType="Integer">
+		SELECT
+			multiplechoice_no
+		FROM
+			multiplechoice
+		WHERE
+			multiplechoice_no = #{multiplechoiceNo}
+		LOCK IN SHARE MODE
+	</select>
+	
 	<!-- 응시할 수 있는 문제의 강좌 번호 (한국 시간 기준) -->
 	<select id="selectAnswerableLectureNo" resultType="Integer">
 		SELECT

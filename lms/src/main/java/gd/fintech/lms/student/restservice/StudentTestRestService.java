@@ -47,6 +47,8 @@ public class StudentTestRestService {
 	
 	// 응시 기간과 수강 여부를 확인하고, 강좌 번호는 요청 값이 아니라 문제의 강좌로 지정
 	private void setAnswerableLecture(Answersheet answersheet) {
+		// 문제 삭제와 같은 순서로 문제를 먼저 잠금 (삭제된 문제이면 아래에서 403)
+		studentTestRestMapper.selectMultiplechoiceNoForShare(answersheet.getMultiplechoiceNo());
 		Integer lectureNo = studentTestRestMapper.selectAnswerableLectureNo(answersheet.getMultiplechoiceNo(), answersheet.getAccountId());
 		if (lectureNo == null) {
 			throw new NoticeException(HttpStatus.FORBIDDEN, "평가 기간이 아닙니다.");
