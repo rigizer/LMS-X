@@ -49,4 +49,26 @@
 			CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+09:00') BETWEEN report_startdate AND report_enddate AND 
 			report_no = #{reportNo}
 	</select>
+	
+	<!-- 첨부파일이 있는 과제 번호 -->
+	<select id="selectReportSubmitNoByFile" parameterType="String" resultType="Integer">
+		SELECT
+			report_submit_no
+		FROM
+			report_submit_file
+		WHERE
+			report_submit_file_uuid = #{uuid}
+	</select>
+	
+	<!-- 첨부파일이 있는 본인 과제를 잠그고 조회 -->
+	<select id="selectReportSubmitNoForUpdate" resultType="Integer">
+		SELECT
+			report_submit_no
+		FROM
+			report_submit
+		WHERE
+			report_submit_no = #{reportSubmitNo} AND
+			account_id = #{accountId}
+		FOR UPDATE
+	</select>
 </mapper>
