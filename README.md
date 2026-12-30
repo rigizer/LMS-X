@@ -362,12 +362,17 @@ location /lms/ {
 
 ### 기존 DB 올리기
 
-`account.account_pw`나 `question.question_password` 컬럼이 `varchar(100)`보다 짧은 DB는 앱을 실행하기 전에 다음 순서로 변경합니다. 새로 만든 DB에는 필요하지 않습니다.
+새로 만든 DB에는 필요하지 않습니다. 기존 DB는 아래에서 해당하는 파일만 이름순으로 적용합니다.
+
+| 파일 | 적용할 DB |
+| --- | --- |
+| `2026-12-account-password.sql` | `account.account_pw`가 `varchar(100)`보다 짧은 DB |
+| `2026-12-question-password.sql` | `question.question_password`가 `varchar(100)`보다 짧은 DB |
+| `2026-12-report-submit-unique.sql` | `report_submit`에 `UK_report_submit_report_account` 키가 없는 DB |
 
 1. 앱을 멈추고 DB와 업로드 파일을 백업합니다.
-2. `docker/db/migration/2026-12-account-password.sql`을 실행합니다.
-3. `docker/db/migration/2026-12-question-password.sql`을 실행합니다.
-4. 앱을 실행합니다.
+2. `docker/db/migration`에서 해당하는 파일을 이름순으로 실행합니다. `2026-12-report-submit-unique.sql`은 아래의 중복 확인을 먼저 합니다.
+3. 앱을 실행합니다.
 
 Docker로 실행 중인 DB는 다음 명령을 사용합니다.
 
@@ -376,11 +381,31 @@ docker compose stop app
 docker compose exec -T mariadb sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb-dump -uroot "$MARIADB_DATABASE"' > lms-backup.sql
 docker compose exec -T mariadb sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -uroot "$MARIADB_DATABASE"' < docker/db/migration/2026-12-account-password.sql
 docker compose exec -T mariadb sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -uroot "$MARIADB_DATABASE"' < docker/db/migration/2026-12-question-password.sql
+docker compose exec -T mariadb sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -uroot "$MARIADB_DATABASE"' < docker/db/migration/2026-12-report-submit-unique.sql
 docker compose up -d --build
 ```
 
 백업 파일에는 개인정보가 들어 있으므로 저장소 밖의 안전한 곳으로 옮깁니다.
 계정 비밀번호는 각 회원이 로그인할 때, 비밀글 비밀번호는 앱을 시작할 때 BCrypt 암호화 값으로 바뀝니다. 바뀐 값은 원래 값으로 되돌릴 수 없으므로, 변경 전으로 돌아가려면 백업한 DB를 복원해야 합니다.
+
+#### 중복 제출 확인
+
+`2026-12-report-submit-unique.sql`은 한 학생이 같은 과제를 두 번 제출하지 못하게 하는 키를 추가합니다. 먼저 이미 중복된 제출이 있는지 조회합니다.
+
+```sql
+SELECT s.report_no, s.account_id, s.report_submit_no, s.report_submit_createdate, s.report_submit_point,
+       (SELECT COUNT(*) FROM report_submit_file f WHERE f.report_submit_no = s.report_submit_no) AS files
+FROM report_submit s
+JOIN (SELECT report_no, account_id FROM report_submit GROUP BY report_no, account_id HAVING COUNT(*) > 1) d
+  ON d.report_no = s.report_no AND d.account_id = s.account_id
+ORDER BY s.report_no, s.account_id, s.report_submit_no;
+```
+
+- 결과가 없으면 그대로 실행합니다.
+- 결과가 있으면 그 학생의 과제 상세 화면이 열리지 않고, SQL은 오류 1062로 끝나고, 데이터와 테이블은 바뀌지 않습니다. 점수와 첨부파일을 보고 남길 제출을 정한 뒤, 나머지는 `report_submit_file`, `report_submit` 순서로 해당 `report_submit_no`의 행을 지우고 다시 실행합니다. DB에서 지운 첨부파일은 업로드 폴더의 `reportSubmitFile`에 남으므로, 필요하면 지우기 전에 `report_submit_file_uuid`를 적어 두고 따로 지웁니다.
+- 키가 이미 있으면 아무것도 바꾸지 않으므로 다시 실행해도 됩니다.
+
+키가 없어도 앱은 실행됩니다.
 
 ### 실행 중인 DB에 연결하기
 
