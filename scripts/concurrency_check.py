@@ -11,8 +11,10 @@ security_check.py는 일부 계정의 로그인을 10분 동안 막으므로 그
 """
 import concurrent.futures
 import datetime
+import http.client
 import json
 import os
+import random
 import re
 import sys
 import threading
@@ -38,6 +40,16 @@ def send(client, path, fields=None):
     return lambda: client.raw("POST", CTX + path, body, FORM)[0].status
 
 
+def upload(client, path, fields, name):
+    """작은 첨부파일 하나를 함께 보낸다."""
+    mark, out = "----concurrency", b""
+    for k, v in {"_csrf": client.token(), **fields}.items():
+        out += f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    out += (f'--{mark}\r\nContent-Disposition: form-data; name="{name}"; filename="추가.txt"\r\n'
+            f"Content-Type: text/plain\r\n\r\nextra\r\n--{mark}--\r\n").encode()
+    return lambda: client.raw("POST", CTX + path, out, {"Content-Type": f"multipart/form-data; boundary={mark}"})[0].status
+
+
 def together(jobs):
     """모든 요청을 준비한 뒤 동시에 보내고 상태 코드를 순서대로 돌려준다."""
     gate = threading.Barrier(len(jobs))
@@ -46,7 +58,7 @@ def together(jobs):
         gate.wait()
         try:
             return job()
-        except OSError:
+        except (OSError, http.client.HTTPException):
             return 599
     with concurrent.futures.ThreadPoolExecutor(len(jobs)) as pool:
         return list(pool.map(run, jobs))
@@ -172,6 +184,73 @@ def submits(student, teacher):
     student.post(x, {"multiplechoiceNo": 1, "lectureNo": 1, "answerSelect": 1})
 
 
+def deletes(s1, s2, teacher):
+    """글과 첨부파일을 함께 잠그는 요청이 겹쳐도 교착 상태가 되지 않는지 확인한다."""
+    print("수정, 내려받기와 삭제")
+    files = lambda name: [(name, f"{n}.txt", b"extra", "text/plain") for n in range(3)]
+    s, q, t = "/auth/student/lecture/1/report", "/auth/student/lecture/1/qna", "/auth/teacher/lecture/1/archive"
+    saved = lambda client, path, folder: sorted(set(re.findall(rf"/resource/{folder}/([0-9a-f]{{32}}\.\w+)", client.text(path))))[:3]
+    codes, left = {"과제": [], "질문": [], "강좌 자료": []}, 0
+
+    def run(name, client, folder, uuids, jobs):
+        nonlocal left
+        random.shuffle(jobs)
+        codes[name] += together(jobs)
+        left += any(client.raw("GET", f"{CTX}/resource/{folder}/{u}")[0].status != 404 for u in uuids)
+    for _ in range(ROUNDS * 2):
+        form = {"lectureNo": 1, "reportNo": 2, "reportSubmitTitle": TAG, "reportSubmitContent": "점검"}
+        s1.post(f"{s}/insertReport", form, files("reportSubmitFileList"))
+        no = re.search(r'name="reportSubmitNo"[^>]*value="(\d+)"', s1.text(f"{s}/updateReport/2"))[1]
+        uuids = saved(s1, f"{s}/reportOne/2", "reportSubmitFile")
+        run("과제", s1, "reportSubmitFile", uuids,
+            [send(s1, f"/auth/student/lecture/report/reportSubmitFileCount/{u}") for u in uuids] * 3
+            + [send(s1, f"/auth/student/lecture/report/deleteReportSubmitFileOne/{uuids[0]}")] * 2
+            + [upload(s1, f"{s}/updateReport", {**form, "reportSubmitNo": no}, "reportSubmitFileList")] * 2
+            + [send(s1, f"{s}/2/deleteReport/{no}")])
+
+        form = {"lectureNo": 1, "questionTitle": TAG, "questionContent": "점검", "questionPassword": ""}
+        s1.post(f"{q}/insertQna", form, files("questionFile"))
+        no = s1.newest(f"{q}/qnaList/1", r"qnaOne/(\d+)")
+        uuids = saved(s1, f"{q}/qnaOne/{no}/1", "questionFile")
+        run("질문", s1, "questionFile", uuids,
+            [send(s2, f"/auth/student/lecture/qna/studentQnaFileCount/{u}") for u in uuids] * 2
+            + [send(teacher, f"/auth/teacher/lecture/1/question/questionSubmitFileCount/{u}") for u in uuids]
+            + [send(s1, f"/auth/student/lecture/qna/deleteQnaFileOne/{uuids[0]}")] * 2
+            + [upload(s1, f"{q}/updateQna/{no}", {**form, "questionNo": no}, "questionFile")] * 3
+            + [send(s1, f"{q}/deleteQuestion/{no}")])
+
+        form = {"lectureNo": 1, "accountId": "teacher01", "lectureArchiveWriter": "강은정", "lectureArchiveTitle": TAG, "lectureArchiveContent": "점검"}
+        teacher.post(f"{t}/insertArchive", form, files("lectureArchiveFileList"))
+        no = teacher.newest(f"{t}/archiveList/1", r"archiveOne/(\d+)")
+        uuids = saved(teacher, f"{t}/archiveOne/{no}", "archiveFile")
+        run("강좌 자료", teacher, "archiveFile", uuids,
+            [send(s2, f"/auth/student/lecture/archive/archiveFileCount/{u}") for u in uuids] * 2
+            + [send(teacher, f"{t}/archiveSubmitFileCount/{u}") for u in uuids]
+            + [send(teacher, f"{t}/deleteArchiveFileOne/{uuids[0]}")] * 2
+            + [upload(teacher, f"{t}/updateArchive", {**form, "lectureArchiveNo": no}, "lectureArchiveFileList")] * 3
+            + [send(teacher, f"{t}/deleteArchive/{no}")])
+    for name, found in codes.items():
+        report(f"{name} 수정, 내려받기와 삭제", found)
+    check("동시", "글을 삭제하면 첨부파일도 삭제", not left, f"파일이 남은 글 {left}건")
+
+
+def answers(teacher):
+    print("답안 첫 저장 중 문제 삭제")
+    t, codes, left = "/auth/teacher/lecture/1/test", [], 0
+    takers = [login("학생", f"student{n:02d}", 1) for n in range(3, 9)]
+    for _ in range(ROUNDS):
+        teacher.post(f"{t}/insertMultiplechoice", {"multiplechoiceQuestion": TAG, "multiplechoiceAnswer": 1, "multiplechoiceScore": 5,
+                                                   "multiplechoiceExampleId": [1, 2, 3, 4, 5], "multiplechoiceExampleContent": ["가", "나", "다", "라", "마"]})
+        no = teacher.newest(f"{t}/multiplechoiceList/1", r"multiplechoiceOne/(\d+)")
+        jobs = [send(c, "/auth/student/lecture/test/insertAnswersheet", {"multiplechoiceNo": no, "lectureNo": 1, "answerSelect": 1}) for c in takers] * 2
+        jobs.append(send(teacher, f"{t}/deleteMultiplechoice/{no}"))
+        random.shuffle(jobs)
+        codes += together(jobs)
+        left += teacher.newest(f"{t}/multiplechoiceList/1", r"multiplechoiceOne/(\d+)") == no
+    report("답안 첫 저장과 문제 삭제", codes)
+    check("동시", "문제 삭제", not left, f"삭제되지 않은 문제 {left}건")
+
+
 def main():
     if not PASSWORD:
         sys.exit("환경변수가 필요합니다 : DEMO_PASSWORD")
@@ -184,6 +263,8 @@ def main():
     questions(s1, s2, teacher, manager)
     archives(s1, teacher)
     submits(s2, teacher)
+    deletes(s1, s2, teacher)
+    answers(teacher)
 
     failed = [r for r in smoke.results if r[4]]
     print(f"\n확인 {len([r for r in smoke.results if r[1] == '확인'])}건, 실패 {len(failed)}건")
