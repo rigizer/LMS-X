@@ -18,6 +18,9 @@ public interface ManagerQuestionCommentMapper {
 	// 질문 댓글 삭제
 	int deleteManagerQuestionComment(int questionCommentNo);
 	
+	// 질문의 댓글 전체 삭제
+	int deleteManagerQuestionCommentByQuestion(int questionNo);
+	
 	// 질문 댓글 상세 보기
 	QuestionComment selectManagerQuestionCommentOne(int questionCommentNo);
 }

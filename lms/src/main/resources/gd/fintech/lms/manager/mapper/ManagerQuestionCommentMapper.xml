@@ -37,6 +37,14 @@
 			question_comment_no = #{questionCommentNo}
 	</delete>
 	
+	<!-- 질문에 달린 댓글 전체 삭제 -->
+	<delete id="deleteManagerQuestionCommentByQuestion" parameterType="int">
+		DELETE FROM
+			question_comment
+		WHERE
+			question_no = #{questionNo}
+	</delete>
+	
 	<!-- 댓글 고유 번호에 해당하는 데이터를 출력한다 -->
 	<select id="selectManagerQuestionCommentOne" parameterType="int" resultType="gd.fintech.lms.vo.QuestionComment">
 		SELECT
