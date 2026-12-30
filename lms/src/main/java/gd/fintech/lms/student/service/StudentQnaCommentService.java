@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.student.mapper.StudentQnaCommentMapper;
+import gd.fintech.lms.student.mapper.StudentQnaMapper;
 import gd.fintech.lms.vo.QuestionComment;
 
 @Service
@@ -17,6 +18,7 @@ import gd.fintech.lms.vo.QuestionComment;
 @RequiredArgsConstructor
 public class StudentQnaCommentService {
 	private final StudentQnaCommentMapper studentQnaCommentMapper;
+	private final StudentQnaMapper studentQnaMapper;
 	
 	// 질문 게시판 댓글 리스트 목록 출력(페이징)
 	public List<QuestionComment> getQnaCommentListByPage(Map<String, Object> map){
@@ -30,6 +32,8 @@ public class StudentQnaCommentService {
 	
 	// 질문 게시판 댓글 입력
 	public void insertQnaComment(QuestionComment questionComment) {
+		// 댓글을 추가하는 동안 질문이 삭제되지 않도록 먼저 잠금
+		Access.found(studentQnaMapper.selectQuestionNoForUpdate(questionComment.getQuestionNo()));
 		// 댓글 추가
 		studentQnaCommentMapper.insertStudentQuestionComment(questionComment);
 		return;
