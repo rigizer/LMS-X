@@ -146,17 +146,21 @@
 			MAX(l.login_log_date) &lt; DATE_ADD(NOW(), INTERVAL -6 MONTH)
 	</select>
 	
-	<!-- 휴면계정 전환 -->
-	<update id="updateDormantAccount">
+	<!-- 휴면계정 전환 (그 사이 로그인한 계정은 제외) -->
+	<update id="updateDormantAccount" parameterType="String">
 		UPDATE
-			account
+			account a
 		SET
-			account_state = '휴면'
+			a.account_state = '휴면'
 		WHERE
-			account_state = '활성화' AND
-			account_id IN
-			<foreach collection="accountIdList" item="accountId" open="(" separator="," close=")">
-				#{accountId}
-			</foreach>
+			a.account_id = #{accountId} AND
+			a.account_state = '활성화' AND
+			NOT EXISTS (
+				SELECT 1
+				FROM login_log l
+				WHERE
+					l.account_id = a.account_id AND
+					l.login_log_date >= DATE_ADD(NOW(), INTERVAL -6 MONTH)
+			)
 	</update>
 </mapper>

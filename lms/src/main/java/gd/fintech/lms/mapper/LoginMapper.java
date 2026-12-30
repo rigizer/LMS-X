@@ -50,6 +50,6 @@ public interface LoginMapper {
 	// 6개월 이상 로그인 하지 않은 계정 목록
 	public List<String> selectDormantAccountIdList();
 	
-	// 휴면계정 전환
-	public int updateDormantAccount(@Param("accountIdList") List<String> accountIdList);
+	// 휴면계정 전환 (그 사이 로그인한 계정은 제외)
+	public int updateDormantAccount(String accountId);
 }

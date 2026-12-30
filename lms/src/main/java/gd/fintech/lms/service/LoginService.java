@@ -118,11 +118,15 @@ public class LoginService {
 		return loginMapper.selectNoteReceiveCount(accountId);
 	}
 	
-	// 6개월 이상 로그인 하지 않은 계정에 대해 휴면계정 전환
-	// 로그인 기록을 잠그면 로그인과 교착 상태가 되므로 대상을 잠금 없이 조회한 뒤 계정만 갱신
+	// 6개월 이상 로그인 하지 않은 계정 목록
+	public List<String> selectDormantAccountIdList() {
+		return loginMapper.selectDormantAccountIdList();
+	}
+	
+	// 휴면계정 전환 (그 사이 로그인한 계정은 제외)
+	// 로그인 기록을 잠그면 로그인과 교착 상태가 되므로 READ_COMMITTED로 한 계정씩 실행
 	@Transactional(isolation = Isolation.READ_COMMITTED)
-	public int updateDormantAccount() {
-		List<String> accountIdList = loginMapper.selectDormantAccountIdList();
-		return accountIdList.isEmpty() ? 0 : loginMapper.updateDormantAccount(accountIdList);
+	public int updateDormantAccount(String accountId) {
+		return loginMapper.updateDormantAccount(accountId);
 	}
 }
