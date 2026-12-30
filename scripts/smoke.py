@@ -462,6 +462,14 @@ def write_flow(clients, admin_id, password, state):
     joined["s"].post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
     manager.post(f"/auth/manager/lecture/{lec}/updateStudentClassState/{acc}sa/수강중")
     listed(joined["s"], "수강 승인", f"/auth/student/lecture/classOne/{lec}", "수강중")
+    # 정원이 차면 신청은 대기로 받고 승인은 거부한다
+    manager.post(f"/auth/manager/lecture/updateLecture/{lec}", {**lecture, "lectureNo": lec, "lectureTotal": 1})
+    waiting = Client("학생")
+    waiting.login("student02", password, 1)
+    waiting.post("/auth/student/lecture/registrationClass", {"lectureNo": lec})
+    rejected(manager, "정원이 찬 강좌 승인", "POST", f"/auth/manager/lecture/{lec}/updateStudentClassState/student02/수강중", 409, {})
+    listed(waiting, "정원이 찬 강좌 신청 대기", f"/auth/student/lecture/classOne/{lec}", "대기")
+    manager.post(f"/auth/manager/lecture/updateLecture/{lec}", {**lecture, "lectureNo": lec, "lectureTotal": 12})
     review = re.search(r'name="classRegistrationNo"[^>]*value="(\d+)"', student.text("/auth/student/lecture/classOne/4"))
     if check("학생", "수강 후기 화면", bool(review)):
         student.post("/auth/student/lecture/updateClassReview", {"classRegistrationNo": review[1], "lectureNo": 4, "classRegistrationPoint": 5, "classRegistrationReview": tag})

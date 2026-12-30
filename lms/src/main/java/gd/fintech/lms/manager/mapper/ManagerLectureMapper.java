@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.ClassRegistration;
 import gd.fintech.lms.vo.Lecture;
@@ -43,8 +44,14 @@ public interface ManagerLectureMapper {
 	// 강의의 대기중인 수강 학생 목록 개수
 	int selectClassRegistrationListByStateCount(int lectureNo);
 
-	// 학생 수강 승인
-	public int updateClassRegistrationState(Map<String, Object> map);
+	// 강좌를 잠그고 정원 조회
+	Integer selectLectureTotalForUpdate(int lectureNo);
+
+	// 대기중인 신청 번호
+	Integer selectWaitingClassRegistrationNo(@Param("lectureNo") int lectureNo, @Param("accountId") String accountId);
+
+	// 대기중인 신청의 상태 변경
+	int updateClassRegistrationState(@Param("classRegistrationNo") int classRegistrationNo, @Param("state") String state);
 	
 }
  
