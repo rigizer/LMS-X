@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import gd.fintech.lms.common.Access;
 import gd.fintech.lms.common.FileStore;
 import gd.fintech.lms.common.NoticeException;
+import gd.fintech.lms.mapper.LoginMapper;
 import gd.fintech.lms.student.mapper.StudentReportFileMapper;
 import gd.fintech.lms.student.mapper.StudentReportMapper;
 import gd.fintech.lms.vo.Report;
@@ -27,11 +28,14 @@ import gd.fintech.lms.vo.ReportSubmitForm;
 public class StudentReportService {
 	private final StudentReportMapper studentReportMapper;
 	private final StudentReportFileMapper studentReportFileMapper;
+	private final LoginMapper loginMapper;
 	private final FileStore fileStore;
 	
 	// 과제 제출 (입력)
 	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void insertReportSubmit(ReportSubmitForm reportSubmitForm, int lectureNo) {
+		// 같은 학생의 중복 제출은 계정을 잠가 차례로 처리
+		Access.found(loginMapper.selectLoginAccountForUpdate(reportSubmitForm.getAccountId()));
 		checkSubmitPeriod(reportSubmitForm.getReportNo(), lectureNo);
 		
 		// 과제 내용 추가
