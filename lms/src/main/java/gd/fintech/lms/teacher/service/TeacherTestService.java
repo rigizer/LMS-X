@@ -159,7 +159,7 @@ public class TeacherTestService {
 	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void deleteMultiplechoice(int multiplechoiceNo, int lectureNo) {
 		// 번호를 다시 매기는 동안 같은 강좌의 다른 삭제가 기다리도록 문제를 모두 잠금
-		teacherTestMapper.selectMultiplechoiceIdList(lectureNo);
+		teacherTestMapper.selectMultiplechoiceNoList(lectureNo);
 		
 		// 해당 강좌의 문제가 아니면 중단
 		selectMultiplechoiceExampleList(multiplechoiceNo, lectureNo);
@@ -168,21 +168,12 @@ public class TeacherTestService {
 		teacherTestMapper.deleteMultiplechoiceExample(multiplechoiceNo);
 		teacherTestMapper.deleteMultiplechoice(multiplechoiceNo);
 		
-		// 남은 객관식 문제들의 번호를 가져옴
-		List<Integer> multiplechoiceIdList = teacherTestMapper.selectMultiplechoiceIdList(lectureNo);
-		
-		// 객관식 문제 하나를 삭제하면 그에 맞게 남은 객관식 문제들의 id(번호)를 순서에 맞게 다시 정렬해줘야함.
-		int newId = 0;	// 새로운 id
-		for(int oldId : multiplechoiceIdList) {
+		// 남은 객관식 문제의 번호(id)를 1번부터 순서대로 다시 매김
+		int newId = 0;
+		for(int no : teacherTestMapper.selectMultiplechoiceNoList(lectureNo)) {
 			newId++;
-			Map<String, Object> map = Map.of(
-					"oldId", oldId,	// 이전 id
-					"newId", newId,	// 새로운 id
-					"lectureNo", lectureNo);
-			
-			teacherTestMapper.updateMultiplechoiceId(map);
+			teacherTestMapper.updateMultiplechoiceId(no, newId);
 		}
-		
 	}
 	
 }

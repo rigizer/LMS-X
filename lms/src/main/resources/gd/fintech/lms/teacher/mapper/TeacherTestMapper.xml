@@ -269,14 +269,17 @@
 			multiplechoice_no = #{multiplechoiceNo}		
 	</delete>
 	
-	<!-- 객관식 문제들의 id(번호) 얻어오기 -->
-	<select id="selectMultiplechoiceIdList" parameterType="Integer" resultType="Integer">
+	<!-- 강좌의 객관식 문제를 번호 순서로 잠그고 조회 (전체 스캔으로 다른 강좌의 문제까지 잠그지 않도록 인덱스 지정) -->
+	<select id="selectMultiplechoiceNoList" parameterType="Integer" resultType="Integer">
 		SELECT 
-			multiplechoice_id
+			multiplechoice_no
 		FROM
-			multiplechoice
+			multiplechoice FORCE INDEX (FK_multiplechoice_test)
 		WHERE
 			lecture_no = #{lectureNo}
+		ORDER BY
+			multiplechoice_id,
+			multiplechoice_no
 		FOR UPDATE
 	</select>
 	
@@ -287,7 +290,6 @@
 		SET
 			multiplechoice_id = #{newId}
 		WHERE 
-			multiplechoice_id = #{oldId} AND
-			lecture_no = #{lectureNo}
+			multiplechoice_no = #{multiplechoiceNo}
 	</update>
 </mapper>

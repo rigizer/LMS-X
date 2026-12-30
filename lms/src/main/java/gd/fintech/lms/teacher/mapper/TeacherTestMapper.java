@@ -65,9 +65,9 @@ public interface TeacherTestMapper {
 	// 학생 답안지들 삭제
 	int deleteAnswersheetList(int multiplechoiceNo);
 	
-	// 객관식 문제들의 번호 가져오기
-	List<Integer> selectMultiplechoiceIdList(int lectureNo);
+	// 강좌의 객관식 문제를 번호 순서로 잠그고 조회
+	List<Integer> selectMultiplechoiceNoList(int lectureNo);
 	
 	// 객관식 문제 번호 변경
-	int updateMultiplechoiceId(Map<String, Object> map);
+	int updateMultiplechoiceId(@Param("multiplechoiceNo") int multiplechoiceNo, @Param("newId") int newId);
 }
