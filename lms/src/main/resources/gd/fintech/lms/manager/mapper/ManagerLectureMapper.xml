@@ -182,7 +182,28 @@
 			lecture_no = #{lectureNo} AND
 			class_registration_state = '대기' 
 	</select>
-	<!-- 학생 수강 상태 변경 -->
+	<!-- 강좌를 잠그고 정원 조회 -->
+	<select id="selectLectureTotalForUpdate" parameterType="int" resultType="Integer">
+		SELECT
+			lecture_total
+		FROM
+			lecture
+		WHERE
+			lecture_no = #{lectureNo}
+		FOR UPDATE
+	</select>
+	<!-- 대기중인 신청 번호 -->
+	<select id="selectWaitingClassRegistrationNo" resultType="Integer">
+		SELECT
+			MIN(class_registration_no)
+		FROM
+			class_registration
+		WHERE
+			lecture_no = #{lectureNo} AND
+			account_id = #{accountId} AND
+			class_registration_state = '대기'
+	</select>
+	<!-- 대기중인 신청의 상태 변경 -->
 	<update id="updateClassRegistrationState">
 		UPDATE
 			class_registration
@@ -190,8 +211,7 @@
 			class_registration_state = #{state},
 			class_registration_updatedate = NOW()
 		WHERE 
-			lecture_no = #{lectureNo} AND
-			account_id = #{accountId} AND
+			class_registration_no = #{classRegistrationNo} AND
 			class_registration_state = '대기'
 	</update>
 </mapper>
