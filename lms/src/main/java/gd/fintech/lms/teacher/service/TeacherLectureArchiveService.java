@@ -135,7 +135,10 @@ public class TeacherLectureArchiveService {
 	
 	// 자료 삭제
 	public void deleteTeacherLectureArchive(int archiveNo, int lectureNo) {
-		// 데이터베이스의 첨부파일 목록과 게시물 삭제 (해당 강좌의 자료가 아니면 404로 함께 취소)
+		// 자료를 먼저 잠금 (해당 강좌의 자료가 아니면 중단)
+		Access.found(teacherLectureArchiveMapper.selectLectureArchiveNoForUpdate(archiveNo, lectureNo));
+		
+		// 데이터베이스의 첨부파일 목록과 게시물 삭제
 		List<String> teacherLectureArchiveFileList = teacherLectureArchiveFileMapper.selectTeacherLectureArchiveFileList(archiveNo);
 		teacherLectureArchiveFileMapper.deleteTeacherLectureArchiveFileAll(archiveNo);
 		Access.changed(teacherLectureArchiveMapper.deleteTeacherLectureArchive(archiveNo, lectureNo));

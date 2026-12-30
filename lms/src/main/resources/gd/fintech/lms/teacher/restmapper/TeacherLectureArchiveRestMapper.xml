@@ -30,4 +30,26 @@
 			lecture_archive_file_uuid = #{uuid} AND
 			lecture_archive_no IN (SELECT lecture_archive_no FROM lecture_archive WHERE lecture_no = #{lectureNo})
 	</delete>
+	
+	<!-- 첨부파일이 있는 자료 번호 -->
+	<select id="selectLectureArchiveNoByFile" parameterType="String" resultType="Integer">
+		SELECT
+			lecture_archive_no
+		FROM
+			lecture_archive_file
+		WHERE
+			lecture_archive_file_uuid = #{uuid}
+	</select>
+	
+	<!-- 첨부파일이 있는 강좌 자료를 잠그고 조회 -->
+	<select id="selectLectureArchiveNoForUpdate" resultType="Integer">
+		SELECT
+			lecture_archive_no
+		FROM
+			lecture_archive
+		WHERE
+			lecture_archive_no = #{archiveNo} AND
+			lecture_no = #{lectureNo}
+		FOR UPDATE
+	</select>
 </mapper>
