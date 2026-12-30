@@ -30,11 +30,12 @@
 	</select>
 	
 	<!-- 댓글 테이블에 있는 데이터 삭제 -->
-	<delete id="deleteManagerQuestionComment" parameterType="int">
+	<delete id="deleteManagerQuestionComment">
 		DELETE FROM 
 			question_comment
 		WHERE 
-			question_comment_no = #{questionCommentNo}
+			question_comment_no = #{questionCommentNo} AND
+			question_no = #{questionNo}
 	</delete>
 	
 	<!-- 질문에 달린 댓글 전체 삭제 -->

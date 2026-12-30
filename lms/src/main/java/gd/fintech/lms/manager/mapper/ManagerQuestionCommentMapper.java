@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import gd.fintech.lms.vo.QuestionComment;
 
@@ -16,7 +17,7 @@ public interface ManagerQuestionCommentMapper {
 	int selectManagerQuestionCommentCount(int questionNo);
 	
 	// 질문 댓글 삭제
-	int deleteManagerQuestionComment(int questionCommentNo);
+	int deleteManagerQuestionComment(@Param("questionCommentNo") int questionCommentNo, @Param("questionNo") int questionNo);
 	
 	// 질문의 댓글 전체 삭제
 	int deleteManagerQuestionCommentByQuestion(int questionNo);

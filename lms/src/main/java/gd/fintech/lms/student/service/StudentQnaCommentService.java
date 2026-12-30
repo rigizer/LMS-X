@@ -46,6 +46,8 @@ public class StudentQnaCommentService {
 	
 	// 질문 게시판 댓글 삭제
 	public void deleteQnaComment(int questionCommentNo, int questionNo, String accountId) {
+		// 질문 삭제와 같은 순서로 질문을 먼저 잠금
+		Access.found(studentQnaMapper.selectQuestionNoForUpdate(questionNo));
 		Access.changed(studentQnaCommentMapper.deleteStudentQuestionComment(questionCommentNo, questionNo, accountId));
 	}
 	

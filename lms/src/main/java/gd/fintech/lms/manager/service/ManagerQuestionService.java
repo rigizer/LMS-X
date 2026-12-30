@@ -43,6 +43,8 @@ public class ManagerQuestionService {
 	}
 	
 	// 질문 게시판 삭제 (댓글과 첨부파일도 함께 삭제)
+	// 댓글 수정은 질문을 잠그지 않으므로, 삭제하는 동안 댓글이 바뀌어도 처리되도록 READ_COMMITTED로 실행
+	@Transactional(isolation = Isolation.READ_COMMITTED)
 	public void deleteManagerQuestion(int questionNo) {
 		// 삭제하는 동안 댓글이나 첨부파일이 추가되지 않도록 질문을 먼저 잠금
 		Access.found(managerQuestionMapper.selectQuestionNoForUpdate(questionNo));
